@@ -1,0 +1,3610 @@
+{
+  "metadata": {
+    "competition": "Scottish Premiership",
+    "fixture": "Dundee United FC vs St Johnstone FC",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:46:13.843846",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No losses: 4",
+      "Scoring: 4"
+    ],
+    "team_streaks": {
+      "home": [
+        "No losses: 8",
+        "Scoring: 8",
+        "Over 0.5 Team Goals: 9/10",
+        "Over 4.5 Corners (Team): 8/10",
+        "Over 8.5 SOT: 10/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 9/10",
+        "Over 22.5 Fouls: 7/10",
+        "Under 11.5 Fouls (Team): 4/5",
+        "Under 38.5 Throws: 4/5",
+        "Under 3.5 Offsides: 8/10",
+        "Over 5.5 Keeper Saves: 9/10",
+        "Over 2.5 Keeper Saves (Team): 8/10",
+        "Over 1.5 Yellow Cards (Team): 8/10",
+        "Opponent Over 11.5 Fouls: 6/8",
+        "Opponent Under 1.5 Offsides: 8/10",
+        "Opponent Over 2.5 Keeper Saves: 8/10",
+        "Opponent Over 1.5 Yellow Cards: 8/10",
+        "Opponent Over 3.5 SOT: 8/10",
+        "First half winner: 5/7"
+      ],
+      "away": [
+        "Scoring: 4",
+        "No Clean Sheet: 6",
+        "Over 2.5 Goals: 5/7",
+        "Over 0.5 Team Goals: 8/10",
+        "BTTS Yes: 7/10",
+        "Over 8.5 SOT: 7/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 38.5 Throws: 7/10",
+        "Over 18.5 Throws (Team): 9/10",
+        "Under 3.5 Offsides: 7/10",
+        "Over 2.5 Keeper Saves (Team): 8/10",
+        "Under 4.5 Yellow Cards: 8/10",
+        "Opponent Over 11.5 Fouls: 7/10",
+        "Opponent Over 18.5 Throws: 8/10",
+        "Opponent Under 1.5 Offsides: 6/8",
+        "Opponent Over 3.5 SOT: 8/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Dundee United FC",
+      "away": "St Johnstone FC"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 4/5",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 4/5",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Opponent Over 16.5 Shots: 4/5",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 10/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 8/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 10/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 10/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 7/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 8/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 8/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 7/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 7/10",
+          "history_count": 14,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 Corners (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Over 22.5 Throws (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 4/5",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "opponent_team": "St Johnstone FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "opponent_team": "Dundee United FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.0,
+          "variance": 14.444444444444445,
+          "standard_deviation": 3.80058475033046,
+          "dispersion_index": 2.0634920634920637,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 6.0,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 10.444444444444445,
+          "standard_deviation": 3.2317865716108862,
+          "dispersion_index": 1.7407407407407407,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.0,
+          "variance": 7.555555555555555,
+          "standard_deviation": 2.748737083745107,
+          "dispersion_index": 1.0793650793650793,
+          "quantiles": {
+            "q20": 5.8,
+            "q50": 7.5,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.7,
+          "variance": 5.566666666666666,
+          "standard_deviation": 2.359378449224852,
+          "dispersion_index": 1.1843971631205672,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.5,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.3,
+          "variance": 41.56666666666667,
+          "standard_deviation": 6.447221623821123,
+          "dispersion_index": 2.5501022494887526,
+          "quantiles": {
+            "q20": 12.6,
+            "q50": 15.5,
+            "q80": 21.6
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.4,
+          "variance": 39.82222222222222,
+          "standard_deviation": 6.310485101972924,
+          "dispersion_index": 2.2886334610472545,
+          "quantiles": {
+            "q20": 11.8,
+            "q50": 16.5,
+            "q80": 21.8
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.5,
+          "variance": 61.388888888888886,
+          "standard_deviation": 7.8351061823621055,
+          "dispersion_index": 2.9945799457994577,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 21.0,
+            "q80": 23.400000000000002
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.6,
+          "variance": 31.822222222222223,
+          "standard_deviation": 5.641118880348315,
+          "dispersion_index": 1.5447680690399137,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 21.5,
+            "q80": 24.4
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.9,
+          "variance": 1.8777777777777778,
+          "standard_deviation": 1.3703203194062976,
+          "dispersion_index": 0.6475095785440613,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.0,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.4,
+          "variance": 9.822222222222223,
+          "standard_deviation": 3.1340424729448424,
+          "dispersion_index": 1.1693121693121693,
+          "quantiles": {
+            "q20": 6.6,
+            "q50": 8.0,
+            "q80": 11.2
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.4,
+          "variance": 1.6,
+          "standard_deviation": 1.2649110640673518,
+          "dispersion_index": 0.4705882352941177,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.5,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 5.777777777777778,
+          "standard_deviation": 2.4037008503093262,
+          "dispersion_index": 0.9629629629629629,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.5,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.2,
+          "variance": 13.066666666666666,
+          "standard_deviation": 3.6147844564602556,
+          "dispersion_index": 1.281045751633987,
+          "quantiles": {
+            "q20": 7.6,
+            "q50": 9.0,
+            "q80": 12.600000000000001
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.9,
+          "variance": 22.988888888888887,
+          "standard_deviation": 4.794672969962486,
+          "dispersion_index": 1.4458420684835778,
+          "quantiles": {
+            "q20": 13.6,
+            "q50": 14.0,
+            "q80": 21.2
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.4,
+          "variance": 17.6,
+          "standard_deviation": 4.1952353926806065,
+          "dispersion_index": 0.8224299065420562,
+          "quantiles": {
+            "q20": 19.0,
+            "q50": 20.5,
+            "q80": 23.6
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 14,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.7,
+          "variance": 14.455555555555556,
+          "standard_deviation": 3.802046232695699,
+          "dispersion_index": 0.6983360171765969,
+          "quantiles": {
+            "q20": 18.4,
+            "q50": 21.5,
+            "q80": 23.4
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.166666666666666,
+          "variance": 19.766666666666666,
+          "standard_deviation": 4.445971959725642,
+          "dispersion_index": 2.4204081632653063,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 7.0,
+            "q80": 13.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.5,
+          "variance": 5.9,
+          "standard_deviation": 2.4289915602982237,
+          "dispersion_index": 0.9076923076923078,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.5,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.166666666666667,
+          "variance": 4.566666666666666,
+          "standard_deviation": 2.136976056643281,
+          "dispersion_index": 0.7405405405405404,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.0,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 1.5,
+          "standard_deviation": 1.224744871391589,
+          "dispersion_index": 0.3333333333333333,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.666666666666668,
+          "variance": 43.06666666666667,
+          "standard_deviation": 6.5625198412398476,
+          "dispersion_index": 2.1898305084745764,
+          "quantiles": {
+            "q20": 14.0,
+            "q50": 20.5,
+            "q80": 25.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.166666666666668,
+          "variance": 14.166666666666666,
+          "standard_deviation": 3.763863263545405,
+          "dispersion_index": 0.8762886597938143,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 15.5,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.666666666666668,
+          "variance": 101.06666666666666,
+          "standard_deviation": 10.053191864610298,
+          "dispersion_index": 4.097297297297297,
+          "quantiles": {
+            "q20": 22.0,
+            "q50": 28.0,
+            "q80": 29.0
+          }
+        },
+        {
+          "subject_team": "Dundee United FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 23.833333333333332,
+          "variance": 16.166666666666668,
+          "standard_deviation": 4.02077936060494,
+          "dispersion_index": 0.6783216783216784,
+          "quantiles": {
+            "q20": 22.0,
+            "q50": 23.5,
+            "q80": 26.0
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.2857142857142856,
+          "variance": 2.9047619047619047,
+          "standard_deviation": 1.7043362064926932,
+          "dispersion_index": 0.8840579710144928,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.0,
+            "q80": 4.800000000000001
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.571428571428571,
+          "variance": 18.952380952380953,
+          "standard_deviation": 4.353433237386437,
+          "dispersion_index": 2.50314465408805,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 8.0,
+            "q80": 11.600000000000001
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.7142857142857144,
+          "variance": 1.2380952380952381,
+          "standard_deviation": 1.1126972805283737,
+          "dispersion_index": 0.45614035087719296,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 3.8000000000000007
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.428571428571429,
+          "variance": 4.9523809523809526,
+          "standard_deviation": 2.2253945610567474,
+          "dispersion_index": 0.9122807017543859,
+          "quantiles": {
+            "q20": 4.2,
+            "q50": 5.0,
+            "q80": 6.800000000000001
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 9.428571428571429,
+          "variance": 10.285714285714286,
+          "standard_deviation": 3.2071349029490928,
+          "dispersion_index": 1.090909090909091,
+          "quantiles": {
+            "q20": 6.6000000000000005,
+            "q50": 9.0,
+            "q80": 11.400000000000002
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.0,
+          "variance": 28.0,
+          "standard_deviation": 5.291502622129181,
+          "dispersion_index": 1.6470588235294117,
+          "quantiles": {
+            "q20": 12.2,
+            "q50": 18.0,
+            "q80": 21.8
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.714285714285715,
+          "variance": 16.904761904761905,
+          "standard_deviation": 4.111540089159037,
+          "dispersion_index": 0.6840077071290944,
+          "quantiles": {
+            "q20": 21.4,
+            "q50": 24.0,
+            "q80": 28.6
+          }
+        },
+        {
+          "subject_team": "St Johnstone FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.428571428571427,
+          "variance": 14.285714285714286,
+          "standard_deviation": 3.779644730092272,
+          "dispersion_index": 0.6369426751592357,
+          "quantiles": {
+            "q20": 21.0,
+            "q50": 22.0,
+            "q80": 24.8
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Scottish Premiership",
+    "fixture": "Dundee United FC vs St Johnstone FC",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T15:00:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:13.843881+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261121_HIBERNIANFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              5,
+              11
+            ],
+            "SHOTS": [
+              21,
+              17
+            ],
+            "THROWS": [
+              14,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_DUNDEEUNITEDFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              7
+            ],
+            "SOT": [
+              6,
+              6
+            ],
+            "SHOTS": [
+              24,
+              17
+            ],
+            "THROWS": [
+              6,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_CELTICFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              5
+            ],
+            "SOT": [
+              8,
+              5
+            ],
+            "SHOTS": [
+              29,
+              11
+            ],
+            "THROWS": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_DUNDEEUNITEDFC_ABERDEENFC",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              8
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              14,
+              20
+            ],
+            "THROWS": [
+              22,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_STJOHNSTONEFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              11,
+              14
+            ],
+            "THROWS": [
+              15,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_DUNDEEUNITEDFC_HIBERNIANFC",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              3
+            ],
+            "SOT": [
+              8,
+              4
+            ],
+            "SHOTS": [
+              17,
+              13
+            ],
+            "THROWS": [
+              29,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_STMIRRENFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": null,
+            "SHOTS": [
+              10,
+              13
+            ],
+            "THROWS": [
+              20,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_DUNDEEUNITEDFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              14,
+              5
+            ],
+            "SOT": [
+              9,
+              4
+            ],
+            "SHOTS": [
+              27,
+              12
+            ],
+            "THROWS": [
+              35,
+              26
+            ]
+          }
+        },
+        {
+          "match_id": "20260902_MOTHERWELLFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-09-02",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              3
+            ],
+            "SOT": [
+              8,
+              1
+            ],
+            "SHOTS": [
+              25,
+              5
+            ],
+            "THROWS": [
+              14,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_KILMARNOCKFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              4,
+              8
+            ],
+            "SHOTS": [
+              16,
+              21
+            ],
+            "THROWS": [
+              24,
+              16
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261121_FALKIRKFC_STJOHNSTONEFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              6
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              12,
+              12
+            ],
+            "THROWS": [
+              21,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_STJOHNSTONEFC_DUNDEEFC",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              17,
+              8
+            ],
+            "THROWS": [
+              19,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_KILMARNOCKFC_STJOHNSTONEFC",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              2
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              22,
+              6
+            ],
+            "THROWS": [
+              16,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_STJOHNSTONEFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              8
+            ],
+            "SOT": [
+              3,
+              9
+            ],
+            "SHOTS": [
+              15,
+              17
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_RANGERSFC_STJOHNSTONEFC",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              12,
+              2
+            ],
+            "SOT": [
+              9,
+              2
+            ],
+            "SHOTS": [
+              21,
+              9
+            ],
+            "THROWS": [
+              21,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_STJOHNSTONEFC_DUNDEEUNITEDFC",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              11,
+              14
+            ],
+            "THROWS": [
+              15,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_ABERDEENFC_STJOHNSTONEFC",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              2
+            ],
+            "SOT": [
+              5,
+              1
+            ],
+            "SHOTS": [
+              23,
+              6
+            ],
+            "THROWS": [
+              25,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_STJOHNSTONEFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              8
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              8,
+              14
+            ],
+            "THROWS": [
+              26,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20260909_STJOHNSTONEFC_CELTICFC",
+          "reason": null,
+          "date": "2026-09-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              11
+            ],
+            "SOT": [
+              3,
+              9
+            ],
+            "SHOTS": [
+              9,
+              14
+            ],
+            "THROWS": [
+              20,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260906_STJOHNSTONEFC_HIBERNIANFC",
+          "reason": null,
+          "date": "2026-09-06",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              7
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              9,
+              14
+            ],
+            "THROWS": [
+              22,
+              22
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 2,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 1,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 5,
+          "index": 0.5
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 1,
+          "index": 0.25
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 2,
+          "index": 0.33
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 8,
+          "tied": 9,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 7,
+          "losing": 6
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 5,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 3,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 0,
+          "tied": 10,
+          "losing": 8
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 11,
+          "losing": 5
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 1,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 0,
+          "tied": 7,
+          "losing": 5
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        1,
+        3,
+        0,
+        1,
+        1
+      ],
+      "home_conceded": [
+        2,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "away_scored": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "away_conceded": [
+        3,
+        1,
+        2,
+        1,
+        3,
+        2
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        1,
+        3,
+        0,
+        1,
+        1
+      ],
+      "home_conceded": [
+        2,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "away_scored": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "away_conceded": [
+        3,
+        1,
+        2,
+        1,
+        3,
+        2
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "home_conceded": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "away_scored": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    }
+  }
+}

@@ -5,11 +5,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-29",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "8ec67b4ecd05dc3173f2f10ea943a3bc1f5e33b3564e574a62ad71dcc93f59d2",
-    "historical_matches_replayed": 912,
+    "historical_dataset_sha256": "352825a238fc1dcc99cc643bef5bd8aa46ad70a693c7f1233db47c3f0f5a9234",
+    "historical_matches_replayed": 952,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_policy": "SOURCE_BOUND_OBSERVATIONS_STRICTLY_BEFORE_CUTOFF",
     "history_provenance": {
@@ -106,7 +106,7 @@
           "season": "2025"
         },
         {
-          "count": 192,
+          "count": 232,
           "phase": "all",
           "season": "2026"
         }
@@ -129,89 +129,89 @@
     "standings_schema_version": "1.0.0",
     "target_admission_evidence": [
       {
-        "away": "Malmö FF",
+        "away": "Örgryte",
+        "home": "Degerfors IF",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5107673",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "SWE_AL_24_26",
+        "season": "2026"
+      },
+      {
+        "away": "Häcken",
+        "home": "Djurgården",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5107669",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "SWE_AL_24_26",
+        "season": "2026"
+      },
+      {
+        "away": "GAIS",
         "home": "Elfsborg",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107633",
+        "provider_match_id": "5107672",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
       },
       {
-        "away": "Halmstad",
-        "home": "Västerås",
+        "away": "Mjällby",
+        "home": "Halmstad",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107635",
+        "provider_match_id": "5107676",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
       },
       {
-        "away": "Degerfors IF",
-        "home": "Häcken",
+        "away": "Sirius",
+        "home": "IFK Göteborg",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107631",
+        "provider_match_id": "5107670",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
       },
       {
         "away": "AIK Solna",
-        "home": "Sirius",
+        "home": "Kalmar",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107634",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "SWE_AL_24_26",
-        "season": "2026"
-      },
-      {
-        "away": "Örgryte",
-        "home": "Djurgården",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5107629",
+        "provider_match_id": "5107675",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
       },
       {
         "away": "IF Brommapojkarna",
-        "home": "Kalmar",
+        "home": "Malmö FF",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107636",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "SWE_AL_24_26",
-        "season": "2026"
-      },
-      {
-        "away": "IFK Göteborg",
-        "home": "GAIS",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5107630",
+        "provider_match_id": "5107671",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
       },
       {
         "away": "Hammarby",
-        "home": "Mjällby",
+        "home": "Västerås",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5107632",
+        "provider_match_id": "5107674",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SWE_AL_24_26",
         "season": "2026"
@@ -223,82 +223,82 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 114,
+      "matches_observed_total": 119,
       "rank": 1,
-      "rating": 1618.57,
+      "rating": 1657.18,
       "team_name": "Hammarby"
     },
     {
-      "matches_observed_total": 114,
+      "matches_observed_total": 119,
       "rank": 2,
-      "rating": 1614.22,
-      "team_name": "Djurgården"
-    },
-    {
-      "matches_observed_total": 114,
-      "rank": 3,
-      "rating": 1610.76,
+      "rating": 1590.21,
       "team_name": "Sirius"
     },
     {
-      "matches_observed_total": 114,
+      "matches_observed_total": 119,
+      "rank": 3,
+      "rating": 1588.4,
+      "team_name": "Djurgården"
+    },
+    {
+      "matches_observed_total": 119,
       "rank": 4,
-      "rating": 1559.33,
+      "rating": 1570.95,
       "team_name": "Häcken"
     },
     {
-      "matches_observed_total": 114,
+      "matches_observed_total": 89,
       "rank": 5,
-      "rating": 1555.16,
-      "team_name": "Malmö FF"
-    },
-    {
-      "matches_observed_total": 114,
-      "rank": 6,
-      "rating": 1555.14,
-      "team_name": "Elfsborg"
-    },
-    {
-      "matches_observed_total": 114,
-      "rank": 7,
-      "rating": 1550.39,
-      "team_name": "IFK Göteborg"
-    },
-    {
-      "matches_observed_total": 54,
-      "rank": 8,
-      "rating": 1541.69,
-      "team_name": "Västerås"
-    },
-    {
-      "matches_observed_total": 114,
-      "rank": 9,
-      "rating": 1539.16,
-      "team_name": "Mjällby"
-    },
-    {
-      "matches_observed_total": 114,
-      "rank": 10,
-      "rating": 1535.02,
-      "team_name": "AIK Solna"
-    },
-    {
-      "matches_observed_total": 84,
-      "rank": 11,
-      "rating": 1530.3,
+      "rating": 1563.33,
       "team_name": "GAIS"
     },
     {
-      "matches_observed_total": 114,
+      "matches_observed_total": 119,
+      "rank": 6,
+      "rating": 1555.49,
+      "team_name": "Malmö FF"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 7,
+      "rating": 1545.36,
+      "team_name": "Elfsborg"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 8,
+      "rating": 1543.21,
+      "team_name": "AIK Solna"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 9,
+      "rating": 1536.08,
+      "team_name": "IFK Göteborg"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 10,
+      "rating": 1534.1,
+      "team_name": "Mjällby"
+    },
+    {
+      "matches_observed_total": 59,
+      "rank": 11,
+      "rating": 1531.95,
+      "team_name": "Västerås"
+    },
+    {
+      "matches_observed_total": 119,
       "rank": 12,
-      "rating": 1472.15,
+      "rating": 1464.57,
       "team_name": "IF Brommapojkarna"
     },
     {
-      "matches_observed_total": 84,
+      "matches_observed_total": 29,
       "rank": 13,
-      "rating": 1452.89,
-      "team_name": "Kalmar"
+      "rating": 1443.34,
+      "team_name": "Örgryte"
     },
     {
       "matches_observed_total": 30,
@@ -307,28 +307,28 @@
       "team_name": "Östers IF"
     },
     {
-      "matches_observed_total": 24,
+      "matches_observed_total": 89,
       "rank": 15,
-      "rating": 1440.79,
-      "team_name": "Örgryte"
+      "rating": 1441.63,
+      "team_name": "Kalmar"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 16,
+      "rating": 1435.65,
+      "team_name": "Halmstad"
     },
     {
       "matches_observed_total": 90,
-      "rank": 16,
+      "rank": 17,
       "rating": 1430.69,
       "team_name": "IFK Norrköping"
     },
     {
-      "matches_observed_total": 84,
-      "rank": 17,
-      "rating": 1426.77,
-      "team_name": "Degerfors IF"
-    },
-    {
-      "matches_observed_total": 114,
+      "matches_observed_total": 89,
       "rank": 18,
-      "rating": 1405.83,
-      "team_name": "Halmstad"
+      "rating": 1406.74,
+      "team_name": "Degerfors IF"
     },
     {
       "matches_observed_total": 90,
@@ -345,116 +345,116 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
       "rank": 1,
-      "rating": 1618.57,
+      "rating": 1657.18,
       "team_name": "Hammarby"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
       "rank": 2,
-      "rating": 1614.22,
-      "team_name": "Djurgården"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 3,
-      "rating": 1610.76,
+      "rating": 1590.21,
       "team_name": "Sirius"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 3,
+      "rating": 1588.4,
+      "team_name": "Djurgården"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
       "rank": 4,
-      "rating": 1559.33,
+      "rating": 1570.95,
       "team_name": "Häcken"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
+      "matches_observed_season": 29,
+      "matches_observed_total": 89,
       "rank": 5,
-      "rating": 1555.16,
-      "team_name": "Malmö FF"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 6,
-      "rating": 1555.14,
-      "team_name": "Elfsborg"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 7,
-      "rating": 1550.39,
-      "team_name": "IFK Göteborg"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 54,
-      "rank": 8,
-      "rating": 1541.69,
-      "team_name": "Västerås"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 9,
-      "rating": 1539.16,
-      "team_name": "Mjällby"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 10,
-      "rating": 1535.02,
-      "team_name": "AIK Solna"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 84,
-      "rank": 11,
-      "rating": 1530.3,
+      "rating": 1563.33,
       "team_name": "GAIS"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 6,
+      "rating": 1555.49,
+      "team_name": "Malmö FF"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 7,
+      "rating": 1545.36,
+      "team_name": "Elfsborg"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 8,
+      "rating": 1543.21,
+      "team_name": "AIK Solna"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 9,
+      "rating": 1536.08,
+      "team_name": "IFK Göteborg"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 10,
+      "rating": 1534.1,
+      "team_name": "Mjällby"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 59,
+      "rank": 11,
+      "rating": 1531.95,
+      "team_name": "Västerås"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
       "rank": 12,
-      "rating": 1472.15,
+      "rating": 1464.57,
       "team_name": "IF Brommapojkarna"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 84,
+      "matches_observed_season": 29,
+      "matches_observed_total": 29,
       "rank": 13,
-      "rating": 1452.89,
-      "team_name": "Kalmar"
-    },
-    {
-      "matches_observed_season": 24,
-      "matches_observed_total": 24,
-      "rank": 14,
-      "rating": 1440.79,
+      "rating": 1443.34,
       "team_name": "Örgryte"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 84,
-      "rank": 15,
-      "rating": 1426.77,
-      "team_name": "Degerfors IF"
+      "matches_observed_season": 29,
+      "matches_observed_total": 89,
+      "rank": 14,
+      "rating": 1441.63,
+      "team_name": "Kalmar"
     },
     {
-      "matches_observed_season": 24,
-      "matches_observed_total": 114,
-      "rank": 16,
-      "rating": 1405.83,
+      "matches_observed_season": 29,
+      "matches_observed_total": 119,
+      "rank": 15,
+      "rating": 1435.65,
       "team_name": "Halmstad"
+    },
+    {
+      "matches_observed_season": 29,
+      "matches_observed_total": 89,
+      "rank": 16,
+      "rating": 1406.74,
+      "team_name": "Degerfors IF"
     }
   ],
   "historical_matches": [
@@ -65787,9 +65787,7 @@
           "rating_pre_match": 1437.65
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1525.51,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -65834,8 +65832,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 0,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65905,8 +65903,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65929,148 +65927,6 @@
           "matches_observed_total": 54,
           "rank_in_league": 8,
           "rating_pre_match": 1541.69
-        }
-      }
-    },
-    {
-      "active_league_mean": 1525.51,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Degerfors IF",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Häcken",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261024_HÄCKEN_DEGERFORSIF",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1524.72,
-          "opp_strength_l5_contextualized_gap_avg": -0.79,
-          "schedule_difficulty_vs_active_mean": -0.79,
-          "schedule_difficulty_vs_nominal_anchor": 24.72
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1514.19,
-          "opp_strength_l5_contextualized_gap_avg": -11.32,
-          "schedule_difficulty_vs_active_mean": -11.32,
-          "schedule_difficulty_vs_nominal_anchor": 14.19
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 84,
-          "matches_observed_season": 24,
-          "matches_observed_total": 84,
-          "rank_in_league": 15,
-          "rating_pre_match": 1426.77
-        },
-        "diff_home_minus_away": 132.56,
-        "expected_score_away": 0.275973,
-        "expected_score_home": 0.724027,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 114,
-          "matches_observed_season": 24,
-          "matches_observed_total": 114,
-          "rank_in_league": 4,
-          "rating_pre_match": 1559.33
-        }
-      }
-    },
-    {
-      "active_league_mean": 1525.51,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "AIK Solna",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Sirius",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261024_SIRIUS_AIKSOLNA",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1500.32,
-          "opp_strength_l5_contextualized_gap_avg": -25.19,
-          "schedule_difficulty_vs_active_mean": -25.19,
-          "schedule_difficulty_vs_nominal_anchor": 0.32
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1503.7,
-          "opp_strength_l5_contextualized_gap_avg": -21.81,
-          "schedule_difficulty_vs_active_mean": -21.81,
-          "schedule_difficulty_vs_nominal_anchor": 3.7
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 114,
-          "matches_observed_season": 24,
-          "matches_observed_total": 114,
-          "rank_in_league": 10,
-          "rating_pre_match": 1535.02
-        },
-        "diff_home_minus_away": 75.73,
-        "expected_score_away": 0.345826,
-        "expected_score_home": 0.654174,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 114,
-          "matches_observed_season": 24,
-          "matches_observed_total": 114,
-          "rank_in_league": 3,
-          "rating_pre_match": 1610.76
         }
       }
     },
@@ -66118,8 +65974,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -66142,6 +65998,77 @@
           "matches_observed_total": 114,
           "rank_in_league": 2,
           "rating_pre_match": 1614.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Degerfors IF",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Häcken",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261024_HÄCKEN_DEGERFORSIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.72,
+          "opp_strength_l5_contextualized_gap_avg": -0.79,
+          "schedule_difficulty_vs_active_mean": -0.79,
+          "schedule_difficulty_vs_nominal_anchor": 24.72
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.19,
+          "opp_strength_l5_contextualized_gap_avg": -11.32,
+          "schedule_difficulty_vs_active_mean": -11.32,
+          "schedule_difficulty_vs_nominal_anchor": 14.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 15,
+          "rating_pre_match": 1426.77
+        },
+        "diff_home_minus_away": 132.56,
+        "expected_score_away": 0.275973,
+        "expected_score_home": 0.724027,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 4,
+          "rating_pre_match": 1559.33
         }
       }
     },
@@ -66189,8 +66116,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 0,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -66213,6 +66140,77 @@
           "matches_observed_total": 84,
           "rank_in_league": 13,
           "rating_pre_match": 1452.89
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AIK Solna",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Sirius",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261024_SIRIUS_AIKSOLNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.32,
+          "opp_strength_l5_contextualized_gap_avg": -25.19,
+          "schedule_difficulty_vs_active_mean": -25.19,
+          "schedule_difficulty_vs_nominal_anchor": 0.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.7,
+          "opp_strength_l5_contextualized_gap_avg": -21.81,
+          "schedule_difficulty_vs_active_mean": -21.81,
+          "schedule_difficulty_vs_nominal_anchor": 3.7
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 9,
+          "rating_pre_match": 1535.02
+        },
+        "diff_home_minus_away": 75.73,
+        "expected_score_away": 0.345826,
+        "expected_score_home": 0.654174,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 3,
+          "rating_pre_match": 1610.76
         }
       }
     },
@@ -66260,8 +66258,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -66282,7 +66280,7 @@
           "matches_observed": 84,
           "matches_observed_season": 24,
           "matches_observed_total": 84,
-          "rank_in_league": 11,
+          "rank_in_league": 10,
           "rating_pre_match": 1530.3
         }
       }
@@ -66331,8 +66329,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -66355,6 +66353,2848 @@
           "matches_observed_total": 114,
           "rank_in_league": 9,
           "rating_pre_match": 1539.16
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Elfsborg",
+      "date": "2026-10-27",
+      "decision_effect": "NONE",
+      "home_team": "AIK Solna",
+      "match_context": {
+        "as_of": "2026-10-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261027_AIKSOLNA_ELFSBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.53,
+          "opp_strength_l5_contextualized_gap_avg": 6.02,
+          "schedule_difficulty_vs_active_mean": 6.02,
+          "schedule_difficulty_vs_nominal_anchor": 31.53
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.77,
+          "opp_strength_l5_contextualized_gap_avg": -6.73,
+          "schedule_difficulty_vs_active_mean": -6.74,
+          "schedule_difficulty_vs_nominal_anchor": 18.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 6,
+          "rating_pre_match": 1554.14
+        },
+        "diff_home_minus_away": -6.03,
+        "expected_score_away": 0.458407,
+        "expected_score_home": 0.541593,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 8,
+          "rating_pre_match": 1548.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Västerås",
+      "date": "2026-10-28",
+      "decision_effect": "NONE",
+      "home_team": "Degerfors IF",
+      "match_context": {
+        "as_of": "2026-10-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261028_DEGERFORSIF_VÄSTERÅS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.4,
+          "opp_strength_l5_contextualized_gap_avg": 2.89,
+          "schedule_difficulty_vs_active_mean": 2.89,
+          "schedule_difficulty_vs_nominal_anchor": 28.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1553.01,
+          "opp_strength_l5_contextualized_gap_avg": 27.5,
+          "schedule_difficulty_vs_active_mean": 27.5,
+          "schedule_difficulty_vs_nominal_anchor": 53.01
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 55,
+          "matches_observed_season": 25,
+          "matches_observed_total": 55,
+          "rank_in_league": 11,
+          "rating_pre_match": 1527.14
+        },
+        "diff_home_minus_away": -105.88,
+        "expected_score_away": 0.600615,
+        "expected_score_home": 0.399385,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 15,
+          "rating_pre_match": 1421.25
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Malmö FF",
+      "date": "2026-10-28",
+      "decision_effect": "NONE",
+      "home_team": "Halmstad",
+      "match_context": {
+        "as_of": "2026-10-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261028_HALMSTAD_MALMÖFF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.85,
+          "opp_strength_l5_contextualized_gap_avg": -19.66,
+          "schedule_difficulty_vs_active_mean": -19.66,
+          "schedule_difficulty_vs_nominal_anchor": 5.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.87,
+          "opp_strength_l5_contextualized_gap_avg": 32.36,
+          "schedule_difficulty_vs_active_mean": 32.36,
+          "schedule_difficulty_vs_nominal_anchor": 57.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 5,
+          "rating_pre_match": 1556.16
+        },
+        "diff_home_minus_away": -135.78,
+        "expected_score_away": 0.641099,
+        "expected_score_home": 0.358901,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 16,
+          "rating_pre_match": 1420.38
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Häcken",
+      "date": "2026-10-28",
+      "decision_effect": "NONE",
+      "home_team": "IF Brommapojkarna",
+      "match_context": {
+        "as_of": "2026-10-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261028_IFBROMMAPOJKARNA_HÄCKEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.67,
+          "opp_strength_l5_contextualized_gap_avg": -35.85,
+          "schedule_difficulty_vs_active_mean": -35.84,
+          "schedule_difficulty_vs_nominal_anchor": -10.33
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.65,
+          "opp_strength_l5_contextualized_gap_avg": 25.14,
+          "schedule_difficulty_vs_active_mean": 25.14,
+          "schedule_difficulty_vs_nominal_anchor": 50.65
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 4,
+          "rating_pre_match": 1564.85
+        },
+        "diff_home_minus_away": -82.24,
+        "expected_score_away": 0.567574,
+        "expected_score_home": 0.432426,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 12,
+          "rating_pre_match": 1482.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Djurgården",
+      "date": "2026-10-28",
+      "decision_effect": "NONE",
+      "home_team": "IFK Göteborg",
+      "match_context": {
+        "as_of": "2026-10-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261028_IFKGÖTEBORG_DJURGÅRDEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.39,
+          "opp_strength_l5_contextualized_gap_avg": -0.12,
+          "schedule_difficulty_vs_active_mean": -0.12,
+          "schedule_difficulty_vs_nominal_anchor": 25.39
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.46,
+          "opp_strength_l5_contextualized_gap_avg": -27.05,
+          "schedule_difficulty_vs_active_mean": -27.05,
+          "schedule_difficulty_vs_nominal_anchor": -1.54
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 2,
+          "rating_pre_match": 1608.85
+        },
+        "diff_home_minus_away": -58.03,
+        "expected_score_away": 0.533093,
+        "expected_score_home": 0.466907,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 7,
+          "rating_pre_match": 1550.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sirius",
+      "date": "2026-10-29",
+      "decision_effect": "NONE",
+      "home_team": "Hammarby",
+      "match_context": {
+        "as_of": "2026-10-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261029_HAMMARBY_SIRIUS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.12,
+          "opp_strength_l5_contextualized_gap_avg": -20.39,
+          "schedule_difficulty_vs_active_mean": -20.39,
+          "schedule_difficulty_vs_nominal_anchor": 5.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.26,
+          "opp_strength_l5_contextualized_gap_avg": -32.25,
+          "schedule_difficulty_vs_active_mean": -32.25,
+          "schedule_difficulty_vs_nominal_anchor": -6.74
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 3,
+          "rating_pre_match": 1597.67
+        },
+        "diff_home_minus_away": 29.62,
+        "expected_score_away": 0.408061,
+        "expected_score_home": 0.591939,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 1,
+          "rating_pre_match": 1627.29
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "GAIS",
+      "date": "2026-10-29",
+      "decision_effect": "NONE",
+      "home_team": "Kalmar",
+      "match_context": {
+        "as_of": "2026-10-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261029_KALMAR_GAIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.57,
+          "opp_strength_l5_contextualized_gap_avg": 24.06,
+          "schedule_difficulty_vs_active_mean": 24.06,
+          "schedule_difficulty_vs_nominal_anchor": 49.57
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.98,
+          "opp_strength_l5_contextualized_gap_avg": -19.53,
+          "schedule_difficulty_vs_active_mean": -19.53,
+          "schedule_difficulty_vs_nominal_anchor": 5.98
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 11,
+          "rating_pre_match": 1529.88
+        },
+        "diff_home_minus_away": -87.44,
+        "expected_score_away": 0.574896,
+        "expected_score_home": 0.425104,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 14,
+          "rating_pre_match": 1442.44
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mjällby",
+      "date": "2026-10-29",
+      "decision_effect": "NONE",
+      "home_team": "Örgryte",
+      "match_context": {
+        "as_of": "2026-10-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261029_ÖRGRYTE_MJÄLLBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.59,
+          "opp_strength_l5_contextualized_gap_avg": 12.08,
+          "schedule_difficulty_vs_active_mean": 12.08,
+          "schedule_difficulty_vs_nominal_anchor": 37.59
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1572.14,
+          "opp_strength_l5_contextualized_gap_avg": 46.63,
+          "schedule_difficulty_vs_active_mean": 46.63,
+          "schedule_difficulty_vs_nominal_anchor": 72.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 10,
+          "rating_pre_match": 1530.43
+        },
+        "diff_home_minus_away": -84.28,
+        "expected_score_away": 0.570442,
+        "expected_score_home": 0.429558,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 25,
+          "matches_observed_season": 25,
+          "matches_observed_total": 25,
+          "rank_in_league": 13,
+          "rating_pre_match": 1446.16
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Degerfors IF",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Djurgården",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_DJURGÅRDEN_DEGERFORSIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.02,
+          "opp_strength_l5_contextualized_gap_avg": 14.51,
+          "schedule_difficulty_vs_active_mean": 14.51,
+          "schedule_difficulty_vs_nominal_anchor": 40.02
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.97,
+          "opp_strength_l5_contextualized_gap_avg": 0.46,
+          "schedule_difficulty_vs_active_mean": 0.46,
+          "schedule_difficulty_vs_nominal_anchor": 25.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 15,
+          "rating_pre_match": 1413.27
+        },
+        "diff_home_minus_away": 194.92,
+        "expected_score_away": 0.210229,
+        "expected_score_home": 0.789771,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 2,
+          "rating_pre_match": 1608.19
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Örgryte",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Elfsborg",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_ELFSBORG_ÖRGRYTE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1565.23,
+          "opp_strength_l5_contextualized_gap_avg": 39.72,
+          "schedule_difficulty_vs_active_mean": 39.72,
+          "schedule_difficulty_vs_nominal_anchor": 65.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.34,
+          "opp_strength_l5_contextualized_gap_avg": 22.83,
+          "schedule_difficulty_vs_active_mean": 22.83,
+          "schedule_difficulty_vs_nominal_anchor": 48.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 26,
+          "matches_observed_season": 26,
+          "matches_observed_total": 26,
+          "rank_in_league": 13,
+          "rating_pre_match": 1437.57
+        },
+        "diff_home_minus_away": 117.4,
+        "expected_score_away": 0.293737,
+        "expected_score_home": 0.706263,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 6,
+          "rating_pre_match": 1554.97
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "IFK Göteborg",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Häcken",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_HÄCKEN_IFKGÖTEBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.34,
+          "opp_strength_l5_contextualized_gap_avg": 12.83,
+          "schedule_difficulty_vs_active_mean": 12.83,
+          "schedule_difficulty_vs_nominal_anchor": 38.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1473.52,
+          "opp_strength_l5_contextualized_gap_avg": -51.99,
+          "schedule_difficulty_vs_active_mean": -51.99,
+          "schedule_difficulty_vs_nominal_anchor": -26.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 7,
+          "rating_pre_match": 1551.49
+        },
+        "diff_home_minus_away": 12.01,
+        "expected_score_away": 0.432754,
+        "expected_score_home": 0.567246,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 4,
+          "rating_pre_match": 1563.5
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hammarby",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Malmö FF",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_MALMÖFF_HAMMARBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.55,
+          "opp_strength_l5_contextualized_gap_avg": -8.97,
+          "schedule_difficulty_vs_active_mean": -8.96,
+          "schedule_difficulty_vs_nominal_anchor": 16.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.48,
+          "opp_strength_l5_contextualized_gap_avg": -25.03,
+          "schedule_difficulty_vs_active_mean": -25.03,
+          "schedule_difficulty_vs_nominal_anchor": 0.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 1,
+          "rating_pre_match": 1635.46
+        },
+        "diff_home_minus_away": -72.11,
+        "expected_score_away": 0.553209,
+        "expected_score_home": 0.446791,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "IF Brommapojkarna",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Västerås",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_VÄSTERÅS_IFBROMMAPOJKARNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.96,
+          "opp_strength_l5_contextualized_gap_avg": 15.45,
+          "schedule_difficulty_vs_active_mean": 15.45,
+          "schedule_difficulty_vs_nominal_anchor": 40.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.47,
+          "opp_strength_l5_contextualized_gap_avg": -28.04,
+          "schedule_difficulty_vs_active_mean": -28.04,
+          "schedule_difficulty_vs_nominal_anchor": -2.53
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 12,
+          "rating_pre_match": 1483.96
+        },
+        "diff_home_minus_away": 51.17,
+        "expected_score_away": 0.378476,
+        "expected_score_home": 0.621524,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 56,
+          "matches_observed_season": 26,
+          "matches_observed_total": 56,
+          "rank_in_league": 11,
+          "rating_pre_match": 1535.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AIK Solna",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "GAIS",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261102_GAIS_AIKSOLNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.9,
+          "opp_strength_l5_contextualized_gap_avg": -8.6,
+          "schedule_difficulty_vs_active_mean": -8.61,
+          "schedule_difficulty_vs_nominal_anchor": 16.9
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.96,
+          "opp_strength_l5_contextualized_gap_avg": -7.55,
+          "schedule_difficulty_vs_active_mean": -7.55,
+          "schedule_difficulty_vs_nominal_anchor": 17.96
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 7,
+          "rating_pre_match": 1547.28
+        },
+        "diff_home_minus_away": -8.9,
+        "expected_score_away": 0.462506,
+        "expected_score_home": 0.537494,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 11,
+          "rating_pre_match": 1538.38
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kalmar",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Mjällby",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261102_MJÄLLBY_KALMAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.65,
+          "opp_strength_l5_contextualized_gap_avg": -18.86,
+          "schedule_difficulty_vs_active_mean": -18.86,
+          "schedule_difficulty_vs_nominal_anchor": 6.65
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.16,
+          "opp_strength_l5_contextualized_gap_avg": -11.35,
+          "schedule_difficulty_vs_active_mean": -11.35,
+          "schedule_difficulty_vs_nominal_anchor": 14.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 13,
+          "rating_pre_match": 1433.94
+        },
+        "diff_home_minus_away": 105.09,
+        "expected_score_away": 0.308653,
+        "expected_score_home": 0.691347,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 10,
+          "rating_pre_match": 1539.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Halmstad",
+      "date": "2026-11-03",
+      "decision_effect": "NONE",
+      "home_team": "Sirius",
+      "match_context": {
+        "as_of": "2026-11-03",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261103_SIRIUS_HALMSTAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1564.01,
+          "opp_strength_l5_contextualized_gap_avg": 38.5,
+          "schedule_difficulty_vs_active_mean": 38.5,
+          "schedule_difficulty_vs_nominal_anchor": 64.01
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.63,
+          "opp_strength_l5_contextualized_gap_avg": 16.12,
+          "schedule_difficulty_vs_active_mean": 16.12,
+          "schedule_difficulty_vs_nominal_anchor": 41.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 15,
+          "rating_pre_match": 1413.21
+        },
+        "diff_home_minus_away": 176.31,
+        "expected_score_away": 0.228574,
+        "expected_score_home": 0.771426,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 3,
+          "rating_pre_match": 1589.51
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Elfsborg",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Hammarby",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261106_HAMMARBY_ELFSBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.25,
+          "opp_strength_l5_contextualized_gap_avg": -11.26,
+          "schedule_difficulty_vs_active_mean": -11.26,
+          "schedule_difficulty_vs_nominal_anchor": 14.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.3,
+          "opp_strength_l5_contextualized_gap_avg": 15.79,
+          "schedule_difficulty_vs_active_mean": 15.79,
+          "schedule_difficulty_vs_nominal_anchor": 41.3
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 4,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 5,
+          "rating_pre_match": 1560.84
+        },
+        "diff_home_minus_away": 83.55,
+        "expected_score_away": 0.335723,
+        "expected_score_home": 0.664277,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 1,
+          "rating_pre_match": 1644.39
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "GAIS",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Degerfors IF",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_DEGERFORSIF_GAIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.52,
+          "opp_strength_l5_contextualized_gap_avg": -10.99,
+          "schedule_difficulty_vs_active_mean": -10.99,
+          "schedule_difficulty_vs_nominal_anchor": 14.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.89,
+          "opp_strength_l5_contextualized_gap_avg": 12.38,
+          "schedule_difficulty_vs_active_mean": 12.38,
+          "schedule_difficulty_vs_nominal_anchor": 37.89
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 7,
+          "rating_pre_match": 1547.63
+        },
+        "diff_home_minus_away": -138.56,
+        "expected_score_away": 0.644779,
+        "expected_score_home": 0.355221,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 15,
+          "rating_pre_match": 1409.06
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Västerås",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Örgryte",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_ÖRGRYTE_VÄSTERÅS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1480.09,
+          "opp_strength_l5_contextualized_gap_avg": -45.42,
+          "schedule_difficulty_vs_active_mean": -45.42,
+          "schedule_difficulty_vs_nominal_anchor": -19.91
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.77,
+          "opp_strength_l5_contextualized_gap_avg": 31.25,
+          "schedule_difficulty_vs_active_mean": 31.26,
+          "schedule_difficulty_vs_nominal_anchor": 56.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 57,
+          "matches_observed_season": 27,
+          "matches_observed_total": 57,
+          "rank_in_league": 9,
+          "rating_pre_match": 1542.69
+        },
+        "diff_home_minus_away": -111.0,
+        "expected_score_away": 0.607663,
+        "expected_score_home": 0.392337,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 27,
+          "matches_observed_season": 27,
+          "matches_observed_total": 27,
+          "rank_in_league": 14,
+          "rating_pre_match": 1431.69
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Häcken",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "AIK Solna",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_AIKSOLNA_HÄCKEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.45,
+          "opp_strength_l5_contextualized_gap_avg": -33.06,
+          "schedule_difficulty_vs_active_mean": -33.06,
+          "schedule_difficulty_vs_nominal_anchor": -7.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.87,
+          "opp_strength_l5_contextualized_gap_avg": 18.37,
+          "schedule_difficulty_vs_active_mean": 18.36,
+          "schedule_difficulty_vs_nominal_anchor": 43.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 4,
+          "rating_pre_match": 1572.15
+        },
+        "diff_home_minus_away": -34.13,
+        "expected_score_away": 0.498745,
+        "expected_score_home": 0.501255,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 10,
+          "rating_pre_match": 1538.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Djurgården",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Halmstad",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_HALMSTAD_DJURGÅRDEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.86,
+          "opp_strength_l5_contextualized_gap_avg": -23.65,
+          "schedule_difficulty_vs_active_mean": -23.65,
+          "schedule_difficulty_vs_nominal_anchor": 1.86
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1569.45,
+          "opp_strength_l5_contextualized_gap_avg": 43.94,
+          "schedule_difficulty_vs_active_mean": 43.94,
+          "schedule_difficulty_vs_nominal_anchor": 69.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 2,
+          "rating_pre_match": 1612.4
+        },
+        "diff_home_minus_away": -203.76,
+        "expected_score_away": 0.725412,
+        "expected_score_home": 0.274588,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 15,
+          "rating_pre_match": 1408.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mjällby",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "IF Brommapojkarna",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_IFBROMMAPOJKARNA_MJÄLLBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.87,
+          "opp_strength_l5_contextualized_gap_avg": -32.63,
+          "schedule_difficulty_vs_active_mean": -32.64,
+          "schedule_difficulty_vs_nominal_anchor": -7.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.71,
+          "opp_strength_l5_contextualized_gap_avg": 16.2,
+          "schedule_difficulty_vs_active_mean": 16.2,
+          "schedule_difficulty_vs_nominal_anchor": 41.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 11,
+          "rating_pre_match": 1535.2
+        },
+        "diff_home_minus_away": -58.81,
+        "expected_score_away": 0.534214,
+        "expected_score_home": 0.465786,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 12,
+          "rating_pre_match": 1476.39
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Malmö FF",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "IFK Göteborg",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_IFKGÖTEBORG_MALMÖFF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.35,
+          "opp_strength_l5_contextualized_gap_avg": -4.16,
+          "schedule_difficulty_vs_active_mean": -4.16,
+          "schedule_difficulty_vs_nominal_anchor": 21.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.9,
+          "opp_strength_l5_contextualized_gap_avg": 30.39,
+          "schedule_difficulty_vs_active_mean": 30.39,
+          "schedule_difficulty_vs_nominal_anchor": 55.9
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 6,
+          "rating_pre_match": 1554.41
+        },
+        "diff_home_minus_away": -11.58,
+        "expected_score_away": 0.466341,
+        "expected_score_home": 0.533659,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 8,
+          "rating_pre_match": 1542.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sirius",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Kalmar",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_KALMAR_SIRIUS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.0,
+          "opp_strength_l5_contextualized_gap_avg": 10.49,
+          "schedule_difficulty_vs_active_mean": 10.49,
+          "schedule_difficulty_vs_nominal_anchor": 36.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.88,
+          "opp_strength_l5_contextualized_gap_avg": -17.63,
+          "schedule_difficulty_vs_active_mean": -17.63,
+          "schedule_difficulty_vs_nominal_anchor": 7.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 3,
+          "rating_pre_match": 1594.08
+        },
+        "diff_home_minus_away": -156.32,
+        "expected_score_away": 0.66783,
+        "expected_score_home": 0.33217,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 13,
+          "rating_pre_match": 1437.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Degerfors IF",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "AIK Solna",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_AIKSOLNA_DEGERFORSIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.86,
+          "opp_strength_l5_contextualized_gap_avg": 11.35,
+          "schedule_difficulty_vs_active_mean": 11.35,
+          "schedule_difficulty_vs_nominal_anchor": 36.86
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1565.04,
+          "opp_strength_l5_contextualized_gap_avg": 39.54,
+          "schedule_difficulty_vs_active_mean": 39.53,
+          "schedule_difficulty_vs_nominal_anchor": 65.04
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 28,
+          "matches_observed_total": 88,
+          "rank_in_league": 16,
+          "rating_pre_match": 1401.96
+        },
+        "diff_home_minus_away": 146.04,
+        "expected_score_away": 0.260733,
+        "expected_score_home": 0.739267,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 8,
+          "rating_pre_match": 1548.0
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Västerås",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "GAIS",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_GAIS_VÄSTERÅS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1458.27,
+          "opp_strength_l5_contextualized_gap_avg": -67.24,
+          "schedule_difficulty_vs_active_mean": -67.24,
+          "schedule_difficulty_vs_nominal_anchor": -41.73
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.54,
+          "opp_strength_l5_contextualized_gap_avg": -49.97,
+          "schedule_difficulty_vs_active_mean": -49.97,
+          "schedule_difficulty_vs_nominal_anchor": -24.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 58,
+          "matches_observed_season": 28,
+          "matches_observed_total": 58,
+          "rank_in_league": 10,
+          "rating_pre_match": 1540.54
+        },
+        "diff_home_minus_away": 14.19,
+        "expected_score_away": 0.429677,
+        "expected_score_home": 0.570323,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 28,
+          "matches_observed_total": 88,
+          "rank_in_league": 6,
+          "rating_pre_match": 1554.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Malmö FF",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Mjällby",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_MJÄLLBY_MALMÖFF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.32,
+          "opp_strength_l5_contextualized_gap_avg": 14.81,
+          "schedule_difficulty_vs_active_mean": 14.81,
+          "schedule_difficulty_vs_nominal_anchor": 40.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.45,
+          "opp_strength_l5_contextualized_gap_avg": -24.05,
+          "schedule_difficulty_vs_active_mean": -24.06,
+          "schedule_difficulty_vs_nominal_anchor": 1.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 5,
+          "rating_pre_match": 1555.08
+        },
+        "diff_home_minus_away": -20.57,
+        "expected_score_away": 0.479239,
+        "expected_score_home": 0.520761,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 11,
+          "rating_pre_match": 1534.51
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Elfsborg",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Häcken",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_HÄCKEN_ELFSBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.74,
+          "opp_strength_l5_contextualized_gap_avg": 34.23,
+          "schedule_difficulty_vs_active_mean": 34.23,
+          "schedule_difficulty_vs_nominal_anchor": 59.74
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.12,
+          "opp_strength_l5_contextualized_gap_avg": -12.39,
+          "schedule_difficulty_vs_active_mean": -12.39,
+          "schedule_difficulty_vs_nominal_anchor": 13.12
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 7,
+          "rating_pre_match": 1554.13
+        },
+        "diff_home_minus_away": 8.05,
+        "expected_score_away": 0.438364,
+        "expected_score_home": 0.561636,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 5,
+          "rating_pre_match": 1562.18
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Halmstad",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "IF Brommapojkarna",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_IFBROMMAPOJKARNA_HALMSTAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1582.56,
+          "opp_strength_l5_contextualized_gap_avg": 57.05,
+          "schedule_difficulty_vs_active_mean": 57.05,
+          "schedule_difficulty_vs_nominal_anchor": 82.56
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.98,
+          "opp_strength_l5_contextualized_gap_avg": 13.47,
+          "schedule_difficulty_vs_active_mean": 13.47,
+          "schedule_difficulty_vs_nominal_anchor": 38.98
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 15,
+          "rating_pre_match": 1423.14
+        },
+        "diff_home_minus_away": 53.93,
+        "expected_score_away": 0.374745,
+        "expected_score_home": 0.625255,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 12,
+          "rating_pre_match": 1477.07
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Djurgården",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Sirius",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_SIRIUS_DJURGÅRDEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1458.61,
+          "opp_strength_l5_contextualized_gap_avg": -66.9,
+          "schedule_difficulty_vs_active_mean": -66.9,
+          "schedule_difficulty_vs_nominal_anchor": -41.39
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.15,
+          "opp_strength_l5_contextualized_gap_avg": -12.36,
+          "schedule_difficulty_vs_active_mean": -12.36,
+          "schedule_difficulty_vs_nominal_anchor": 13.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 2,
+          "rating_pre_match": 1597.89
+        },
+        "diff_home_minus_away": -17.16,
+        "expected_score_away": 0.474348,
+        "expected_score_home": 0.525652,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 3,
+          "rating_pre_match": 1580.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "IFK Göteborg",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Hammarby",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261123_HAMMARBY_IFKGÖTEBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.54,
+          "opp_strength_l5_contextualized_gap_avg": 33.03,
+          "schedule_difficulty_vs_active_mean": 33.03,
+          "schedule_difficulty_vs_nominal_anchor": 58.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.48,
+          "opp_strength_l5_contextualized_gap_avg": 8.97,
+          "schedule_difficulty_vs_active_mean": 8.97,
+          "schedule_difficulty_vs_nominal_anchor": 34.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 9,
+          "rating_pre_match": 1542.16
+        },
+        "diff_home_minus_away": 108.95,
+        "expected_score_away": 0.303934,
+        "expected_score_home": 0.696066,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 28,
+          "matches_observed_total": 118,
+          "rank_in_league": 1,
+          "rating_pre_match": 1651.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kalmar",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Örgryte",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261123_ÖRGRYTE_KALMAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.56,
+          "opp_strength_l5_contextualized_gap_avg": -10.95,
+          "schedule_difficulty_vs_active_mean": -10.95,
+          "schedule_difficulty_vs_nominal_anchor": 14.56
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.97,
+          "opp_strength_l5_contextualized_gap_avg": 31.46,
+          "schedule_difficulty_vs_active_mean": 31.46,
+          "schedule_difficulty_vs_nominal_anchor": 56.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 28,
+          "matches_observed_total": 88,
+          "rank_in_league": 13,
+          "rating_pre_match": 1451.12
+        },
+        "diff_home_minus_away": -17.27,
+        "expected_score_away": 0.474511,
+        "expected_score_home": 0.525489,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 28,
+          "matches_observed_season": 28,
+          "matches_observed_total": 28,
+          "rank_in_league": 15,
+          "rating_pre_match": 1433.85
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Örgryte",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Degerfors IF",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_DEGERFORSIF_ÖRGRYTE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.69,
+          "opp_strength_l5_contextualized_gap_avg": 13.18,
+          "schedule_difficulty_vs_active_mean": 13.18,
+          "schedule_difficulty_vs_nominal_anchor": 38.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.06,
+          "opp_strength_l5_contextualized_gap_avg": 32.55,
+          "schedule_difficulty_vs_active_mean": 32.55,
+          "schedule_difficulty_vs_nominal_anchor": 58.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 29,
+          "matches_observed_season": 29,
+          "matches_observed_total": 29,
+          "rank_in_league": 13,
+          "rating_pre_match": 1443.34
+        },
+        "diff_home_minus_away": -36.59,
+        "expected_score_away": 0.502291,
+        "expected_score_home": 0.497709,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 29,
+          "matches_observed_total": 89,
+          "rank_in_league": 16,
+          "rating_pre_match": 1406.74
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Häcken",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Djurgården",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_DJURGÅRDEN_HÄCKEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.6,
+          "opp_strength_l5_contextualized_gap_avg": -14.91,
+          "schedule_difficulty_vs_active_mean": -14.91,
+          "schedule_difficulty_vs_nominal_anchor": 10.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1478.85,
+          "opp_strength_l5_contextualized_gap_avg": -46.66,
+          "schedule_difficulty_vs_active_mean": -46.66,
+          "schedule_difficulty_vs_nominal_anchor": -21.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 4,
+          "rating_pre_match": 1570.95
+        },
+        "diff_home_minus_away": 17.46,
+        "expected_score_away": 0.425079,
+        "expected_score_home": 0.574921,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 3,
+          "rating_pre_match": 1588.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "GAIS",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Elfsborg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_ELFSBORG_GAIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.94,
+          "opp_strength_l5_contextualized_gap_avg": -27.57,
+          "schedule_difficulty_vs_active_mean": -27.57,
+          "schedule_difficulty_vs_nominal_anchor": -2.06
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.48,
+          "opp_strength_l5_contextualized_gap_avg": 23.97,
+          "schedule_difficulty_vs_active_mean": 23.97,
+          "schedule_difficulty_vs_nominal_anchor": 49.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 29,
+          "matches_observed_total": 89,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.33
+        },
+        "diff_home_minus_away": -17.96,
+        "expected_score_away": 0.475501,
+        "expected_score_home": 0.524499,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 7,
+          "rating_pre_match": 1545.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mjällby",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Halmstad",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_HALMSTAD_MJÄLLBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.03,
+          "opp_strength_l5_contextualized_gap_avg": -19.48,
+          "schedule_difficulty_vs_active_mean": -19.48,
+          "schedule_difficulty_vs_nominal_anchor": 6.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.37,
+          "opp_strength_l5_contextualized_gap_avg": 29.86,
+          "schedule_difficulty_vs_active_mean": 29.86,
+          "schedule_difficulty_vs_nominal_anchor": 55.37
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 10,
+          "rating_pre_match": 1534.1
+        },
+        "diff_home_minus_away": -98.45,
+        "expected_score_away": 0.590312,
+        "expected_score_home": 0.409688,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 15,
+          "rating_pre_match": 1435.65
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sirius",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "IFK Göteborg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_IFKGÖTEBORG_SIRIUS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.23,
+          "opp_strength_l5_contextualized_gap_avg": -3.28,
+          "schedule_difficulty_vs_active_mean": -3.28,
+          "schedule_difficulty_vs_nominal_anchor": 22.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1581.63,
+          "opp_strength_l5_contextualized_gap_avg": 56.12,
+          "schedule_difficulty_vs_active_mean": 56.12,
+          "schedule_difficulty_vs_nominal_anchor": 81.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 2,
+          "rating_pre_match": 1590.21
+        },
+        "diff_home_minus_away": -54.14,
+        "expected_score_away": 0.527512,
+        "expected_score_home": 0.472488,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 9,
+          "rating_pre_match": 1536.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AIK Solna",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Kalmar",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_KALMAR_AIKSOLNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.48,
+          "opp_strength_l5_contextualized_gap_avg": 9.97,
+          "schedule_difficulty_vs_active_mean": 9.97,
+          "schedule_difficulty_vs_nominal_anchor": 35.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.8,
+          "opp_strength_l5_contextualized_gap_avg": -11.71,
+          "schedule_difficulty_vs_active_mean": -11.71,
+          "schedule_difficulty_vs_nominal_anchor": 13.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 8,
+          "rating_pre_match": 1543.21
+        },
+        "diff_home_minus_away": -101.59,
+        "expected_score_away": 0.594669,
+        "expected_score_home": 0.405331,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 29,
+          "matches_observed_total": 89,
+          "rank_in_league": 14,
+          "rating_pre_match": 1441.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "IF Brommapojkarna",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Malmö FF",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_MALMÖFF_IFBROMMAPOJKARNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.24,
+          "opp_strength_l5_contextualized_gap_avg": -23.27,
+          "schedule_difficulty_vs_active_mean": -23.27,
+          "schedule_difficulty_vs_nominal_anchor": 2.24
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.67,
+          "opp_strength_l5_contextualized_gap_avg": 12.15,
+          "schedule_difficulty_vs_active_mean": 12.16,
+          "schedule_difficulty_vs_nominal_anchor": 37.67
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 12,
+          "rating_pre_match": 1464.57
+        },
+        "diff_home_minus_away": 90.93,
+        "expected_score_away": 0.326314,
+        "expected_score_home": 0.673686,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 6,
+          "rating_pre_match": 1555.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1525.51,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hammarby",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Västerås",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_VÄSTERÅS_HAMMARBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.64,
+          "opp_strength_l5_contextualized_gap_avg": 35.12,
+          "schedule_difficulty_vs_active_mean": 35.13,
+          "schedule_difficulty_vs_nominal_anchor": 60.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1459.49,
+          "opp_strength_l5_contextualized_gap_avg": -66.02,
+          "schedule_difficulty_vs_active_mean": -66.02,
+          "schedule_difficulty_vs_nominal_anchor": -40.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 29,
+          "matches_observed_total": 119,
+          "rank_in_league": 1,
+          "rating_pre_match": 1657.18
+        },
+        "diff_home_minus_away": -125.24,
+        "expected_score_away": 0.62702,
+        "expected_score_home": 0.37298,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 59,
+          "matches_observed_season": 29,
+          "matches_observed_total": 59,
+          "rank_in_league": 11,
+          "rating_pre_match": 1531.95
         }
       }
     }

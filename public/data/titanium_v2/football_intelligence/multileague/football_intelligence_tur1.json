@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "a2f4e85b7910650e9dcb3d21bbc73dbf0378910bc4412c5d7bee27f3986717ba",
-    "historical_matches_replayed": 1100,
+    "historical_dataset_sha256": "58e1e04b0e698caafbe6a63602ec63092f0aa3e949493d706e1ff4d4e965af29",
+    "historical_matches_replayed": 1136,
     "history_identity_provenance": {
       "league_id": 202,
       "matches": [
@@ -9911,10 +9911,334 @@
           "raw_home": "Trabzonspor",
           "season_key": "2026-2027",
           "source_match_id": null
+        },
+        {
+          "match_id": "20261023_ALANYASPOR_KOCAELISPOR",
+          "normalized_away": "Kocaelispor",
+          "normalized_home": "Alanyaspor",
+          "raw_away": "Kocaelispor",
+          "raw_home": "Alanyaspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_EYUPSPOR_KASIMPASA",
+          "normalized_away": "Kasimpasa",
+          "normalized_home": "Eyupspor",
+          "raw_away": "Kasimpasa",
+          "raw_home": "Eyupspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_GAZIANTEPFK_ERZURUMSPORFK",
+          "normalized_away": "Erzurumspor FK",
+          "normalized_home": "Gaziantep FK",
+          "raw_away": "Erzurumspor FK",
+          "raw_home": "Gaziantep FK",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_SAMSUNSPOR_AMEDSPORTIF",
+          "normalized_away": "Amed Sportif",
+          "normalized_home": "Samsunspor",
+          "raw_away": "Amed Sportif",
+          "raw_home": "Samsunspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261025_GOZTEPE_ÇORUMFK",
+          "normalized_away": "Çorum FK",
+          "normalized_home": "Goztepe",
+          "raw_away": "Çorum FK",
+          "raw_home": "Goztepe",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261025_KONYASPOR_GENÇLERBIRLIĞI",
+          "normalized_away": "Gençlerbirliği",
+          "normalized_home": "Konyaspor",
+          "raw_away": "Gençlerbirliği",
+          "raw_home": "Konyaspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261026_BESIKTAS_İSTANBULBAŞAKŞEHIR",
+          "normalized_away": "İstanbul Başakşehir",
+          "normalized_home": "Besiktas",
+          "raw_away": "İstanbul Başakşehir",
+          "raw_home": "Besiktas",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261026_GALATASARAY_FENERBAHCE",
+          "normalized_away": "Fenerbahce",
+          "normalized_home": "Galatasaray",
+          "raw_away": "Fenerbahce",
+          "raw_home": "Galatasaray",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261026_RIZESPOR_TRABZONSPOR",
+          "normalized_away": "Trabzonspor",
+          "normalized_home": "Rizespor",
+          "raw_away": "Trabzonspor",
+          "raw_home": "Rizespor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261030_KONYASPOR_GALATASARAY",
+          "normalized_away": "Galatasaray",
+          "normalized_home": "Konyaspor",
+          "raw_away": "Galatasaray",
+          "raw_home": "Konyaspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_ERZURUMSPORFK_ÇORUMFK",
+          "normalized_away": "Çorum FK",
+          "normalized_home": "Erzurumspor FK",
+          "raw_away": "Çorum FK",
+          "raw_home": "Erzurumspor FK",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_FENERBAHCE_GOZTEPE",
+          "normalized_away": "Goztepe",
+          "normalized_home": "Fenerbahce",
+          "raw_away": "Goztepe",
+          "raw_home": "Fenerbahce",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_KOCAELISPOR_RIZESPOR",
+          "normalized_away": "Rizespor",
+          "normalized_home": "Kocaelispor",
+          "raw_away": "Rizespor",
+          "raw_home": "Kocaelispor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261101_AMEDSPORTIF_EYUPSPOR",
+          "normalized_away": "Eyupspor",
+          "normalized_home": "Amed Sportif",
+          "raw_away": "Eyupspor",
+          "raw_home": "Amed Sportif",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261101_KASIMPASA_BESIKTAS",
+          "normalized_away": "Besiktas",
+          "normalized_home": "Kasimpasa",
+          "raw_away": "Besiktas",
+          "raw_home": "Kasimpasa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261101_TRABZONSPOR_GAZIANTEPFK",
+          "normalized_away": "Gaziantep FK",
+          "normalized_home": "Trabzonspor",
+          "raw_away": "Gaziantep FK",
+          "raw_home": "Trabzonspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261101_İSTANBULBAŞAKŞEHIR_SAMSUNSPOR",
+          "normalized_away": "Samsunspor",
+          "normalized_home": "İstanbul Başakşehir",
+          "raw_away": "Samsunspor",
+          "raw_home": "İstanbul Başakşehir",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261102_GENÇLERBIRLIĞI_ALANYASPOR",
+          "normalized_away": "Alanyaspor",
+          "normalized_home": "Gençlerbirliği",
+          "raw_away": "Alanyaspor",
+          "raw_home": "Gençlerbirliği",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261106_GAZIANTEPFK_KASIMPASA",
+          "normalized_away": "Kasimpasa",
+          "normalized_home": "Gaziantep FK",
+          "raw_away": "Kasimpasa",
+          "raw_home": "Gaziantep FK",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_EYUPSPOR_KOCAELISPOR",
+          "normalized_away": "Kocaelispor",
+          "normalized_home": "Eyupspor",
+          "raw_away": "Kocaelispor",
+          "raw_home": "Eyupspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_GALATASARAY_AMEDSPORTIF",
+          "normalized_away": "Amed Sportif",
+          "normalized_home": "Galatasaray",
+          "raw_away": "Amed Sportif",
+          "raw_home": "Galatasaray",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_GOZTEPE_İSTANBULBAŞAKŞEHIR",
+          "normalized_away": "İstanbul Başakşehir",
+          "normalized_home": "Goztepe",
+          "raw_away": "İstanbul Başakşehir",
+          "raw_home": "Goztepe",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_SAMSUNSPOR_KONYASPOR",
+          "normalized_away": "Konyaspor",
+          "normalized_home": "Samsunspor",
+          "raw_away": "Konyaspor",
+          "raw_home": "Samsunspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_ALANYASPOR_TRABZONSPOR",
+          "normalized_away": "Trabzonspor",
+          "normalized_home": "Alanyaspor",
+          "raw_away": "Trabzonspor",
+          "raw_home": "Alanyaspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_BESIKTAS_GENÇLERBIRLIĞI",
+          "normalized_away": "Gençlerbirliği",
+          "normalized_home": "Besiktas",
+          "raw_away": "Gençlerbirliği",
+          "raw_home": "Besiktas",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_RIZESPOR_ERZURUMSPORFK",
+          "normalized_away": "Erzurumspor FK",
+          "normalized_home": "Rizespor",
+          "raw_away": "Erzurumspor FK",
+          "raw_home": "Rizespor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_ÇORUMFK_FENERBAHCE",
+          "normalized_away": "Fenerbahce",
+          "normalized_home": "Çorum FK",
+          "raw_away": "Fenerbahce",
+          "raw_home": "Çorum FK",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_AMEDSPORTIF_RIZESPOR",
+          "normalized_away": "Rizespor",
+          "normalized_home": "Amed Sportif",
+          "raw_away": "Rizespor",
+          "raw_home": "Amed Sportif",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_GALATASARAY_SAMSUNSPOR",
+          "normalized_away": "Samsunspor",
+          "normalized_home": "Galatasaray",
+          "raw_away": "Samsunspor",
+          "raw_home": "Galatasaray",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_GENÇLERBIRLIĞI_GAZIANTEPFK",
+          "normalized_away": "Gaziantep FK",
+          "normalized_home": "Gençlerbirliği",
+          "raw_away": "Gaziantep FK",
+          "raw_home": "Gençlerbirliği",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_KOCAELISPOR_FENERBAHCE",
+          "normalized_away": "Fenerbahce",
+          "normalized_home": "Kocaelispor",
+          "raw_away": "Fenerbahce",
+          "raw_home": "Kocaelispor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_ERZURUMSPORFK_GOZTEPE",
+          "normalized_away": "Goztepe",
+          "normalized_home": "Erzurumspor FK",
+          "raw_away": "Goztepe",
+          "raw_home": "Erzurumspor FK",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_KASIMPASA_ALANYASPOR",
+          "normalized_away": "Alanyaspor",
+          "normalized_home": "Kasimpasa",
+          "raw_away": "Alanyaspor",
+          "raw_home": "Kasimpasa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_KONYASPOR_BESIKTAS",
+          "normalized_away": "Besiktas",
+          "normalized_home": "Konyaspor",
+          "raw_away": "Besiktas",
+          "raw_home": "Konyaspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_TRABZONSPOR_EYUPSPOR",
+          "normalized_away": "Eyupspor",
+          "normalized_home": "Trabzonspor",
+          "raw_away": "Eyupspor",
+          "raw_home": "Trabzonspor",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261123_İSTANBULBAŞAKŞEHIR_ÇORUMFK",
+          "normalized_away": "Çorum FK",
+          "normalized_home": "İstanbul Başakşehir",
+          "raw_away": "Çorum FK",
+          "raw_home": "İstanbul Başakşehir",
+          "season_key": "2026-2027",
+          "source_match_id": null
         }
       ],
-      "normalized_sha256": "a2f4e85b7910650e9dcb3d21bbc73dbf0378910bc4412c5d7bee27f3986717ba",
-      "raw_history_sha256": "c0756340ec7088579eaf3fb2774a93df24ce25b3afceaa98988850437062e806",
+      "normalized_sha256": "58e1e04b0e698caafbe6a63602ec63092f0aa3e949493d706e1ff4d4e965af29",
+      "raw_history_sha256": "f27887dc4d3181a4a09c715951ae782cc157227bf86888df4ac675d0d93d35c5",
       "rules": {
         "Fatih Karagumruk": "Fatih Karagümrük",
         "Gaziantep": "Gaziantep FK"
@@ -9967,153 +10291,153 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 116,
+      "matches_observed_total": 120,
       "rank": 1,
-      "rating": 1704.72,
+      "rating": 1726.03,
       "team_name": "Galatasaray"
     },
     {
-      "matches_observed_total": 116,
+      "matches_observed_total": 120,
       "rank": 2,
-      "rating": 1673.37,
+      "rating": 1655.03,
       "team_name": "Fenerbahce"
     },
     {
-      "matches_observed_total": 116,
+      "matches_observed_total": 120,
       "rank": 3,
-      "rating": 1620.22,
+      "rating": 1642.47,
       "team_name": "Trabzonspor"
     },
     {
-      "matches_observed_total": 116,
+      "matches_observed_total": 120,
       "rank": 4,
-      "rating": 1586.88,
+      "rating": 1606.99,
       "team_name": "Besiktas"
     },
     {
-      "matches_observed_total": 116,
+      "matches_observed_total": 120,
       "rank": 5,
-      "rating": 1564.28,
+      "rating": 1581.3,
       "team_name": "İstanbul Başakşehir"
     },
     {
-      "matches_observed_total": 8,
+      "matches_observed_total": 82,
       "rank": 6,
-      "rating": 1539.98,
-      "team_name": "Amed Sportif"
-    },
-    {
-      "matches_observed_total": 78,
-      "rank": 7,
-      "rating": 1535.61,
+      "rating": 1556.94,
       "team_name": "Goztepe"
     },
     {
-      "matches_observed_total": 8,
-      "rank": 8,
-      "rating": 1516.03,
-      "team_name": "Çorum FK"
-    },
-    {
-      "matches_observed_total": 116,
-      "rank": 9,
-      "rating": 1515.29,
+      "matches_observed_total": 120,
+      "rank": 7,
+      "rating": 1540.81,
       "team_name": "Kasimpasa"
     },
     {
-      "matches_observed_total": 8,
-      "rank": 10,
-      "rating": 1507.46,
-      "team_name": "Erzurumspor FK"
+      "matches_observed_total": 12,
+      "rank": 8,
+      "rating": 1538.19,
+      "team_name": "Amed Sportif"
     },
     {
-      "matches_observed_total": 116,
-      "rank": 11,
-      "rating": 1504.58,
-      "team_name": "Alanyaspor"
-    },
-    {
-      "matches_observed_total": 116,
-      "rank": 12,
-      "rating": 1502.45,
-      "team_name": "Samsunspor"
-    },
-    {
-      "matches_observed_total": 116,
-      "rank": 13,
-      "rating": 1495.9,
+      "matches_observed_total": 120,
+      "rank": 9,
+      "rating": 1511.57,
       "team_name": "Rizespor"
     },
     {
-      "matches_observed_total": 42,
-      "rank": 14,
-      "rating": 1485.69,
+      "matches_observed_total": 46,
+      "rank": 10,
+      "rating": 1507.95,
       "team_name": "Kocaelispor"
     },
     {
-      "matches_observed_total": 42,
-      "rank": 15,
-      "rating": 1468.45,
+      "matches_observed_total": 12,
+      "rank": 11,
+      "rating": 1504.32,
+      "team_name": "Çorum FK"
+    },
+    {
+      "matches_observed_total": 120,
+      "rank": 12,
+      "rating": 1490.24,
+      "team_name": "Samsunspor"
+    },
+    {
+      "matches_observed_total": 12,
+      "rank": 13,
+      "rating": 1486.63,
+      "team_name": "Erzurumspor FK"
+    },
+    {
+      "matches_observed_total": 46,
+      "rank": 14,
+      "rating": 1471.68,
       "team_name": "Gençlerbirliği"
     },
     {
-      "matches_observed_total": 116,
-      "rank": 16,
-      "rating": 1465.35,
-      "team_name": "Konyaspor"
+      "matches_observed_total": 120,
+      "rank": 15,
+      "rating": 1468.84,
+      "team_name": "Alanyaspor"
     },
     {
       "matches_observed_total": 36,
-      "rank": 17,
+      "rank": 16,
       "rating": 1465.19,
       "team_name": "Bodrum"
     },
     {
       "matches_observed_total": 72,
-      "rank": 18,
+      "rank": 17,
       "rating": 1455.64,
       "team_name": "Fatih Karagümrük"
     },
     {
       "matches_observed_total": 38,
-      "rank": 19,
+      "rank": 18,
       "rating": 1455.35,
       "team_name": "Ankaragücü"
     },
     {
-      "matches_observed_total": 116,
-      "rank": 20,
-      "rating": 1452.37,
-      "team_name": "Gaziantep FK"
+      "matches_observed_total": 120,
+      "rank": 19,
+      "rating": 1454.05,
+      "team_name": "Konyaspor"
     },
     {
       "matches_observed_total": 108,
-      "rank": 21,
+      "rank": 20,
       "rating": 1451.83,
       "team_name": "Kayserispor"
     },
     {
       "matches_observed_total": 74,
-      "rank": 22,
+      "rank": 21,
       "rating": 1443.87,
       "team_name": "Sivasspor"
     },
     {
       "matches_observed_total": 108,
-      "rank": 23,
+      "rank": 22,
       "rating": 1442.36,
       "team_name": "Antalyaspor"
     },
     {
       "matches_observed_total": 38,
-      "rank": 24,
+      "rank": 23,
       "rating": 1439.75,
       "team_name": "Pendikspor"
     },
     {
-      "matches_observed_total": 78,
+      "matches_observed_total": 120,
+      "rank": 24,
+      "rating": 1421.96,
+      "team_name": "Gaziantep FK"
+    },
+    {
+      "matches_observed_total": 82,
       "rank": 25,
-      "rating": 1429.15,
+      "rating": 1402.8,
       "team_name": "Eyupspor"
     },
     {
@@ -10137,129 +10461,129 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 1,
-      "rating": 1704.72,
+      "rating": 1726.03,
       "team_name": "Galatasaray"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 2,
-      "rating": 1673.37,
+      "rating": 1655.03,
       "team_name": "Fenerbahce"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 3,
-      "rating": 1620.22,
+      "rating": 1642.47,
       "team_name": "Trabzonspor"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 4,
-      "rating": 1586.88,
+      "rating": 1606.99,
       "team_name": "Besiktas"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 5,
-      "rating": 1564.28,
+      "rating": 1581.3,
       "team_name": "İstanbul Başakşehir"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 8,
+      "matches_observed_season": 12,
+      "matches_observed_total": 82,
       "rank": 6,
-      "rating": 1539.98,
-      "team_name": "Amed Sportif"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 78,
-      "rank": 7,
-      "rating": 1535.61,
+      "rating": 1556.94,
       "team_name": "Goztepe"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 8,
-      "rank": 8,
-      "rating": 1516.03,
-      "team_name": "Çorum FK"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
-      "rank": 9,
-      "rating": 1515.29,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
+      "rank": 7,
+      "rating": 1540.81,
       "team_name": "Kasimpasa"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 8,
-      "rank": 10,
-      "rating": 1507.46,
-      "team_name": "Erzurumspor FK"
+      "matches_observed_season": 12,
+      "matches_observed_total": 12,
+      "rank": 8,
+      "rating": 1538.19,
+      "team_name": "Amed Sportif"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
-      "rank": 11,
-      "rating": 1504.58,
-      "team_name": "Alanyaspor"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
-      "rank": 12,
-      "rating": 1502.45,
-      "team_name": "Samsunspor"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
-      "rank": 13,
-      "rating": 1495.9,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
+      "rank": 9,
+      "rating": 1511.57,
       "team_name": "Rizespor"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 42,
-      "rank": 14,
-      "rating": 1485.69,
+      "matches_observed_season": 12,
+      "matches_observed_total": 46,
+      "rank": 10,
+      "rating": 1507.95,
       "team_name": "Kocaelispor"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 42,
-      "rank": 15,
-      "rating": 1468.45,
+      "matches_observed_season": 12,
+      "matches_observed_total": 12,
+      "rank": 11,
+      "rating": 1504.32,
+      "team_name": "Çorum FK"
+    },
+    {
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
+      "rank": 12,
+      "rating": 1490.24,
+      "team_name": "Samsunspor"
+    },
+    {
+      "matches_observed_season": 12,
+      "matches_observed_total": 12,
+      "rank": 13,
+      "rating": 1486.63,
+      "team_name": "Erzurumspor FK"
+    },
+    {
+      "matches_observed_season": 12,
+      "matches_observed_total": 46,
+      "rank": 14,
+      "rating": 1471.68,
       "team_name": "Gençlerbirliği"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
+      "rank": 15,
+      "rating": 1468.84,
+      "team_name": "Alanyaspor"
+    },
+    {
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 16,
-      "rating": 1465.35,
+      "rating": 1454.05,
       "team_name": "Konyaspor"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 116,
+      "matches_observed_season": 12,
+      "matches_observed_total": 120,
       "rank": 17,
-      "rating": 1452.37,
+      "rating": 1421.96,
       "team_name": "Gaziantep FK"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 78,
+      "matches_observed_season": 12,
+      "matches_observed_total": 82,
       "rank": 18,
-      "rating": 1429.15,
+      "rating": 1402.8,
       "team_name": "Eyupspor"
     }
   ],
@@ -94201,9 +94525,7 @@
           "rating_pre_match": 1611.68
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1531.54,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -94253,8 +94575,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94329,8 +94651,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94405,8 +94727,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94481,8 +94803,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94503,84 +94825,8 @@
           "matches_observed": 116,
           "matches_observed_season": 8,
           "matches_observed_total": 116,
-          "rank_in_league": 12,
+          "rank_in_league": 11,
           "rating_pre_match": 1502.45
-        }
-      }
-    },
-    {
-      "active_league_mean": 1531.54,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Gençlerbirliği",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Konyaspor",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_tur1.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_KONYASPOR_GENÇLERBIRLIĞI",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1577.06,
-          "opp_strength_l5_contextualized_gap_avg": 45.52,
-          "schedule_difficulty_vs_active_mean": 45.52,
-          "schedule_difficulty_vs_nominal_anchor": 77.06
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1539.09,
-          "opp_strength_l5_contextualized_gap_avg": 7.55,
-          "schedule_difficulty_vs_active_mean": 7.55,
-          "schedule_difficulty_vs_nominal_anchor": 39.09
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_tur1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 42,
-          "matches_observed_season": 8,
-          "matches_observed_total": 42,
-          "rank_in_league": 15,
-          "rating_pre_match": 1468.45
-        },
-        "diff_home_minus_away": -3.1,
-        "expected_score_away": 0.454214,
-        "expected_score_home": 0.545786,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 116,
-          "matches_observed_season": 8,
-          "matches_observed_total": 116,
-          "rank_in_league": 16,
-          "rating_pre_match": 1465.35
         }
       }
     },
@@ -94633,8 +94879,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94643,7 +94889,7 @@
           "matches_observed": 8,
           "matches_observed_season": 8,
           "matches_observed_total": 8,
-          "rank_in_league": 8,
+          "rank_in_league": 10,
           "rating_pre_match": 1516.03
         },
         "diff_home_minus_away": 19.58,
@@ -94657,6 +94903,82 @@
           "matches_observed_total": 78,
           "rank_in_league": 7,
           "rating_pre_match": 1535.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gençlerbirliği",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Konyaspor",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_KONYASPOR_GENÇLERBIRLIĞI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1577.06,
+          "opp_strength_l5_contextualized_gap_avg": 45.52,
+          "schedule_difficulty_vs_active_mean": 45.52,
+          "schedule_difficulty_vs_nominal_anchor": 77.06
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.09,
+          "opp_strength_l5_contextualized_gap_avg": 7.55,
+          "schedule_difficulty_vs_active_mean": 7.55,
+          "schedule_difficulty_vs_nominal_anchor": 39.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 42,
+          "matches_observed_season": 8,
+          "matches_observed_total": 42,
+          "rank_in_league": 15,
+          "rating_pre_match": 1468.45
+        },
+        "diff_home_minus_away": -3.1,
+        "expected_score_away": 0.454214,
+        "expected_score_home": 0.545786,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 8,
+          "matches_observed_total": 116,
+          "rank_in_league": 16,
+          "rating_pre_match": 1465.35
         }
       }
     },
@@ -94709,8 +95031,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94733,82 +95055,6 @@
           "matches_observed_total": 116,
           "rank_in_league": 4,
           "rating_pre_match": 1586.88
-        }
-      }
-    },
-    {
-      "active_league_mean": 1531.54,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Trabzonspor",
-      "date": "2026-10-26",
-      "decision_effect": "NONE",
-      "home_team": "Rizespor",
-      "match_context": {
-        "as_of": "2026-10-26",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_tur1.json",
-        "static_tags": []
-      },
-      "match_id": "20261026_RIZESPOR_TRABZONSPOR",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1555.14,
-          "opp_strength_l5_contextualized_gap_avg": 23.6,
-          "schedule_difficulty_vs_active_mean": 23.6,
-          "schedule_difficulty_vs_nominal_anchor": 55.14
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1526.8,
-          "opp_strength_l5_contextualized_gap_avg": -4.74,
-          "schedule_difficulty_vs_active_mean": -4.74,
-          "schedule_difficulty_vs_nominal_anchor": 26.8
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_tur1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 116,
-          "matches_observed_season": 8,
-          "matches_observed_total": 116,
-          "rank_in_league": 3,
-          "rating_pre_match": 1620.22
-        },
-        "diff_home_minus_away": -124.31,
-        "expected_score_away": 0.625776,
-        "expected_score_home": 0.374224,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 116,
-          "matches_observed_season": 8,
-          "matches_observed_total": 116,
-          "rank_in_league": 13,
-          "rating_pre_match": 1495.9
         }
       }
     },
@@ -94865,8 +95111,8 @@
         ],
         "status": "RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94889,6 +95135,2820 @@
           "matches_observed_total": 116,
           "rank_in_league": 1,
           "rating_pre_match": 1704.72
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Trabzonspor",
+      "date": "2026-10-26",
+      "decision_effect": "NONE",
+      "home_team": "Rizespor",
+      "match_context": {
+        "as_of": "2026-10-26",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261026_RIZESPOR_TRABZONSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.14,
+          "opp_strength_l5_contextualized_gap_avg": 23.6,
+          "schedule_difficulty_vs_active_mean": 23.6,
+          "schedule_difficulty_vs_nominal_anchor": 55.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.8,
+          "opp_strength_l5_contextualized_gap_avg": -4.74,
+          "schedule_difficulty_vs_active_mean": -4.74,
+          "schedule_difficulty_vs_nominal_anchor": 26.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 8,
+          "matches_observed_total": 116,
+          "rank_in_league": 3,
+          "rating_pre_match": 1620.22
+        },
+        "diff_home_minus_away": -124.31,
+        "expected_score_away": 0.625776,
+        "expected_score_home": 0.374224,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 8,
+          "matches_observed_total": 116,
+          "rank_in_league": 12,
+          "rating_pre_match": 1495.9
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Galatasaray",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Konyaspor",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_KONYASPOR_GALATASARAY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.21,
+          "opp_strength_l5_contextualized_gap_avg": 17.67,
+          "schedule_difficulty_vs_active_mean": 17.67,
+          "schedule_difficulty_vs_nominal_anchor": 49.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.45,
+          "opp_strength_l5_contextualized_gap_avg": 3.91,
+          "schedule_difficulty_vs_active_mean": 3.91,
+          "schedule_difficulty_vs_nominal_anchor": 35.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 1,
+          "rating_pre_match": 1712.83
+        },
+        "diff_home_minus_away": -238.4,
+        "expected_score_away": 0.763299,
+        "expected_score_home": 0.236701,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 15,
+          "rating_pre_match": 1474.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Çorum FK",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Erzurumspor FK",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_ERZURUMSPORFK_ÇORUMFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.34,
+          "opp_strength_l5_contextualized_gap_avg": -21.2,
+          "schedule_difficulty_vs_active_mean": -21.2,
+          "schedule_difficulty_vs_nominal_anchor": 10.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.74,
+          "opp_strength_l5_contextualized_gap_avg": -26.8,
+          "schedule_difficulty_vs_active_mean": -26.8,
+          "schedule_difficulty_vs_nominal_anchor": 4.74
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 10,
+          "rating_pre_match": 1507.59
+        },
+        "diff_home_minus_away": 9.29,
+        "expected_score_away": 0.436608,
+        "expected_score_home": 0.563392,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 9,
+          "rating_pre_match": 1516.88
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Goztepe",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Fenerbahce",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FENERBAHCE_GOZTEPE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.56,
+          "opp_strength_l5_contextualized_gap_avg": -37.99,
+          "schedule_difficulty_vs_active_mean": -37.98,
+          "schedule_difficulty_vs_nominal_anchor": -6.44
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.69,
+          "opp_strength_l5_contextualized_gap_avg": -1.85,
+          "schedule_difficulty_vs_active_mean": -1.85,
+          "schedule_difficulty_vs_nominal_anchor": 29.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 9,
+          "matches_observed_total": 79,
+          "rank_in_league": 7,
+          "rating_pre_match": 1544.06
+        },
+        "diff_home_minus_away": 121.2,
+        "expected_score_away": 0.289218,
+        "expected_score_home": 0.710782,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 2,
+          "rating_pre_match": 1665.26
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rizespor",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Kocaelispor",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_KOCAELISPOR_RIZESPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1553.15,
+          "opp_strength_l5_contextualized_gap_avg": 21.61,
+          "schedule_difficulty_vs_active_mean": 21.61,
+          "schedule_difficulty_vs_nominal_anchor": 53.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.97,
+          "opp_strength_l5_contextualized_gap_avg": 28.43,
+          "schedule_difficulty_vs_active_mean": 28.43,
+          "schedule_difficulty_vs_nominal_anchor": 59.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 14,
+          "rating_pre_match": 1488.42
+        },
+        "diff_home_minus_away": 8.81,
+        "expected_score_away": 0.437286,
+        "expected_score_home": 0.562714,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 9,
+          "matches_observed_total": 43,
+          "rank_in_league": 11,
+          "rating_pre_match": 1497.23
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Eyupspor",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Amed Sportif",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_AMEDSPORTIF_EYUPSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.06,
+          "opp_strength_l5_contextualized_gap_avg": 6.52,
+          "schedule_difficulty_vs_active_mean": 6.52,
+          "schedule_difficulty_vs_nominal_anchor": 38.06
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.16,
+          "opp_strength_l5_contextualized_gap_avg": -9.38,
+          "schedule_difficulty_vs_active_mean": -9.38,
+          "schedule_difficulty_vs_nominal_anchor": 22.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 9,
+          "matches_observed_total": 79,
+          "rank_in_league": 18,
+          "rating_pre_match": 1420.61
+        },
+        "diff_home_minus_away": 129.3,
+        "expected_score_away": 0.279739,
+        "expected_score_home": 0.720261,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 7,
+          "rating_pre_match": 1549.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Besiktas",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Kasimpasa",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_KASIMPASA_BESIKTAS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.13,
+          "opp_strength_l5_contextualized_gap_avg": 7.59,
+          "schedule_difficulty_vs_active_mean": 7.59,
+          "schedule_difficulty_vs_nominal_anchor": 39.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.07,
+          "opp_strength_l5_contextualized_gap_avg": -12.47,
+          "schedule_difficulty_vs_active_mean": -12.47,
+          "schedule_difficulty_vs_nominal_anchor": 19.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 4,
+          "rating_pre_match": 1595.23
+        },
+        "diff_home_minus_away": -71.41,
+        "expected_score_away": 0.552201,
+        "expected_score_home": 0.447799,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 8,
+          "rating_pre_match": 1523.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gaziantep FK",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Trabzonspor",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_TRABZONSPOR_GAZIANTEPFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.62,
+          "opp_strength_l5_contextualized_gap_avg": 12.09,
+          "schedule_difficulty_vs_active_mean": 12.08,
+          "schedule_difficulty_vs_nominal_anchor": 43.62
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.0,
+          "opp_strength_l5_contextualized_gap_avg": 23.45,
+          "schedule_difficulty_vs_active_mean": 23.46,
+          "schedule_difficulty_vs_nominal_anchor": 55.0
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 17,
+          "rating_pre_match": 1442.95
+        },
+        "diff_home_minus_away": 184.75,
+        "expected_score_away": 0.220113,
+        "expected_score_home": 0.779887,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 3,
+          "rating_pre_match": 1627.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Samsunspor",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "İstanbul Başakşehir",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_İSTANBULBAŞAKŞEHIR_SAMSUNSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.74,
+          "opp_strength_l5_contextualized_gap_avg": -4.8,
+          "schedule_difficulty_vs_active_mean": -4.8,
+          "schedule_difficulty_vs_nominal_anchor": 26.74
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.62,
+          "opp_strength_l5_contextualized_gap_avg": -29.92,
+          "schedule_difficulty_vs_active_mean": -29.92,
+          "schedule_difficulty_vs_nominal_anchor": 1.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 13,
+          "rating_pre_match": 1492.52
+        },
+        "diff_home_minus_away": 63.4,
+        "expected_score_away": 0.362056,
+        "expected_score_home": 0.637944,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 6,
+          "rating_pre_match": 1555.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Alanyaspor",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Gençlerbirliği",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_GENÇLERBIRLIĞI_ALANYASPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.67,
+          "opp_strength_l5_contextualized_gap_avg": 4.13,
+          "schedule_difficulty_vs_active_mean": 4.13,
+          "schedule_difficulty_vs_nominal_anchor": 35.67
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.61,
+          "opp_strength_l5_contextualized_gap_avg": 19.07,
+          "schedule_difficulty_vs_active_mean": 19.07,
+          "schedule_difficulty_vs_nominal_anchor": 50.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 9,
+          "matches_observed_total": 117,
+          "rank_in_league": 12,
+          "rating_pre_match": 1493.04
+        },
+        "diff_home_minus_away": -33.68,
+        "expected_score_away": 0.498101,
+        "expected_score_home": 0.501899,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 9,
+          "matches_observed_total": 43,
+          "rank_in_league": 16,
+          "rating_pre_match": 1459.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kasimpasa",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Gaziantep FK",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_GAZIANTEPFK_KASIMPASA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.05,
+          "opp_strength_l5_contextualized_gap_avg": 8.51,
+          "schedule_difficulty_vs_active_mean": 8.51,
+          "schedule_difficulty_vs_nominal_anchor": 40.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.8,
+          "opp_strength_l5_contextualized_gap_avg": 5.26,
+          "schedule_difficulty_vs_active_mean": 5.26,
+          "schedule_difficulty_vs_nominal_anchor": 36.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 8,
+          "rating_pre_match": 1524.87
+        },
+        "diff_home_minus_away": -86.32,
+        "expected_score_away": 0.57333,
+        "expected_score_home": 0.42667,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 17,
+          "rating_pre_match": 1438.55
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kocaelispor",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Eyupspor",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_EYUPSPOR_KOCAELISPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.93,
+          "opp_strength_l5_contextualized_gap_avg": -14.61,
+          "schedule_difficulty_vs_active_mean": -14.61,
+          "schedule_difficulty_vs_nominal_anchor": 16.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.92,
+          "opp_strength_l5_contextualized_gap_avg": 16.38,
+          "schedule_difficulty_vs_active_mean": 16.38,
+          "schedule_difficulty_vs_nominal_anchor": 47.92
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 11,
+          "rating_pre_match": 1495.97
+        },
+        "diff_home_minus_away": -80.96,
+        "expected_score_away": 0.565756,
+        "expected_score_home": 0.434244,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 10,
+          "matches_observed_total": 80,
+          "rank_in_league": 18,
+          "rating_pre_match": 1415.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Amed Sportif",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Galatasaray",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_GALATASARAY_AMEDSPORTIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.69,
+          "opp_strength_l5_contextualized_gap_avg": -37.85,
+          "schedule_difficulty_vs_active_mean": -37.85,
+          "schedule_difficulty_vs_nominal_anchor": -6.31
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.5,
+          "opp_strength_l5_contextualized_gap_avg": 12.96,
+          "schedule_difficulty_vs_active_mean": 12.96,
+          "schedule_difficulty_vs_nominal_anchor": 44.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 7,
+          "rating_pre_match": 1555.5
+        },
+        "diff_home_minus_away": 162.06,
+        "expected_score_away": 0.243351,
+        "expected_score_home": 0.756649,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 1,
+          "rating_pre_match": 1717.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "İstanbul Başakşehir",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Goztepe",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_GOZTEPE_İSTANBULBAŞAKŞEHIR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.79,
+          "opp_strength_l5_contextualized_gap_avg": -33.75,
+          "schedule_difficulty_vs_active_mean": -33.75,
+          "schedule_difficulty_vs_nominal_anchor": -2.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.58,
+          "opp_strength_l5_contextualized_gap_avg": -4.96,
+          "schedule_difficulty_vs_active_mean": -4.96,
+          "schedule_difficulty_vs_nominal_anchor": 26.58
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.17
+        },
+        "diff_home_minus_away": -4.9,
+        "expected_score_away": 0.456785,
+        "expected_score_home": 0.543215,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 10,
+          "matches_observed_total": 80,
+          "rank_in_league": 6,
+          "rating_pre_match": 1558.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Konyaspor",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Samsunspor",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_SAMSUNSPOR_KONYASPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.24,
+          "opp_strength_l5_contextualized_gap_avg": 25.7,
+          "schedule_difficulty_vs_active_mean": 25.7,
+          "schedule_difficulty_vs_nominal_anchor": 57.24
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.76,
+          "opp_strength_l5_contextualized_gap_avg": 7.22,
+          "schedule_difficulty_vs_active_mean": 7.22,
+          "schedule_difficulty_vs_nominal_anchor": 38.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 15,
+          "rating_pre_match": 1469.7
+        },
+        "diff_home_minus_away": 15.58,
+        "expected_score_away": 0.427715,
+        "expected_score_home": 0.572285,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 13,
+          "rating_pre_match": 1485.28
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Trabzonspor",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Alanyaspor",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ALANYASPOR_TRABZONSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.43,
+          "opp_strength_l5_contextualized_gap_avg": 20.89,
+          "schedule_difficulty_vs_active_mean": 20.89,
+          "schedule_difficulty_vs_nominal_anchor": 52.43
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.1,
+          "opp_strength_l5_contextualized_gap_avg": -7.44,
+          "schedule_difficulty_vs_active_mean": -7.44,
+          "schedule_difficulty_vs_nominal_anchor": 24.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 3,
+          "rating_pre_match": 1632.11
+        },
+        "diff_home_minus_away": -149.03,
+        "expected_score_away": 0.658448,
+        "expected_score_home": 0.341552,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 14,
+          "rating_pre_match": 1483.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gençlerbirliği",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Besiktas",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_BESIKTAS_GENÇLERBIRLIĞI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.8,
+          "opp_strength_l5_contextualized_gap_avg": 17.26,
+          "schedule_difficulty_vs_active_mean": 17.26,
+          "schedule_difficulty_vs_nominal_anchor": 48.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.89,
+          "opp_strength_l5_contextualized_gap_avg": 13.35,
+          "schedule_difficulty_vs_active_mean": 13.35,
+          "schedule_difficulty_vs_nominal_anchor": 44.89
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 15,
+          "rating_pre_match": 1469.32
+        },
+        "diff_home_minus_away": 124.87,
+        "expected_score_away": 0.284903,
+        "expected_score_home": 0.715097,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 4,
+          "rating_pre_match": 1594.19
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Erzurumspor FK",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Rizespor",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_RIZESPOR_ERZURUMSPORFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.53,
+          "opp_strength_l5_contextualized_gap_avg": -44.01,
+          "schedule_difficulty_vs_active_mean": -44.01,
+          "schedule_difficulty_vs_nominal_anchor": -12.47
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.78,
+          "opp_strength_l5_contextualized_gap_avg": 29.24,
+          "schedule_difficulty_vs_active_mean": 29.24,
+          "schedule_difficulty_vs_nominal_anchor": 60.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 10,
+          "rating_pre_match": 1505.61
+        },
+        "diff_home_minus_away": -15.94,
+        "expected_score_away": 0.472592,
+        "expected_score_home": 0.527408,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 13,
+          "rating_pre_match": 1489.67
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fenerbahce",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Çorum FK",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ÇORUMFK_FENERBAHCE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.85,
+          "opp_strength_l5_contextualized_gap_avg": 12.31,
+          "schedule_difficulty_vs_active_mean": 12.31,
+          "schedule_difficulty_vs_nominal_anchor": 43.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.17,
+          "opp_strength_l5_contextualized_gap_avg": -26.37,
+          "schedule_difficulty_vs_active_mean": -26.37,
+          "schedule_difficulty_vs_nominal_anchor": 5.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 10,
+          "matches_observed_total": 118,
+          "rank_in_league": 2,
+          "rating_pre_match": 1651.05
+        },
+        "diff_home_minus_away": -132.19,
+        "expected_score_away": 0.636327,
+        "expected_score_home": 0.363673,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 9,
+          "rating_pre_match": 1518.86
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rizespor",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Amed Sportif",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_AMEDSPORTIF_RIZESPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.36,
+          "opp_strength_l5_contextualized_gap_avg": 26.82,
+          "schedule_difficulty_vs_active_mean": 26.82,
+          "schedule_difficulty_vs_nominal_anchor": 58.36
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.2,
+          "opp_strength_l5_contextualized_gap_avg": -14.34,
+          "schedule_difficulty_vs_active_mean": -14.34,
+          "schedule_difficulty_vs_nominal_anchor": 17.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 11,
+          "rating_pre_match": 1499.13
+        },
+        "diff_home_minus_away": 51.51,
+        "expected_score_away": 0.378015,
+        "expected_score_home": 0.621985,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 6,
+          "rating_pre_match": 1550.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Samsunspor",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Galatasaray",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_GALATASARAY_SAMSUNSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.96,
+          "opp_strength_l5_contextualized_gap_avg": 3.42,
+          "schedule_difficulty_vs_active_mean": 3.42,
+          "schedule_difficulty_vs_nominal_anchor": 34.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.46,
+          "opp_strength_l5_contextualized_gap_avg": 5.92,
+          "schedule_difficulty_vs_active_mean": 5.92,
+          "schedule_difficulty_vs_nominal_anchor": 37.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 13,
+          "rating_pre_match": 1493.84
+        },
+        "diff_home_minus_away": 228.6,
+        "expected_score_away": 0.179848,
+        "expected_score_home": 0.820152,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 1,
+          "rating_pre_match": 1722.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gaziantep FK",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Gençlerbirliği",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_GENÇLERBIRLIĞI_GAZIANTEPFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.98,
+          "opp_strength_l5_contextualized_gap_avg": 11.44,
+          "schedule_difficulty_vs_active_mean": 11.44,
+          "schedule_difficulty_vs_nominal_anchor": 42.98
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.14,
+          "opp_strength_l5_contextualized_gap_avg": 25.6,
+          "schedule_difficulty_vs_active_mean": 25.6,
+          "schedule_difficulty_vs_nominal_anchor": 57.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 17,
+          "rating_pre_match": 1430.01
+        },
+        "diff_home_minus_away": 33.61,
+        "expected_score_away": 0.402525,
+        "expected_score_home": 0.597475,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 15,
+          "rating_pre_match": 1463.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fenerbahce",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Kocaelispor",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_KOCAELISPOR_FENERBAHCE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.76,
+          "opp_strength_l5_contextualized_gap_avg": 26.22,
+          "schedule_difficulty_vs_active_mean": 26.22,
+          "schedule_difficulty_vs_nominal_anchor": 57.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.45,
+          "opp_strength_l5_contextualized_gap_avg": -27.09,
+          "schedule_difficulty_vs_active_mean": -27.09,
+          "schedule_difficulty_vs_nominal_anchor": 4.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 2,
+          "rating_pre_match": 1658.32
+        },
+        "diff_home_minus_away": -153.66,
+        "expected_score_away": 0.664422,
+        "expected_score_home": 0.335578,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 10,
+          "rating_pre_match": 1504.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Goztepe",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Erzurumspor FK",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_ERZURUMSPORFK_GOZTEPE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.13,
+          "opp_strength_l5_contextualized_gap_avg": 5.59,
+          "schedule_difficulty_vs_active_mean": 5.59,
+          "schedule_difficulty_vs_nominal_anchor": 37.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1479.37,
+          "opp_strength_l5_contextualized_gap_avg": -52.17,
+          "schedule_difficulty_vs_active_mean": -52.17,
+          "schedule_difficulty_vs_nominal_anchor": -20.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 11,
+          "matches_observed_total": 81,
+          "rank_in_league": 6,
+          "rating_pre_match": 1547.41
+        },
+        "diff_home_minus_away": -51.25,
+        "expected_score_away": 0.523368,
+        "expected_score_home": 0.476632,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 12,
+          "rating_pre_match": 1496.16
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Alanyaspor",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Kasimpasa",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_KASIMPASA_ALANYASPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.9,
+          "opp_strength_l5_contextualized_gap_avg": 17.36,
+          "schedule_difficulty_vs_active_mean": 17.36,
+          "schedule_difficulty_vs_nominal_anchor": 48.9
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.97,
+          "opp_strength_l5_contextualized_gap_avg": 2.43,
+          "schedule_difficulty_vs_active_mean": 2.43,
+          "schedule_difficulty_vs_nominal_anchor": 33.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 14,
+          "rating_pre_match": 1476.25
+        },
+        "diff_home_minus_away": 57.16,
+        "expected_score_away": 0.370401,
+        "expected_score_home": 0.629599,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 8,
+          "rating_pre_match": 1533.41
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Besiktas",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Konyaspor",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_KONYASPOR_BESIKTAS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.32,
+          "opp_strength_l5_contextualized_gap_avg": 2.78,
+          "schedule_difficulty_vs_active_mean": 2.78,
+          "schedule_difficulty_vs_nominal_anchor": 34.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1551.74,
+          "opp_strength_l5_contextualized_gap_avg": 20.2,
+          "schedule_difficulty_vs_active_mean": 20.2,
+          "schedule_difficulty_vs_nominal_anchor": 51.74
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 4,
+          "rating_pre_match": 1599.89
+        },
+        "diff_home_minus_away": -138.74,
+        "expected_score_away": 0.645012,
+        "expected_score_home": 0.354988,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 16,
+          "rating_pre_match": 1461.15
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Eyupspor",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Trabzonspor",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_TRABZONSPOR_EYUPSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.58,
+          "opp_strength_l5_contextualized_gap_avg": -15.96,
+          "schedule_difficulty_vs_active_mean": -15.96,
+          "schedule_difficulty_vs_nominal_anchor": 15.58
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.52,
+          "opp_strength_l5_contextualized_gap_avg": -24.02,
+          "schedule_difficulty_vs_active_mean": -24.02,
+          "schedule_difficulty_vs_nominal_anchor": 7.52
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 11,
+          "matches_observed_total": 81,
+          "rank_in_league": 18,
+          "rating_pre_match": 1406.33
+        },
+        "diff_home_minus_away": 232.61,
+        "expected_score_away": 0.176468,
+        "expected_score_home": 0.823532,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 3,
+          "rating_pre_match": 1638.94
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Çorum FK",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "İstanbul Başakşehir",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_İSTANBULBAŞAKŞEHIR_ÇORUMFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.45,
+          "opp_strength_l5_contextualized_gap_avg": 3.91,
+          "schedule_difficulty_vs_active_mean": 3.91,
+          "schedule_difficulty_vs_nominal_anchor": 35.45
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.5,
+          "opp_strength_l5_contextualized_gap_avg": -18.04,
+          "schedule_difficulty_vs_active_mean": -18.04,
+          "schedule_difficulty_vs_nominal_anchor": 13.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 9,
+          "rating_pre_match": 1511.58
+        },
+        "diff_home_minus_away": 62.45,
+        "expected_score_away": 0.363326,
+        "expected_score_home": 0.636674,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 11,
+          "matches_observed_total": 119,
+          "rank_in_league": 5,
+          "rating_pre_match": 1574.03
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Konyaspor",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Alanyaspor",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_ALANYASPOR_KONYASPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.82,
+          "opp_strength_l5_contextualized_gap_avg": 28.28,
+          "schedule_difficulty_vs_active_mean": 28.28,
+          "schedule_difficulty_vs_nominal_anchor": 59.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.8,
+          "opp_strength_l5_contextualized_gap_avg": 24.26,
+          "schedule_difficulty_vs_active_mean": 24.26,
+          "schedule_difficulty_vs_nominal_anchor": 55.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 16,
+          "rating_pre_match": 1454.05
+        },
+        "diff_home_minus_away": 14.79,
+        "expected_score_away": 0.428827,
+        "expected_score_home": 0.571173,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 15,
+          "rating_pre_match": 1468.84
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kasimpasa",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Rizespor",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_RIZESPOR_KASIMPASA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.16,
+          "opp_strength_l5_contextualized_gap_avg": -41.38,
+          "schedule_difficulty_vs_active_mean": -41.38,
+          "schedule_difficulty_vs_nominal_anchor": -9.84
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.16,
+          "opp_strength_l5_contextualized_gap_avg": 4.62,
+          "schedule_difficulty_vs_active_mean": 4.62,
+          "schedule_difficulty_vs_nominal_anchor": 36.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 7,
+          "rating_pre_match": 1540.81
+        },
+        "diff_home_minus_away": -29.25,
+        "expected_score_away": 0.491723,
+        "expected_score_home": 0.508277,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 9,
+          "rating_pre_match": 1511.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gençlerbirliği",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Samsunspor",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_SAMSUNSPOR_GENÇLERBIRLIĞI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.46,
+          "opp_strength_l5_contextualized_gap_avg": 4.92,
+          "schedule_difficulty_vs_active_mean": 4.92,
+          "schedule_difficulty_vs_nominal_anchor": 36.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.84,
+          "opp_strength_l5_contextualized_gap_avg": 27.3,
+          "schedule_difficulty_vs_active_mean": 27.3,
+          "schedule_difficulty_vs_nominal_anchor": 58.84
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 14,
+          "rating_pre_match": 1471.68
+        },
+        "diff_home_minus_away": 18.57,
+        "expected_score_away": 0.423518,
+        "expected_score_home": 0.576482,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 12,
+          "rating_pre_match": 1490.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Amed Sportif",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Gaziantep FK",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_GAZIANTEPFK_AMEDSPORTIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.49,
+          "opp_strength_l5_contextualized_gap_avg": -9.05,
+          "schedule_difficulty_vs_active_mean": -9.05,
+          "schedule_difficulty_vs_nominal_anchor": 22.49
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.32,
+          "opp_strength_l5_contextualized_gap_avg": 4.78,
+          "schedule_difficulty_vs_active_mean": 4.78,
+          "schedule_difficulty_vs_nominal_anchor": 36.32
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 8,
+          "rating_pre_match": 1538.19
+        },
+        "diff_home_minus_away": -116.23,
+        "expected_score_away": 0.614816,
+        "expected_score_home": 0.385184,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 17,
+          "rating_pre_match": 1421.96
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kocaelispor",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Çorum FK",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_ÇORUMFK_KOCAELISPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.36,
+          "opp_strength_l5_contextualized_gap_avg": -13.18,
+          "schedule_difficulty_vs_active_mean": -13.18,
+          "schedule_difficulty_vs_nominal_anchor": 18.36
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.48,
+          "opp_strength_l5_contextualized_gap_avg": 24.94,
+          "schedule_difficulty_vs_active_mean": 24.94,
+          "schedule_difficulty_vs_nominal_anchor": 56.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 10,
+          "rating_pre_match": 1507.95
+        },
+        "diff_home_minus_away": -3.63,
+        "expected_score_away": 0.454977,
+        "expected_score_home": 0.545023,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 11,
+          "rating_pre_match": 1504.32
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "İstanbul Başakşehir",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Eyupspor",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_EYUPSPOR_İSTANBULBAŞAKŞEHIR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.59,
+          "opp_strength_l5_contextualized_gap_avg": -9.95,
+          "schedule_difficulty_vs_active_mean": -9.95,
+          "schedule_difficulty_vs_nominal_anchor": 21.59
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.07,
+          "opp_strength_l5_contextualized_gap_avg": 8.53,
+          "schedule_difficulty_vs_active_mean": 8.53,
+          "schedule_difficulty_vs_nominal_anchor": 40.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 5,
+          "rating_pre_match": 1581.3
+        },
+        "diff_home_minus_away": -178.5,
+        "expected_score_away": 0.695516,
+        "expected_score_home": 0.304484,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 12,
+          "matches_observed_total": 82,
+          "rank_in_league": 18,
+          "rating_pre_match": 1402.8
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Erzurumspor FK",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Fenerbahce",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FENERBAHCE_ERZURUMSPORFK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1486.68,
+          "opp_strength_l5_contextualized_gap_avg": -44.86,
+          "schedule_difficulty_vs_active_mean": -44.86,
+          "schedule_difficulty_vs_nominal_anchor": -13.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.36,
+          "opp_strength_l5_contextualized_gap_avg": 24.82,
+          "schedule_difficulty_vs_active_mean": 24.82,
+          "schedule_difficulty_vs_nominal_anchor": 56.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 13,
+          "rating_pre_match": 1486.63
+        },
+        "diff_home_minus_away": 168.4,
+        "expected_score_away": 0.236694,
+        "expected_score_home": 0.763306,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 2,
+          "rating_pre_match": 1655.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Trabzonspor",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Goztepe",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_GOZTEPE_TRABZONSPOR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.74,
+          "opp_strength_l5_contextualized_gap_avg": -46.81,
+          "schedule_difficulty_vs_active_mean": -46.8,
+          "schedule_difficulty_vs_nominal_anchor": -15.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.29,
+          "opp_strength_l5_contextualized_gap_avg": 15.75,
+          "schedule_difficulty_vs_active_mean": 15.75,
+          "schedule_difficulty_vs_nominal_anchor": 47.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 3,
+          "rating_pre_match": 1642.47
+        },
+        "diff_home_minus_away": -85.53,
+        "expected_score_away": 0.572204,
+        "expected_score_home": 0.427796,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 12,
+          "matches_observed_total": 82,
+          "rank_in_league": 6,
+          "rating_pre_match": 1556.94
+        }
+      }
+    },
+    {
+      "active_league_mean": 1531.54,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Galatasaray",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Besiktas",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_BESIKTAS_GALATASARAY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.12,
+          "opp_strength_l5_contextualized_gap_avg": 2.58,
+          "schedule_difficulty_vs_active_mean": 2.58,
+          "schedule_difficulty_vs_nominal_anchor": 34.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.05,
+          "opp_strength_l5_contextualized_gap_avg": -5.49,
+          "schedule_difficulty_vs_active_mean": -5.49,
+          "schedule_difficulty_vs_nominal_anchor": 26.05
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_tur1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 1,
+          "rating_pre_match": 1726.03
+        },
+        "diff_home_minus_away": -119.04,
+        "expected_score_away": 0.618641,
+        "expected_score_home": 0.381359,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 120,
+          "matches_observed_season": 12,
+          "matches_observed_total": 120,
+          "rank_in_league": 4,
+          "rating_pre_match": 1606.99
         }
       }
     }

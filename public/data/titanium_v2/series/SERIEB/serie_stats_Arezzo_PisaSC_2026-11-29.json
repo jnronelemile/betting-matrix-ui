@@ -1,0 +1,3605 @@
+{
+  "metadata": {
+    "competition": "Serie B",
+    "fixture": "Arezzo vs Pisa SC",
+    "date": "2026-11-29",
+    "generated_at": "2026-11-27T22:45:57.724201",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [],
+    "team_streaks": {
+      "home": [
+        "No wins: 6",
+        "No Clean Sheet: 3",
+        "Under 1.5 Team Goals: 9/10",
+        "Under 9.5 Corners: 4/5",
+        "Under 10.5 Corners: 7/10",
+        "Under 3.5 SOT (Team): 8/10",
+        "Over 22.5 Shots: 7/10",
+        "Over 10.5 Shots (Team): 7/10",
+        "Over 22.5 Fouls: 8/10",
+        "Over 11.5 Fouls (Team): 5/7",
+        "Under 3.5 Offsides: 8/10",
+        "Under 1.5 Offsides (Team): 7/10",
+        "Under 5.5 Keeper Saves: 7/10",
+        "Over 4.5 Yellow Cards: 4/5",
+        "Over 1.5 Yellow Cards (Team): 7/10",
+        "Opponent Over 11.5 Fouls: 10/10",
+        "Opponent Over 1.5 Yellow Cards: 8/10",
+        "First to concede: 5/7"
+      ],
+      "away": [
+        "No losses: 3",
+        "Scoring: 3",
+        "Over 0.5 Team Goals: 9/10",
+        "BTTS Yes: 7/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 10/10",
+        "Over 18.5 Throws (Team): 5/7",
+        "Under 3.5 Offsides: 7/10",
+        "Under 5.5 Keeper Saves: 7/10",
+        "Under 2.5 Keeper Saves (Team): 8/10",
+        "Over 1.5 Yellow Cards (Team): 5/7",
+        "Opponent Under 11.5 Fouls: 5/7",
+        "Opponent Under 18.5 Throws: 7/10",
+        "Opponent Under 1.5 Offsides: 9/10",
+        "Opponent Over 2.5 Keeper Saves: 8/10",
+        "First to score: 6/8"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Arezzo",
+      "away": "Pisa SC"
+    },
+    "cutoff_date_exclusive": "2026-11-29",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 10/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 10/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Arezzo",
+          "opponent_team": "Pisa SC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Pisa SC",
+          "opponent_team": "Arezzo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.3,
+          "variance": 6.011111111111111,
+          "standard_deviation": 2.4517567397911058,
+          "dispersion_index": 1.3979328165374678,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.5,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 7.388888888888889,
+          "standard_deviation": 2.718251071716682,
+          "dispersion_index": 1.6419753086419755,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.9,
+          "variance": 2.3222222222222224,
+          "standard_deviation": 1.5238839267549948,
+          "dispersion_index": 0.8007662835249043,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.5,
+            "q80": 3.4000000000000004
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.2,
+          "variance": 5.066666666666666,
+          "standard_deviation": 2.250925735484551,
+          "dispersion_index": 1.2063492063492063,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 4.0,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.5,
+          "variance": 24.055555555555557,
+          "standard_deviation": 4.904646323187388,
+          "dispersion_index": 2.0917874396135265,
+          "quantiles": {
+            "q20": 5.8,
+            "q50": 13.0,
+            "q80": 14.2
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.9,
+          "variance": 41.65555555555556,
+          "standard_deviation": 6.454111523328022,
+          "dispersion_index": 3.2291128337639967,
+          "quantiles": {
+            "q20": 8.4,
+            "q50": 11.0,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.3,
+          "variance": 49.12222222222222,
+          "standard_deviation": 7.0087247215326,
+          "dispersion_index": 2.6842744383727988,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 17.0,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.6,
+          "variance": 16.488888888888887,
+          "standard_deviation": 4.060651288757616,
+          "dispersion_index": 0.8864994026284347,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 18.5,
+            "q80": 20.8
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.9,
+          "variance": 9.433333333333334,
+          "standard_deviation": 3.0713731999438516,
+          "dispersion_index": 1.3671497584541061,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 7.0,
+            "q80": 8.600000000000001
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.4,
+          "variance": 4.266666666666667,
+          "standard_deviation": 2.065591117977289,
+          "dispersion_index": 0.9696969696969696,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.3,
+          "variance": 2.4555555555555557,
+          "standard_deviation": 1.5670212364724212,
+          "dispersion_index": 0.46331236897274636,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.3,
+          "variance": 2.6777777777777776,
+          "standard_deviation": 1.636391694484477,
+          "dispersion_index": 0.8114478114478114,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.6,
+          "variance": 12.044444444444444,
+          "standard_deviation": 3.470510689285432,
+          "dispersion_index": 0.7720797720797721,
+          "quantiles": {
+            "q20": 13.6,
+            "q50": 14.5,
+            "q80": 16.8
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.8,
+          "variance": 6.4,
+          "standard_deviation": 2.5298221281347035,
+          "dispersion_index": 0.5,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 12.5,
+            "q80": 14.2
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.6,
+          "variance": 9.822222222222223,
+          "standard_deviation": 3.1340424729448424,
+          "dispersion_index": 0.5011337868480725,
+          "quantiles": {
+            "q20": 17.0,
+            "q50": 20.0,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.5,
+          "variance": 36.27777777777778,
+          "standard_deviation": 6.023103666530884,
+          "dispersion_index": 2.073015873015873,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 16.5,
+            "q80": 19.4
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.0,
+          "variance": 9.6,
+          "standard_deviation": 3.0983866769659336,
+          "dispersion_index": 1.92,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.0,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.8333333333333335,
+          "variance": 5.366666666666666,
+          "standard_deviation": 2.3166067138525404,
+          "dispersion_index": 1.4,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 2.7,
+          "standard_deviation": 1.6431676725154984,
+          "dispersion_index": 0.7714285714285715,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 4.3,
+          "standard_deviation": 2.073644135332772,
+          "dispersion_index": 0.9555555555555555,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.833333333333334,
+          "variance": 29.366666666666667,
+          "standard_deviation": 5.419102016632153,
+          "dispersion_index": 2.4816901408450702,
+          "quantiles": {
+            "q20": 6.0,
+            "q50": 13.0,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.0,
+          "variance": 35.2,
+          "standard_deviation": 5.932958789676531,
+          "dispersion_index": 3.2,
+          "quantiles": {
+            "q20": 6.0,
+            "q50": 11.0,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.333333333333332,
+          "variance": 46.266666666666666,
+          "standard_deviation": 6.801960501698511,
+          "dispersion_index": 2.83265306122449,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 15.0,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Arezzo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.666666666666668,
+          "variance": 25.466666666666665,
+          "standard_deviation": 5.046450898073483,
+          "dispersion_index": 1.364285714285714,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 18.5,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.166666666666667,
+          "variance": 14.166666666666666,
+          "standard_deviation": 3.763863263545405,
+          "dispersion_index": 1.9767441860465114,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.5,
+            "q80": 11.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.333333333333333,
+          "variance": 2.2666666666666666,
+          "standard_deviation": 1.505545305418162,
+          "dispersion_index": 0.425,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 4.7,
+          "standard_deviation": 2.16794833886788,
+          "dispersion_index": 0.8545454545454546,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.0,
+          "variance": 3.6,
+          "standard_deviation": 1.8973665961010275,
+          "dispersion_index": 1.2,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.0,
+            "q80": 3.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.166666666666668,
+          "variance": 20.166666666666668,
+          "standard_deviation": 4.4907311951024935,
+          "dispersion_index": 1.2474226804123711,
+          "quantiles": {
+            "q20": 12.0,
+            "q50": 15.0,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.833333333333334,
+          "variance": 8.566666666666666,
+          "standard_deviation": 2.9268868558020253,
+          "dispersion_index": 0.6192771084337348,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 14.5,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.333333333333332,
+          "variance": 10.666666666666666,
+          "standard_deviation": 3.265986323710904,
+          "dispersion_index": 0.5,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 22.0,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "Pisa SC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.166666666666668,
+          "variance": 30.166666666666668,
+          "standard_deviation": 5.49241901776136,
+          "dispersion_index": 1.5739130434782609,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 17.5,
+            "q80": 19.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Serie B",
+    "fixture": "Arezzo vs Pisa SC",
+    "date": "2026-11-29",
+    "kickoff_utc": "2026-11-29T18:30:00+00:00",
+    "captured_at_utc": "2026-11-28T03:45:57.724234+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261125_MANTOVA_AREZZO",
+          "reason": null,
+          "date": "2026-11-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              9,
+              1
+            ],
+            "SHOTS": [
+              20,
+              12
+            ],
+            "THROWS": [
+              18,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261122_AREZZO_PADOVA",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              6
+            ],
+            "SOT": [
+              6,
+              5
+            ],
+            "SHOTS": [
+              14,
+              12
+            ],
+            "THROWS": [
+              29,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_JUVESTABIA_AREZZO",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              8
+            ],
+            "SOT": [
+              3,
+              3
+            ],
+            "SHOTS": [
+              9,
+              14
+            ],
+            "THROWS": [
+              19,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_AREZZO_ASCOLI",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              2,
+              2
+            ],
+            "SHOTS": [
+              5,
+              6
+            ],
+            "THROWS": [
+              9,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_CARRARESE_AREZZO",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              1
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              19,
+              4
+            ],
+            "THROWS": [
+              20,
+              12
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_AREZZO_BENEVENTO",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              7
+            ],
+            "SOT": [
+              3,
+              6
+            ],
+            "SHOTS": [
+              6,
+              18
+            ],
+            "THROWS": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_SAMPDORIA_AREZZO",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              4
+            ],
+            "SOT": [
+              5,
+              5
+            ],
+            "SHOTS": [
+              22,
+              14
+            ],
+            "THROWS": [
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_AREZZO_USCREMONESE",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              1
+            ],
+            "SOT": [
+              2,
+              2
+            ],
+            "SHOTS": [
+              19,
+              3
+            ],
+            "THROWS": [
+              14,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_AREZZO_FCSÜDTIROL",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              2
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              12,
+              10
+            ],
+            "THROWS": [
+              13,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20260911_EMPOLIFC_AREZZO",
+          "reason": null,
+          "date": "2026-09-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              4
+            ],
+            "SOT": [
+              2,
+              2
+            ],
+            "SHOTS": [
+              10,
+              15
+            ],
+            "THROWS": [
+              25,
+              21
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261125_PISASC_MODENA",
+          "reason": null,
+          "date": "2026-11-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              1
+            ],
+            "SOT": [
+              5,
+              2
+            ],
+            "SHOTS": [
+              16,
+              12
+            ],
+            "THROWS": [
+              22,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_EMPOLIFC_PISASC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              11
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              15,
+              16
+            ],
+            "THROWS": [
+              17,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_PISASC_FCSÜDTIROL",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              4
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              15,
+              11
+            ],
+            "THROWS": [
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_AVELLINO_PISASC",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              4
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              18,
+              12
+            ],
+            "THROWS": [
+              16,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_PISASC_PALERMO",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              6,
+              5
+            ],
+            "SHOTS": [
+              12,
+              13
+            ],
+            "THROWS": [
+              21,
+              32
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_HELLASVERONA_PISASC",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              8
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              11,
+              20
+            ],
+            "THROWS": [
+              15,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_PISASC_USCREMONESE",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              6
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              14,
+              10
+            ],
+            "THROWS": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_LRVICENZA_PISASC",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              12
+            ],
+            "SOT": null,
+            "SHOTS": [
+              10,
+              23
+            ],
+            "THROWS": [
+              19,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_MANTOVA_PISASC",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              5
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              14,
+              14
+            ],
+            "THROWS": [
+              18,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20260911_PISASC_VIRTUSENTELLA",
+          "reason": null,
+          "date": "2026-09-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              2
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              14,
+              14
+            ],
+            "THROWS": [
+              17,
+              12
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 11,
+          "success_matches": 3,
+          "index": 0.27
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 1,
+          "index": 0.17
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 7,
+          "success_matches": 3,
+          "index": 0.43
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 2,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 2,
+          "success_matches": 1,
+          "index": 0.5
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 1,
+          "index": 0.5
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 0,
+          "tied": 4,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 1,
+          "tied": 10,
+          "losing": 13
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 1,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 1,
+          "tied": 4,
+          "losing": 6
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 6,
+          "tied": 11,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 7,
+          "tied": 7,
+          "losing": 4
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 4,
+          "tied": 4,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 1,
+          "tied": 3,
+          "losing": 1
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      "away_scored": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      "away_scored": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_conceded": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "away_scored": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "away_conceded": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    }
+  }
+}

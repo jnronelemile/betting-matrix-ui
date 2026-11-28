@@ -1,0 +1,3600 @@
+{
+  "metadata": {
+    "competition": "Championship",
+    "fixture": "Queens Park Rangers vs Sheffield United",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:45:42.197475",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No wins: 4"
+    ],
+    "team_streaks": {
+      "home": [
+        "No losses: 4",
+        "Scoring: 6",
+        "Under 1.5 Team Goals: 5/7",
+        "Over 0.5 Team Goals: 9/10",
+        "BTTS Yes: 7/10",
+        "Under 8.5 SOT: 5/7",
+        "Under 22.5 Fouls: 8/10",
+        "Under 11.5 Fouls (Team): 9/10",
+        "Under 38.5 Throws: 5/7",
+        "Under 18.5 Throws (Team): 4/5",
+        "Over 3.5 Offsides: 5/7",
+        "Under 2.5 Keeper Saves (Team): 5/7",
+        "Under 4.5 Yellow Cards: 8/10",
+        "Opponent Over 11.5 Fouls: 5/7",
+        "Opponent Over 1.5 Offsides: 7/10",
+        "Opponent Under 4.5 Corners: 8/10",
+        "Opponent Under 3.5 SOT: 5/7"
+      ],
+      "away": [
+        "Scoring: 10",
+        "Under 1.5 Team Goals: 5/7",
+        "Over 0.5 Team Goals: 10/10",
+        "Over 4.5 Corners (Team): 6/8",
+        "Over 3.5 SOT (Team): 8/10",
+        "Over 10.5 Shots (Team): 8/10",
+        "Over 38.5 Throws: 7/10",
+        "Over 18.5 Throws (Team): 10/10",
+        "Over 3.5 Offsides: 6/8",
+        "Over 1.5 Offsides (Team): 5/7",
+        "Under 2.5 Keeper Saves (Team): 5/7",
+        "Opponent Over 1.5 Offsides: 7/10",
+        "Opponent Over 2.5 Keeper Saves: 5/7",
+        "Opponent Under 3.5 SOT: 7/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Queens Park Rangers",
+      "away": "Sheffield United"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Over 22.5 Throws (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 Corners (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Over 22.5 Throws (Team): 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "opponent_team": "Sheffield United",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sheffield United",
+          "opponent_team": "Queens Park Rangers",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 13.38888888888889,
+          "standard_deviation": 3.6590830666833583,
+          "dispersion_index": 2.4343434343434343,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 5.0,
+            "q80": 8.4
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.7,
+          "variance": 8.011111111111111,
+          "standard_deviation": 2.8303906287138374,
+          "dispersion_index": 2.165165165165165,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.0,
+            "q80": 4.800000000000001
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 3.8222222222222224,
+          "standard_deviation": 1.9550504398153574,
+          "dispersion_index": 0.8309178743961354,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.8,
+          "variance": 6.177777777777778,
+          "standard_deviation": 2.485513584307633,
+          "dispersion_index": 1.625730994152047,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.0,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.3,
+          "variance": 89.34444444444445,
+          "standard_deviation": 9.452219022242579,
+          "dispersion_index": 5.481254260395365,
+          "quantiles": {
+            "q20": 8.6,
+            "q50": 12.0,
+            "q80": 22.200000000000003
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.1,
+          "variance": 22.1,
+          "standard_deviation": 4.701063709417263,
+          "dispersion_index": 1.990990990990991,
+          "quantiles": {
+            "q20": 7.2,
+            "q50": 12.0,
+            "q80": 14.2
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.7,
+          "variance": 23.122222222222224,
+          "standard_deviation": 4.808557187163549,
+          "dispersion_index": 1.3845642049234865,
+          "quantiles": {
+            "q20": 12.6,
+            "q50": 17.0,
+            "q80": 22.0
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.0,
+          "variance": 38.22222222222222,
+          "standard_deviation": 6.182412330330469,
+          "dispersion_index": 1.911111111111111,
+          "quantiles": {
+            "q20": 16.8,
+            "q50": 19.5,
+            "q80": 21.6
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.9,
+          "variance": 6.544444444444444,
+          "standard_deviation": 2.5582111805799856,
+          "dispersion_index": 1.3356009070294783,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 5.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.1,
+          "variance": 11.655555555555555,
+          "standard_deviation": 3.414023367751831,
+          "dispersion_index": 2.842818428184282,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.6,
+          "variance": 6.711111111111111,
+          "standard_deviation": 2.590581230363393,
+          "dispersion_index": 1.1984126984126986,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.0,
+            "q80": 7.4
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.1,
+          "variance": 2.3222222222222224,
+          "standard_deviation": 1.5238839267549948,
+          "dispersion_index": 0.7491039426523298,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.6,
+          "variance": 26.711111111111112,
+          "standard_deviation": 5.168279318217149,
+          "dispersion_index": 1.8295281582952816,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 13.0,
+            "q80": 18.4
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.8,
+          "variance": 26.177777777777777,
+          "standard_deviation": 5.116422361159971,
+          "dispersion_index": 2.4238683127572016,
+          "quantiles": {
+            "q20": 7.0,
+            "q50": 10.0,
+            "q80": 12.0
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 25.1,
+          "variance": 38.32222222222222,
+          "standard_deviation": 6.190494505467412,
+          "dispersion_index": 1.5267817618415227,
+          "quantiles": {
+            "q20": 19.8,
+            "q50": 24.0,
+            "q80": 29.2
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.0,
+          "variance": 41.55555555555556,
+          "standard_deviation": 6.446359868604572,
+          "dispersion_index": 2.077777777777778,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 18.5,
+            "q80": 22.0
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.875,
+          "variance": 13.267857142857142,
+          "standard_deviation": 3.6425069859723185,
+          "dispersion_index": 1.9298701298701297,
+          "quantiles": {
+            "q20": 4.2,
+            "q50": 7.0,
+            "q80": 9.600000000000001
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.25,
+          "variance": 4.5,
+          "standard_deviation": 2.1213203435596424,
+          "dispersion_index": 1.3846153846153846,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 3.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.875,
+          "variance": 4.125,
+          "standard_deviation": 2.03100960115899,
+          "dispersion_index": 0.7021276595744681,
+          "quantiles": {
+            "q20": 4.4,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.125,
+          "variance": 4.410714285714286,
+          "standard_deviation": 2.100170061141308,
+          "dispersion_index": 1.4114285714285715,
+          "quantiles": {
+            "q20": 1.8000000000000003,
+            "q50": 3.0,
+            "q80": 4.800000000000002
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.5,
+          "variance": 50.857142857142854,
+          "standard_deviation": 7.131419413913534,
+          "dispersion_index": 2.749034749034749,
+          "quantiles": {
+            "q20": 13.600000000000001,
+            "q50": 19.0,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.0,
+          "variance": 26.571428571428573,
+          "standard_deviation": 5.154748157905347,
+          "dispersion_index": 2.6571428571428575,
+          "quantiles": {
+            "q20": 5.6000000000000005,
+            "q50": 10.5,
+            "q80": 14.600000000000001
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.75,
+          "variance": 13.642857142857142,
+          "standard_deviation": 3.693623849670827,
+          "dispersion_index": 0.7276190476190476,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 18.5,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "Queens Park Rangers",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.875,
+          "variance": 46.410714285714285,
+          "standard_deviation": 6.812540956626557,
+          "dispersion_index": 2.223267750213858,
+          "quantiles": {
+            "q20": 16.8,
+            "q50": 19.0,
+            "q80": 24.800000000000004
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.625,
+          "variance": 3.4107142857142856,
+          "standard_deviation": 1.8468119248354136,
+          "dispersion_index": 0.9408866995073891,
+          "quantiles": {
+            "q20": 2.4000000000000004,
+            "q50": 3.0,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.375,
+          "variance": 15.982142857142858,
+          "standard_deviation": 3.9977672339873487,
+          "dispersion_index": 2.507002801120448,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.5,
+            "q80": 9.200000000000001
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.875,
+          "variance": 2.6964285714285716,
+          "standard_deviation": 1.6420805617960927,
+          "dispersion_index": 0.6958525345622121,
+          "quantiles": {
+            "q20": 2.4000000000000004,
+            "q50": 4.0,
+            "q80": 4.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 9.714285714285714,
+          "standard_deviation": 3.116774889895918,
+          "dispersion_index": 2.4285714285714284,
+          "quantiles": {
+            "q20": 1.4000000000000001,
+            "q50": 3.5,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.375,
+          "variance": 18.267857142857142,
+          "standard_deviation": 4.274091382136927,
+          "dispersion_index": 1.6059654631083202,
+          "quantiles": {
+            "q20": 7.4,
+            "q50": 11.5,
+            "q80": 14.8
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.25,
+          "variance": 69.64285714285714,
+          "standard_deviation": 8.345229603962801,
+          "dispersion_index": 4.887218045112782,
+          "quantiles": {
+            "q20": 7.800000000000001,
+            "q50": 10.5,
+            "q80": 22.000000000000004
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.5,
+          "variance": 68.57142857142857,
+          "standard_deviation": 8.28078671210825,
+          "dispersion_index": 2.7988338192419824,
+          "quantiles": {
+            "q20": 19.4,
+            "q50": 24.0,
+            "q80": 30.200000000000003
+          }
+        },
+        {
+          "subject_team": "Sheffield United",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.625,
+          "variance": 55.410714285714285,
+          "standard_deviation": 7.44383733605956,
+          "dispersion_index": 2.5623451692815853,
+          "quantiles": {
+            "q20": 15.8,
+            "q50": 18.0,
+            "q80": 27.8
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Championship",
+    "fixture": "Queens Park Rangers vs Sheffield United",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T15:00:00+00:00",
+    "captured_at_utc": "2026-11-28T03:45:42.197509+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261124_NORWICHCITY_QUEENSPARKRANGERS",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              3
+            ],
+            "SOT": [
+              2,
+              2
+            ],
+            "SHOTS": [
+              12,
+              7
+            ],
+            "THROWS": [
+              24,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_MILLWALLFC_QUEENSPARKRANGERS",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              12
+            ],
+            "SOT": [
+              1,
+              7
+            ],
+            "SHOTS": [
+              4,
+              31
+            ],
+            "THROWS": [
+              10,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_QUEENSPARKRANGERS_LINCOLNCITY",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              2
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              20,
+              12
+            ],
+            "THROWS": [
+              13,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261103_QUEENSPARKRANGERS_BURNLEY",
+          "reason": null,
+          "date": "2026-11-03",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              1
+            ],
+            "SOT": [
+              5,
+              1
+            ],
+            "SHOTS": [
+              20,
+              4
+            ],
+            "THROWS": [
+              19,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_SOUTHAMPTONFC_QUEENSPARKRANGERS",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              4
+            ],
+            "SOT": [
+              9,
+              2
+            ],
+            "SHOTS": [
+              19,
+              12
+            ],
+            "THROWS": [
+              17,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_QUEENSPARKRANGERS_SWANSEACITY",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              8
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              12,
+              8
+            ],
+            "THROWS": [
+              22,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_BIRMINGHAMCITY_QUEENSPARKRANGERS",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              11,
+              12
+            ],
+            "THROWS": [
+              21,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261014_QUEENSPARKRANGERS_DERBYCOUNTY",
+          "reason": null,
+          "date": "2026-10-14",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              3
+            ],
+            "SOT": [
+              7,
+              6
+            ],
+            "SHOTS": [
+              9,
+              15
+            ],
+            "THROWS": [
+              16,
+              34
+            ]
+          }
+        },
+        {
+          "match_id": "20261009_WESTHAMUNITED_QUEENSPARKRANGERS",
+          "reason": null,
+          "date": "2026-10-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              1
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              12,
+              7
+            ],
+            "THROWS": [
+              21,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_QUEENSPARKRANGERS_PRESTONNORTHEND",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              3
+            ],
+            "SOT": [
+              7,
+              3
+            ],
+            "SHOTS": [
+              33,
+              14
+            ],
+            "THROWS": [
+              18,
+              16
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261124_SHEFFIELDUNITED_SOUTHAMPTONFC",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              6
+            ],
+            "SOT": [
+              7,
+              3
+            ],
+            "SHOTS": [
+              20,
+              11
+            ],
+            "THROWS": [
+              28,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_SHEFFIELDUNITED_WATFORDFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              1
+            ],
+            "SOT": [
+              9,
+              3
+            ],
+            "SHOTS": [
+              12,
+              7
+            ],
+            "THROWS": [
+              30,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_CHARLTONATHLETIC_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              6
+            ],
+            "SOT": [
+              2,
+              7
+            ],
+            "SHOTS": [
+              9,
+              13
+            ],
+            "THROWS": [
+              18,
+              29
+            ]
+          }
+        },
+        {
+          "match_id": "20261103_PRESTONNORTHEND_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-11-03",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              2,
+              5
+            ],
+            "SHOTS": [
+              6,
+              18
+            ],
+            "THROWS": [
+              35,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261030_SHEFFIELDUNITED_WREXHAM",
+          "reason": null,
+          "date": "2026-10-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              13,
+              9
+            ],
+            "THROWS": [
+              19,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_SHEFFIELDUNITED_DERBYCOUNTY",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              7
+            ],
+            "SOT": [
+              10,
+              4
+            ],
+            "SHOTS": [
+              25,
+              11
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_BRISTOLCITY_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              1,
+              2
+            ],
+            "SHOTS": [
+              7,
+              16
+            ],
+            "THROWS": [
+              26,
+              38
+            ]
+          }
+        },
+        {
+          "match_id": "20261014_PORTSMOUTHFC_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-10-14",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              6
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              24,
+              11
+            ],
+            "THROWS": [
+              17,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_SHEFFIELDUNITED_LINCOLNCITY",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              2
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              10,
+              12
+            ],
+            "THROWS": [
+              20,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_STOKECITY_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              1
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              12,
+              8
+            ],
+            "THROWS": [
+              15,
+              23
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 11,
+          "success_matches": 2,
+          "index": 0.18
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 2,
+          "index": 0.4
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 3,
+          "index": 0.3
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 1,
+          "index": 0.25
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 1,
+          "index": 0.33
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 9,
+          "tied": 11,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 7,
+          "losing": 6
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 8,
+          "tied": 5,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 3,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 6,
+          "tied": 9,
+          "losing": 11
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 15,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 1,
+          "tied": 5,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 8,
+          "losing": 1
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        4,
+        2,
+        3,
+        1,
+        3,
+        3
+      ],
+      "home_conceded": [
+        1,
+        3,
+        1,
+        0,
+        1,
+        1
+      ],
+      "away_scored": [
+        3,
+        2,
+        4,
+        2,
+        1,
+        0
+      ],
+      "away_conceded": [
+        3,
+        1,
+        2,
+        1,
+        0,
+        5
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        4,
+        2,
+        3,
+        1,
+        3,
+        3
+      ],
+      "home_conceded": [
+        1,
+        3,
+        1,
+        0,
+        1,
+        1
+      ],
+      "away_scored": [
+        3,
+        2,
+        4,
+        2,
+        1,
+        0
+      ],
+      "away_conceded": [
+        3,
+        1,
+        2,
+        1,
+        0,
+        5
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        4,
+        2,
+        2,
+        0,
+        3,
+        3
+      ],
+      "home_conceded": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "away_scored": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "away_conceded": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        5
+      ]
+    }
+  }
+}

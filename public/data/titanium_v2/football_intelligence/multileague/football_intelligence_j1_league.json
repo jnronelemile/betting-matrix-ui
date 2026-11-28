@@ -5,11 +5,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-24",
+    "cutoff": "2026-11-28",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "7cfd673995e0c958a9b64e60770caa50bb2c54feb5a25347f21272917adc118c",
-    "historical_matches_replayed": 870,
+    "historical_dataset_sha256": "302108940e4256bd3022469462fe358e74355635296c123c1b9af2e09d61abb5",
+    "historical_matches_replayed": 907,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_policy": "SOURCE_BOUND_OBSERVATIONS_STRICTLY_BEFORE_CUTOFF",
     "history_provenance": {
@@ -96,7 +96,7 @@
           "season": "2025"
         },
         {
-          "count": 110,
+          "count": 147,
           "phase": "all",
           "season": "2026-2027"
         }
@@ -119,111 +119,111 @@
     "standings_schema_version": "1.0.0",
     "target_admission_evidence": [
       {
-        "away": "Shimizu S-Pulse",
-        "home": "Sanfrecce Hiroshima",
+        "away": "Cerezo Osaka",
+        "home": "Kyoto Sanga FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5803634",
+        "provider_match_id": "5803678",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "JPN_J1_26_27",
         "season": "2026-2027"
       },
       {
-        "away": "Kashiwa Reysol",
-        "home": "Kashima Antlers",
+        "away": "Urawa Reds",
+        "home": "Shimizu S-Pulse",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5803631",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Avispa Fukuoka",
-        "home": "Tokyo Verdy",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803636",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Machida Zelvia",
-        "home": "Vissel Kobe",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803637",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Kyoto Sanga FC",
-        "home": "Gamba Osaka",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803630",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Yokohama F. Marinos",
-        "home": "Nagoya Grampus",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803633",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "JEF United Chiba",
-        "home": "Cerezo Osaka",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803628",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "V-Varen Nagasaki",
-        "home": "Urawa Reds",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803635",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "JPN_J1_26_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Mito Hollyhock",
-        "home": "FC Tokyo",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5803629",
+        "provider_match_id": "5803682",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "JPN_J1_26_27",
         "season": "2026-2027"
       },
       {
         "away": "Fagiano Okayama FC",
+        "home": "Kashima Antlers",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803675",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "JEF United Chiba",
+        "home": "Vissel Kobe",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803683",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "Sanfrecce Hiroshima",
+        "home": "Kashiwa Reysol",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803676",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "V-Varen Nagasaki",
+        "home": "Mito Hollyhock",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803680",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "FC Tokyo",
+        "home": "Yokohama F. Marinos",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803684",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "Gamba Osaka",
         "home": "Kawasaki Frontale",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5803632",
+        "provider_match_id": "5803677",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "Avispa Fukuoka",
+        "home": "Nagoya Grampus",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803681",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "JPN_J1_26_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "Tokyo Verdy",
+        "home": "Machida Zelvia",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5803679",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "JPN_J1_26_27",
         "season": "2026-2027"
@@ -235,106 +235,106 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 91,
       "rank": 1,
-      "rating": 1603.0,
-      "team_name": "Kashima Antlers"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 2,
-      "rating": 1599.21,
+      "rating": 1602.63,
       "team_name": "Sanfrecce Hiroshima"
     },
     {
-      "matches_observed_total": 87,
-      "rank": 3,
-      "rating": 1598.12,
+      "matches_observed_total": 90,
+      "rank": 2,
+      "rating": 1601.82,
       "team_name": "Kashiwa Reysol"
     },
     {
-      "matches_observed_total": 87,
-      "rank": 4,
-      "rating": 1591.49,
-      "team_name": "Machida Zelvia"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 5,
-      "rating": 1588.04,
-      "team_name": "Vissel Kobe"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 6,
-      "rating": 1564.1,
+      "matches_observed_total": 91,
+      "rank": 3,
+      "rating": 1588.27,
       "team_name": "FC Tokyo"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 90,
+      "rank": 4,
+      "rating": 1587.86,
+      "team_name": "Machida Zelvia"
+    },
+    {
+      "matches_observed_total": 90,
+      "rank": 5,
+      "rating": 1577.82,
+      "team_name": "Kashima Antlers"
+    },
+    {
+      "matches_observed_total": 90,
+      "rank": 6,
+      "rating": 1570.43,
+      "team_name": "Vissel Kobe"
+    },
+    {
+      "matches_observed_total": 91,
       "rank": 7,
-      "rating": 1548.12,
+      "rating": 1562.81,
       "team_name": "Kawasaki Frontale"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 90,
       "rank": 8,
-      "rating": 1535.49,
-      "team_name": "Urawa Reds"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 9,
-      "rating": 1521.04,
+      "rating": 1540.71,
       "team_name": "Kyoto Sanga FC"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 91,
+      "rank": 9,
+      "rating": 1533.93,
+      "team_name": "Urawa Reds"
+    },
+    {
+      "matches_observed_total": 91,
       "rank": 10,
-      "rating": 1518.47,
+      "rating": 1527.73,
       "team_name": "Yokohama F. Marinos"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 91,
       "rank": 11,
-      "rating": 1508.22,
-      "team_name": "Gamba Osaka"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 12,
-      "rating": 1493.4,
+      "rating": 1496.12,
       "team_name": "Cerezo Osaka"
     },
     {
-      "matches_observed_total": 11,
-      "rank": 13,
-      "rating": 1492.41,
-      "team_name": "V-Varen Nagasaki"
-    },
-    {
-      "matches_observed_total": 49,
-      "rank": 14,
-      "rating": 1477.68,
+      "matches_observed_total": 53,
+      "rank": 12,
+      "rating": 1492.82,
       "team_name": "Fagiano Okayama FC"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 90,
+      "rank": 13,
+      "rating": 1484.45,
+      "team_name": "Gamba Osaka"
+    },
+    {
+      "matches_observed_total": 15,
+      "rank": 14,
+      "rating": 1478.97,
+      "team_name": "V-Varen Nagasaki"
+    },
+    {
+      "matches_observed_total": 91,
       "rank": 15,
-      "rating": 1473.44,
+      "rating": 1476.3,
       "team_name": "Nagoya Grampus"
     },
     {
-      "matches_observed_total": 49,
+      "matches_observed_total": 15,
       "rank": 16,
-      "rating": 1469.1,
-      "team_name": "Shimizu S-Pulse"
+      "rating": 1475.68,
+      "team_name": "Mito Hollyhock"
     },
     {
-      "matches_observed_total": 11,
+      "matches_observed_total": 15,
       "rank": 17,
-      "rating": 1468.11,
-      "team_name": "Mito Hollyhock"
+      "rating": 1467.36,
+      "team_name": "JEF United Chiba"
     },
     {
       "matches_observed_total": 38,
@@ -343,40 +343,40 @@
       "team_name": "Hokkaido Consadole Sapporo"
     },
     {
-      "matches_observed_total": 11,
+      "matches_observed_total": 53,
       "rank": 19,
-      "rating": 1452.47,
-      "team_name": "JEF United Chiba"
+      "rating": 1448.24,
+      "team_name": "Shimizu S-Pulse"
     },
     {
-      "matches_observed_total": 87,
+      "matches_observed_total": 91,
       "rank": 20,
-      "rating": 1444.37,
-      "team_name": "Avispa Fukuoka"
-    },
-    {
-      "matches_observed_total": 87,
-      "rank": 21,
-      "rating": 1436.18,
+      "rating": 1447.44,
       "team_name": "Tokyo Verdy"
     },
     {
       "matches_observed_total": 38,
-      "rank": 22,
+      "rank": 21,
       "rating": 1433.98,
       "team_name": "Yokohama FC"
     },
     {
       "matches_observed_total": 38,
-      "rank": 23,
+      "rank": 22,
       "rating": 1433.51,
       "team_name": "Jubilo Iwata"
     },
     {
       "matches_observed_total": 38,
-      "rank": 24,
+      "rank": 23,
       "rating": 1425.47,
       "team_name": "Sagan Tosu"
+    },
+    {
+      "matches_observed_total": 91,
+      "rank": 24,
+      "rating": 1421.12,
+      "team_name": "Avispa Fukuoka"
     },
     {
       "matches_observed_total": 76,
@@ -393,144 +393,144 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 1,
-      "rating": 1603.0,
-      "team_name": "Kashima Antlers"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 2,
-      "rating": 1599.21,
+      "rating": 1602.63,
       "team_name": "Sanfrecce Hiroshima"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 3,
-      "rating": 1598.12,
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
+      "rank": 2,
+      "rating": 1601.82,
       "team_name": "Kashiwa Reysol"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 4,
-      "rating": 1591.49,
-      "team_name": "Machida Zelvia"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 5,
-      "rating": 1588.04,
-      "team_name": "Vissel Kobe"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 6,
-      "rating": 1564.1,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 3,
+      "rating": 1588.27,
       "team_name": "FC Tokyo"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
+      "rank": 4,
+      "rating": 1587.86,
+      "team_name": "Machida Zelvia"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
+      "rank": 5,
+      "rating": 1577.82,
+      "team_name": "Kashima Antlers"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
+      "rank": 6,
+      "rating": 1570.43,
+      "team_name": "Vissel Kobe"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 7,
-      "rating": 1548.12,
+      "rating": 1562.81,
       "team_name": "Kawasaki Frontale"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
       "rank": 8,
-      "rating": 1535.49,
-      "team_name": "Urawa Reds"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 9,
-      "rating": 1521.04,
+      "rating": 1540.71,
       "team_name": "Kyoto Sanga FC"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 9,
+      "rating": 1533.93,
+      "team_name": "Urawa Reds"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 10,
-      "rating": 1518.47,
+      "rating": 1527.73,
       "team_name": "Yokohama F. Marinos"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 11,
-      "rating": 1508.22,
-      "team_name": "Gamba Osaka"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 12,
-      "rating": 1493.4,
+      "rating": 1496.12,
       "team_name": "Cerezo Osaka"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
-      "rank": 13,
-      "rating": 1492.41,
-      "team_name": "V-Varen Nagasaki"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 49,
-      "rank": 14,
-      "rating": 1477.68,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
+      "rank": 12,
+      "rating": 1492.82,
       "team_name": "Fagiano Okayama FC"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
+      "rank": 13,
+      "rating": 1484.45,
+      "team_name": "Gamba Osaka"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 14,
+      "rating": 1478.97,
+      "team_name": "V-Varen Nagasaki"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 15,
-      "rating": 1473.44,
+      "rating": 1476.3,
       "team_name": "Nagoya Grampus"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 49,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
       "rank": 16,
-      "rating": 1469.1,
-      "team_name": "Shimizu S-Pulse"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
-      "rank": 17,
-      "rating": 1468.11,
+      "rating": 1475.68,
       "team_name": "Mito Hollyhock"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
-      "rank": 18,
-      "rating": 1452.47,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 17,
+      "rating": 1467.36,
       "team_name": "JEF United Chiba"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 19,
-      "rating": 1444.37,
-      "team_name": "Avispa Fukuoka"
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
+      "rank": 18,
+      "rating": 1448.24,
+      "team_name": "Shimizu S-Pulse"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 87,
-      "rank": 20,
-      "rating": 1436.18,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 19,
+      "rating": 1447.44,
       "team_name": "Tokyo Verdy"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 20,
+      "rating": 1421.12,
+      "team_name": "Avispa Fukuoka"
     }
   ],
   "historical_matches": [
@@ -62963,16 +62963,14 @@
           "rating_pre_match": 1521.9
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1519.12,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Shimizu S-Pulse",
+      "away_team": "Kyoto Sanga FC",
       "date": "2026-10-24",
       "decision_effect": "NONE",
-      "home_team": "Sanfrecce Hiroshima",
+      "home_team": "Gamba Osaka",
       "match_context": {
         "as_of": "2026-10-24",
         "decision_effect": "NONE",
@@ -62981,25 +62979,25 @@
         "source": null,
         "static_tags": []
       },
-      "match_id": "20261024_SANFRECCEHIROSHIMA_SHIMIZUSPULSE",
+      "match_id": "20261024_GAMBAOSAKA_KYOTOSANGAFC",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1503.22,
-          "opp_strength_l5_contextualized_gap_avg": -15.9,
-          "schedule_difficulty_vs_active_mean": -15.9,
-          "schedule_difficulty_vs_nominal_anchor": 3.22
+          "opp_strength_l5_avg": 1571.48,
+          "opp_strength_l5_contextualized_gap_avg": 52.36,
+          "schedule_difficulty_vs_active_mean": 52.36,
+          "schedule_difficulty_vs_nominal_anchor": 71.48
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1484.15,
-          "opp_strength_l5_contextualized_gap_avg": -34.97,
-          "schedule_difficulty_vs_active_mean": -34.97,
-          "schedule_difficulty_vs_nominal_anchor": -15.85
+          "opp_strength_l5_avg": 1529.04,
+          "opp_strength_l5_contextualized_gap_avg": 9.92,
+          "schedule_difficulty_vs_active_mean": 9.92,
+          "schedule_difficulty_vs_nominal_anchor": 29.04
         }
       },
       "rivalry_intelligence": {
@@ -63010,30 +63008,30 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 49,
+          "matches_observed": 87,
           "matches_observed_season": 11,
-          "matches_observed_total": 49,
-          "rank_in_league": 16,
-          "rating_pre_match": 1469.1
+          "matches_observed_total": 87,
+          "rank_in_league": 9,
+          "rating_pre_match": 1521.04
         },
-        "diff_home_minus_away": 130.11,
-        "expected_score_away": 0.278796,
-        "expected_score_home": 0.721204,
+        "diff_home_minus_away": -12.82,
+        "expected_score_away": 0.468128,
+        "expected_score_home": 0.531872,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
           "matches_observed": 87,
           "matches_observed_season": 11,
           "matches_observed_total": 87,
-          "rank_in_league": 2,
-          "rating_pre_match": 1599.21
+          "rank_in_league": 11,
+          "rating_pre_match": 1508.22
         }
       }
     },
@@ -63081,8 +63079,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63105,6 +63103,77 @@
           "matches_observed_total": 87,
           "rank_in_league": 1,
           "rating_pre_match": 1603.0
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Shimizu S-Pulse",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Sanfrecce Hiroshima",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261024_SANFRECCEHIROSHIMA_SHIMIZUSPULSE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.22,
+          "opp_strength_l5_contextualized_gap_avg": -15.9,
+          "schedule_difficulty_vs_active_mean": -15.9,
+          "schedule_difficulty_vs_nominal_anchor": 3.22
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.15,
+          "opp_strength_l5_contextualized_gap_avg": -34.97,
+          "schedule_difficulty_vs_active_mean": -34.97,
+          "schedule_difficulty_vs_nominal_anchor": -15.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 49,
+          "matches_observed_season": 11,
+          "matches_observed_total": 49,
+          "rank_in_league": 16,
+          "rating_pre_match": 1469.1
+        },
+        "diff_home_minus_away": 130.11,
+        "expected_score_away": 0.278796,
+        "expected_score_home": 0.721204,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 2,
+          "rating_pre_match": 1599.21
         }
       }
     },
@@ -63152,8 +63221,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63223,8 +63292,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63247,148 +63316,6 @@
           "matches_observed_total": 87,
           "rank_in_league": 5,
           "rating_pre_match": 1588.04
-        }
-      }
-    },
-    {
-      "active_league_mean": 1519.12,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Kyoto Sanga FC",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Gamba Osaka",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261024_GAMBAOSAKA_KYOTOSANGAFC",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1571.48,
-          "opp_strength_l5_contextualized_gap_avg": 52.36,
-          "schedule_difficulty_vs_active_mean": 52.36,
-          "schedule_difficulty_vs_nominal_anchor": 71.48
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1529.04,
-          "opp_strength_l5_contextualized_gap_avg": 9.92,
-          "schedule_difficulty_vs_active_mean": 9.92,
-          "schedule_difficulty_vs_nominal_anchor": 29.04
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 87,
-          "matches_observed_season": 11,
-          "matches_observed_total": 87,
-          "rank_in_league": 9,
-          "rating_pre_match": 1521.04
-        },
-        "diff_home_minus_away": -12.82,
-        "expected_score_away": 0.468128,
-        "expected_score_home": 0.531872,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 87,
-          "matches_observed_season": 11,
-          "matches_observed_total": 87,
-          "rank_in_league": 11,
-          "rating_pre_match": 1508.22
-        }
-      }
-    },
-    {
-      "active_league_mean": 1519.12,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Yokohama F. Marinos",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Nagoya Grampus",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261025_NAGOYAGRAMPUS_YOKOHAMAFMARINOS",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1496.91,
-          "opp_strength_l5_contextualized_gap_avg": -22.21,
-          "schedule_difficulty_vs_active_mean": -22.21,
-          "schedule_difficulty_vs_nominal_anchor": -3.09
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1533.1,
-          "opp_strength_l5_contextualized_gap_avg": 13.98,
-          "schedule_difficulty_vs_active_mean": 13.98,
-          "schedule_difficulty_vs_nominal_anchor": 33.1
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 87,
-          "matches_observed_season": 11,
-          "matches_observed_total": 87,
-          "rank_in_league": 10,
-          "rating_pre_match": 1518.47
-        },
-        "diff_home_minus_away": -45.03,
-        "expected_score_away": 0.514432,
-        "expected_score_home": 0.485568,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 87,
-          "matches_observed_season": 11,
-          "matches_observed_total": 87,
-          "rank_in_league": 15,
-          "rating_pre_match": 1473.44
         }
       }
     },
@@ -63436,8 +63363,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63460,77 +63387,6 @@
           "matches_observed_total": 87,
           "rank_in_league": 12,
           "rating_pre_match": 1493.4
-        }
-      }
-    },
-    {
-      "active_league_mean": 1519.12,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "V-Varen Nagasaki",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Urawa Reds",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261025_URAWAREDS_VVARENNAGASAKI",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1526.6,
-          "opp_strength_l5_contextualized_gap_avg": 7.48,
-          "schedule_difficulty_vs_active_mean": 7.48,
-          "schedule_difficulty_vs_nominal_anchor": 26.6
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1486.71,
-          "opp_strength_l5_contextualized_gap_avg": -32.42,
-          "schedule_difficulty_vs_active_mean": -32.41,
-          "schedule_difficulty_vs_nominal_anchor": -13.29
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 11,
-          "matches_observed_season": 11,
-          "matches_observed_total": 11,
-          "rank_in_league": 13,
-          "rating_pre_match": 1492.41
-        },
-        "diff_home_minus_away": 43.09,
-        "expected_score_away": 0.389478,
-        "expected_score_home": 0.610522,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 87,
-          "matches_observed_season": 11,
-          "matches_observed_total": 87,
-          "rank_in_league": 8,
-          "rating_pre_match": 1535.49
         }
       }
     },
@@ -63578,8 +63434,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 6,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63588,7 +63444,7 @@
           "matches_observed": 11,
           "matches_observed_season": 11,
           "matches_observed_total": 11,
-          "rank_in_league": 17,
+          "rank_in_league": 16,
           "rating_pre_match": 1468.11
         },
         "diff_home_minus_away": 95.99,
@@ -63649,8 +63505,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -63673,6 +63529,2777 @@
           "matches_observed_total": 87,
           "rank_in_league": 7,
           "rating_pre_match": 1548.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Yokohama F. Marinos",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Nagoya Grampus",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261025_NAGOYAGRAMPUS_YOKOHAMAFMARINOS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.91,
+          "opp_strength_l5_contextualized_gap_avg": -22.21,
+          "schedule_difficulty_vs_active_mean": -22.21,
+          "schedule_difficulty_vs_nominal_anchor": -3.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.1,
+          "opp_strength_l5_contextualized_gap_avg": 13.98,
+          "schedule_difficulty_vs_active_mean": 13.98,
+          "schedule_difficulty_vs_nominal_anchor": 33.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 10,
+          "rating_pre_match": 1518.47
+        },
+        "diff_home_minus_away": -45.03,
+        "expected_score_away": 0.514432,
+        "expected_score_home": 0.485568,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 15,
+          "rating_pre_match": 1473.44
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "V-Varen Nagasaki",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Urawa Reds",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261025_URAWAREDS_VVARENNAGASAKI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.6,
+          "opp_strength_l5_contextualized_gap_avg": 7.48,
+          "schedule_difficulty_vs_active_mean": 7.48,
+          "schedule_difficulty_vs_nominal_anchor": 26.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1486.71,
+          "opp_strength_l5_contextualized_gap_avg": -32.42,
+          "schedule_difficulty_vs_active_mean": -32.41,
+          "schedule_difficulty_vs_nominal_anchor": -13.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 13,
+          "rating_pre_match": 1492.41
+        },
+        "diff_home_minus_away": 43.09,
+        "expected_score_away": 0.389478,
+        "expected_score_home": 0.610522,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 8,
+          "rating_pre_match": 1535.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "V-Varen Nagasaki",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Avispa Fukuoka",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_AVISPAFUKUOKA_VVARENNAGASAKI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.62,
+          "opp_strength_l5_contextualized_gap_avg": 22.5,
+          "schedule_difficulty_vs_active_mean": 22.5,
+          "schedule_difficulty_vs_nominal_anchor": 41.62
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.92,
+          "opp_strength_l5_contextualized_gap_avg": -1.19,
+          "schedule_difficulty_vs_active_mean": -1.2,
+          "schedule_difficulty_vs_nominal_anchor": 17.92
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 13,
+          "rating_pre_match": 1484.62
+        },
+        "diff_home_minus_away": -49.47,
+        "expected_score_away": 0.520815,
+        "expected_score_home": 0.479185,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 20,
+          "rating_pre_match": 1435.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kashima Antlers",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "FC Tokyo",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_FCTOKYO_KASHIMAANTLERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.65,
+          "opp_strength_l5_contextualized_gap_avg": 10.53,
+          "schedule_difficulty_vs_active_mean": 10.53,
+          "schedule_difficulty_vs_nominal_anchor": 29.65
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.05,
+          "opp_strength_l5_contextualized_gap_avg": -22.07,
+          "schedule_difficulty_vs_active_mean": -22.07,
+          "schedule_difficulty_vs_nominal_anchor": -2.95
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 4,
+          "rating_pre_match": 1591.86
+        },
+        "diff_home_minus_away": -21.35,
+        "expected_score_away": 0.480369,
+        "expected_score_home": 0.519631,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 6,
+          "rating_pre_match": 1570.5
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kawasaki Frontale",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Kashiwa Reysol",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_KASHIWAREYSOL_KAWASAKIFRONTALE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.48,
+          "opp_strength_l5_contextualized_gap_avg": 4.36,
+          "schedule_difficulty_vs_active_mean": 4.36,
+          "schedule_difficulty_vs_nominal_anchor": 23.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.82,
+          "opp_strength_l5_contextualized_gap_avg": 41.7,
+          "schedule_difficulty_vs_active_mean": 41.7,
+          "schedule_difficulty_vs_nominal_anchor": 60.82
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 7,
+          "rating_pre_match": 1555.18
+        },
+        "diff_home_minus_away": 54.09,
+        "expected_score_away": 0.374533,
+        "expected_score_home": 0.625467,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 1,
+          "rating_pre_match": 1609.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kyoto Sanga FC",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Nagoya Grampus",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_NAGOYAGRAMPUS_KYOTOSANGAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.32,
+          "opp_strength_l5_contextualized_gap_avg": 37.2,
+          "schedule_difficulty_vs_active_mean": 37.2,
+          "schedule_difficulty_vs_nominal_anchor": 56.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.31,
+          "opp_strength_l5_contextualized_gap_avg": 22.2,
+          "schedule_difficulty_vs_active_mean": 22.19,
+          "schedule_difficulty_vs_nominal_anchor": 41.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 9,
+          "rating_pre_match": 1521.68
+        },
+        "diff_home_minus_away": -47.95,
+        "expected_score_away": 0.51863,
+        "expected_score_home": 0.48137,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 14,
+          "rating_pre_match": 1473.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Tokyo Verdy",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Shimizu S-Pulse",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_SHIMIZUSPULSE_TOKYOVERDY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.1,
+          "opp_strength_l5_contextualized_gap_avg": 8.98,
+          "schedule_difficulty_vs_active_mean": 8.98,
+          "schedule_difficulty_vs_nominal_anchor": 28.1
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.71,
+          "opp_strength_l5_contextualized_gap_avg": 10.59,
+          "schedule_difficulty_vs_active_mean": 10.59,
+          "schedule_difficulty_vs_nominal_anchor": 29.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 19,
+          "rating_pre_match": 1445.41
+        },
+        "diff_home_minus_away": 18.12,
+        "expected_score_away": 0.424146,
+        "expected_score_home": 0.575854,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 50,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "rank_in_league": 16,
+          "rating_pre_match": 1463.53
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fagiano Okayama FC",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Yokohama F. Marinos",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_YOKOHAMAFMARINOS_FAGIANOOKAYAMAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.58,
+          "opp_strength_l5_contextualized_gap_avg": -0.54,
+          "schedule_difficulty_vs_active_mean": -0.54,
+          "schedule_difficulty_vs_nominal_anchor": 18.58
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.39,
+          "opp_strength_l5_contextualized_gap_avg": -43.73,
+          "schedule_difficulty_vs_active_mean": -43.73,
+          "schedule_difficulty_vs_nominal_anchor": -24.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 50,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "rank_in_league": 15,
+          "rating_pre_match": 1470.63
+        },
+        "diff_home_minus_away": 47.55,
+        "expected_score_away": 0.383382,
+        "expected_score_home": 0.616618,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 10,
+          "rating_pre_match": 1518.18
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cerezo Osaka",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Gamba Osaka",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_GAMBAOSAKA_CEREZOOSAKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.32,
+          "opp_strength_l5_contextualized_gap_avg": -26.8,
+          "schedule_difficulty_vs_active_mean": -26.8,
+          "schedule_difficulty_vs_nominal_anchor": -7.68
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.12,
+          "opp_strength_l5_contextualized_gap_avg": 8.0,
+          "schedule_difficulty_vs_active_mean": 8.0,
+          "schedule_difficulty_vs_nominal_anchor": 27.12
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 12,
+          "rating_pre_match": 1491.25
+        },
+        "diff_home_minus_away": 16.33,
+        "expected_score_away": 0.426667,
+        "expected_score_home": 0.573333,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 11,
+          "rating_pre_match": 1507.58
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mito Hollyhock",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "JEF United Chiba",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_JEFUNITEDCHIBA_MITOHOLLYHOCK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.95,
+          "opp_strength_l5_contextualized_gap_avg": -13.17,
+          "schedule_difficulty_vs_active_mean": -13.17,
+          "schedule_difficulty_vs_nominal_anchor": 5.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.23,
+          "opp_strength_l5_contextualized_gap_avg": -21.89,
+          "schedule_difficulty_vs_active_mean": -21.89,
+          "schedule_difficulty_vs_nominal_anchor": -2.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 16,
+          "rating_pre_match": 1461.71
+        },
+        "diff_home_minus_away": -7.1,
+        "expected_score_away": 0.459929,
+        "expected_score_home": 0.540071,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 18,
+          "rating_pre_match": 1454.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sanfrecce Hiroshima",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Machida Zelvia",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_MACHIDAZELVIA_SANFRECCEHIROSHIMA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.93,
+          "opp_strength_l5_contextualized_gap_avg": -43.19,
+          "schedule_difficulty_vs_active_mean": -43.19,
+          "schedule_difficulty_vs_nominal_anchor": -24.07
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.06,
+          "opp_strength_l5_contextualized_gap_avg": 11.94,
+          "schedule_difficulty_vs_active_mean": 11.94,
+          "schedule_difficulty_vs_nominal_anchor": 31.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 2,
+          "rating_pre_match": 1604.79
+        },
+        "diff_home_minus_away": -12.39,
+        "expected_score_away": 0.46751,
+        "expected_score_home": 0.53249,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 3,
+          "rating_pre_match": 1592.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Urawa Reds",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Vissel Kobe",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_VISSELKOBE_URAWAREDS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.38,
+          "opp_strength_l5_contextualized_gap_avg": -30.74,
+          "schedule_difficulty_vs_active_mean": -30.74,
+          "schedule_difficulty_vs_nominal_anchor": -11.62
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.54,
+          "opp_strength_l5_contextualized_gap_avg": 25.42,
+          "schedule_difficulty_vs_active_mean": 25.42,
+          "schedule_difficulty_vs_nominal_anchor": 44.54
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 8,
+          "rating_pre_match": 1543.28
+        },
+        "diff_home_minus_away": 43.86,
+        "expected_score_away": 0.388427,
+        "expected_score_home": 0.611573,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 4,
+          "rating_pre_match": 1587.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Shimizu S-Pulse",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Kashima Antlers",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261120_KASHIMAANTLERS_SHIMIZUSPULSE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.13,
+          "opp_strength_l5_contextualized_gap_avg": 6.01,
+          "schedule_difficulty_vs_active_mean": 6.01,
+          "schedule_difficulty_vs_nominal_anchor": 25.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.72,
+          "opp_strength_l5_contextualized_gap_avg": 16.6,
+          "schedule_difficulty_vs_active_mean": 16.6,
+          "schedule_difficulty_vs_nominal_anchor": 35.72
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 51,
+          "matches_observed_season": 13,
+          "matches_observed_total": 51,
+          "rank_in_league": 19,
+          "rating_pre_match": 1452.01
+        },
+        "diff_home_minus_away": 130.24,
+        "expected_score_away": 0.278648,
+        "expected_score_home": 0.721352,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 5,
+          "rating_pre_match": 1582.25
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "JEF United Chiba",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Kashiwa Reysol",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261120_KASHIWAREYSOL_JEFUNITEDCHIBA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.33,
+          "opp_strength_l5_contextualized_gap_avg": -20.79,
+          "schedule_difficulty_vs_active_mean": -20.79,
+          "schedule_difficulty_vs_nominal_anchor": -1.67
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.24,
+          "opp_strength_l5_contextualized_gap_avg": 37.12,
+          "schedule_difficulty_vs_active_mean": 37.12,
+          "schedule_difficulty_vs_nominal_anchor": 56.24
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 16,
+          "rating_pre_match": 1463.82
+        },
+        "diff_home_minus_away": 152.94,
+        "expected_score_away": 0.253152,
+        "expected_score_home": 0.746848,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 1,
+          "rating_pre_match": 1616.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mito Hollyhock",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Vissel Kobe",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261120_VISSELKOBE_MITOHOLLYHOCK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.19,
+          "opp_strength_l5_contextualized_gap_avg": -24.93,
+          "schedule_difficulty_vs_active_mean": -24.93,
+          "schedule_difficulty_vs_nominal_anchor": -5.81
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.5,
+          "opp_strength_l5_contextualized_gap_avg": 31.38,
+          "schedule_difficulty_vs_active_mean": 31.38,
+          "schedule_difficulty_vs_nominal_anchor": 50.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 18,
+          "rating_pre_match": 1452.51
+        },
+        "diff_home_minus_away": 132.39,
+        "expected_score_away": 0.27616,
+        "expected_score_home": 0.72384,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 4,
+          "rating_pre_match": 1584.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Tokyo",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Cerezo Osaka",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_CEREZOOSAKA_FCTOKYO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.04,
+          "opp_strength_l5_contextualized_gap_avg": 5.92,
+          "schedule_difficulty_vs_active_mean": 5.92,
+          "schedule_difficulty_vs_nominal_anchor": 25.04
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.65,
+          "opp_strength_l5_contextualized_gap_avg": -22.47,
+          "schedule_difficulty_vs_active_mean": -22.47,
+          "schedule_difficulty_vs_nominal_anchor": -3.35
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 4,
+          "rating_pre_match": 1580.11
+        },
+        "diff_home_minus_away": -77.39,
+        "expected_score_away": 0.560704,
+        "expected_score_home": 0.439296,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 11,
+          "rating_pre_match": 1502.72
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fagiano Okayama FC",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Gamba Osaka",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_GAMBAOSAKA_FAGIANOOKAYAMAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.93,
+          "opp_strength_l5_contextualized_gap_avg": -2.19,
+          "schedule_difficulty_vs_active_mean": -2.19,
+          "schedule_difficulty_vs_nominal_anchor": 16.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.14,
+          "opp_strength_l5_contextualized_gap_avg": -11.98,
+          "schedule_difficulty_vs_active_mean": -11.98,
+          "schedule_difficulty_vs_nominal_anchor": 7.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 51,
+          "matches_observed_season": 13,
+          "matches_observed_total": 51,
+          "rank_in_league": 15,
+          "rating_pre_match": 1472.96
+        },
+        "diff_home_minus_away": 23.15,
+        "expected_score_away": 0.417082,
+        "expected_score_home": 0.582918,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 12,
+          "rating_pre_match": 1496.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Avispa Fukuoka",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Kawasaki Frontale",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_KAWASAKIFRONTALE_AVISPAFUKUOKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.63,
+          "opp_strength_l5_contextualized_gap_avg": -22.49,
+          "schedule_difficulty_vs_active_mean": -22.49,
+          "schedule_difficulty_vs_nominal_anchor": -3.37
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.87,
+          "opp_strength_l5_contextualized_gap_avg": 7.75,
+          "schedule_difficulty_vs_active_mean": 7.75,
+          "schedule_difficulty_vs_nominal_anchor": 26.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 20,
+          "rating_pre_match": 1435.56
+        },
+        "diff_home_minus_away": 112.13,
+        "expected_score_away": 0.300074,
+        "expected_score_home": 0.699926,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 7,
+          "rating_pre_match": 1547.69
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Urawa Reds",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Kyoto Sanga FC",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_KYOTOSANGAFC_URAWAREDS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.92,
+          "opp_strength_l5_contextualized_gap_avg": -4.2,
+          "schedule_difficulty_vs_active_mean": -4.2,
+          "schedule_difficulty_vs_nominal_anchor": 14.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1551.8,
+          "opp_strength_l5_contextualized_gap_avg": 32.68,
+          "schedule_difficulty_vs_active_mean": 32.68,
+          "schedule_difficulty_vs_nominal_anchor": 51.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 8,
+          "rating_pre_match": 1545.51
+        },
+        "diff_home_minus_away": -14.21,
+        "expected_score_away": 0.470115,
+        "expected_score_home": 0.529885,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 9,
+          "rating_pre_match": 1531.31
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "V-Varen Nagasaki",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Machida Zelvia",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_MACHIDAZELVIA_VVARENNAGASAKI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.0,
+          "opp_strength_l5_contextualized_gap_avg": 8.88,
+          "schedule_difficulty_vs_active_mean": 8.88,
+          "schedule_difficulty_vs_nominal_anchor": 28.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.29,
+          "opp_strength_l5_contextualized_gap_avg": 14.17,
+          "schedule_difficulty_vs_active_mean": 14.17,
+          "schedule_difficulty_vs_nominal_anchor": 33.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 13,
+          "rating_pre_match": 1484.2
+        },
+        "diff_home_minus_away": 107.55,
+        "expected_score_away": 0.305643,
+        "expected_score_home": 0.694357,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 3,
+          "rating_pre_match": 1591.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Yokohama F. Marinos",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Sanfrecce Hiroshima",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_SANFRECCEHIROSHIMA_YOKOHAMAFMARINOS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1467.86,
+          "opp_strength_l5_contextualized_gap_avg": -51.26,
+          "schedule_difficulty_vs_active_mean": -51.26,
+          "schedule_difficulty_vs_nominal_anchor": -32.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.98,
+          "opp_strength_l5_contextualized_gap_avg": -16.14,
+          "schedule_difficulty_vs_active_mean": -16.14,
+          "schedule_difficulty_vs_nominal_anchor": 2.98
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 10,
+          "rating_pre_match": 1515.85
+        },
+        "diff_home_minus_away": 89.59,
+        "expected_score_away": 0.328009,
+        "expected_score_home": 0.671991,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 1,
+          "rating_pre_match": 1605.44
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Nagoya Grampus",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Tokyo Verdy",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_TOKYOVERDY_NAGOYAGRAMPUS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.35,
+          "opp_strength_l5_contextualized_gap_avg": 18.24,
+          "schedule_difficulty_vs_active_mean": 18.23,
+          "schedule_difficulty_vs_nominal_anchor": 37.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.91,
+          "opp_strength_l5_contextualized_gap_avg": -2.21,
+          "schedule_difficulty_vs_active_mean": -2.21,
+          "schedule_difficulty_vs_nominal_anchor": 16.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 17,
+          "rating_pre_match": 1464.1
+        },
+        "diff_home_minus_away": -7.17,
+        "expected_score_away": 0.460038,
+        "expected_score_home": 0.539962,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 18,
+          "rating_pre_match": 1456.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Yokohama F. Marinos",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "Avispa Fukuoka",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_AVISPAFUKUOKA_YOKOHAMAFMARINOS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.2,
+          "opp_strength_l5_contextualized_gap_avg": -30.92,
+          "schedule_difficulty_vs_active_mean": -30.92,
+          "schedule_difficulty_vs_nominal_anchor": -11.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.92,
+          "opp_strength_l5_contextualized_gap_avg": -10.19,
+          "schedule_difficulty_vs_active_mean": -10.2,
+          "schedule_difficulty_vs_nominal_anchor": 8.92
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 10,
+          "rating_pre_match": 1519.29
+        },
+        "diff_home_minus_away": -89.73,
+        "expected_score_away": 0.578117,
+        "expected_score_home": 0.421883,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 20,
+          "rating_pre_match": 1429.56
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Shimizu S-Pulse",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "Fagiano Okayama FC",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_FAGIANOOKAYAMAFC_SHIMIZUSPULSE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.69,
+          "opp_strength_l5_contextualized_gap_avg": 22.57,
+          "schedule_difficulty_vs_active_mean": 22.57,
+          "schedule_difficulty_vs_nominal_anchor": 41.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.17,
+          "opp_strength_l5_contextualized_gap_avg": 7.05,
+          "schedule_difficulty_vs_active_mean": 7.05,
+          "schedule_difficulty_vs_nominal_anchor": 26.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 52,
+          "matches_observed_season": 14,
+          "matches_observed_total": 52,
+          "rank_in_league": 18,
+          "rating_pre_match": 1456.44
+        },
+        "diff_home_minus_away": 28.18,
+        "expected_score_away": 0.410067,
+        "expected_score_home": 0.589933,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 52,
+          "matches_observed_season": 14,
+          "matches_observed_total": 52,
+          "rank_in_league": 13,
+          "rating_pre_match": 1484.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sanfrecce Hiroshima",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "FC Tokyo",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_FCTOKYO_SANFRECCEHIROSHIMA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.7,
+          "opp_strength_l5_contextualized_gap_avg": -2.42,
+          "schedule_difficulty_vs_active_mean": -2.42,
+          "schedule_difficulty_vs_nominal_anchor": 16.7
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.25,
+          "opp_strength_l5_contextualized_gap_avg": 1.13,
+          "schedule_difficulty_vs_active_mean": 1.13,
+          "schedule_difficulty_vs_nominal_anchor": 20.25
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 1,
+          "rating_pre_match": 1602.0
+        },
+        "diff_home_minus_away": -13.1,
+        "expected_score_away": 0.468528,
+        "expected_score_home": 0.531472,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 3,
+          "rating_pre_match": 1588.9
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Nagoya Grampus",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "JEF United Chiba",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_JEFUNITEDCHIBA_NAGOYAGRAMPUS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.61,
+          "opp_strength_l5_contextualized_gap_avg": 1.5,
+          "schedule_difficulty_vs_active_mean": 1.49,
+          "schedule_difficulty_vs_nominal_anchor": 20.61
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.6,
+          "opp_strength_l5_contextualized_gap_avg": 5.48,
+          "schedule_difficulty_vs_active_mean": 5.48,
+          "schedule_difficulty_vs_nominal_anchor": 24.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 17,
+          "rating_pre_match": 1464.9
+        },
+        "diff_home_minus_away": 13.85,
+        "expected_score_away": 0.430153,
+        "expected_score_home": 0.569847,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 15,
+          "rating_pre_match": 1478.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Tokyo Verdy",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "Mito Hollyhock",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_MITOHOLLYHOCK_TOKYOVERDY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.06,
+          "opp_strength_l5_contextualized_gap_avg": -29.06,
+          "schedule_difficulty_vs_active_mean": -29.06,
+          "schedule_difficulty_vs_nominal_anchor": -9.94
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.07,
+          "opp_strength_l5_contextualized_gap_avg": -1.05,
+          "schedule_difficulty_vs_active_mean": -1.05,
+          "schedule_difficulty_vs_nominal_anchor": 18.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 19,
+          "rating_pre_match": 1456.13
+        },
+        "diff_home_minus_away": 10.86,
+        "expected_score_away": 0.434378,
+        "expected_score_home": 0.565622,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 16,
+          "rating_pre_match": 1466.99
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cerezo Osaka",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "Urawa Reds",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_URAWAREDS_CEREZOOSAKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.22,
+          "opp_strength_l5_contextualized_gap_avg": -10.9,
+          "schedule_difficulty_vs_active_mean": -10.9,
+          "schedule_difficulty_vs_nominal_anchor": 8.22
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.58,
+          "opp_strength_l5_contextualized_gap_avg": -7.54,
+          "schedule_difficulty_vs_active_mean": -7.54,
+          "schedule_difficulty_vs_nominal_anchor": 11.58
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 11,
+          "rating_pre_match": 1493.93
+        },
+        "diff_home_minus_away": 42.18,
+        "expected_score_away": 0.390723,
+        "expected_score_home": 0.609277,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 9,
+          "rating_pre_match": 1536.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kawasaki Frontale",
+      "date": "2026-11-25",
+      "decision_effect": "NONE",
+      "home_team": "V-Varen Nagasaki",
+      "match_context": {
+        "as_of": "2026-11-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261125_VVARENNAGASAKI_KAWASAKIFRONTALE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.92,
+          "opp_strength_l5_contextualized_gap_avg": 5.8,
+          "schedule_difficulty_vs_active_mean": 5.8,
+          "schedule_difficulty_vs_nominal_anchor": 24.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.55,
+          "opp_strength_l5_contextualized_gap_avg": 35.43,
+          "schedule_difficulty_vs_active_mean": 35.43,
+          "schedule_difficulty_vs_nominal_anchor": 54.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 7,
+          "rating_pre_match": 1553.69
+        },
+        "diff_home_minus_away": -65.6,
+        "expected_score_away": 0.543929,
+        "expected_score_home": 0.456071,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 12,
+          "rating_pre_match": 1488.09
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cerezo Osaka",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Kyoto Sanga FC",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_KYOTOSANGAFC_CEREZOOSAKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.03,
+          "opp_strength_l5_contextualized_gap_avg": -9.09,
+          "schedule_difficulty_vs_active_mean": -9.09,
+          "schedule_difficulty_vs_nominal_anchor": 10.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.4,
+          "opp_strength_l5_contextualized_gap_avg": 28.28,
+          "schedule_difficulty_vs_active_mean": 28.28,
+          "schedule_difficulty_vs_nominal_anchor": 47.4
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 11,
+          "rating_pre_match": 1496.12
+        },
+        "diff_home_minus_away": 44.59,
+        "expected_score_away": 0.387426,
+        "expected_score_home": 0.612574,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 8,
+          "rating_pre_match": 1540.71
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Urawa Reds",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Shimizu S-Pulse",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_SHIMIZUSPULSE_URAWAREDS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.87,
+          "opp_strength_l5_contextualized_gap_avg": -6.25,
+          "schedule_difficulty_vs_active_mean": -6.25,
+          "schedule_difficulty_vs_nominal_anchor": 12.87
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.0,
+          "opp_strength_l5_contextualized_gap_avg": 19.88,
+          "schedule_difficulty_vs_active_mean": 19.88,
+          "schedule_difficulty_vs_nominal_anchor": 39.0
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 9,
+          "rating_pre_match": 1533.93
+        },
+        "diff_home_minus_away": -85.69,
+        "expected_score_away": 0.572435,
+        "expected_score_home": 0.427565,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 18,
+          "rating_pre_match": 1448.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fagiano Okayama FC",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Kashima Antlers",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_KASHIMAANTLERS_FAGIANOOKAYAMAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.24,
+          "opp_strength_l5_contextualized_gap_avg": -19.88,
+          "schedule_difficulty_vs_active_mean": -19.88,
+          "schedule_difficulty_vs_nominal_anchor": -0.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.18,
+          "opp_strength_l5_contextualized_gap_avg": 6.06,
+          "schedule_difficulty_vs_active_mean": 6.06,
+          "schedule_difficulty_vs_nominal_anchor": 25.18
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 12,
+          "rating_pre_match": 1492.82
+        },
+        "diff_home_minus_away": 85.0,
+        "expected_score_away": 0.333858,
+        "expected_score_home": 0.666142,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 5,
+          "rating_pre_match": 1577.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "JEF United Chiba",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Vissel Kobe",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_VISSELKOBE_JEFUNITEDCHIBA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.03,
+          "opp_strength_l5_contextualized_gap_avg": -6.09,
+          "schedule_difficulty_vs_active_mean": -6.09,
+          "schedule_difficulty_vs_nominal_anchor": 13.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.16,
+          "opp_strength_l5_contextualized_gap_avg": 1.04,
+          "schedule_difficulty_vs_active_mean": 1.04,
+          "schedule_difficulty_vs_nominal_anchor": 20.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 17,
+          "rating_pre_match": 1467.36
+        },
+        "diff_home_minus_away": 103.07,
+        "expected_score_away": 0.311135,
+        "expected_score_home": 0.688865,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 6,
+          "rating_pre_match": 1570.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sanfrecce Hiroshima",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Kashiwa Reysol",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_KASHIWAREYSOL_SANFRECCEHIROSHIMA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.18,
+          "opp_strength_l5_contextualized_gap_avg": 10.07,
+          "schedule_difficulty_vs_active_mean": 10.06,
+          "schedule_difficulty_vs_nominal_anchor": 29.18
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.01,
+          "opp_strength_l5_contextualized_gap_avg": 9.89,
+          "schedule_difficulty_vs_active_mean": 9.89,
+          "schedule_difficulty_vs_nominal_anchor": 29.01
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 1,
+          "rating_pre_match": 1602.63
+        },
+        "diff_home_minus_away": -0.81,
+        "expected_score_away": 0.450954,
+        "expected_score_home": 0.549046,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 2,
+          "rating_pre_match": 1601.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "V-Varen Nagasaki",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Mito Hollyhock",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_MITOHOLLYHOCK_VVARENNAGASAKI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.6,
+          "opp_strength_l5_contextualized_gap_avg": 26.48,
+          "schedule_difficulty_vs_active_mean": 26.48,
+          "schedule_difficulty_vs_nominal_anchor": 45.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.64,
+          "opp_strength_l5_contextualized_gap_avg": -13.48,
+          "schedule_difficulty_vs_active_mean": -13.48,
+          "schedule_difficulty_vs_nominal_anchor": 5.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 14,
+          "rating_pre_match": 1478.97
+        },
+        "diff_home_minus_away": -3.29,
+        "expected_score_away": 0.454487,
+        "expected_score_home": 0.545513,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 16,
+          "rating_pre_match": 1475.68
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Tokyo",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Yokohama F. Marinos",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_YOKOHAMAFMARINOS_FCTOKYO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.56,
+          "opp_strength_l5_contextualized_gap_avg": 33.44,
+          "schedule_difficulty_vs_active_mean": 33.44,
+          "schedule_difficulty_vs_nominal_anchor": 52.56
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1482.36,
+          "opp_strength_l5_contextualized_gap_avg": -36.76,
+          "schedule_difficulty_vs_active_mean": -36.76,
+          "schedule_difficulty_vs_nominal_anchor": -17.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 3,
+          "rating_pre_match": 1588.27
+        },
+        "diff_home_minus_away": -60.54,
+        "expected_score_away": 0.536692,
+        "expected_score_home": 0.463308,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 10,
+          "rating_pre_match": 1527.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gamba Osaka",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Kawasaki Frontale",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_KAWASAKIFRONTALE_GAMBAOSAKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1483.37,
+          "opp_strength_l5_contextualized_gap_avg": -35.75,
+          "schedule_difficulty_vs_active_mean": -35.75,
+          "schedule_difficulty_vs_nominal_anchor": -16.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.88,
+          "opp_strength_l5_contextualized_gap_avg": 2.76,
+          "schedule_difficulty_vs_active_mean": 2.76,
+          "schedule_difficulty_vs_nominal_anchor": 21.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 13,
+          "rating_pre_match": 1484.45
+        },
+        "diff_home_minus_away": 78.36,
+        "expected_score_away": 0.342418,
+        "expected_score_home": 0.657582,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 7,
+          "rating_pre_match": 1562.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Avispa Fukuoka",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Nagoya Grampus",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_NAGOYAGRAMPUS_AVISPAFUKUOKA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.25,
+          "opp_strength_l5_contextualized_gap_avg": -21.87,
+          "schedule_difficulty_vs_active_mean": -21.87,
+          "schedule_difficulty_vs_nominal_anchor": -2.75
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.75,
+          "opp_strength_l5_contextualized_gap_avg": -25.36,
+          "schedule_difficulty_vs_active_mean": -25.37,
+          "schedule_difficulty_vs_nominal_anchor": -6.25
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 20,
+          "rating_pre_match": 1421.12
+        },
+        "diff_home_minus_away": 55.17,
+        "expected_score_away": 0.373066,
+        "expected_score_home": 0.626934,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 15,
+          "rating_pre_match": 1476.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1519.12,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Tokyo Verdy",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Machida Zelvia",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_MACHIDAZELVIA_TOKYOVERDY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1472.18,
+          "opp_strength_l5_contextualized_gap_avg": -46.94,
+          "schedule_difficulty_vs_active_mean": -46.94,
+          "schedule_difficulty_vs_nominal_anchor": -27.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.82,
+          "opp_strength_l5_contextualized_gap_avg": 3.7,
+          "schedule_difficulty_vs_active_mean": 3.7,
+          "schedule_difficulty_vs_nominal_anchor": 22.82
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 19,
+          "rating_pre_match": 1447.44
+        },
+        "diff_home_minus_away": 140.42,
+        "expected_score_away": 0.267019,
+        "expected_score_home": 0.732981,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 4,
+          "rating_pre_match": 1587.86
         }
       }
     }

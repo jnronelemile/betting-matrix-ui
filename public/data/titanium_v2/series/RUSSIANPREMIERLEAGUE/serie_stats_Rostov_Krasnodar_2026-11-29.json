@@ -1,0 +1,3621 @@
+{
+  "metadata": {
+    "competition": "Russian Premier League",
+    "fixture": "Rostov vs Krasnodar",
+    "date": "2026-11-29",
+    "generated_at": "2026-11-27T22:46:26.151469",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No wins: 5",
+      "Under 2.5 Goals: 4/5",
+      "Under 1.5 Team Goals: 5/7",
+      "Under 0.5 Team Goals: 4/5",
+      "BTTS No: 4/5",
+      "Under 10.5 Corners: 7/7",
+      "Over 10.5 Shots (Team): 6/7",
+      "Over 22.5 Fouls: 6/7",
+      "Over 11.5 Fouls (Team): 5/7",
+      "Over 38.5 Throws: 5/7",
+      "Over 3.5 Offsides: 7/7",
+      "Over 1.5 Offsides (Team): 5/7",
+      "Over 4.5 Yellow Cards: 5/7",
+      "Over 1.5 Yellow Cards (Team): 6/7",
+      "Opponent Over 11.5 Fouls: 6/7",
+      "Opponent Over 18.5 Throws: 5/7",
+      "Opponent Over 1.5 Yellow Cards: 5/7",
+      "Opponent Under 4.5 Corners: 5/7"
+    ],
+    "team_streaks": {
+      "home": [
+        "No losses: 6",
+        "Scoring: 4",
+        "Over 1.5 Team Goals: 4/5",
+        "Over 0.5 Team Goals: 5/7",
+        "BTTS No: 8/10",
+        "Under 10.5 Corners: 8/10",
+        "Over 22.5 Shots: 7/10",
+        "Over 22.5 Fouls: 10/10",
+        "Over 11.5 Fouls (Team): 10/10",
+        "Over 38.5 Throws: 10/10",
+        "Over 18.5 Throws (Team): 8/10",
+        "Over 1.5 Offsides (Team): 7/10",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Under 1.5 Yellow Cards (Team): 5/7",
+        "Opponent Over 11.5 Fouls: 7/10",
+        "Opponent Over 18.5 Throws: 10/10",
+        "Opponent Under 2.5 Keeper Saves: 5/7"
+      ],
+      "away": [
+        "Scoring: 6",
+        "No Clean Sheet: 6",
+        "Over 0.5 Team Goals: 9/10",
+        "BTTS Yes: 8/10",
+        "Under 9.5 Corners: 9/10",
+        "Under 10.5 Corners: 10/10",
+        "Over 8.5 SOT: 8/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 9/10",
+        "Over 11.5 Fouls (Team): 9/10",
+        "Over 38.5 Throws: 8/10",
+        "Over 18.5 Throws (Team): 8/10",
+        "Over 3.5 Offsides: 8/10",
+        "Over 1.5 Offsides (Team): 8/10",
+        "Over 5.5 Keeper Saves: 9/10",
+        "Opponent Over 18.5 Throws: 8/10",
+        "Opponent Over 2.5 Keeper Saves: 9/10",
+        "Opponent Over 1.5 Yellow Cards: 9/10",
+        "Opponent Under 4.5 Corners: 7/10",
+        "First to score: 7/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Rostov",
+      "away": "Krasnodar"
+    },
+    "cutoff_date_exclusive": "2026-11-29",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Rostov",
+          "opponent_team": "Krasnodar",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Krasnodar",
+          "opponent_team": "Rostov",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.1,
+          "variance": 7.211111111111111,
+          "standard_deviation": 2.6853512081497106,
+          "dispersion_index": 1.758807588075881,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.6,
+          "variance": 1.8222222222222222,
+          "standard_deviation": 1.3498971154211057,
+          "dispersion_index": 0.5061728395061729,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 5.155555555555556,
+          "standard_deviation": 2.270584848790187,
+          "dispersion_index": 1.1207729468599035,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.1,
+          "variance": 7.877777777777778,
+          "standard_deviation": 2.8067379246694513,
+          "dispersion_index": 1.9214092140921413,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.9,
+          "variance": 12.544444444444444,
+          "standard_deviation": 3.5418137224371984,
+          "dispersion_index": 1.054154995331466,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 11.0,
+            "q80": 13.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.4,
+          "variance": 6.266666666666667,
+          "standard_deviation": 2.503331114069145,
+          "dispersion_index": 0.5053763440860215,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 12.5,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.8,
+          "variance": 25.955555555555556,
+          "standard_deviation": 5.094659513211413,
+          "dispersion_index": 1.1906218144750254,
+          "quantiles": {
+            "q20": 18.2,
+            "q50": 20.5,
+            "q80": 25.6
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 27.2,
+          "variance": 13.28888888888889,
+          "standard_deviation": 3.6453928305312844,
+          "dispersion_index": 0.488562091503268,
+          "quantiles": {
+            "q20": 24.8,
+            "q50": 28.0,
+            "q80": 29.6
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 4.666666666666667,
+          "standard_deviation": 2.160246899469287,
+          "dispersion_index": 1.1666666666666667,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.5,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.1,
+          "variance": 5.877777777777778,
+          "standard_deviation": 2.4244128727957577,
+          "dispersion_index": 1.896057347670251,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 2.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.1,
+          "variance": 6.544444444444444,
+          "standard_deviation": 2.5582111805799856,
+          "dispersion_index": 1.0728597449908925,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 5.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 2.7111111111111112,
+          "standard_deviation": 1.6465452046971292,
+          "dispersion_index": 0.5893719806763286,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.6,
+          "variance": 14.71111111111111,
+          "standard_deviation": 3.8355066303046734,
+          "dispersion_index": 0.943019943019943,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 15.0,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.6,
+          "variance": 25.377777777777776,
+          "standard_deviation": 5.037636129950016,
+          "dispersion_index": 1.8660130718954249,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 12.5,
+            "q80": 15.4
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.5,
+          "variance": 17.61111111111111,
+          "standard_deviation": 4.196559437338057,
+          "dispersion_index": 0.8191214470284237,
+          "quantiles": {
+            "q20": 18.8,
+            "q50": 21.5,
+            "q80": 23.6
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.4,
+          "variance": 20.044444444444444,
+          "standard_deviation": 4.477102237434884,
+          "dispersion_index": 0.8948412698412699,
+          "quantiles": {
+            "q20": 18.6,
+            "q50": 22.0,
+            "q80": 27.2
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 5.1,
+          "standard_deviation": 2.258317958127243,
+          "dispersion_index": 1.1333333333333333,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 4.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.8333333333333335,
+          "variance": 2.566666666666667,
+          "standard_deviation": 1.6020819787597222,
+          "dispersion_index": 0.6695652173913044,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.166666666666667,
+          "variance": 4.566666666666666,
+          "standard_deviation": 2.136976056643281,
+          "dispersion_index": 0.8838709677419354,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 6.7,
+          "standard_deviation": 2.588435821108957,
+          "dispersion_index": 1.9142857142857144,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.666666666666666,
+          "variance": 14.666666666666666,
+          "standard_deviation": 3.8297084310253524,
+          "dispersion_index": 1.0731707317073171,
+          "quantiles": {
+            "q20": 12.0,
+            "q50": 12.5,
+            "q80": 14.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.333333333333334,
+          "variance": 7.066666666666666,
+          "standard_deviation": 2.6583202716502514,
+          "dispersion_index": 0.5729729729729729,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 11.5,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.833333333333332,
+          "variance": 54.96666666666667,
+          "standard_deviation": 7.4139508136125825,
+          "dispersion_index": 2.2134228187919467,
+          "quantiles": {
+            "q20": 20.0,
+            "q50": 24.5,
+            "q80": 30.0
+          }
+        },
+        {
+          "subject_team": "Rostov",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 28.166666666666668,
+          "variance": 6.566666666666666,
+          "standard_deviation": 2.562550812504343,
+          "dispersion_index": 0.2331360946745562,
+          "quantiles": {
+            "q20": 28.0,
+            "q50": 28.0,
+            "q80": 29.0
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.25,
+          "variance": 4.214285714285714,
+          "standard_deviation": 2.052872551885702,
+          "dispersion_index": 0.9915966386554622,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 6.200000000000001
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.875,
+          "variance": 5.839285714285714,
+          "standard_deviation": 2.416461403433896,
+          "dispersion_index": 2.031055900621118,
+          "quantiles": {
+            "q20": 1.4000000000000001,
+            "q50": 2.0,
+            "q80": 4.800000000000002
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 8.285714285714286,
+          "standard_deviation": 2.878491668515698,
+          "dispersion_index": 1.5064935064935066,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 5.5,
+            "q80": 7.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.875,
+          "variance": 3.5535714285714284,
+          "standard_deviation": 1.8850918886280925,
+          "dispersion_index": 0.9170506912442395,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.5,
+            "q80": 5.200000000000001
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.625,
+          "variance": 11.696428571428571,
+          "standard_deviation": 3.420004177106889,
+          "dispersion_index": 0.7485714285714286,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 16.0,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.5,
+          "variance": 14.0,
+          "standard_deviation": 3.7416573867739413,
+          "dispersion_index": 1.2173913043478262,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 11.0,
+            "q80": 14.400000000000002
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.25,
+          "variance": 28.5,
+          "standard_deviation": 5.338539126015656,
+          "dispersion_index": 1.2808988764044944,
+          "quantiles": {
+            "q20": 18.8,
+            "q50": 22.0,
+            "q80": 26.6
+          }
+        },
+        {
+          "subject_team": "Krasnodar",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.5,
+          "variance": 43.714285714285715,
+          "standard_deviation": 6.611677980232077,
+          "dispersion_index": 1.784256559766764,
+          "quantiles": {
+            "q20": 17.8,
+            "q50": 25.5,
+            "q80": 28.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Russian Premier League",
+    "fixture": "Rostov vs Krasnodar",
+    "date": "2026-11-29",
+    "kickoff_utc": "2026-11-29T12:15:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:26.151502+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261120_ROSTOV_KRYLYASOVETOV",
+          "reason": null,
+          "date": "2026-11-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              5
+            ],
+            "SOT": [
+              5,
+              6
+            ],
+            "SHOTS": [
+              13,
+              16
+            ],
+            "THROWS": [
+              20,
+              32
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_ZENITSTPETERSBURG_ROSTOV",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              13,
+              9
+            ],
+            "THROWS": [
+              25,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_DYNAMOMAKHACHKALA_ROSTOV",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              1
+            ],
+            "SOT": [
+              1,
+              5
+            ],
+            "SHOTS": [
+              8,
+              10
+            ],
+            "THROWS": [
+              26,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_ROSTOV_LOKOMOTIVMOSCOW",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              5
+            ],
+            "SOT": null,
+            "SHOTS": [
+              21,
+              11
+            ],
+            "THROWS": [
+              28,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_BALTIKAKALININGRAD_ROSTOV",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              1,
+              2
+            ],
+            "SHOTS": [
+              10,
+              10
+            ],
+            "THROWS": [
+              28,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261009_ROSTOV_AKRONTOGLIATTI",
+          "reason": null,
+          "date": "2026-10-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              5
+            ],
+            "SOT": [
+              4,
+              5
+            ],
+            "SHOTS": [
+              10,
+              15
+            ],
+            "THROWS": [
+              15,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20260917_ROSTOV_DYNAMOMOSCOW",
+          "reason": null,
+          "date": "2026-09-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              3,
+              6
+            ],
+            "SHOTS": [
+              12,
+              12
+            ],
+            "THROWS": [
+              30,
+              29
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_SPARTAKMOSCOW_ROSTOV",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              9,
+              7
+            ],
+            "SHOTS": [
+              15,
+              9
+            ],
+            "THROWS": [
+              32,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_ROSTOV_FAKELVORONEZH",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              1
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              12,
+              11
+            ],
+            "THROWS": [
+              21,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_KRASNODAR_ROSTOV",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              6
+            ],
+            "SOT": [
+              5,
+              2
+            ],
+            "SHOTS": [
+              13,
+              13
+            ],
+            "THROWS": [
+              20,
+              25
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261122_DYNAMOMOSCOW_KRASNODAR",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              7
+            ],
+            "SOT": [
+              3,
+              6
+            ],
+            "SHOTS": [
+              10,
+              19
+            ],
+            "THROWS": [
+              24,
+              29
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_KRASNODAR_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              7
+            ],
+            "SOT": [
+              9,
+              5
+            ],
+            "SHOTS": [
+              19,
+              26
+            ],
+            "THROWS": [
+              21,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_RODINA_KRASNODAR",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              1
+            ],
+            "SOT": [
+              4,
+              5
+            ],
+            "SHOTS": [
+              11,
+              12
+            ],
+            "THROWS": [
+              17,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_KRASNODAR_BALTIKAKALININGRAD",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              6
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              9,
+              13
+            ],
+            "THROWS": [
+              22,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_LOKOMOTIVMOSCOW_KRASNODAR",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              4
+            ],
+            "SOT": [
+              7,
+              10
+            ],
+            "SHOTS": [
+              12,
+              19
+            ],
+            "THROWS": [
+              19,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_KRASNODAR_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              14,
+              15
+            ],
+            "THROWS": [
+              26,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260917_ORENBURG_KRASNODAR",
+          "reason": null,
+          "date": "2026-09-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              6,
+              1
+            ],
+            "SHOTS": [
+              17,
+              16
+            ],
+            "THROWS": [
+              28,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_KRASNODAR_AKRONTOGLIATTI",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              1
+            ],
+            "SOT": [
+              8,
+              4
+            ],
+            "SHOTS": [
+              21,
+              8
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_KRYLYASOVETOV_KRASNODAR",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              4,
+              7
+            ],
+            "SHOTS": [
+              11,
+              14
+            ],
+            "THROWS": [
+              27,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_KRASNODAR_ROSTOV",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              6
+            ],
+            "SOT": [
+              5,
+              2
+            ],
+            "SHOTS": [
+              13,
+              13
+            ],
+            "THROWS": [
+              20,
+              25
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 9
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 1,
+          "index": 0.12
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 1,
+          "index": 0.33
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 2,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 7,
+          "success_matches": 3,
+          "index": 0.43
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 6,
+          "failed_matches": 2,
+          "index": 0.33
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 2,
+          "index": 0.4
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 1,
+          "index": 0.33
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 9,
+          "tied": 8,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 9,
+          "losing": 6
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 5,
+          "tied": 5,
+          "losing": 0
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 1,
+          "losing": 2
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 6,
+          "tied": 13,
+          "losing": 7
+        },
+        "conceded": {
+          "winning": 10,
+          "tied": 6,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 2,
+          "tied": 7,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 5,
+          "tied": 4,
+          "losing": 1
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        2,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "away_scored": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "away_conceded": [
+        2,
+        2,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        2,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "away_scored": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "away_conceded": [
+        2,
+        2,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        2,
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "away_scored": [
+        3,
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "away_conceded": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

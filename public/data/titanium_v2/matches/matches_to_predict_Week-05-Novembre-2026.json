@@ -1,0 +1,2149 @@
+{
+  "PremierLeague": [
+    {
+      "home": "Nottingham Forest",
+      "away": "Chelsea",
+      "date": "2026-11-27",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-27T20:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795533"
+    },
+    {
+      "home": "Leeds United",
+      "away": "Coventry City",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795531"
+    },
+    {
+      "home": "Manchester United",
+      "away": "Brentford",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795532"
+    },
+    {
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "date": "2026-11-28",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795530"
+    },
+    {
+      "home": "Everton",
+      "away": "Liverpool",
+      "date": "2026-11-29",
+      "hours": "07:00",
+      "kickoff_utc": "2026-11-29T12:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795528"
+    },
+    {
+      "home": "Brighton & Hove Albion",
+      "away": "Newcastle United",
+      "date": "2026-11-29",
+      "hours": "09:05",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795526"
+    },
+    {
+      "home": "Crystal Palace",
+      "away": "Hull City",
+      "date": "2026-11-29",
+      "hours": "09:05",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795527"
+    },
+    {
+      "home": "Fulham",
+      "away": "AFC Bournemouth",
+      "date": "2026-11-29",
+      "hours": "09:05",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795529"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Tottenham Hotspur",
+      "date": "2026-11-29",
+      "hours": "09:05",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795534"
+    },
+    {
+      "home": "Arsenal",
+      "away": "Manchester City",
+      "date": "2026-11-29",
+      "hours": "11:30",
+      "kickoff_utc": "2026-11-29T16:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5795525"
+    }
+  ],
+  "LaLiga": [
+    {
+      "home": "Levante",
+      "away": "Racing Santander",
+      "date": "2026-11-27",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-27T20:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868146"
+    },
+    {
+      "home": "Real Betis",
+      "away": "Rayo Vallecano",
+      "date": "2026-11-28",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-28T13:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868141"
+    },
+    {
+      "home": "Málaga",
+      "away": "Athletic Club",
+      "date": "2026-11-28",
+      "hours": "10:15",
+      "kickoff_utc": "2026-11-28T15:15:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868147"
+    },
+    {
+      "home": "Elche",
+      "away": "Atlético Madrid",
+      "date": "2026-11-28",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868144"
+    },
+    {
+      "home": "Real Madrid",
+      "away": "Deportivo Alavés",
+      "date": "2026-11-28",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-28T20:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868148"
+    },
+    {
+      "home": "Valencia",
+      "away": "Osasuna",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868150"
+    },
+    {
+      "home": "Deportivo A Coruña",
+      "away": "Barcelona",
+      "date": "2026-11-29",
+      "hours": "10:15",
+      "kickoff_utc": "2026-11-29T15:15:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868143"
+    },
+    {
+      "home": "Celta Vigo",
+      "away": "Villarreal",
+      "date": "2026-11-29",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-29T17:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868142"
+    },
+    {
+      "home": "Real Sociedad",
+      "away": "Sevilla",
+      "date": "2026-11-29",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-29T20:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868149"
+    },
+    {
+      "home": "Espanyol",
+      "away": "Getafe",
+      "date": "2026-11-30",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-30T20:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5868145"
+    }
+  ],
+  "SerieA": [
+    {
+      "home": "Venezia",
+      "away": "Bologna",
+      "date": "2026-11-27",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-27T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749769"
+    },
+    {
+      "home": "Frosinone",
+      "away": "Parma",
+      "date": "2026-11-28",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-28T14:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749763"
+    },
+    {
+      "home": "Torino",
+      "away": "Lazio",
+      "date": "2026-11-28",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749767"
+    },
+    {
+      "home": "Inter",
+      "away": "Genoa",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749764"
+    },
+    {
+      "home": "Udinese",
+      "away": "Fiorentina",
+      "date": "2026-11-29",
+      "hours": "06:30",
+      "kickoff_utc": "2026-11-29T11:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749768"
+    },
+    {
+      "home": "Sassuolo",
+      "away": "Napoli",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749766"
+    },
+    {
+      "home": "Roma",
+      "away": "Monza",
+      "date": "2026-11-29",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-29T17:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749760"
+    },
+    {
+      "home": "Como",
+      "away": "Juventus",
+      "date": "2026-11-29",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-29T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749762"
+    },
+    {
+      "home": "Lecce",
+      "away": "Atalanta",
+      "date": "2026-11-30",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-30T17:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749765"
+    },
+    {
+      "home": "Cagliari",
+      "away": "Milan",
+      "date": "2026-11-30",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-30T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5749761"
+    }
+  ],
+  "Ligue1": [
+    {
+      "home": "Brest",
+      "away": "Paris FC",
+      "date": "2026-11-27",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-27T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803002"
+    },
+    {
+      "home": "Angers",
+      "away": "Lens",
+      "date": "2026-11-28",
+      "hours": "11:15",
+      "kickoff_utc": "2026-11-28T16:15:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803000"
+    },
+    {
+      "home": "Le Havre",
+      "away": "Strasbourg",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803003"
+    },
+    {
+      "home": "Le Mans",
+      "away": "Lille",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803004"
+    },
+    {
+      "home": "Nice",
+      "away": "Troyes",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803006"
+    },
+    {
+      "home": "Paris Saint-Germain",
+      "away": "Lorient",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803007"
+    },
+    {
+      "home": "Auxerre",
+      "away": "Marseille",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803001"
+    },
+    {
+      "home": "Toulouse",
+      "away": "Rennes",
+      "date": "2026-11-29",
+      "hours": "11:15",
+      "kickoff_utc": "2026-11-29T16:15:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803008"
+    },
+    {
+      "home": "Lyon",
+      "away": "Monaco",
+      "date": "2026-11-29",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-29T19:45:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5803005"
+    }
+  ],
+  "Bundesliga": [
+    {
+      "home": "Werder Bremen",
+      "away": "Borussia Mönchengladbach",
+      "date": "2026-11-27",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-27T19:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881241"
+    },
+    {
+      "home": "1. FC Köln",
+      "away": "Elversberg",
+      "date": "2026-11-28",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-28T14:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881234"
+    },
+    {
+      "home": "Hamburger SV",
+      "away": "Bayern München",
+      "date": "2026-11-28",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-28T14:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881236"
+    },
+    {
+      "home": "Mainz 05",
+      "away": "Union Berlin",
+      "date": "2026-11-28",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-28T14:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881238"
+    },
+    {
+      "home": "Paderborn",
+      "away": "Schalke 04",
+      "date": "2026-11-28",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-28T14:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881239"
+    },
+    {
+      "home": "VfB Stuttgart",
+      "away": "Eintracht Frankfurt",
+      "date": "2026-11-28",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881240"
+    },
+    {
+      "home": "Freiburg",
+      "away": "RB Leipzig",
+      "date": "2026-11-29",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-29T14:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881235"
+    },
+    {
+      "home": "Hoffenheim",
+      "away": "Augsburg",
+      "date": "2026-11-29",
+      "hours": "11:30",
+      "kickoff_utc": "2026-11-29T16:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881237"
+    },
+    {
+      "home": "Borussia Dortmund",
+      "away": "Bayer Leverkusen",
+      "date": "2026-11-29",
+      "hours": "13:30",
+      "kickoff_utc": "2026-11-29T18:30:00+00:00",
+      "round": "11",
+      "fotmob_match_id": "5881233"
+    }
+  ],
+  "LigaPortugal": [
+    {
+      "home": "Marítimo",
+      "away": "Nacional",
+      "date": "2026-11-27",
+      "hours": "15:15",
+      "kickoff_utc": "2026-11-27T20:15:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887685"
+    },
+    {
+      "home": "Arouca",
+      "away": "Rio Ave",
+      "date": "2026-11-28",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-28T15:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887682"
+    },
+    {
+      "home": "Moreirense",
+      "away": "Santa Clara",
+      "date": "2026-11-28",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-28T15:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887686"
+    },
+    {
+      "home": "Académico Viseu",
+      "away": "Alverca",
+      "date": "2026-11-28",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-28T18:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887681"
+    },
+    {
+      "home": "Vitória de Guimarães",
+      "away": "Estrela da Amadora",
+      "date": "2026-11-28",
+      "hours": "15:30",
+      "kickoff_utc": "2026-11-28T20:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887689"
+    },
+    {
+      "home": "Gil Vicente",
+      "away": "Estoril",
+      "date": "2026-11-29",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-29T18:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887684"
+    },
+    {
+      "home": "FC Porto",
+      "away": "Sporting CP",
+      "date": "2026-11-29",
+      "hours": "15:30",
+      "kickoff_utc": "2026-11-29T20:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887687"
+    },
+    {
+      "home": "Benfica",
+      "away": "Famalicão",
+      "date": "2026-11-30",
+      "hours": "15:15",
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887688"
+    },
+    {
+      "home": "Casa Pia AC",
+      "away": "Braga",
+      "date": "2026-11-30",
+      "hours": "15:15",
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5887683"
+    }
+  ],
+  "Eredivisie": [
+    {
+      "home": "FC Groningen",
+      "away": "Willem II",
+      "date": "2026-11-27",
+      "hours": "14:00",
+      "kickoff_utc": "2026-11-27T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781815"
+    },
+    {
+      "home": "Excelsior",
+      "away": "Telstar",
+      "date": "2026-11-28",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-28T15:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781816"
+    },
+    {
+      "home": "PSV Eindhoven",
+      "away": "Go Ahead Eagles",
+      "date": "2026-11-28",
+      "hours": "12:45",
+      "kickoff_utc": "2026-11-28T17:45:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781820"
+    },
+    {
+      "home": "Cambuur",
+      "away": "Sparta Rotterdam",
+      "date": "2026-11-28",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-28T20:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781819"
+    },
+    {
+      "home": "ADO Den Haag",
+      "away": "FC Utrecht",
+      "date": "2026-11-29",
+      "hours": "06:15",
+      "kickoff_utc": "2026-11-29T11:15:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781821"
+    },
+    {
+      "home": "Feyenoord",
+      "away": "Ajax",
+      "date": "2026-11-29",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-29T13:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781817"
+    },
+    {
+      "home": "Fortuna Sittard",
+      "away": "SC Heerenveen",
+      "date": "2026-11-29",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-29T13:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781814"
+    },
+    {
+      "home": "PEC Zwolle",
+      "away": "AZ Alkmaar",
+      "date": "2026-11-29",
+      "hours": "10:45",
+      "kickoff_utc": "2026-11-29T15:45:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781813"
+    },
+    {
+      "home": "NEC Nijmegen",
+      "away": "FC Twente",
+      "date": "2026-11-29",
+      "hours": "14:00",
+      "kickoff_utc": "2026-11-29T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5781818"
+    }
+  ],
+  "Championship": [
+    {
+      "home": "Southampton",
+      "away": "Middlesbrough",
+      "date": "2026-11-27",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-27T20:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836965"
+    },
+    {
+      "home": "Blackburn Rovers",
+      "away": "Charlton Athletic",
+      "date": "2026-11-28",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-28T12:30:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836959"
+    },
+    {
+      "home": "Lincoln City",
+      "away": "Wolverhampton Wanderers",
+      "date": "2026-11-28",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-28T12:30:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836961"
+    },
+    {
+      "home": "Preston North End",
+      "away": "Norwich City",
+      "date": "2026-11-28",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-28T12:30:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836963"
+    },
+    {
+      "home": "Birmingham City",
+      "away": "Bolton Wanderers",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836958"
+    },
+    {
+      "home": "Derby County",
+      "away": "Watford",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836960"
+    },
+    {
+      "home": "Millwall",
+      "away": "Burnley",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836962"
+    },
+    {
+      "home": "Queens Park Rangers",
+      "away": "Sheffield United",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836964"
+    },
+    {
+      "home": "West Bromwich Albion",
+      "away": "Bristol City",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836967"
+    },
+    {
+      "home": "West Ham United",
+      "away": "Stoke City",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836968"
+    },
+    {
+      "home": "Wrexham",
+      "away": "Portsmouth",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836969"
+    },
+    {
+      "home": "Swansea City",
+      "away": "Cardiff City",
+      "date": "2026-11-29",
+      "hours": "07:00",
+      "kickoff_utc": "2026-11-29T12:00:00+00:00",
+      "round": "18",
+      "fotmob_match_id": "5836966"
+    }
+  ],
+  "2.Bundesliga": [
+    {
+      "home": "Bochum",
+      "away": "Darmstadt",
+      "date": "2026-11-27",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-27T17:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881735"
+    },
+    {
+      "home": "FC Heidenheim",
+      "away": "1. FC Nürnberg",
+      "date": "2026-11-27",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-27T17:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881738"
+    },
+    {
+      "home": "Dynamo Dresden",
+      "away": "St. Pauli",
+      "date": "2026-11-28",
+      "hours": "07:00",
+      "kickoff_utc": "2026-11-28T12:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881742"
+    },
+    {
+      "home": "Hertha BSC",
+      "away": "Karlsruher SC",
+      "date": "2026-11-28",
+      "hours": "07:00",
+      "kickoff_utc": "2026-11-28T12:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881739"
+    },
+    {
+      "home": "Holstein Kiel",
+      "away": "Kaiserslautern",
+      "date": "2026-11-28",
+      "hours": "07:00",
+      "kickoff_utc": "2026-11-28T12:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881740"
+    },
+    {
+      "home": "VfL Osnabrück",
+      "away": "Hannover 96",
+      "date": "2026-11-28",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-28T19:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881743"
+    },
+    {
+      "home": "Eintracht Braunschweig",
+      "away": "Wolfsburg",
+      "date": "2026-11-29",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-29T12:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881736"
+    },
+    {
+      "home": "Greuther Fürth",
+      "away": "Arminia Bielefeld",
+      "date": "2026-11-29",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-29T12:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881737"
+    },
+    {
+      "home": "Magdeburg",
+      "away": "Energie Cottbus",
+      "date": "2026-11-29",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-29T12:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5881741"
+    }
+  ],
+  "SerieB": [
+    {
+      "home": "Ascoli",
+      "away": "Virtus Entella",
+      "date": "2026-11-28",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-28T14:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967170"
+    },
+    {
+      "home": "Carrarese",
+      "away": "Juve Stabia",
+      "date": "2026-11-28",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-28T14:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967171"
+    },
+    {
+      "home": "Empoli",
+      "away": "Hellas Verona",
+      "date": "2026-11-28",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-28T14:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967173"
+    },
+    {
+      "home": "Vicenza",
+      "away": "Cesena",
+      "date": "2026-11-28",
+      "hours": "11:15",
+      "kickoff_utc": "2026-11-28T16:15:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "1000024312"
+    },
+    {
+      "home": "Palermo",
+      "away": "Benevento",
+      "date": "2026-11-28",
+      "hours": "13:30",
+      "kickoff_utc": "2026-11-28T18:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967176"
+    },
+    {
+      "home": "Modena",
+      "away": "Padova",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967175"
+    },
+    {
+      "home": "Südtirol",
+      "away": "Mantova",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967178"
+    },
+    {
+      "home": "Sampdoria",
+      "away": "Cremonese",
+      "date": "2026-11-29",
+      "hours": "11:15",
+      "kickoff_utc": "2026-11-29T16:15:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967177"
+    },
+    {
+      "home": "Arezzo",
+      "away": "Pisa",
+      "date": "2026-11-29",
+      "hours": "13:30",
+      "kickoff_utc": "2026-11-29T18:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967169"
+    },
+    {
+      "home": "Catanzaro",
+      "away": "Avellino",
+      "date": "2026-11-30",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-30T19:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5967172"
+    }
+  ],
+  "LaLiga2": [
+    {
+      "home": "Leganés",
+      "away": "Sabadell",
+      "date": "2026-11-27",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-27T19:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868564"
+    },
+    {
+      "home": "Las Palmas",
+      "away": "FC Andorra",
+      "date": "2026-11-28",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-28T13:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868565"
+    },
+    {
+      "home": "Albacete",
+      "away": "Tenerife",
+      "date": "2026-11-28",
+      "hours": "10:15",
+      "kickoff_utc": "2026-11-28T15:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868558"
+    },
+    {
+      "home": "Eldense",
+      "away": "Girona",
+      "date": "2026-11-28",
+      "hours": "10:15",
+      "kickoff_utc": "2026-11-28T15:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868562"
+    },
+    {
+      "home": "Eibar",
+      "away": "Burgos CF",
+      "date": "2026-11-28",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868561"
+    },
+    {
+      "home": "Real Valladolid",
+      "away": "Real Sociedad B",
+      "date": "2026-11-28",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-28T20:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868568"
+    },
+    {
+      "home": "Granada",
+      "away": "AD Ceuta FC",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868563"
+    },
+    {
+      "home": "Mallorca",
+      "away": "Castellón",
+      "date": "2026-11-29",
+      "hours": "10:15",
+      "kickoff_utc": "2026-11-29T15:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868566"
+    },
+    {
+      "home": "Cádiz",
+      "away": "Córdoba",
+      "date": "2026-11-29",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-29T17:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868560"
+    },
+    {
+      "home": "Almería",
+      "away": "Sporting Gijón",
+      "date": "2026-11-29",
+      "hours": "15:00",
+      "kickoff_utc": "2026-11-29T20:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868559"
+    },
+    {
+      "home": "Real Oviedo",
+      "away": "Celta Fortuna",
+      "date": "2026-11-30",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-30T19:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5868567"
+    }
+  ],
+  "Ligue2": [
+    {
+      "home": "Annecy FC",
+      "away": "Laval",
+      "date": "2026-12-04",
+      "hours": "14:00",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803326"
+    },
+    {
+      "home": "Boulogne",
+      "away": "Pau",
+      "date": "2026-12-04",
+      "hours": "14:00",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803327"
+    },
+    {
+      "home": "Clermont Foot",
+      "away": "Metz",
+      "date": "2026-12-04",
+      "hours": "14:00",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803328"
+    },
+    {
+      "home": "Dijon",
+      "away": "Sochaux",
+      "date": "2026-12-04",
+      "hours": "14:00",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803329"
+    },
+    {
+      "home": "Grenoble",
+      "away": "Guingamp",
+      "date": "2026-12-04",
+      "hours": "14:00",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803331"
+    },
+    {
+      "home": "Dunkerque",
+      "away": "Red Star",
+      "date": "2026-12-05",
+      "hours": "08:00",
+      "kickoff_utc": "2026-12-05T13:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803330"
+    },
+    {
+      "home": "Montpellier",
+      "away": "Nantes",
+      "date": "2026-12-05",
+      "hours": "08:00",
+      "kickoff_utc": "2026-12-05T13:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803332"
+    },
+    {
+      "home": "Saint-Étienne",
+      "away": "Nancy",
+      "date": "2026-12-05",
+      "hours": "14:45",
+      "kickoff_utc": "2026-12-05T19:45:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803334"
+    },
+    {
+      "home": "Rodez",
+      "away": "Reims",
+      "date": "2026-12-07",
+      "hours": "14:45",
+      "kickoff_utc": "2026-12-07T19:45:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5803333"
+    }
+  ],
+  "ScottishPremiership": [
+    {
+      "home": "Aberdeen",
+      "away": "Dundee FC",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793982"
+    },
+    {
+      "home": "Dundee United",
+      "away": "St. Johnstone",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793983"
+    },
+    {
+      "home": "Rangers",
+      "away": "Falkirk",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793986"
+    },
+    {
+      "home": "St. Mirren",
+      "away": "Kilmarnock",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793987"
+    },
+    {
+      "home": "Motherwell",
+      "away": "Hibernian",
+      "date": "2026-11-28",
+      "hours": "12:45",
+      "kickoff_utc": "2026-11-28T17:45:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793985"
+    },
+    {
+      "home": "Heart of Midlothian",
+      "away": "Celtic",
+      "date": "2026-11-29",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-29T15:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5793984"
+    }
+  ],
+  "SüperLig": [
+    {
+      "home": "Alanyaspor",
+      "away": "Konyaspor",
+      "date": "2026-11-27",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-27T17:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904814"
+    },
+    {
+      "home": "Rizespor",
+      "away": "Kasımpaşa",
+      "date": "2026-11-27",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-27T17:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904815"
+    },
+    {
+      "home": "Samsunspor",
+      "away": "Gençlerbirliği",
+      "date": "2026-11-28",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-28T13:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904820"
+    },
+    {
+      "home": "Gaziantep FK",
+      "away": "Amed Sportif",
+      "date": "2026-11-28",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-28T16:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904812"
+    },
+    {
+      "home": "Çorum FK",
+      "away": "Kocaelispor",
+      "date": "2026-11-29",
+      "hours": "05:30",
+      "kickoff_utc": "2026-11-29T10:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904817"
+    },
+    {
+      "home": "Eyüpspor",
+      "away": "Başakşehir",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904813"
+    },
+    {
+      "home": "Fenerbahçe",
+      "away": "Erzurumspor FK",
+      "date": "2026-11-29",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-29T16:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904818"
+    },
+    {
+      "home": "Göztepe",
+      "away": "Trabzonspor",
+      "date": "2026-11-30",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-30T16:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904816"
+    },
+    {
+      "home": "Beşiktaş",
+      "away": "Galatasaray",
+      "date": "2026-11-30",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5904819"
+    }
+  ],
+  "RussianPremierLeague": [
+    {
+      "home": "Rubin Kazan",
+      "away": "Akron Togliatti",
+      "date": "2026-11-28",
+      "hours": "06:00",
+      "kickoff_utc": "2026-11-28T11:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847246"
+    },
+    {
+      "home": "CSKA Moscow",
+      "away": "Zenit St. Petersburg",
+      "date": "2026-11-28",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-28T13:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847240"
+    },
+    {
+      "home": "Baltika",
+      "away": "FK Akhmat",
+      "date": "2026-11-28",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-28T16:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847239"
+    },
+    {
+      "home": "FC Orenburg",
+      "away": "Rodina",
+      "date": "2026-11-29",
+      "hours": "05:00",
+      "kickoff_utc": "2026-11-29T10:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847245"
+    },
+    {
+      "home": "FC Rostov",
+      "away": "FC Krasnodar",
+      "date": "2026-11-29",
+      "hours": "07:15",
+      "kickoff_utc": "2026-11-29T12:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847242"
+    },
+    {
+      "home": "Krylya Sovetov Samara",
+      "away": "Dynamo Moscow",
+      "date": "2026-11-29",
+      "hours": "09:30",
+      "kickoff_utc": "2026-11-29T14:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847243"
+    },
+    {
+      "home": "Lokomotiv Moscow",
+      "away": "Dynamo Makhachkala",
+      "date": "2026-11-29",
+      "hours": "11:45",
+      "kickoff_utc": "2026-11-29T16:45:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847244"
+    },
+    {
+      "home": "Fakel",
+      "away": "Spartak Moscow",
+      "date": "2026-11-30",
+      "hours": "11:30",
+      "kickoff_utc": "2026-11-30T16:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5847241"
+    }
+  ],
+  "BelgianProLeague": [
+    {
+      "home": "OH Leuven",
+      "away": "Kortrijk",
+      "date": "2026-11-27",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-27T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811821"
+    },
+    {
+      "home": "Westerlo",
+      "away": "RAAL La Louvière",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811826"
+    },
+    {
+      "home": "Cercle Brugge",
+      "away": "KV Mechelen",
+      "date": "2026-11-28",
+      "hours": "12:15",
+      "kickoff_utc": "2026-11-28T17:15:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811819"
+    },
+    {
+      "home": "Lommel",
+      "away": "Zulte Waregem",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811822"
+    },
+    {
+      "home": "Sporting Charleroi",
+      "away": "SK Beveren",
+      "date": "2026-11-28",
+      "hours": "14:45",
+      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811820"
+    },
+    {
+      "home": "St.Truiden",
+      "away": "Genk",
+      "date": "2026-11-29",
+      "hours": "07:30",
+      "kickoff_utc": "2026-11-29T12:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811825"
+    },
+    {
+      "home": "Royal Antwerp",
+      "away": "Anderlecht",
+      "date": "2026-11-29",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-29T15:00:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811818"
+    },
+    {
+      "home": "Standard Liège",
+      "away": "Club Brugge",
+      "date": "2026-11-29",
+      "hours": "12:30",
+      "kickoff_utc": "2026-11-29T17:30:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811824"
+    },
+    {
+      "home": "Union St.Gilloise",
+      "away": "Gent",
+      "date": "2026-11-29",
+      "hours": "13:15",
+      "kickoff_utc": "2026-11-29T18:15:00+00:00",
+      "round": "13",
+      "fotmob_match_id": "5811823"
+    }
+  ],
+  "SwissSuperLeague": [
+    {
+      "home": "FC Vaduz",
+      "away": "FC Zürich",
+      "date": "2026-11-28",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804309"
+    },
+    {
+      "home": "Grasshopper",
+      "away": "Basel",
+      "date": "2026-11-28",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804304"
+    },
+    {
+      "home": "Servette",
+      "away": "Lausanne",
+      "date": "2026-11-28",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-28T19:30:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804306"
+    },
+    {
+      "home": "Luzern",
+      "away": "Lugano",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804305"
+    },
+    {
+      "home": "Sion",
+      "away": "Young Boys",
+      "date": "2026-11-29",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-29T15:30:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804307"
+    },
+    {
+      "home": "Thun",
+      "away": "St. Gallen",
+      "date": "2026-11-29",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-29T15:30:00+00:00",
+      "round": "15",
+      "fotmob_match_id": "5804308"
+    }
+  ],
+  "AustrianBundesliga": [
+    {
+      "home": "Grazer AK",
+      "away": "Altach",
+      "date": "2026-11-27",
+      "hours": "13:30",
+      "kickoff_utc": "2026-11-27T18:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846031"
+    },
+    {
+      "home": "Austria Wien",
+      "away": "Wolfsberger AC",
+      "date": "2026-11-28",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-28T16:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846030"
+    },
+    {
+      "home": "Austria Lustenau",
+      "away": "Rapid Wien",
+      "date": "2026-11-28",
+      "hours": "13:30",
+      "kickoff_utc": "2026-11-28T18:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846029"
+    },
+    {
+      "home": "Ried",
+      "away": "Hartberg",
+      "date": "2026-11-29",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-29T13:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846032"
+    },
+    {
+      "home": "Sturm Graz",
+      "away": "WSG Tirol",
+      "date": "2026-11-29",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-29T13:30:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846034"
+    },
+    {
+      "home": "Salzburg",
+      "away": "LASK",
+      "date": "2026-11-29",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-29T16:00:00+00:00",
+      "round": "14",
+      "fotmob_match_id": "5846033"
+    }
+  ],
+  "SuperLeagueGreece": [
+    {
+      "home": "Iraklis",
+      "away": "Panetolikos",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943305"
+    },
+    {
+      "home": "NFC Volos",
+      "away": "Asteras Tripolis",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943308"
+    },
+    {
+      "home": "Kifisia FC",
+      "away": "Kalamata",
+      "date": "2026-11-28",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-28T18:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943306"
+    },
+    {
+      "home": "Atromitos",
+      "away": "Panathinaikos",
+      "date": "2026-11-29",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-29T15:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943304"
+    },
+    {
+      "home": "OFI Crete",
+      "away": "Levadiakos",
+      "date": "2026-11-29",
+      "hours": "10:30",
+      "kickoff_utc": "2026-11-29T15:30:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943307"
+    },
+    {
+      "home": "Aris Thessaloniki",
+      "away": "Olympiacos",
+      "date": "2026-11-29",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-29T17:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943303"
+    },
+    {
+      "home": "AEK Athens",
+      "away": "PAOK Thessaloniki",
+      "date": "2026-11-29",
+      "hours": "14:00",
+      "kickoff_utc": "2026-11-29T19:00:00+00:00",
+      "round": "12",
+      "fotmob_match_id": "5943302"
+    }
+  ],
+  "Ekstraklasa": [
+    {
+      "home": "Raków Częstochowa",
+      "away": "Piast Gliwice",
+      "date": "2026-11-27",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-27T17:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804054"
+    },
+    {
+      "home": "Górnik Zabrze",
+      "away": "Wisła Płock",
+      "date": "2026-11-27",
+      "hours": "14:30",
+      "kickoff_utc": "2026-11-27T19:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804049"
+    },
+    {
+      "home": "Widzew Łódź",
+      "away": "Zagłębie Lubin",
+      "date": "2026-11-28",
+      "hours": "08:45",
+      "kickoff_utc": "2026-11-28T13:45:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804056"
+    },
+    {
+      "home": "Śląsk Wrocław",
+      "away": "GKS Katowice",
+      "date": "2026-11-28",
+      "hours": "11:30",
+      "kickoff_utc": "2026-11-28T16:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804055"
+    },
+    {
+      "home": "Wisła Kraków",
+      "away": "Motor Lublin",
+      "date": "2026-11-28",
+      "hours": "14:15",
+      "kickoff_utc": "2026-11-28T19:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804057"
+    },
+    {
+      "home": "Lech Poznań",
+      "away": "Pogoń Szczecin",
+      "date": "2026-11-29",
+      "hours": "08:45",
+      "kickoff_utc": "2026-11-29T13:45:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804052"
+    },
+    {
+      "home": "Legia Warszawa",
+      "away": "Wieczysta Kraków",
+      "date": "2026-11-29",
+      "hours": "11:30",
+      "kickoff_utc": "2026-11-29T16:30:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804053"
+    },
+    {
+      "home": "Jagiellonia Białystok",
+      "away": "Radomiak Radom",
+      "date": "2026-11-29",
+      "hours": "14:15",
+      "kickoff_utc": "2026-11-29T19:15:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804050"
+    },
+    {
+      "home": "Korona Kielce",
+      "away": "Cracovia",
+      "date": "2026-11-30",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5804051"
+    }
+  ],
+  "Superligaen": [
+    {
+      "home": "Sønderjyske",
+      "away": "Brøndby IF",
+      "date": "2026-11-27",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-27T18:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739555"
+    },
+    {
+      "home": "Lyngby",
+      "away": "Viborg",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739558"
+    },
+    {
+      "home": "Randers FC",
+      "away": "AC Horsens",
+      "date": "2026-11-29",
+      "hours": "08:00",
+      "kickoff_utc": "2026-11-29T13:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739557"
+    },
+    {
+      "home": "FC København",
+      "away": "FC Midtjylland",
+      "date": "2026-11-29",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-29T15:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739556"
+    },
+    {
+      "home": "Silkeborg",
+      "away": "AGF",
+      "date": "2026-11-29",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-29T17:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739559"
+    },
+    {
+      "home": "OB",
+      "away": "Nordsjælland",
+      "date": "2026-11-30",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "round": "16",
+      "fotmob_match_id": "5739554"
+    }
+  ],
+  "Eliteserien": [
+    {
+      "home": "Bodø/Glimt",
+      "away": "KFUM",
+      "date": "2026-11-28",
+      "hours": "10:00",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105057"
+    },
+    {
+      "home": "Rosenborg",
+      "away": "Molde",
+      "date": "2026-11-28",
+      "hours": "12:00",
+      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105059"
+    },
+    {
+      "home": "Fredrikstad",
+      "away": "Aalesund",
+      "date": "2026-11-29",
+      "hours": "08:30",
+      "kickoff_utc": "2026-11-29T13:30:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105061"
+    },
+    {
+      "home": "Brann",
+      "away": "Kristiansund",
+      "date": "2026-11-29",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-29T16:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105060"
+    },
+    {
+      "home": "Sandefjord",
+      "away": "Tromsø",
+      "date": "2026-11-29",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-29T16:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105062"
+    },
+    {
+      "home": "Start",
+      "away": "Sarpsborg 08",
+      "date": "2026-11-29",
+      "hours": "11:00",
+      "kickoff_utc": "2026-11-29T16:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105063"
+    },
+    {
+      "home": "Viking",
+      "away": "Vålerenga",
+      "date": "2026-11-29",
+      "hours": "13:15",
+      "kickoff_utc": "2026-11-29T18:15:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105058"
+    },
+    {
+      "home": "Lillestrøm",
+      "away": "Hamarkameratene",
+      "date": "2026-11-30",
+      "hours": "13:00",
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "round": "28",
+      "fotmob_match_id": "5105064"
+    }
+  ],
+  "Allsvenskan": [
+    {
+      "home": "Degerfors",
+      "away": "Örgryte",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107673"
+    },
+    {
+      "home": "Djurgården",
+      "away": "Häcken",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107669"
+    },
+    {
+      "home": "Elfsborg",
+      "away": "GAIS",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107672"
+    },
+    {
+      "home": "Halmstads BK",
+      "away": "Mjällby",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107676"
+    },
+    {
+      "home": "IFK Göteborg",
+      "away": "Sirius",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107670"
+    },
+    {
+      "home": "Kalmar FF",
+      "away": "AIK",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107675"
+    },
+    {
+      "home": "Malmö FF",
+      "away": "Brommapojkarna",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107671"
+    },
+    {
+      "home": "Västerås SK",
+      "away": "Hammarby",
+      "date": "2026-11-29",
+      "hours": "09:00",
+      "kickoff_utc": "2026-11-29T14:00:00+00:00",
+      "round": "30",
+      "fotmob_match_id": "5107674"
+    }
+  ],
+  "J1League": [
+    {
+      "home": "Kyoto Sanga FC",
+      "away": "Cerezo Osaka",
+      "date": "2026-11-28",
+      "hours": "00:00",
+      "kickoff_utc": "2026-11-28T05:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803678"
+    },
+    {
+      "home": "Shimizu S-Pulse",
+      "away": "Urawa Red Diamonds",
+      "date": "2026-11-28",
+      "hours": "00:00",
+      "kickoff_utc": "2026-11-28T05:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803682"
+    },
+    {
+      "home": "Kashima Antlers",
+      "away": "Fagiano Okayama FC",
+      "date": "2026-11-28",
+      "hours": "01:00",
+      "kickoff_utc": "2026-11-28T06:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803675"
+    },
+    {
+      "home": "Vissel Kobe",
+      "away": "JEF United Chiba",
+      "date": "2026-11-28",
+      "hours": "01:00",
+      "kickoff_utc": "2026-11-28T06:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803683"
+    },
+    {
+      "home": "Kashiwa Reysol",
+      "away": "Sanfrecce Hiroshima",
+      "date": "2026-11-28",
+      "hours": "02:00",
+      "kickoff_utc": "2026-11-28T07:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803676"
+    },
+    {
+      "home": "Mito Hollyhock",
+      "away": "V-Varen Nagasaki",
+      "date": "2026-11-29",
+      "hours": "00:00",
+      "kickoff_utc": "2026-11-29T05:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803680"
+    },
+    {
+      "home": "Yokohama F.Marinos",
+      "away": "FC Tokyo",
+      "date": "2026-11-29",
+      "hours": "00:00",
+      "kickoff_utc": "2026-11-29T05:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803684"
+    },
+    {
+      "home": "Kawasaki Frontale",
+      "away": "Gamba Osaka",
+      "date": "2026-11-29",
+      "hours": "01:00",
+      "kickoff_utc": "2026-11-29T06:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803677"
+    },
+    {
+      "home": "Nagoya Grampus",
+      "away": "Avispa Fukuoka",
+      "date": "2026-11-29",
+      "hours": "01:00",
+      "kickoff_utc": "2026-11-29T06:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803681"
+    },
+    {
+      "home": "Machida Zelvia",
+      "away": "Tokyo Verdy",
+      "date": "2026-11-29",
+      "hours": "02:00",
+      "kickoff_utc": "2026-11-29T07:00:00+00:00",
+      "round": "17",
+      "fotmob_match_id": "5803679"
+    }
+  ],
+  "_batch_metadata": {
+    "generated_at": "2026-11-27T11:37:47.593022",
+    "total_matches": 209,
+    "total_leagues": 24,
+    "rounds_covered": {
+      "PL": "12",
+      "LIGA": "14",
+      "SERIEA": "13",
+      "LIG1": "12",
+      "BUND": "11",
+      "POR1": "12",
+      "EDV": "14",
+      "CHAM": "18",
+      "BUND2": "13",
+      "SERIEB": "14",
+      "LIGA2": "16",
+      "LIG2": "14",
+      "PREM": "15",
+      "TUR1": "13",
+      "RUS1": "16",
+      "BEL1": "13",
+      "SUI1": "15",
+      "AUT1": "14",
+      "GRE1": "12",
+      "POL1": "16",
+      "DEN1": "16",
+      "NOR1": "28",
+      "SWE1": "30",
+      "JAP1": "17"
+    },
+    "selection_scopes": {
+      "PL": "complete_round_plus_eligible_catchups",
+      "LIGA": "complete_round_plus_eligible_catchups",
+      "SERIEA": "complete_round_plus_eligible_catchups",
+      "LIG1": "complete_round_plus_eligible_catchups",
+      "BUND": "complete_round_plus_eligible_catchups",
+      "POR1": "complete_round_plus_eligible_catchups",
+      "EDV": "complete_round_plus_eligible_catchups",
+      "CHAM": "complete_round_plus_eligible_catchups",
+      "BUND2": "complete_round_plus_eligible_catchups",
+      "SERIEB": "complete_round_plus_eligible_catchups",
+      "LIGA2": "complete_round_plus_eligible_catchups",
+      "LIG2": "complete_round_plus_eligible_catchups",
+      "PREM": "complete_round_plus_eligible_catchups",
+      "TUR1": "complete_round_plus_eligible_catchups",
+      "RUS1": "complete_round_plus_eligible_catchups",
+      "BEL1": "complete_round_plus_eligible_catchups",
+      "SUI1": "complete_round_plus_eligible_catchups",
+      "AUT1": "complete_round_plus_eligible_catchups",
+      "GRE1": "complete_round_plus_eligible_catchups",
+      "POL1": "complete_round_plus_eligible_catchups",
+      "DEN1": "complete_round_plus_eligible_catchups",
+      "NOR1": "complete_round_plus_eligible_catchups",
+      "SWE1": "complete_round_plus_eligible_catchups",
+      "JAP1": "complete_round_plus_eligible_catchups"
+    },
+    "primary_rounds": {
+      "PL": "12",
+      "LIGA": "14",
+      "SERIEA": "13",
+      "LIG1": "12",
+      "BUND": "11",
+      "POR1": "12",
+      "EDV": "14",
+      "CHAM": "18",
+      "BUND2": "13",
+      "SERIEB": "14",
+      "LIGA2": "16",
+      "LIG2": "14",
+      "PREM": "15",
+      "TUR1": "13",
+      "RUS1": "16",
+      "BEL1": "13",
+      "SUI1": "15",
+      "AUT1": "14",
+      "GRE1": "12",
+      "POL1": "16",
+      "DEN1": "16",
+      "NOR1": "28",
+      "SWE1": "30",
+      "JAP1": "17"
+    },
+    "catchup_summary": {
+      "PL": {
+        "included": 0,
+        "excluded": 0
+      },
+      "LIGA": {
+        "included": 0,
+        "excluded": 0
+      },
+      "SERIEA": {
+        "included": 0,
+        "excluded": 0
+      },
+      "LIG1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "BUND": {
+        "included": 0,
+        "excluded": 0
+      },
+      "POR1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "EDV": {
+        "included": 0,
+        "excluded": 0
+      },
+      "CHAM": {
+        "included": 0,
+        "excluded": 0
+      },
+      "BUND2": {
+        "included": 0,
+        "excluded": 0
+      },
+      "SERIEB": {
+        "included": 0,
+        "excluded": 0
+      },
+      "LIGA2": {
+        "included": 0,
+        "excluded": 0
+      },
+      "LIG2": {
+        "included": 0,
+        "excluded": 0
+      },
+      "PREM": {
+        "included": 0,
+        "excluded": 0
+      },
+      "TUR1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "RUS1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "BEL1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "SUI1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "AUT1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "GRE1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "POL1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "DEN1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "NOR1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "SWE1": {
+        "included": 0,
+        "excluded": 0
+      },
+      "JAP1": {
+        "included": 0,
+        "excluded": 0
+      }
+    },
+    "session_first_kickoff_utc_by_league": {
+      "PremierLeague": "2026-11-27T20:00:00+00:00",
+      "LaLiga": "2026-11-27T20:00:00+00:00",
+      "SerieA": "2026-11-27T19:45:00+00:00",
+      "Ligue1": "2026-11-27T19:45:00+00:00",
+      "Bundesliga": "2026-11-27T19:30:00+00:00",
+      "LigaPortugal": "2026-11-27T20:15:00+00:00",
+      "Eredivisie": "2026-11-27T19:00:00+00:00",
+      "Championship": "2026-11-27T20:00:00+00:00",
+      "2.Bundesliga": "2026-11-27T17:30:00+00:00",
+      "2. Bundesliga": "2026-11-27T17:30:00+00:00",
+      "SerieB": "2026-11-28T14:00:00+00:00",
+      "Serie B": "2026-11-28T14:00:00+00:00",
+      "LaLiga2": "2026-11-27T19:30:00+00:00",
+      "Ligue2": "2026-12-04T19:00:00+00:00",
+      "Ligue 2": "2026-12-04T19:00:00+00:00",
+      "ScottishPremiership": "2026-11-28T15:00:00+00:00",
+      "Scottish Premiership": "2026-11-28T15:00:00+00:00",
+      "SüperLig": "2026-11-27T17:00:00+00:00",
+      "Süper Lig": "2026-11-27T17:00:00+00:00",
+      "RussianPremierLeague": "2026-11-28T11:00:00+00:00",
+      "Russian Premier League": "2026-11-28T11:00:00+00:00",
+      "BelgianProLeague": "2026-11-27T19:45:00+00:00",
+      "Belgian Pro League": "2026-11-27T19:45:00+00:00",
+      "SwissSuperLeague": "2026-11-28T17:00:00+00:00",
+      "Swiss Super League": "2026-11-28T17:00:00+00:00",
+      "AustrianBundesliga": "2026-11-27T18:30:00+00:00",
+      "Austrian Bundesliga": "2026-11-27T18:30:00+00:00",
+      "SuperLeagueGreece": "2026-11-28T15:00:00+00:00",
+      "Super League Greece": "2026-11-28T15:00:00+00:00",
+      "Ekstraklasa": "2026-11-27T17:00:00+00:00",
+      "Superligaen": "2026-11-27T18:00:00+00:00",
+      "Eliteserien": "2026-11-28T15:00:00+00:00",
+      "Allsvenskan": "2026-11-29T14:00:00+00:00",
+      "J1League": "2026-11-28T05:00:00+00:00",
+      "J1 League": "2026-11-28T05:00:00+00:00"
+    }
+  }
+}

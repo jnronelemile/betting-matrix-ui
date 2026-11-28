@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-28",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "8b1bc6adffb37c1dcddbf396e4597544f16826f482907164d3ce771fc020e9b3",
-    "historical_matches_replayed": 808,
+    "historical_dataset_sha256": "e823cb3f441575d0a6cb76a13db57cb5b28b2e91a33323fe64d558149322b595",
+    "historical_matches_replayed": 840,
     "history_policy": "rus1_qualified_all_phase",
     "league_id": 203,
     "league_name": "Russian Premier League",
@@ -42,69 +42,69 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 1,
-      "rating": 1673.59,
+      "rating": 1663.82,
       "team_name": "Zenit St. Petersburg"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 2,
-      "rating": 1653.05,
+      "rating": 1642.36,
       "team_name": "Krasnodar"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 3,
-      "rating": 1609.4,
+      "rating": 1607.71,
       "team_name": "Dynamo Moscow"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 4,
-      "rating": 1604.88,
+      "rating": 1606.06,
       "team_name": "Spartak Moscow"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 5,
-      "rating": 1593.27,
+      "rating": 1577.58,
       "team_name": "CSKA Moscow"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 6,
-      "rating": 1544.05,
-      "team_name": "Lokomotiv Moscow"
-    },
-    {
-      "matches_observed_total": 101,
-      "rank": 7,
-      "rating": 1514.44,
+      "rating": 1534.33,
       "team_name": "Rubin Kazan"
     },
     {
-      "matches_observed_total": 71,
+      "matches_observed_total": 105,
+      "rank": 7,
+      "rating": 1522.25,
+      "team_name": "Lokomotiv Moscow"
+    },
+    {
+      "matches_observed_total": 75,
       "rank": 8,
-      "rating": 1511.66,
+      "rating": 1519.73,
       "team_name": "Baltika Kaliningrad"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 9,
-      "rating": 1476.77,
+      "rating": 1511.34,
       "team_name": "Rostov"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 10,
-      "rating": 1475.1,
+      "rating": 1481.99,
       "team_name": "Akhmat Grozny"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 105,
       "rank": 11,
-      "rating": 1467.96,
+      "rating": 1475.14,
       "team_name": "Krylya Sovetov"
     },
     {
@@ -114,39 +114,39 @@
       "team_name": "Khimki"
     },
     {
-      "matches_observed_total": 101,
+      "matches_observed_total": 15,
       "rank": 13,
-      "rating": 1459.74,
-      "team_name": "Orenburg"
-    },
-    {
-      "matches_observed_total": 71,
-      "rank": 14,
-      "rating": 1456.64,
-      "team_name": "Fakel Voronezh"
-    },
-    {
-      "matches_observed_total": 11,
-      "rank": 15,
-      "rating": 1453.2,
+      "rating": 1459.02,
       "team_name": "Rodina"
     },
     {
+      "matches_observed_total": 105,
+      "rank": 14,
+      "rating": 1455.2,
+      "team_name": "Orenburg"
+    },
+    {
       "matches_observed_total": 30,
-      "rank": 16,
+      "rank": 15,
       "rating": 1447.23,
       "team_name": "Ural"
     },
     {
-      "matches_observed_total": 71,
-      "rank": 17,
-      "rating": 1441.54,
+      "matches_observed_total": 75,
+      "rank": 16,
+      "rating": 1445.65,
       "team_name": "Dynamo Makhachkala"
     },
     {
-      "matches_observed_total": 71,
+      "matches_observed_total": 75,
+      "rank": 17,
+      "rating": 1442.92,
+      "team_name": "Fakel Voronezh"
+    },
+    {
+      "matches_observed_total": 75,
       "rank": 18,
-      "rating": 1439.98,
+      "rating": 1430.18,
       "team_name": "Akron Togliatti"
     },
     {
@@ -164,115 +164,115 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 1,
-      "rating": 1673.59,
+      "rating": 1663.82,
       "team_name": "Zenit St. Petersburg"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 2,
-      "rating": 1653.05,
+      "rating": 1642.36,
       "team_name": "Krasnodar"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 3,
-      "rating": 1609.4,
+      "rating": 1607.71,
       "team_name": "Dynamo Moscow"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 4,
-      "rating": 1604.88,
+      "rating": 1606.06,
       "team_name": "Spartak Moscow"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 5,
-      "rating": 1593.27,
+      "rating": 1577.58,
       "team_name": "CSKA Moscow"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 6,
-      "rating": 1544.05,
-      "team_name": "Lokomotiv Moscow"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
-      "rank": 7,
-      "rating": 1514.44,
+      "rating": 1534.33,
       "team_name": "Rubin Kazan"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 71,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
+      "rank": 7,
+      "rating": 1522.25,
+      "team_name": "Lokomotiv Moscow"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 75,
       "rank": 8,
-      "rating": 1511.66,
+      "rating": 1519.73,
       "team_name": "Baltika Kaliningrad"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 9,
-      "rating": 1476.77,
+      "rating": 1511.34,
       "team_name": "Rostov"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 10,
-      "rating": 1475.1,
+      "rating": 1481.99,
       "team_name": "Akhmat Grozny"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
       "rank": 11,
-      "rating": 1467.96,
+      "rating": 1475.14,
       "team_name": "Krylya Sovetov"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 101,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
       "rank": 12,
-      "rating": 1459.74,
-      "team_name": "Orenburg"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 71,
-      "rank": 13,
-      "rating": 1456.64,
-      "team_name": "Fakel Voronezh"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
-      "rank": 14,
-      "rating": 1453.2,
+      "rating": 1459.02,
       "team_name": "Rodina"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 71,
-      "rank": 15,
-      "rating": 1441.54,
+      "matches_observed_season": 15,
+      "matches_observed_total": 105,
+      "rank": 13,
+      "rating": 1455.2,
+      "team_name": "Orenburg"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 75,
+      "rank": 14,
+      "rating": 1445.65,
       "team_name": "Dynamo Makhachkala"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 71,
+      "matches_observed_season": 15,
+      "matches_observed_total": 75,
+      "rank": 15,
+      "rating": 1442.92,
+      "team_name": "Fakel Voronezh"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 75,
       "rank": 16,
-      "rating": 1439.98,
+      "rating": 1430.18,
       "team_name": "Akron Togliatti"
     }
   ],
@@ -62200,9 +62200,7 @@
           "rating_pre_match": 1454.07
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1523.45,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -62252,8 +62250,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62328,8 +62326,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62404,8 +62402,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62428,82 +62426,6 @@
           "matches_observed_total": 71,
           "rank_in_league": 13,
           "rating_pre_match": 1456.64
-        }
-      }
-    },
-    {
-      "active_league_mean": 1523.45,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Krylya Sovetov",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Rubin Kazan",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_rus1.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_RUBINKAZAN_KRYLYASOVETOV",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1546.3,
-          "opp_strength_l5_contextualized_gap_avg": 22.85,
-          "schedule_difficulty_vs_active_mean": 22.85,
-          "schedule_difficulty_vs_nominal_anchor": 46.3
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1543.73,
-          "opp_strength_l5_contextualized_gap_avg": 20.28,
-          "schedule_difficulty_vs_active_mean": 20.28,
-          "schedule_difficulty_vs_nominal_anchor": 43.73
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_rus1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 101,
-          "matches_observed_season": 11,
-          "matches_observed_total": 101,
-          "rank_in_league": 11,
-          "rating_pre_match": 1467.96
-        },
-        "diff_home_minus_away": 46.48,
-        "expected_score_away": 0.384844,
-        "expected_score_home": 0.615156,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 101,
-          "matches_observed_season": 11,
-          "matches_observed_total": 101,
-          "rank_in_league": 7,
-          "rating_pre_match": 1514.44
         }
       }
     },
@@ -62556,8 +62478,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62586,37 +62508,37 @@
     {
       "active_league_mean": 1523.45,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Lokomotiv Moscow",
-      "date": "2026-10-25",
+      "away_team": "Krylya Sovetov",
+      "date": "2026-10-24",
       "decision_effect": "NONE",
-      "home_team": "Rostov",
+      "home_team": "Rubin Kazan",
       "match_context": {
-        "as_of": "2026-10-25",
+        "as_of": "2026-10-24",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_rus1.json",
         "static_tags": []
       },
-      "match_id": "20261025_ROSTOV_LOKOMOTIVMOSCOW",
+      "match_id": "20261024_RUBINKAZAN_KRYLYASOVETOV",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1552.17,
-          "opp_strength_l5_contextualized_gap_avg": 28.72,
-          "schedule_difficulty_vs_active_mean": 28.72,
-          "schedule_difficulty_vs_nominal_anchor": 52.17
+          "opp_strength_l5_avg": 1546.3,
+          "opp_strength_l5_contextualized_gap_avg": 22.85,
+          "schedule_difficulty_vs_active_mean": 22.85,
+          "schedule_difficulty_vs_nominal_anchor": 46.3
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1520.01,
-          "opp_strength_l5_contextualized_gap_avg": -3.44,
-          "schedule_difficulty_vs_active_mean": -3.44,
-          "schedule_difficulty_vs_nominal_anchor": 20.01
+          "opp_strength_l5_avg": 1543.73,
+          "opp_strength_l5_contextualized_gap_avg": 20.28,
+          "schedule_difficulty_vs_active_mean": 20.28,
+          "schedule_difficulty_vs_nominal_anchor": 43.73
         }
       },
       "rivalry_intelligence": {
@@ -62632,8 +62554,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62642,20 +62564,20 @@
           "matches_observed": 101,
           "matches_observed_season": 11,
           "matches_observed_total": 101,
-          "rank_in_league": 6,
-          "rating_pre_match": 1544.05
+          "rank_in_league": 11,
+          "rating_pre_match": 1467.96
         },
-        "diff_home_minus_away": -67.28,
-        "expected_score_away": 0.546324,
-        "expected_score_home": 0.453676,
+        "diff_home_minus_away": 46.48,
+        "expected_score_away": 0.384844,
+        "expected_score_home": 0.615156,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
           "matches_observed": 101,
           "matches_observed_season": 11,
           "matches_observed_total": 101,
-          "rank_in_league": 9,
-          "rating_pre_match": 1476.77
+          "rank_in_league": 7,
+          "rating_pre_match": 1514.44
         }
       }
     },
@@ -62712,8 +62634,8 @@
         ],
         "status": "RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62722,7 +62644,7 @@
           "matches_observed": 101,
           "matches_observed_season": 11,
           "matches_observed_total": 101,
-          "rank_in_league": 4,
+          "rank_in_league": 3,
           "rating_pre_match": 1604.88
         },
         "diff_home_minus_away": -11.61,
@@ -62736,6 +62658,82 @@
           "matches_observed_total": 101,
           "rank_in_league": 5,
           "rating_pre_match": 1593.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lokomotiv Moscow",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Rostov",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_ROSTOV_LOKOMOTIVMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.17,
+          "opp_strength_l5_contextualized_gap_avg": 28.72,
+          "schedule_difficulty_vs_active_mean": 28.72,
+          "schedule_difficulty_vs_nominal_anchor": 52.17
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.01,
+          "opp_strength_l5_contextualized_gap_avg": -3.44,
+          "schedule_difficulty_vs_active_mean": -3.44,
+          "schedule_difficulty_vs_nominal_anchor": 20.01
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 101,
+          "matches_observed_season": 11,
+          "matches_observed_total": 101,
+          "rank_in_league": 6,
+          "rating_pre_match": 1544.05
+        },
+        "diff_home_minus_away": -67.28,
+        "expected_score_away": 0.546324,
+        "expected_score_home": 0.453676,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 101,
+          "matches_observed_season": 11,
+          "matches_observed_total": 101,
+          "rank_in_league": 10,
+          "rating_pre_match": 1476.77
         }
       }
     },
@@ -62788,8 +62786,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -62798,7 +62796,7 @@
           "matches_observed": 71,
           "matches_observed_season": 11,
           "matches_observed_total": 71,
-          "rank_in_league": 15,
+          "rank_in_league": 16,
           "rating_pre_match": 1441.54
         },
         "diff_home_minus_away": 232.05,
@@ -62812,6 +62810,2440 @@
           "matches_observed_total": 101,
           "rank_in_league": 1,
           "rating_pre_match": 1673.59
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akhmat Grozny",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Dynamo Moscow",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_DYNAMOMOSCOW_AKHMATGROZNY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.44,
+          "opp_strength_l5_contextualized_gap_avg": -14.01,
+          "schedule_difficulty_vs_active_mean": -14.01,
+          "schedule_difficulty_vs_nominal_anchor": 9.44
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.49,
+          "opp_strength_l5_contextualized_gap_avg": -23.96,
+          "schedule_difficulty_vs_active_mean": -23.96,
+          "schedule_difficulty_vs_nominal_anchor": -0.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 13,
+          "rating_pre_match": 1463.66
+        },
+        "diff_home_minus_away": 132.06,
+        "expected_score_away": 0.276545,
+        "expected_score_home": 0.723455,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 4,
+          "rating_pre_match": 1595.72
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Krasnodar",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Rodina",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_RODINA_KRASNODAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.29,
+          "opp_strength_l5_contextualized_gap_avg": -6.17,
+          "schedule_difficulty_vs_active_mean": -6.16,
+          "schedule_difficulty_vs_nominal_anchor": 17.29
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.97,
+          "opp_strength_l5_contextualized_gap_avg": -21.48,
+          "schedule_difficulty_vs_active_mean": -21.48,
+          "schedule_difficulty_vs_nominal_anchor": 1.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 2,
+          "rating_pre_match": 1648.37
+        },
+        "diff_home_minus_away": -184.07,
+        "expected_score_away": 0.702261,
+        "expected_score_home": 0.297739,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 12,
+          "rating_pre_match": 1464.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fakel Voronezh",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Rubin Kazan",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_RUBINKAZAN_FAKELVORONEZH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.64,
+          "opp_strength_l5_contextualized_gap_avg": -6.81,
+          "schedule_difficulty_vs_active_mean": -6.81,
+          "schedule_difficulty_vs_nominal_anchor": 16.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.55,
+          "opp_strength_l5_contextualized_gap_avg": 18.1,
+          "schedule_difficulty_vs_active_mean": 18.1,
+          "schedule_difficulty_vs_nominal_anchor": 41.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 72,
+          "matches_observed_season": 12,
+          "matches_observed_total": 72,
+          "rank_in_league": 15,
+          "rating_pre_match": 1445.53
+        },
+        "diff_home_minus_away": 56.61,
+        "expected_score_away": 0.371139,
+        "expected_score_home": 0.628861,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 8,
+          "rating_pre_match": 1502.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akron Togliatti",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Baltika Kaliningrad",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_BALTIKAKALININGRAD_AKRONTOGLIATTI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.29,
+          "opp_strength_l5_contextualized_gap_avg": 13.84,
+          "schedule_difficulty_vs_active_mean": 13.84,
+          "schedule_difficulty_vs_nominal_anchor": 37.29
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.16,
+          "opp_strength_l5_contextualized_gap_avg": 19.71,
+          "schedule_difficulty_vs_active_mean": 19.71,
+          "schedule_difficulty_vs_nominal_anchor": 43.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 72,
+          "matches_observed_season": 12,
+          "matches_observed_total": 72,
+          "rank_in_league": 14,
+          "rating_pre_match": 1453.67
+        },
+        "diff_home_minus_away": 62.68,
+        "expected_score_away": 0.363022,
+        "expected_score_home": 0.636978,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 72,
+          "matches_observed_season": 12,
+          "matches_observed_total": 72,
+          "rank_in_league": 7,
+          "rating_pre_match": 1516.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rostov",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Dynamo Makhachkala",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_DYNAMOMAKHACHKALA_ROSTOV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.45,
+          "opp_strength_l5_contextualized_gap_avg": 12.0,
+          "schedule_difficulty_vs_active_mean": 12.0,
+          "schedule_difficulty_vs_nominal_anchor": 35.45
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.64,
+          "opp_strength_l5_contextualized_gap_avg": 3.19,
+          "schedule_difficulty_vs_active_mean": 3.19,
+          "schedule_difficulty_vs_nominal_anchor": 26.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 9,
+          "rating_pre_match": 1487.7
+        },
+        "diff_home_minus_away": -49.69,
+        "expected_score_away": 0.521134,
+        "expected_score_home": 0.478866,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 72,
+          "matches_observed_season": 12,
+          "matches_observed_total": 72,
+          "rank_in_league": 16,
+          "rating_pre_match": 1438.0
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Spartak Moscow",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Lokomotiv Moscow",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_LOKOMOTIVMOSCOW_SPARTAKMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.21,
+          "opp_strength_l5_contextualized_gap_avg": -17.24,
+          "schedule_difficulty_vs_active_mean": -17.24,
+          "schedule_difficulty_vs_nominal_anchor": 6.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.93,
+          "opp_strength_l5_contextualized_gap_avg": 17.48,
+          "schedule_difficulty_vs_active_mean": 17.48,
+          "schedule_difficulty_vs_nominal_anchor": 40.93
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 5,
+          "rating_pre_match": 1595.55
+        },
+        "diff_home_minus_away": -62.42,
+        "expected_score_away": 0.539382,
+        "expected_score_home": 0.460618,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 6,
+          "rating_pre_match": 1533.13
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CSKA Moscow",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Orenburg",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_ORENBURG_CSKAMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.53,
+          "opp_strength_l5_contextualized_gap_avg": 7.08,
+          "schedule_difficulty_vs_active_mean": 7.08,
+          "schedule_difficulty_vs_nominal_anchor": 30.53
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.99,
+          "opp_strength_l5_contextualized_gap_avg": 2.54,
+          "schedule_difficulty_vs_active_mean": 2.54,
+          "schedule_difficulty_vs_nominal_anchor": 25.99
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 3,
+          "rating_pre_match": 1602.6
+        },
+        "diff_home_minus_away": -131.42,
+        "expected_score_away": 0.635301,
+        "expected_score_home": 0.364699,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 12,
+          "rating_pre_match": 1471.18
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Zenit St. Petersburg",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Krylya Sovetov",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_KRYLYASOVETOV_ZENITSTPETERSBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.12,
+          "opp_strength_l5_contextualized_gap_avg": 6.67,
+          "schedule_difficulty_vs_active_mean": 6.67,
+          "schedule_difficulty_vs_nominal_anchor": 30.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.56,
+          "opp_strength_l5_contextualized_gap_avg": -10.9,
+          "schedule_difficulty_vs_active_mean": -10.89,
+          "schedule_difficulty_vs_nominal_anchor": 12.56
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 1,
+          "rating_pre_match": 1677.13
+        },
+        "diff_home_minus_away": -196.87,
+        "expected_score_away": 0.717435,
+        "expected_score_home": 0.282565,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 102,
+          "matches_observed_season": 12,
+          "matches_observed_total": 102,
+          "rank_in_league": 10,
+          "rating_pre_match": 1480.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rubin Kazan",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Lokomotiv Moscow",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_LOKOMOTIVMOSCOW_RUBINKAZAN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.19,
+          "opp_strength_l5_contextualized_gap_avg": -11.26,
+          "schedule_difficulty_vs_active_mean": -11.26,
+          "schedule_difficulty_vs_nominal_anchor": 12.19
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.15,
+          "opp_strength_l5_contextualized_gap_avg": 7.7,
+          "schedule_difficulty_vs_active_mean": 7.7,
+          "schedule_difficulty_vs_nominal_anchor": 31.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 8,
+          "rating_pre_match": 1509.56
+        },
+        "diff_home_minus_away": 14.35,
+        "expected_score_away": 0.42945,
+        "expected_score_home": 0.57055,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 6,
+          "rating_pre_match": 1523.92
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rodina",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Akhmat Grozny",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_AKHMATGROZNY_RODINA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.5,
+          "opp_strength_l5_contextualized_gap_avg": 15.05,
+          "schedule_difficulty_vs_active_mean": 15.05,
+          "schedule_difficulty_vs_nominal_anchor": 38.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.06,
+          "opp_strength_l5_contextualized_gap_avg": 11.61,
+          "schedule_difficulty_vs_active_mean": 11.61,
+          "schedule_difficulty_vs_nominal_anchor": 35.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 10,
+          "rating_pre_match": 1478.35
+        },
+        "diff_home_minus_away": -20.22,
+        "expected_score_away": 0.478743,
+        "expected_score_home": 0.521257,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 13,
+          "rating_pre_match": 1458.13
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dynamo Moscow",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Fakel Voronezh",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FAKELVORONEZH_DYNAMOMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.13,
+          "opp_strength_l5_contextualized_gap_avg": -21.32,
+          "schedule_difficulty_vs_active_mean": -21.32,
+          "schedule_difficulty_vs_nominal_anchor": 2.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.69,
+          "opp_strength_l5_contextualized_gap_avg": -10.76,
+          "schedule_difficulty_vs_active_mean": -10.76,
+          "schedule_difficulty_vs_nominal_anchor": 12.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 4,
+          "rating_pre_match": 1601.25
+        },
+        "diff_home_minus_away": -163.14,
+        "expected_score_away": 0.676472,
+        "expected_score_home": 0.323528,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 73,
+          "matches_observed_season": 13,
+          "matches_observed_total": 73,
+          "rank_in_league": 15,
+          "rating_pre_match": 1438.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CSKA Moscow",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Krasnodar",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_KRASNODAR_CSKAMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.98,
+          "opp_strength_l5_contextualized_gap_avg": -4.47,
+          "schedule_difficulty_vs_active_mean": -4.47,
+          "schedule_difficulty_vs_nominal_anchor": 18.98
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.13,
+          "opp_strength_l5_contextualized_gap_avg": 0.68,
+          "schedule_difficulty_vs_active_mean": 0.68,
+          "schedule_difficulty_vs_nominal_anchor": 24.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 5,
+          "rating_pre_match": 1599.89
+        },
+        "diff_home_minus_away": 34.43,
+        "expected_score_away": 0.401392,
+        "expected_score_home": 0.598608,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 2,
+          "rating_pre_match": 1634.32
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dynamo Makhachkala",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Baltika Kaliningrad",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_BALTIKAKALININGRAD_DYNAMOMAKHACHKALA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.92,
+          "opp_strength_l5_contextualized_gap_avg": 4.47,
+          "schedule_difficulty_vs_active_mean": 4.47,
+          "schedule_difficulty_vs_nominal_anchor": 27.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.3,
+          "opp_strength_l5_contextualized_gap_avg": 18.85,
+          "schedule_difficulty_vs_active_mean": 18.85,
+          "schedule_difficulty_vs_nominal_anchor": 42.3
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 73,
+          "matches_observed_season": 13,
+          "matches_observed_total": 73,
+          "rank_in_league": 16,
+          "rating_pre_match": 1428.43
+        },
+        "diff_home_minus_away": 95.17,
+        "expected_score_away": 0.320964,
+        "expected_score_home": 0.679036,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 73,
+          "matches_observed_season": 13,
+          "matches_observed_total": 73,
+          "rank_in_league": 6,
+          "rating_pre_match": 1523.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Orenburg",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Krylya Sovetov",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_KRYLYASOVETOV_ORENBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.0,
+          "opp_strength_l5_contextualized_gap_avg": 7.55,
+          "schedule_difficulty_vs_active_mean": 7.55,
+          "schedule_difficulty_vs_nominal_anchor": 31.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.5,
+          "opp_strength_l5_contextualized_gap_avg": 31.05,
+          "schedule_difficulty_vs_active_mean": 31.05,
+          "schedule_difficulty_vs_nominal_anchor": 54.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 11,
+          "rating_pre_match": 1473.88
+        },
+        "diff_home_minus_away": 0.73,
+        "expected_score_away": 0.44876,
+        "expected_score_home": 0.55124,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 10,
+          "rating_pre_match": 1474.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akron Togliatti",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Spartak Moscow",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_SPARTAKMOSCOW_AKRONTOGLIATTI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.91,
+          "opp_strength_l5_contextualized_gap_avg": -18.54,
+          "schedule_difficulty_vs_active_mean": -18.54,
+          "schedule_difficulty_vs_nominal_anchor": 4.91
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.8,
+          "opp_strength_l5_contextualized_gap_avg": -6.65,
+          "schedule_difficulty_vs_active_mean": -6.65,
+          "schedule_difficulty_vs_nominal_anchor": 16.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 73,
+          "matches_observed_season": 13,
+          "matches_observed_total": 73,
+          "rank_in_league": 14,
+          "rating_pre_match": 1446.4
+        },
+        "diff_home_minus_away": 158.36,
+        "expected_score_away": 0.247301,
+        "expected_score_home": 0.752699,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 4,
+          "rating_pre_match": 1604.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rostov",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Zenit St. Petersburg",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ZENITSTPETERSBURG_ROSTOV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.27,
+          "opp_strength_l5_contextualized_gap_avg": -18.19,
+          "schedule_difficulty_vs_active_mean": -18.18,
+          "schedule_difficulty_vs_nominal_anchor": 5.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.76,
+          "opp_strength_l5_contextualized_gap_avg": -5.69,
+          "schedule_difficulty_vs_active_mean": -5.69,
+          "schedule_difficulty_vs_nominal_anchor": 17.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 9,
+          "rating_pre_match": 1497.28
+        },
+        "diff_home_minus_away": 185.51,
+        "expected_score_away": 0.219369,
+        "expected_score_home": 0.780631,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 103,
+          "matches_observed_season": 13,
+          "matches_observed_total": 103,
+          "rank_in_league": 1,
+          "rating_pre_match": 1682.78
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Krylya Sovetov",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Rostov",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_ROSTOV_KRYLYASOVETOV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.11,
+          "opp_strength_l5_contextualized_gap_avg": 18.66,
+          "schedule_difficulty_vs_active_mean": 18.66,
+          "schedule_difficulty_vs_nominal_anchor": 42.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.19,
+          "opp_strength_l5_contextualized_gap_avg": 1.73,
+          "schedule_difficulty_vs_active_mean": 1.74,
+          "schedule_difficulty_vs_nominal_anchor": 25.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 10,
+          "rating_pre_match": 1483.59
+        },
+        "diff_home_minus_away": 19.3,
+        "expected_score_away": 0.422488,
+        "expected_score_home": 0.577512,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 9,
+          "rating_pre_match": 1502.89
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fakel Voronezh",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Akron Togliatti",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_AKRONTOGLIATTI_FAKELVORONEZH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.93,
+          "opp_strength_l5_contextualized_gap_avg": -9.52,
+          "schedule_difficulty_vs_active_mean": -9.52,
+          "schedule_difficulty_vs_nominal_anchor": 13.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.87,
+          "opp_strength_l5_contextualized_gap_avg": 4.42,
+          "schedule_difficulty_vs_active_mean": 4.42,
+          "schedule_difficulty_vs_nominal_anchor": 27.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 74,
+          "matches_observed_season": 14,
+          "matches_observed_total": 74,
+          "rank_in_league": 16,
+          "rating_pre_match": 1431.64
+        },
+        "diff_home_minus_away": 9.82,
+        "expected_score_away": 0.435857,
+        "expected_score_home": 0.564143,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 74,
+          "matches_observed_season": 14,
+          "matches_observed_total": 74,
+          "rank_in_league": 15,
+          "rating_pre_match": 1441.46
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akhmat Grozny",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "CSKA Moscow",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_CSKAMOSCOW_AKHMATGROZNY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.37,
+          "opp_strength_l5_contextualized_gap_avg": 19.92,
+          "schedule_difficulty_vs_active_mean": 19.92,
+          "schedule_difficulty_vs_nominal_anchor": 43.37
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.04,
+          "opp_strength_l5_contextualized_gap_avg": 30.59,
+          "schedule_difficulty_vs_active_mean": 30.59,
+          "schedule_difficulty_vs_nominal_anchor": 54.04
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 12,
+          "rating_pre_match": 1467.7
+        },
+        "diff_home_minus_away": 124.16,
+        "expected_score_away": 0.28573,
+        "expected_score_home": 0.71427,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 5,
+          "rating_pre_match": 1591.86
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Baltika Kaliningrad",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Orenburg",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_ORENBURG_BALTIKAKALININGRAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.85,
+          "opp_strength_l5_contextualized_gap_avg": -25.6,
+          "schedule_difficulty_vs_active_mean": -25.6,
+          "schedule_difficulty_vs_nominal_anchor": -2.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.62,
+          "opp_strength_l5_contextualized_gap_avg": -31.83,
+          "schedule_difficulty_vs_active_mean": -31.83,
+          "schedule_difficulty_vs_nominal_anchor": -8.38
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 74,
+          "matches_observed_season": 14,
+          "matches_observed_total": 74,
+          "rank_in_league": 9,
+          "rating_pre_match": 1510.02
+        },
+        "diff_home_minus_away": -45.11,
+        "expected_score_away": 0.514548,
+        "expected_score_home": 0.485452,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 13,
+          "rating_pre_match": 1464.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Zenit St. Petersburg",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Rubin Kazan",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_RUBINKAZAN_ZENITSTPETERSBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.0,
+          "opp_strength_l5_contextualized_gap_avg": -10.45,
+          "schedule_difficulty_vs_active_mean": -10.45,
+          "schedule_difficulty_vs_nominal_anchor": 13.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.3,
+          "opp_strength_l5_contextualized_gap_avg": 1.85,
+          "schedule_difficulty_vs_active_mean": 1.85,
+          "schedule_difficulty_vs_nominal_anchor": 25.3
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 1,
+          "rating_pre_match": 1677.17
+        },
+        "diff_home_minus_away": -156.2,
+        "expected_score_away": 0.66767,
+        "expected_score_home": 0.33233,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 6,
+          "rating_pre_match": 1520.97
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Spartak Moscow",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Dynamo Makhachkala",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_DYNAMOMAKHACHKALA_SPARTAKMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.32,
+          "opp_strength_l5_contextualized_gap_avg": -9.13,
+          "schedule_difficulty_vs_active_mean": -9.13,
+          "schedule_difficulty_vs_nominal_anchor": 14.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.72,
+          "opp_strength_l5_contextualized_gap_avg": -8.73,
+          "schedule_difficulty_vs_active_mean": -8.73,
+          "schedule_difficulty_vs_nominal_anchor": 14.72
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 3,
+          "rating_pre_match": 1609.71
+        },
+        "diff_home_minus_away": -167.7,
+        "expected_score_away": 0.682197,
+        "expected_score_home": 0.317803,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 74,
+          "matches_observed_season": 14,
+          "matches_observed_total": 74,
+          "rank_in_league": 15,
+          "rating_pre_match": 1442.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Krasnodar",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Dynamo Moscow",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_DYNAMOMOSCOW_KRASNODAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.15,
+          "opp_strength_l5_contextualized_gap_avg": 31.7,
+          "schedule_difficulty_vs_active_mean": 31.7,
+          "schedule_difficulty_vs_nominal_anchor": 55.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.93,
+          "opp_strength_l5_contextualized_gap_avg": -28.52,
+          "schedule_difficulty_vs_active_mean": -28.52,
+          "schedule_difficulty_vs_nominal_anchor": -5.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 2,
+          "rating_pre_match": 1642.35
+        },
+        "diff_home_minus_away": -34.63,
+        "expected_score_away": 0.49947,
+        "expected_score_home": 0.50053,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 4,
+          "rating_pre_match": 1607.72
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lokomotiv Moscow",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Rodina",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_RODINA_LOKOMOTIVMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.1,
+          "opp_strength_l5_contextualized_gap_avg": 14.65,
+          "schedule_difficulty_vs_active_mean": 14.65,
+          "schedule_difficulty_vs_nominal_anchor": 38.1
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.78,
+          "opp_strength_l5_contextualized_gap_avg": 0.33,
+          "schedule_difficulty_vs_active_mean": 0.33,
+          "schedule_difficulty_vs_nominal_anchor": 23.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 104,
+          "matches_observed_season": 14,
+          "matches_observed_total": 104,
+          "rank_in_league": 8,
+          "rating_pre_match": 1512.5
+        },
+        "diff_home_minus_away": -43.73,
+        "expected_score_away": 0.512566,
+        "expected_score_home": 0.487434,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 12,
+          "rating_pre_match": 1468.77
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akron Togliatti",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Rubin Kazan",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_RUBINKAZAN_AKRONTOGLIATTI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.96,
+          "opp_strength_l5_contextualized_gap_avg": -2.49,
+          "schedule_difficulty_vs_active_mean": -2.49,
+          "schedule_difficulty_vs_nominal_anchor": 20.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.51,
+          "opp_strength_l5_contextualized_gap_avg": 19.06,
+          "schedule_difficulty_vs_active_mean": 19.06,
+          "schedule_difficulty_vs_nominal_anchor": 42.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 15,
+          "matches_observed_total": 75,
+          "rank_in_league": 16,
+          "rating_pre_match": 1430.18
+        },
+        "diff_home_minus_away": 104.15,
+        "expected_score_away": 0.309807,
+        "expected_score_home": 0.690193,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 6,
+          "rating_pre_match": 1534.33
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Zenit St. Petersburg",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "CSKA Moscow",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_CSKAMOSCOW_ZENITSTPETERSBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1483.89,
+          "opp_strength_l5_contextualized_gap_avg": -39.56,
+          "schedule_difficulty_vs_active_mean": -39.56,
+          "schedule_difficulty_vs_nominal_anchor": -16.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.69,
+          "opp_strength_l5_contextualized_gap_avg": 32.24,
+          "schedule_difficulty_vs_active_mean": 32.24,
+          "schedule_difficulty_vs_nominal_anchor": 55.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 1,
+          "rating_pre_match": 1663.82
+        },
+        "diff_home_minus_away": -86.24,
+        "expected_score_away": 0.573211,
+        "expected_score_home": 0.426789,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 5,
+          "rating_pre_match": 1577.58
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Akhmat Grozny",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Baltika Kaliningrad",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_BALTIKAKALININGRAD_AKHMATGROZNY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.99,
+          "opp_strength_l5_contextualized_gap_avg": 35.54,
+          "schedule_difficulty_vs_active_mean": 35.54,
+          "schedule_difficulty_vs_nominal_anchor": 58.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.94,
+          "opp_strength_l5_contextualized_gap_avg": -28.5,
+          "schedule_difficulty_vs_active_mean": -28.51,
+          "schedule_difficulty_vs_nominal_anchor": -5.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 10,
+          "rating_pre_match": 1481.99
+        },
+        "diff_home_minus_away": 37.74,
+        "expected_score_away": 0.396816,
+        "expected_score_home": 0.603184,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 15,
+          "matches_observed_total": 75,
+          "rank_in_league": 8,
+          "rating_pre_match": 1519.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rodina",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Orenburg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_ORENBURG_RODINA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.9,
+          "opp_strength_l5_contextualized_gap_avg": -16.55,
+          "schedule_difficulty_vs_active_mean": -16.55,
+          "schedule_difficulty_vs_nominal_anchor": 6.9
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.28,
+          "opp_strength_l5_contextualized_gap_avg": -20.17,
+          "schedule_difficulty_vs_active_mean": -20.17,
+          "schedule_difficulty_vs_nominal_anchor": 3.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 12,
+          "rating_pre_match": 1459.02
+        },
+        "diff_home_minus_away": -3.82,
+        "expected_score_away": 0.455251,
+        "expected_score_home": 0.544749,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 13,
+          "rating_pre_match": 1455.2
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Krasnodar",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Rostov",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_ROSTOV_KRASNODAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.08,
+          "opp_strength_l5_contextualized_gap_avg": 21.63,
+          "schedule_difficulty_vs_active_mean": 21.63,
+          "schedule_difficulty_vs_nominal_anchor": 45.08
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.44,
+          "opp_strength_l5_contextualized_gap_avg": 8.99,
+          "schedule_difficulty_vs_active_mean": 8.99,
+          "schedule_difficulty_vs_nominal_anchor": 32.44
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 2,
+          "rating_pre_match": 1642.36
+        },
+        "diff_home_minus_away": -131.02,
+        "expected_score_away": 0.634771,
+        "expected_score_home": 0.365229,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 9,
+          "rating_pre_match": 1511.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dynamo Moscow",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Krylya Sovetov",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_KRYLYASOVETOV_DYNAMOMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.28,
+          "opp_strength_l5_contextualized_gap_avg": -6.17,
+          "schedule_difficulty_vs_active_mean": -6.17,
+          "schedule_difficulty_vs_nominal_anchor": 17.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.6,
+          "opp_strength_l5_contextualized_gap_avg": -0.85,
+          "schedule_difficulty_vs_active_mean": -0.85,
+          "schedule_difficulty_vs_nominal_anchor": 22.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 3,
+          "rating_pre_match": 1607.71
+        },
+        "diff_home_minus_away": -132.57,
+        "expected_score_away": 0.63683,
+        "expected_score_home": 0.36317,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 11,
+          "rating_pre_match": 1475.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dynamo Makhachkala",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Lokomotiv Moscow",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_LOKOMOTIVMOSCOW_DYNAMOMAKHACHKALA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.69,
+          "opp_strength_l5_contextualized_gap_avg": 23.24,
+          "schedule_difficulty_vs_active_mean": 23.24,
+          "schedule_difficulty_vs_nominal_anchor": 46.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.19,
+          "opp_strength_l5_contextualized_gap_avg": 17.73,
+          "schedule_difficulty_vs_active_mean": 17.74,
+          "schedule_difficulty_vs_nominal_anchor": 41.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 15,
+          "matches_observed_total": 75,
+          "rank_in_league": 14,
+          "rating_pre_match": 1445.65
+        },
+        "diff_home_minus_away": 76.6,
+        "expected_score_away": 0.344698,
+        "expected_score_home": 0.655302,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 7,
+          "rating_pre_match": 1522.25
+        }
+      }
+    },
+    {
+      "active_league_mean": 1523.45,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Spartak Moscow",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Fakel Voronezh",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_FAKELVORONEZH_SPARTAKMOSCOW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.23,
+          "opp_strength_l5_contextualized_gap_avg": -16.22,
+          "schedule_difficulty_vs_active_mean": -16.22,
+          "schedule_difficulty_vs_nominal_anchor": 7.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.6,
+          "opp_strength_l5_contextualized_gap_avg": -27.85,
+          "schedule_difficulty_vs_active_mean": -27.85,
+          "schedule_difficulty_vs_nominal_anchor": -4.4
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_rus1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 15,
+          "matches_observed_total": 105,
+          "rank_in_league": 4,
+          "rating_pre_match": 1606.06
+        },
+        "diff_home_minus_away": -163.14,
+        "expected_score_away": 0.67648,
+        "expected_score_home": 0.32352,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 15,
+          "matches_observed_total": 75,
+          "rank_in_league": 15,
+          "rating_pre_match": 1442.92
         }
       }
     }

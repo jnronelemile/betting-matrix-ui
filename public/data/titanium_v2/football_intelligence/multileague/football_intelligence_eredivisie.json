@@ -5,11 +5,11 @@
       "opponent_quality_l5_contextualized",
       "derby_and_rivalry_intelligence"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "80c244e04e54c1e5cf6a66bd8a33c7589cd8bc279509c46fc53761dabdb01ddd",
-    "historical_matches_replayed": 999,
+    "historical_dataset_sha256": "dda9ccabdf214ff62c57c4b5f0c0834f89fd9dc13b03c09beea7f61a40644d94",
+    "historical_matches_replayed": 1035,
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
     "league_id": 57,
     "league_name": "Eredivisie",
@@ -35,106 +35,106 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
       "rank": 1,
-      "rating": 1697.64,
+      "rating": 1711.11,
       "team_name": "PSV Eindhoven"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
       "rank": 2,
-      "rating": 1659.67,
-      "team_name": "Feyenoord Rotterdam"
-    },
-    {
-      "matches_observed_total": 111,
-      "rank": 3,
-      "rating": 1614.34,
+      "rating": 1634.88,
       "team_name": "AFC Ajax"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
+      "rank": 3,
+      "rating": 1629.36,
+      "team_name": "Feyenoord Rotterdam"
+    },
+    {
+      "matches_observed_total": 115,
       "rank": 4,
-      "rating": 1599.66,
+      "rating": 1621.43,
       "team_name": "FC Twente"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
       "rank": 5,
-      "rating": 1589.99,
+      "rating": 1586.76,
       "team_name": "AZ Alkmaar"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
       "rank": 6,
-      "rating": 1562.25,
-      "team_name": "FC Utrecht"
-    },
-    {
-      "matches_observed_total": 111,
-      "rank": 7,
-      "rating": 1546.76,
-      "team_name": "NEC Nijmegen"
-    },
-    {
-      "matches_observed_total": 111,
-      "rank": 8,
-      "rating": 1532.14,
+      "rating": 1572.04,
       "team_name": "SC Heerenveen"
     },
     {
-      "matches_observed_total": 77,
-      "rank": 9,
-      "rating": 1521.67,
-      "team_name": "FC Groningen"
+      "matches_observed_total": 115,
+      "rank": 7,
+      "rating": 1540.64,
+      "team_name": "NEC Nijmegen"
     },
     {
-      "matches_observed_total": 111,
-      "rank": 10,
-      "rating": 1506.48,
+      "matches_observed_total": 115,
+      "rank": 8,
+      "rating": 1528.23,
       "team_name": "Fortuna Sittard"
     },
     {
-      "matches_observed_total": 111,
-      "rank": 11,
-      "rating": 1500.48,
-      "team_name": "Go Ahead Eagles"
+      "matches_observed_total": 115,
+      "rank": 9,
+      "rating": 1523.3,
+      "team_name": "FC Utrecht"
     },
     {
-      "matches_observed_total": 9,
-      "rank": 12,
-      "rating": 1490.48,
+      "matches_observed_total": 13,
+      "rank": 10,
+      "rating": 1515.47,
       "team_name": "Cambuur"
     },
     {
-      "matches_observed_total": 77,
+      "matches_observed_total": 115,
+      "rank": 11,
+      "rating": 1498.81,
+      "team_name": "Go Ahead Eagles"
+    },
+    {
+      "matches_observed_total": 81,
+      "rank": 12,
+      "rating": 1494.28,
+      "team_name": "FC Groningen"
+    },
+    {
+      "matches_observed_total": 81,
       "rank": 13,
-      "rating": 1488.51,
+      "rating": 1478.01,
       "team_name": "Excelsior Rotterdam"
     },
     {
-      "matches_observed_total": 9,
+      "matches_observed_total": 115,
       "rank": 14,
-      "rating": 1478.98,
-      "team_name": "ADO Den Haag"
+      "rating": 1475.67,
+      "team_name": "PEC Zwolle"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 115,
       "rank": 15,
-      "rating": 1477.48,
+      "rating": 1465.17,
       "team_name": "Sparta Rotterdam"
     },
     {
-      "matches_observed_total": 43,
+      "matches_observed_total": 13,
       "rank": 16,
-      "rating": 1469.12,
-      "team_name": "SC Telstar"
+      "rating": 1464.83,
+      "team_name": "ADO Den Haag"
     },
     {
-      "matches_observed_total": 111,
+      "matches_observed_total": 47,
       "rank": 17,
-      "rating": 1450.89,
-      "team_name": "PEC Zwolle"
+      "rating": 1463.79,
+      "team_name": "SC Telstar"
     },
     {
       "matches_observed_total": 68,
@@ -143,16 +143,16 @@
       "team_name": "FC Volendam"
     },
     {
-      "matches_observed_total": 43,
-      "rank": 19,
-      "rating": 1444.74,
-      "team_name": "Willem II"
-    },
-    {
       "matches_observed_total": 68,
-      "rank": 20,
+      "rank": 19,
       "rating": 1428.38,
       "team_name": "NAC Breda"
+    },
+    {
+      "matches_observed_total": 47,
+      "rank": 20,
+      "rating": 1427.49,
+      "team_name": "Willem II"
     },
     {
       "matches_observed_total": 34,
@@ -181,129 +181,129 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 1,
-      "rating": 1697.64,
+      "rating": 1711.11,
       "team_name": "PSV Eindhoven"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 2,
-      "rating": 1659.67,
-      "team_name": "Feyenoord Rotterdam"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 3,
-      "rating": 1614.34,
+      "rating": 1634.88,
       "team_name": "AFC Ajax"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 3,
+      "rating": 1629.36,
+      "team_name": "Feyenoord Rotterdam"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 4,
-      "rating": 1599.66,
+      "rating": 1621.43,
       "team_name": "FC Twente"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 5,
-      "rating": 1589.99,
+      "rating": 1586.76,
       "team_name": "AZ Alkmaar"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 6,
-      "rating": 1562.25,
-      "team_name": "FC Utrecht"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 7,
-      "rating": 1546.76,
-      "team_name": "NEC Nijmegen"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 8,
-      "rating": 1532.14,
+      "rating": 1572.04,
       "team_name": "SC Heerenveen"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 77,
-      "rank": 9,
-      "rating": 1521.67,
-      "team_name": "FC Groningen"
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 7,
+      "rating": 1540.64,
+      "team_name": "NEC Nijmegen"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 10,
-      "rating": 1506.48,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 8,
+      "rating": 1528.23,
       "team_name": "Fortuna Sittard"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 11,
-      "rating": 1500.48,
-      "team_name": "Go Ahead Eagles"
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 9,
+      "rating": 1523.3,
+      "team_name": "FC Utrecht"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 12,
-      "rating": 1490.48,
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 10,
+      "rating": 1515.47,
       "team_name": "Cambuur"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 77,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 11,
+      "rating": 1498.81,
+      "team_name": "Go Ahead Eagles"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
+      "rank": 12,
+      "rating": 1494.28,
+      "team_name": "FC Groningen"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
       "rank": 13,
-      "rating": 1488.51,
+      "rating": 1478.01,
       "team_name": "Excelsior Rotterdam"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
       "rank": 14,
-      "rating": 1478.98,
-      "team_name": "ADO Den Haag"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 15,
-      "rating": 1477.48,
-      "team_name": "Sparta Rotterdam"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
-      "rank": 16,
-      "rating": 1469.12,
-      "team_name": "SC Telstar"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 111,
-      "rank": 17,
-      "rating": 1450.89,
+      "rating": 1475.67,
       "team_name": "PEC Zwolle"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
+      "matches_observed_season": 13,
+      "matches_observed_total": 115,
+      "rank": 15,
+      "rating": 1465.17,
+      "team_name": "Sparta Rotterdam"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 16,
+      "rating": 1464.83,
+      "team_name": "ADO Den Haag"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
+      "rank": 17,
+      "rating": 1463.79,
+      "team_name": "SC Telstar"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
       "rank": 18,
-      "rating": 1444.74,
+      "rating": 1427.49,
       "team_name": "Willem II"
     }
   ],
@@ -76921,9 +76921,7 @@
           "rating_pre_match": 1439.84
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1535.07,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -76973,8 +76971,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76997,6 +76995,82 @@
           "matches_observed_total": 111,
           "rank_in_league": 11,
           "rating_pre_match": 1500.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Heerenveen",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "ADO Den Haag",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_ADODENHAAG_SCHEERENVEEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.18,
+          "opp_strength_l5_contextualized_gap_avg": 15.11,
+          "schedule_difficulty_vs_active_mean": 15.11,
+          "schedule_difficulty_vs_nominal_anchor": 50.18
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.65,
+          "opp_strength_l5_contextualized_gap_avg": 15.58,
+          "schedule_difficulty_vs_active_mean": 15.58,
+          "schedule_difficulty_vs_nominal_anchor": 50.65
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 8,
+          "rating_pre_match": 1532.14
+        },
+        "diff_home_minus_away": -53.16,
+        "expected_score_away": 0.52611,
+        "expected_score_home": 0.47389,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 14,
+          "rating_pre_match": 1478.98
         }
       }
     },
@@ -77049,8 +77123,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77125,8 +77199,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 6,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77155,37 +77229,37 @@
     {
       "active_league_mean": 1535.07,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "SC Heerenveen",
-      "date": "2026-10-24",
+      "away_team": "FC Twente",
+      "date": "2026-10-25",
       "decision_effect": "NONE",
-      "home_team": "ADO Den Haag",
+      "home_team": "AZ Alkmaar",
       "match_context": {
-        "as_of": "2026-10-24",
+        "as_of": "2026-10-25",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_eredivisie.json",
         "static_tags": []
       },
-      "match_id": "20261024_ADODENHAAG_SCHEERENVEEN",
+      "match_id": "20261025_AZALKMAAR_FCTWENTE",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1550.18,
-          "opp_strength_l5_contextualized_gap_avg": 15.11,
-          "schedule_difficulty_vs_active_mean": 15.11,
-          "schedule_difficulty_vs_nominal_anchor": 50.18
+          "opp_strength_l5_avg": 1545.51,
+          "opp_strength_l5_contextualized_gap_avg": 10.44,
+          "schedule_difficulty_vs_active_mean": 10.44,
+          "schedule_difficulty_vs_nominal_anchor": 45.51
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1550.65,
-          "opp_strength_l5_contextualized_gap_avg": 15.58,
-          "schedule_difficulty_vs_active_mean": 15.58,
-          "schedule_difficulty_vs_nominal_anchor": 50.65
+          "opp_strength_l5_avg": 1523.76,
+          "opp_strength_l5_contextualized_gap_avg": -11.31,
+          "schedule_difficulty_vs_active_mean": -11.31,
+          "schedule_difficulty_vs_nominal_anchor": 23.76
         }
       },
       "rivalry_intelligence": {
@@ -77201,8 +77275,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77211,20 +77285,20 @@
           "matches_observed": 111,
           "matches_observed_season": 9,
           "matches_observed_total": 111,
-          "rank_in_league": 8,
-          "rating_pre_match": 1532.14
+          "rank_in_league": 4,
+          "rating_pre_match": 1599.66
         },
-        "diff_home_minus_away": -53.16,
-        "expected_score_away": 0.52611,
-        "expected_score_home": 0.47389,
+        "diff_home_minus_away": -9.67,
+        "expected_score_away": 0.463618,
+        "expected_score_home": 0.536382,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 9,
+          "matches_observed": 111,
           "matches_observed_season": 9,
-          "matches_observed_total": 9,
-          "rank_in_league": 14,
-          "rating_pre_match": 1478.98
+          "matches_observed_total": 111,
+          "rank_in_league": 5,
+          "rating_pre_match": 1589.99
         }
       }
     },
@@ -77277,8 +77351,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77299,7 +77373,7 @@
           "matches_observed": 111,
           "matches_observed_season": 9,
           "matches_observed_total": 111,
-          "rank_in_league": 10,
+          "rank_in_league": 11,
           "rating_pre_match": 1506.48
         }
       }
@@ -77353,8 +77427,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77429,8 +77503,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77505,8 +77579,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77527,7 +77601,7 @@
           "matches_observed": 111,
           "matches_observed_season": 9,
           "matches_observed_total": 111,
-          "rank_in_league": 15,
+          "rank_in_league": 14,
           "rating_pre_match": 1477.48
         }
       }
@@ -77535,37 +77609,2095 @@
     {
       "active_league_mean": 1535.07,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "FC Twente",
-      "date": "2026-10-25",
+      "away_team": "AZ Alkmaar",
+      "date": "2026-10-31",
       "decision_effect": "NONE",
-      "home_team": "AZ Alkmaar",
+      "home_team": "AFC Ajax",
       "match_context": {
-        "as_of": "2026-10-25",
+        "as_of": "2026-10-31",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_eredivisie.json",
         "static_tags": []
       },
-      "match_id": "20261025_AZALKMAAR_FCTWENTE",
+      "match_id": "20261031_AFCAJAX_AZALKMAAR",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1545.51,
-          "opp_strength_l5_contextualized_gap_avg": 10.44,
-          "schedule_difficulty_vs_active_mean": 10.44,
-          "schedule_difficulty_vs_nominal_anchor": 45.51
+          "opp_strength_l5_avg": 1537.68,
+          "opp_strength_l5_contextualized_gap_avg": 2.61,
+          "schedule_difficulty_vs_active_mean": 2.61,
+          "schedule_difficulty_vs_nominal_anchor": 37.68
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1523.76,
-          "opp_strength_l5_contextualized_gap_avg": -11.31,
-          "schedule_difficulty_vs_active_mean": -11.31,
-          "schedule_difficulty_vs_nominal_anchor": 23.76
+          "opp_strength_l5_avg": 1506.75,
+          "opp_strength_l5_contextualized_gap_avg": -28.32,
+          "schedule_difficulty_vs_active_mean": -28.32,
+          "schedule_difficulty_vs_nominal_anchor": 6.75
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 5,
+          "rating_pre_match": 1579.26
+        },
+        "diff_home_minus_away": 42.23,
+        "expected_score_away": 0.390659,
+        "expected_score_home": 0.609341,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 3,
+          "rating_pre_match": 1621.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Go Ahead Eagles",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Cambuur",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_CAMBUUR_GOAHEADEAGLES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.05,
+          "opp_strength_l5_contextualized_gap_avg": -48.02,
+          "schedule_difficulty_vs_active_mean": -48.02,
+          "schedule_difficulty_vs_nominal_anchor": -12.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.87,
+          "opp_strength_l5_contextualized_gap_avg": -33.2,
+          "schedule_difficulty_vs_active_mean": -33.2,
+          "schedule_difficulty_vs_nominal_anchor": 1.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 11,
+          "rating_pre_match": 1508.59
+        },
+        "diff_home_minus_away": -8.42,
+        "expected_score_away": 0.461821,
+        "expected_score_home": 0.538179,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 12,
+          "rating_pre_match": 1500.17
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fortuna Sittard",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Feyenoord Rotterdam",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FEYENOORDROTTERDAM_FORTUNASITTARD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.18,
+          "opp_strength_l5_contextualized_gap_avg": 9.11,
+          "schedule_difficulty_vs_active_mean": 9.11,
+          "schedule_difficulty_vs_nominal_anchor": 44.18
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.13,
+          "opp_strength_l5_contextualized_gap_avg": 22.05,
+          "schedule_difficulty_vs_active_mean": 22.06,
+          "schedule_difficulty_vs_nominal_anchor": 57.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 10,
+          "rating_pre_match": 1514.96
+        },
+        "diff_home_minus_away": 146.77,
+        "expected_score_away": 0.259922,
+        "expected_score_home": 0.740078,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 2,
+          "rating_pre_match": 1661.74
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Willem II",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "PSV Eindhoven",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_PSVEINDHOVEN_WILLEMII",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.07,
+          "opp_strength_l5_contextualized_gap_avg": -15.0,
+          "schedule_difficulty_vs_active_mean": -15.0,
+          "schedule_difficulty_vs_nominal_anchor": 20.07
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.72,
+          "opp_strength_l5_contextualized_gap_avg": 11.66,
+          "schedule_difficulty_vs_active_mean": 11.65,
+          "schedule_difficulty_vs_nominal_anchor": 46.72
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 7,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 18,
+          "rating_pre_match": 1435.05
+        },
+        "diff_home_minus_away": 260.52,
+        "expected_score_away": 0.154316,
+        "expected_score_home": 0.845684,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 1,
+          "rating_pre_match": 1695.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "NEC Nijmegen",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "SC Heerenveen",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_SCHEERENVEEN_NECNIJMEGEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.4,
+          "opp_strength_l5_contextualized_gap_avg": -12.67,
+          "schedule_difficulty_vs_active_mean": -12.67,
+          "schedule_difficulty_vs_nominal_anchor": 22.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.26,
+          "opp_strength_l5_contextualized_gap_avg": -6.81,
+          "schedule_difficulty_vs_active_mean": -6.81,
+          "schedule_difficulty_vs_nominal_anchor": 28.26
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 7,
+          "rating_pre_match": 1545.05
+        },
+        "diff_home_minus_away": -3.43,
+        "expected_score_away": 0.454693,
+        "expected_score_home": 0.545307,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 8,
+          "rating_pre_match": 1541.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Twente",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Excelsior Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_EXCELSIORROTTERDAM_FCTWENTE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1566.16,
+          "opp_strength_l5_contextualized_gap_avg": 31.09,
+          "schedule_difficulty_vs_active_mean": 31.09,
+          "schedule_difficulty_vs_nominal_anchor": 66.16
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.28,
+          "opp_strength_l5_contextualized_gap_avg": 5.21,
+          "schedule_difficulty_vs_active_mean": 5.21,
+          "schedule_difficulty_vs_nominal_anchor": 40.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 9,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 4,
+          "rating_pre_match": 1610.39
+        },
+        "diff_home_minus_away": -130.37,
+        "expected_score_away": 0.633901,
+        "expected_score_home": 0.366099,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 13,
+          "rating_pre_match": 1480.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sparta Rotterdam",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "FC Groningen",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_FCGRONINGEN_SPARTAROTTERDAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1563.53,
+          "opp_strength_l5_contextualized_gap_avg": 28.46,
+          "schedule_difficulty_vs_active_mean": 28.46,
+          "schedule_difficulty_vs_nominal_anchor": 63.53
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.0,
+          "opp_strength_l5_contextualized_gap_avg": -9.07,
+          "schedule_difficulty_vs_active_mean": -9.07,
+          "schedule_difficulty_vs_nominal_anchor": 26.0
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 14,
+          "rating_pre_match": 1470.33
+        },
+        "diff_home_minus_away": 53.05,
+        "expected_score_away": 0.375928,
+        "expected_score_home": 0.624072,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 9,
+          "rating_pre_match": 1523.38
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "ADO Den Haag",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "PEC Zwolle",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_PECZWOLLE_ADODENHAAG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.26,
+          "opp_strength_l5_contextualized_gap_avg": 24.19,
+          "schedule_difficulty_vs_active_mean": 24.19,
+          "schedule_difficulty_vs_nominal_anchor": 59.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.51,
+          "opp_strength_l5_contextualized_gap_avg": 4.44,
+          "schedule_difficulty_vs_active_mean": 4.44,
+          "schedule_difficulty_vs_nominal_anchor": 39.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 15,
+          "rating_pre_match": 1469.5
+        },
+        "diff_home_minus_away": -14.63,
+        "expected_score_away": 0.470715,
+        "expected_score_home": 0.529285,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 17,
+          "rating_pre_match": 1454.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Utrecht",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "SC Telstar",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_SCTELSTAR_FCUTRECHT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.28,
+          "opp_strength_l5_contextualized_gap_avg": 0.21,
+          "schedule_difficulty_vs_active_mean": 0.21,
+          "schedule_difficulty_vs_nominal_anchor": 35.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.09,
+          "opp_strength_l5_contextualized_gap_avg": 11.02,
+          "schedule_difficulty_vs_active_mean": 11.02,
+          "schedule_difficulty_vs_nominal_anchor": 46.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 6,
+          "rating_pre_match": 1558.27
+        },
+        "diff_home_minus_away": -97.27,
+        "expected_score_away": 0.58866,
+        "expected_score_home": 0.41134,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 16,
+          "rating_pre_match": 1461.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "PEC Zwolle",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Willem II",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_WILLEMII_PECZWOLLE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.81,
+          "opp_strength_l5_contextualized_gap_avg": -28.26,
+          "schedule_difficulty_vs_active_mean": -28.26,
+          "schedule_difficulty_vs_nominal_anchor": 6.81
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.87,
+          "opp_strength_l5_contextualized_gap_avg": 2.8,
+          "schedule_difficulty_vs_active_mean": 2.8,
+          "schedule_difficulty_vs_nominal_anchor": 37.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 16,
+          "rating_pre_match": 1464.29
+        },
+        "diff_home_minus_away": -32.32,
+        "expected_score_away": 0.496146,
+        "expected_score_home": 0.503854,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 18,
+          "rating_pre_match": 1431.96
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sparta Rotterdam",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "ADO Den Haag",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_ADODENHAAG_SPARTAROTTERDAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.69,
+          "opp_strength_l5_contextualized_gap_avg": -10.37,
+          "schedule_difficulty_vs_active_mean": -10.38,
+          "schedule_difficulty_vs_nominal_anchor": 24.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.91,
+          "opp_strength_l5_contextualized_gap_avg": -4.16,
+          "schedule_difficulty_vs_active_mean": -4.16,
+          "schedule_difficulty_vs_nominal_anchor": 30.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 13,
+          "rating_pre_match": 1482.81
+        },
+        "diff_home_minus_away": -22.72,
+        "expected_score_away": 0.48234,
+        "expected_score_home": 0.51766,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 17,
+          "rating_pre_match": 1460.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Go Ahead Eagles",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Excelsior Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_EXCELSIORROTTERDAM_GOAHEADEAGLES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.81,
+          "opp_strength_l5_contextualized_gap_avg": -50.26,
+          "schedule_difficulty_vs_active_mean": -50.26,
+          "schedule_difficulty_vs_nominal_anchor": -15.19
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.55,
+          "opp_strength_l5_contextualized_gap_avg": 19.48,
+          "schedule_difficulty_vs_active_mean": 19.48,
+          "schedule_difficulty_vs_nominal_anchor": 54.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 12,
+          "rating_pre_match": 1499.35
+        },
+        "diff_home_minus_away": -26.65,
+        "expected_score_away": 0.487992,
+        "expected_score_home": 0.512008,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 15,
+          "rating_pre_match": 1472.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Telstar",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Fortuna Sittard",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FORTUNASITTARD_SCTELSTAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1553.6,
+          "opp_strength_l5_contextualized_gap_avg": 18.53,
+          "schedule_difficulty_vs_active_mean": 18.53,
+          "schedule_difficulty_vs_nominal_anchor": 53.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.86,
+          "opp_strength_l5_contextualized_gap_avg": 21.79,
+          "schedule_difficulty_vs_active_mean": 21.79,
+          "schedule_difficulty_vs_nominal_anchor": 56.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 14,
+          "rating_pre_match": 1472.78
+        },
+        "diff_home_minus_away": 46.98,
+        "expected_score_away": 0.384157,
+        "expected_score_home": 0.615843,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 9,
+          "rating_pre_match": 1519.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Groningen",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "AZ Alkmaar",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_AZALKMAAR_FCGRONINGEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.49,
+          "opp_strength_l5_contextualized_gap_avg": -17.58,
+          "schedule_difficulty_vs_active_mean": -17.58,
+          "schedule_difficulty_vs_nominal_anchor": 17.49
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1567.64,
+          "opp_strength_l5_contextualized_gap_avg": 32.57,
+          "schedule_difficulty_vs_active_mean": 32.57,
+          "schedule_difficulty_vs_nominal_anchor": 67.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 10,
+          "rating_pre_match": 1510.9
+        },
+        "diff_home_minus_away": 60.55,
+        "expected_score_away": 0.36586,
+        "expected_score_home": 0.63414,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 5,
+          "rating_pre_match": 1571.45
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "PSV Eindhoven",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Cambuur",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_CAMBUUR_PSVEINDHOVEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.77,
+          "opp_strength_l5_contextualized_gap_avg": 2.7,
+          "schedule_difficulty_vs_active_mean": 2.7,
+          "schedule_difficulty_vs_nominal_anchor": 37.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.59,
+          "opp_strength_l5_contextualized_gap_avg": -43.48,
+          "schedule_difficulty_vs_active_mean": -43.48,
+          "schedule_difficulty_vs_nominal_anchor": -8.41
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 1,
+          "rating_pre_match": 1698.66
+        },
+        "diff_home_minus_away": -189.25,
+        "expected_score_away": 0.708464,
+        "expected_score_home": 0.291536,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 12,
+          "rating_pre_match": 1509.41
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AFC Ajax",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC Twente",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_FCTWENTE_AFCAJAX",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.41,
+          "opp_strength_l5_contextualized_gap_avg": -7.66,
+          "schedule_difficulty_vs_active_mean": -7.66,
+          "schedule_difficulty_vs_nominal_anchor": 27.41
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1568.51,
+          "opp_strength_l5_contextualized_gap_avg": 33.44,
+          "schedule_difficulty_vs_active_mean": 33.44,
+          "schedule_difficulty_vs_nominal_anchor": 68.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 3,
+          "rating_pre_match": 1629.3
+        },
+        "diff_home_minus_away": -11.59,
+        "expected_score_away": 0.466357,
+        "expected_score_home": 0.533643,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 4,
+          "rating_pre_match": 1617.71
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "NEC Nijmegen",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC Utrecht",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_FCUTRECHT_NECNIJMEGEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.5,
+          "opp_strength_l5_contextualized_gap_avg": 2.44,
+          "schedule_difficulty_vs_active_mean": 2.43,
+          "schedule_difficulty_vs_nominal_anchor": 37.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.73,
+          "opp_strength_l5_contextualized_gap_avg": -10.34,
+          "schedule_difficulty_vs_active_mean": -10.34,
+          "schedule_difficulty_vs_nominal_anchor": 24.73
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 8,
+          "rating_pre_match": 1535.95
+        },
+        "diff_home_minus_away": 10.55,
+        "expected_score_away": 0.434826,
+        "expected_score_home": 0.565174,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 7,
+          "rating_pre_match": 1546.5
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Feyenoord Rotterdam",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "SC Heerenveen",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_SCHEERENVEEN_FEYENOORDROTTERDAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1567.35,
+          "opp_strength_l5_contextualized_gap_avg": 32.28,
+          "schedule_difficulty_vs_active_mean": 32.28,
+          "schedule_difficulty_vs_nominal_anchor": 67.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.16,
+          "opp_strength_l5_contextualized_gap_avg": 6.09,
+          "schedule_difficulty_vs_active_mean": 6.09,
+          "schedule_difficulty_vs_nominal_anchor": 41.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 2,
+          "rating_pre_match": 1656.93
+        },
+        "diff_home_minus_away": -106.23,
+        "expected_score_away": 0.60109,
+        "expected_score_home": 0.39891,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 6,
+          "rating_pre_match": 1550.71
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Heerenveen",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "FC Groningen",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261121_FCGRONINGEN_SCHEERENVEEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1577.27,
+          "opp_strength_l5_contextualized_gap_avg": 42.2,
+          "schedule_difficulty_vs_active_mean": 42.2,
+          "schedule_difficulty_vs_nominal_anchor": 77.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.28,
+          "opp_strength_l5_contextualized_gap_avg": 5.21,
+          "schedule_difficulty_vs_active_mean": 5.21,
+          "schedule_difficulty_vs_nominal_anchor": 40.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Northern Netherlands",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "EREDIVISIE_DERBY_VAN_HET_NOORDEN",
+        "rivalry_name": "Derby van het Noorden",
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 6,
+          "rating_pre_match": 1562.73
+        },
+        "diff_home_minus_away": -59.15,
+        "expected_score_away": 0.534698,
+        "expected_score_home": 0.465302,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 11,
+          "rating_pre_match": 1503.58
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cambuur",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "FC Utrecht",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_FCUTRECHT_CAMBUUR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.79,
+          "opp_strength_l5_contextualized_gap_avg": 3.72,
+          "schedule_difficulty_vs_active_mean": 3.72,
+          "schedule_difficulty_vs_nominal_anchor": 38.79
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.06,
+          "opp_strength_l5_contextualized_gap_avg": -31.01,
+          "schedule_difficulty_vs_active_mean": -31.01,
+          "schedule_difficulty_vs_nominal_anchor": 4.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 12,
+          "rating_pre_match": 1503.58
+        },
+        "diff_home_minus_away": 31.62,
+        "expected_score_away": 0.405285,
+        "expected_score_home": 0.594715,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 8,
+          "rating_pre_match": 1535.2
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Excelsior Rotterdam",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Feyenoord Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_FEYENOORDROTTERDAM_EXCELSIORROTTERDAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.0,
+          "opp_strength_l5_contextualized_gap_avg": -3.07,
+          "schedule_difficulty_vs_active_mean": -3.07,
+          "schedule_difficulty_vs_nominal_anchor": 32.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1567.63,
+          "opp_strength_l5_contextualized_gap_avg": 32.56,
+          "schedule_difficulty_vs_active_mean": 32.56,
+          "schedule_difficulty_vs_nominal_anchor": 67.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 17,
+          "rating_pre_match": 1462.46
+        },
+        "diff_home_minus_away": 182.45,
+        "expected_score_away": 0.222394,
+        "expected_score_home": 0.777606,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 2,
+          "rating_pre_match": 1644.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "PSV Eindhoven",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "NEC Nijmegen",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_NECNIJMEGEN_PSVEINDHOVEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.2,
+          "opp_strength_l5_contextualized_gap_avg": -15.87,
+          "schedule_difficulty_vs_active_mean": -15.87,
+          "schedule_difficulty_vs_nominal_anchor": 19.2
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.44,
+          "opp_strength_l5_contextualized_gap_avg": 9.37,
+          "schedule_difficulty_vs_active_mean": 9.37,
+          "schedule_difficulty_vs_nominal_anchor": 44.44
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 1,
+          "rating_pre_match": 1704.49
+        },
+        "diff_home_minus_away": -157.23,
+        "expected_score_away": 0.668991,
+        "expected_score_home": 0.331009,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 7,
+          "rating_pre_match": 1547.26
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "PEC Zwolle",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "SC Telstar",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_SCTELSTAR_PECZWOLLE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.72,
+          "opp_strength_l5_contextualized_gap_avg": -44.35,
+          "schedule_difficulty_vs_active_mean": -44.35,
+          "schedule_difficulty_vs_nominal_anchor": -9.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.83,
+          "opp_strength_l5_contextualized_gap_avg": 3.76,
+          "schedule_difficulty_vs_active_mean": 3.76,
+          "schedule_difficulty_vs_nominal_anchor": 38.83
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 16,
+          "rating_pre_match": 1464.36
+        },
+        "diff_home_minus_away": 10.73,
+        "expected_score_away": 0.434563,
+        "expected_score_home": 0.565437,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 13,
+          "rating_pre_match": 1475.1
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "ADO Den Haag",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "AFC Ajax",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_AFCAJAX_ADODENHAAG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.92,
+          "opp_strength_l5_contextualized_gap_avg": -3.15,
+          "schedule_difficulty_vs_active_mean": -3.15,
+          "schedule_difficulty_vs_nominal_anchor": 31.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.25,
+          "opp_strength_l5_contextualized_gap_avg": 15.18,
+          "schedule_difficulty_vs_active_mean": 15.18,
+          "schedule_difficulty_vs_nominal_anchor": 50.25
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 16,
+          "rating_pre_match": 1469.73
+        },
+        "diff_home_minus_away": 160.24,
+        "expected_score_away": 0.245292,
+        "expected_score_home": 0.754708,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 2,
+          "rating_pre_match": 1629.97
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Willem II",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Twente",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCTWENTE_WILLEMII",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.41,
+          "opp_strength_l5_contextualized_gap_avg": -2.66,
+          "schedule_difficulty_vs_active_mean": -2.66,
+          "schedule_difficulty_vs_nominal_anchor": 32.41
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.17,
+          "opp_strength_l5_contextualized_gap_avg": 15.1,
+          "schedule_difficulty_vs_active_mean": 15.1,
+          "schedule_difficulty_vs_nominal_anchor": 50.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 18,
+          "rating_pre_match": 1431.89
+        },
+        "diff_home_minus_away": 185.15,
+        "expected_score_away": 0.219722,
+        "expected_score_home": 0.780278,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 4,
+          "rating_pre_match": 1617.04
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fortuna Sittard",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Go Ahead Eagles",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_GOAHEADEAGLES_FORTUNASITTARD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.33,
+          "opp_strength_l5_contextualized_gap_avg": 22.26,
+          "schedule_difficulty_vs_active_mean": 22.26,
+          "schedule_difficulty_vs_nominal_anchor": 57.33
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1469.69,
+          "opp_strength_l5_contextualized_gap_avg": -65.38,
+          "schedule_difficulty_vs_active_mean": -65.38,
+          "schedule_difficulty_vs_nominal_anchor": -30.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 9,
+          "rating_pre_match": 1517.45
+        },
+        "diff_home_minus_away": -7.85,
+        "expected_score_away": 0.461013,
+        "expected_score_home": 0.538987,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 11,
+          "rating_pre_match": 1509.59
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AZ Alkmaar",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Sparta Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_SPARTAROTTERDAM_AZALKMAAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1573.29,
+          "opp_strength_l5_contextualized_gap_avg": 38.22,
+          "schedule_difficulty_vs_active_mean": 38.22,
+          "schedule_difficulty_vs_nominal_anchor": 73.29
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.99,
+          "opp_strength_l5_contextualized_gap_avg": -22.08,
+          "schedule_difficulty_vs_active_mean": -22.08,
+          "schedule_difficulty_vs_nominal_anchor": 12.99
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 5,
+          "rating_pre_match": 1578.76
+        },
+        "diff_home_minus_away": -105.6,
+        "expected_score_away": 0.600228,
+        "expected_score_home": 0.399772,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 15,
+          "rating_pre_match": 1473.16
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Willem II",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "FC Groningen",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_FCGRONINGEN_WILLEMII",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.26,
+          "opp_strength_l5_contextualized_gap_avg": 12.19,
+          "schedule_difficulty_vs_active_mean": 12.19,
+          "schedule_difficulty_vs_nominal_anchor": 47.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1551.35,
+          "opp_strength_l5_contextualized_gap_avg": 16.28,
+          "schedule_difficulty_vs_active_mean": 16.28,
+          "schedule_difficulty_vs_nominal_anchor": 51.35
         }
       },
       "rivalry_intelligence": {
@@ -77588,23 +79720,635 @@
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 111,
-          "matches_observed_season": 9,
-          "matches_observed_total": 111,
-          "rank_in_league": 4,
-          "rating_pre_match": 1599.66
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 18,
+          "rating_pre_match": 1427.49
         },
-        "diff_home_minus_away": -9.67,
-        "expected_score_away": 0.463618,
-        "expected_score_home": 0.536382,
+        "diff_home_minus_away": 66.78,
+        "expected_score_away": 0.357575,
+        "expected_score_home": 0.642425,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 111,
-          "matches_observed_season": 9,
-          "matches_observed_total": 111,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 12,
+          "rating_pre_match": 1494.28
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Telstar",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Excelsior Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_EXCELSIORROTTERDAM_SCTELSTAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.29,
+          "opp_strength_l5_contextualized_gap_avg": 4.22,
+          "schedule_difficulty_vs_active_mean": 4.22,
+          "schedule_difficulty_vs_nominal_anchor": 39.29
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.01,
+          "opp_strength_l5_contextualized_gap_avg": 21.94,
+          "schedule_difficulty_vs_active_mean": 21.94,
+          "schedule_difficulty_vs_nominal_anchor": 57.01
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 17,
+          "rating_pre_match": 1463.79
+        },
+        "diff_home_minus_away": 14.22,
+        "expected_score_away": 0.429634,
+        "expected_score_home": 0.570366,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 13,
+          "rating_pre_match": 1478.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Go Ahead Eagles",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "PSV Eindhoven",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_PSVEINDHOVEN_GOAHEADEAGLES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1479.86,
+          "opp_strength_l5_contextualized_gap_avg": -55.21,
+          "schedule_difficulty_vs_active_mean": -55.21,
+          "schedule_difficulty_vs_nominal_anchor": -20.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.97,
+          "opp_strength_l5_contextualized_gap_avg": -12.1,
+          "schedule_difficulty_vs_active_mean": -12.1,
+          "schedule_difficulty_vs_nominal_anchor": 22.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 11,
+          "rating_pre_match": 1498.81
+        },
+        "diff_home_minus_away": 212.29,
+        "expected_score_away": 0.194107,
+        "expected_score_home": 0.805893,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 1,
+          "rating_pre_match": 1711.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sparta Rotterdam",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Cambuur",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_CAMBUUR_SPARTAROTTERDAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.97,
+          "opp_strength_l5_contextualized_gap_avg": -9.1,
+          "schedule_difficulty_vs_active_mean": -9.1,
+          "schedule_difficulty_vs_nominal_anchor": 25.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.82,
+          "opp_strength_l5_contextualized_gap_avg": 20.75,
+          "schedule_difficulty_vs_active_mean": 20.75,
+          "schedule_difficulty_vs_nominal_anchor": 55.82
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 15,
+          "rating_pre_match": 1465.17
+        },
+        "diff_home_minus_away": 50.3,
+        "expected_score_away": 0.379647,
+        "expected_score_home": 0.620353,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 10,
+          "rating_pre_match": 1515.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Utrecht",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "ADO Den Haag",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_ADODENHAAG_FCUTRECHT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.77,
+          "opp_strength_l5_contextualized_gap_avg": -22.3,
+          "schedule_difficulty_vs_active_mean": -22.3,
+          "schedule_difficulty_vs_nominal_anchor": 12.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1562.59,
+          "opp_strength_l5_contextualized_gap_avg": 27.52,
+          "schedule_difficulty_vs_active_mean": 27.52,
+          "schedule_difficulty_vs_nominal_anchor": 62.59
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 9,
+          "rating_pre_match": 1523.3
+        },
+        "diff_home_minus_away": -58.47,
+        "expected_score_away": 0.533731,
+        "expected_score_home": 0.466269,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 16,
+          "rating_pre_match": 1464.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AFC Ajax",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Feyenoord Rotterdam",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "HISTORIC_RIVALRY",
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ]
+      },
+      "match_id": "20261129_FEYENOORDROTTERDAM_AFCAJAX",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.94,
+          "opp_strength_l5_contextualized_gap_avg": -0.13,
+          "schedule_difficulty_vs_active_mean": -0.13,
+          "schedule_difficulty_vs_nominal_anchor": 34.94
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.2,
+          "opp_strength_l5_contextualized_gap_avg": 5.13,
+          "schedule_difficulty_vs_active_mean": 5.13,
+          "schedule_difficulty_vs_nominal_anchor": 40.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "HISTORIC_RIVALRY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Netherlands",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "EREDIVISIE_DE_KLASSIEKER",
+        "rivalry_name": "De Klassieker",
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 2,
+          "rating_pre_match": 1634.88
+        },
+        "diff_home_minus_away": -5.52,
+        "expected_score_away": 0.457671,
+        "expected_score_home": 0.542329,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 3,
+          "rating_pre_match": 1629.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Heerenveen",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Fortuna Sittard",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FORTUNASITTARD_SCHEERENVEEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.26,
+          "opp_strength_l5_contextualized_gap_avg": 1.19,
+          "schedule_difficulty_vs_active_mean": 1.19,
+          "schedule_difficulty_vs_nominal_anchor": 36.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.33,
+          "opp_strength_l5_contextualized_gap_avg": 1.26,
+          "schedule_difficulty_vs_active_mean": 1.26,
+          "schedule_difficulty_vs_nominal_anchor": 36.33
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 6,
+          "rating_pre_match": 1572.04
+        },
+        "diff_home_minus_away": -43.81,
+        "expected_score_away": 0.512676,
+        "expected_score_home": 0.487324,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 8,
+          "rating_pre_match": 1528.23
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AZ Alkmaar",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "PEC Zwolle",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_PECZWOLLE_AZALKMAAR",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.75,
+          "opp_strength_l5_contextualized_gap_avg": 3.68,
+          "schedule_difficulty_vs_active_mean": 3.68,
+          "schedule_difficulty_vs_nominal_anchor": 38.75
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.07,
+          "opp_strength_l5_contextualized_gap_avg": -45.0,
+          "schedule_difficulty_vs_active_mean": -45.0,
+          "schedule_difficulty_vs_nominal_anchor": -9.93
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
           "rank_in_league": 5,
-          "rating_pre_match": 1589.99
+          "rating_pre_match": 1586.76
+        },
+        "diff_home_minus_away": -111.09,
+        "expected_score_away": 0.60778,
+        "expected_score_home": 0.39222,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 14,
+          "rating_pre_match": 1475.67
+        }
+      }
+    },
+    {
+      "active_league_mean": 1535.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Twente",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "NEC Nijmegen",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_NECNIJMEGEN_FCTWENTE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.14,
+          "opp_strength_l5_contextualized_gap_avg": 1.07,
+          "schedule_difficulty_vs_active_mean": 1.07,
+          "schedule_difficulty_vs_nominal_anchor": 36.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1563.7,
+          "opp_strength_l5_contextualized_gap_avg": 28.63,
+          "schedule_difficulty_vs_active_mean": 28.63,
+          "schedule_difficulty_vs_nominal_anchor": 63.7
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_eredivisie.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 4,
+          "rating_pre_match": 1621.43
+        },
+        "diff_home_minus_away": -80.8,
+        "expected_score_away": 0.565528,
+        "expected_score_home": 0.434472,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 7,
+          "rating_pre_match": 1540.64
         }
       }
     }

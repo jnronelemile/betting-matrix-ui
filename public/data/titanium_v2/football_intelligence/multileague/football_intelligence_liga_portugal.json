@@ -5,11 +5,11 @@
       "opponent_quality_l5_contextualized",
       "derby_and_rivalry_intelligence"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "b52c4160e384f5c948603a9fa63c4dc21902a21893a56d88e5e5df0e870c3ab8",
-    "historical_matches_replayed": 990,
+    "historical_dataset_sha256": "c27c226dadd765d334d9c78624dbaa01b4b2829ea245fc2c2b4c942fd354a54e",
+    "historical_matches_replayed": 1016,
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
     "league_id": 61,
     "league_name": "Liga Portugal",
@@ -35,136 +35,136 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 113,
       "rank": 1,
-      "rating": 1728.67,
+      "rating": 1740.78,
       "team_name": "FC Porto"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 113,
       "rank": 2,
-      "rating": 1710.88,
-      "team_name": "Sporting CP"
-    },
-    {
-      "matches_observed_total": 110,
-      "rank": 3,
-      "rating": 1710.18,
+      "rating": 1723.66,
       "team_name": "SL Benfica"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 113,
+      "rank": 3,
+      "rating": 1703.52,
+      "team_name": "Sporting CP"
+    },
+    {
+      "matches_observed_total": 113,
       "rank": 4,
-      "rating": 1575.76,
+      "rating": 1577.65,
       "team_name": "SC Braga"
     },
     {
-      "matches_observed_total": 76,
+      "matches_observed_total": 113,
       "rank": 5,
-      "rating": 1538.53,
-      "team_name": "CD Santa Clara"
-    },
-    {
-      "matches_observed_total": 110,
-      "rank": 6,
-      "rating": 1529.17,
+      "rating": 1538.81,
       "team_name": "FC Famalicão"
     },
     {
-      "matches_observed_total": 8,
-      "rank": 7,
-      "rating": 1526.94,
+      "matches_observed_total": 11,
+      "rank": 6,
+      "rating": 1536.07,
       "team_name": "Académico Viseu"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 79,
+      "rank": 7,
+      "rating": 1529.9,
+      "team_name": "CD Santa Clara"
+    },
+    {
+      "matches_observed_total": 113,
       "rank": 8,
-      "rating": 1519.61,
+      "rating": 1526.91,
       "team_name": "FC Arouca"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 113,
       "rank": 9,
-      "rating": 1518.21,
+      "rating": 1522.77,
       "team_name": "Gil Vicente FC"
     },
     {
-      "matches_observed_total": 42,
+      "matches_observed_total": 113,
       "rank": 10,
-      "rating": 1497.7,
-      "team_name": "FC Alverca"
-    },
-    {
-      "matches_observed_total": 8,
-      "rank": 11,
-      "rating": 1489.46,
-      "team_name": "Marítimo"
-    },
-    {
-      "matches_observed_total": 110,
-      "rank": 12,
-      "rating": 1473.94,
+      "rating": 1487.3,
       "team_name": "Moreirense FC"
     },
     {
-      "matches_observed_total": 110,
-      "rank": 13,
-      "rating": 1468.81,
+      "matches_observed_total": 45,
+      "rank": 11,
+      "rating": 1481.22,
+      "team_name": "FC Alverca"
+    },
+    {
+      "matches_observed_total": 113,
+      "rank": 12,
+      "rating": 1475.99,
       "team_name": "Vitória de Guimarães"
     },
     {
-      "matches_observed_total": 110,
-      "rank": 14,
-      "rating": 1451.17,
-      "team_name": "Rio Ave FC"
-    },
-    {
-      "matches_observed_total": 110,
-      "rank": 15,
-      "rating": 1442.18,
-      "team_name": "Estrela da Amadora"
+      "matches_observed_total": 10,
+      "rank": 13,
+      "rating": 1470.37,
+      "team_name": "Marítimo"
     },
     {
       "matches_observed_total": 34,
-      "rank": 16,
+      "rank": 14,
       "rating": 1438.08,
       "team_name": "CD Tondela"
     },
     {
       "matches_observed_total": 34,
-      "rank": 17,
+      "rank": 15,
       "rating": 1436.21,
       "team_name": "Portimonense"
     },
     {
-      "matches_observed_total": 110,
-      "rank": 18,
-      "rating": 1432.06,
-      "team_name": "Estoril Praia"
-    },
-    {
-      "matches_observed_total": 110,
-      "rank": 19,
-      "rating": 1422.06,
+      "matches_observed_total": 113,
+      "rank": 16,
+      "rating": 1431.88,
       "team_name": "Casa Pia AC"
     },
     {
-      "matches_observed_total": 68,
+      "matches_observed_total": 113,
+      "rank": 17,
+      "rating": 1428.89,
+      "team_name": "Rio Ave FC"
+    },
+    {
+      "matches_observed_total": 79,
+      "rank": 18,
+      "rating": 1428.59,
+      "team_name": "CD Nacional"
+    },
+    {
+      "matches_observed_total": 112,
+      "rank": 19,
+      "rating": 1419.87,
+      "team_name": "Estoril Praia"
+    },
+    {
+      "matches_observed_total": 113,
       "rank": 20,
+      "rating": 1419.46,
+      "team_name": "Estrela da Amadora"
+    },
+    {
+      "matches_observed_total": 68,
+      "rank": 21,
       "rating": 1414.68,
       "team_name": "SC Farense"
     },
     {
       "matches_observed_total": 34,
-      "rank": 21,
+      "rank": 22,
       "rating": 1412.6,
       "team_name": "Vizela"
-    },
-    {
-      "matches_observed_total": 76,
-      "rank": 22,
-      "rating": 1408.31,
-      "team_name": "CD Nacional"
     },
     {
       "matches_observed_total": 68,
@@ -187,130 +187,130 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 1,
-      "rating": 1728.67,
+      "rating": 1740.78,
       "team_name": "FC Porto"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 2,
-      "rating": 1710.88,
-      "team_name": "Sporting CP"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 3,
-      "rating": 1710.18,
+      "rating": 1723.66,
       "team_name": "SL Benfica"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
+      "rank": 3,
+      "rating": 1703.52,
+      "team_name": "Sporting CP"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 4,
-      "rating": 1575.76,
+      "rating": 1577.65,
       "team_name": "SC Braga"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 76,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 5,
-      "rating": 1538.53,
-      "team_name": "CD Santa Clara"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 6,
-      "rating": 1529.17,
+      "rating": 1538.81,
       "team_name": "FC Famalicão"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 8,
-      "rank": 7,
-      "rating": 1526.94,
+      "matches_observed_season": 11,
+      "matches_observed_total": 11,
+      "rank": 6,
+      "rating": 1536.07,
       "team_name": "Académico Viseu"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 11,
+      "matches_observed_total": 79,
+      "rank": 7,
+      "rating": 1529.9,
+      "team_name": "CD Santa Clara"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 8,
-      "rating": 1519.61,
+      "rating": 1526.91,
       "team_name": "FC Arouca"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 9,
-      "rating": 1518.21,
+      "rating": 1522.77,
       "team_name": "Gil Vicente FC"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 42,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 10,
-      "rating": 1497.7,
-      "team_name": "FC Alverca"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 8,
-      "rank": 11,
-      "rating": 1489.46,
-      "team_name": "Marítimo"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 12,
-      "rating": 1473.94,
+      "rating": 1487.3,
       "team_name": "Moreirense FC"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 13,
-      "rating": 1468.81,
+      "matches_observed_season": 11,
+      "matches_observed_total": 45,
+      "rank": 11,
+      "rating": 1481.22,
+      "team_name": "FC Alverca"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
+      "rank": 12,
+      "rating": 1475.99,
       "team_name": "Vitória de Guimarães"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
+      "matches_observed_season": 10,
+      "matches_observed_total": 10,
+      "rank": 13,
+      "rating": 1470.37,
+      "team_name": "Marítimo"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
       "rank": 14,
-      "rating": 1451.17,
-      "team_name": "Rio Ave FC"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 15,
-      "rating": 1442.18,
-      "team_name": "Estrela da Amadora"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 16,
-      "rating": 1432.06,
-      "team_name": "Estoril Praia"
-    },
-    {
-      "matches_observed_season": 8,
-      "matches_observed_total": 110,
-      "rank": 17,
-      "rating": 1422.06,
+      "rating": 1431.88,
       "team_name": "Casa Pia AC"
     },
     {
-      "matches_observed_season": 8,
-      "matches_observed_total": 76,
-      "rank": 18,
-      "rating": 1408.31,
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
+      "rank": 15,
+      "rating": 1428.89,
+      "team_name": "Rio Ave FC"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 79,
+      "rank": 16,
+      "rating": 1428.59,
       "team_name": "CD Nacional"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 17,
+      "rating": 1419.87,
+      "team_name": "Estoril Praia"
+    },
+    {
+      "matches_observed_season": 11,
+      "matches_observed_total": 113,
+      "rank": 18,
+      "rating": 1419.46,
+      "team_name": "Estrela da Amadora"
     }
   ],
   "historical_matches": [
@@ -76483,9 +76483,7 @@
           "rating_pre_match": 1589.06
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1524.65,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -76535,8 +76533,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 5,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76611,8 +76609,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76687,8 +76685,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76763,8 +76761,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76787,82 +76785,6 @@
           "matches_observed_total": 110,
           "rank_in_league": 9,
           "rating_pre_match": 1518.21
-        }
-      }
-    },
-    {
-      "active_league_mean": 1524.65,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Moreirense FC",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Estoril Praia",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_liga_portugal.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_ESTORILPRAIA_MOREIRENSEFC",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1576.9,
-          "opp_strength_l5_contextualized_gap_avg": 52.25,
-          "schedule_difficulty_vs_active_mean": 52.25,
-          "schedule_difficulty_vs_nominal_anchor": 76.9
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1549.38,
-          "opp_strength_l5_contextualized_gap_avg": 24.73,
-          "schedule_difficulty_vs_active_mean": 24.73,
-          "schedule_difficulty_vs_nominal_anchor": 49.38
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_liga_portugal.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 110,
-          "matches_observed_season": 8,
-          "matches_observed_total": 110,
-          "rank_in_league": 12,
-          "rating_pre_match": 1473.94
-        },
-        "diff_home_minus_away": -41.87,
-        "expected_score_away": 0.509891,
-        "expected_score_home": 0.490109,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 110,
-          "matches_observed_season": 8,
-          "matches_observed_total": 110,
-          "rank_in_league": 16,
-          "rating_pre_match": 1432.06
         }
       }
     },
@@ -76915,8 +76837,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -76939,6 +76861,82 @@
           "matches_observed_total": 76,
           "rank_in_league": 18,
           "rating_pre_match": 1408.31
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Moreirense FC",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Estoril Praia",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_ESTORILPRAIA_MOREIRENSEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1576.9,
+          "opp_strength_l5_contextualized_gap_avg": 52.25,
+          "schedule_difficulty_vs_active_mean": 52.25,
+          "schedule_difficulty_vs_nominal_anchor": 76.9
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.38,
+          "opp_strength_l5_contextualized_gap_avg": 24.73,
+          "schedule_difficulty_vs_active_mean": 24.73,
+          "schedule_difficulty_vs_nominal_anchor": 49.38
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 13,
+          "rating_pre_match": 1473.94
+        },
+        "diff_home_minus_away": -41.87,
+        "expected_score_away": 0.509891,
+        "expected_score_home": 0.490109,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 16,
+          "rating_pre_match": 1432.06
         }
       }
     },
@@ -76991,8 +76989,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 4,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77001,7 +76999,7 @@
           "matches_observed": 110,
           "matches_observed_season": 8,
           "matches_observed_total": 110,
-          "rank_in_league": 6,
+          "rank_in_league": 7,
           "rating_pre_match": 1529.17
         },
         "diff_home_minus_away": -78.0,
@@ -77067,8 +77065,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77077,7 +77075,7 @@
           "matches_observed": 8,
           "matches_observed_season": 8,
           "matches_observed_total": 8,
-          "rank_in_league": 7,
+          "rank_in_league": 8,
           "rating_pre_match": 1526.94
         },
         "diff_home_minus_away": 183.93,
@@ -77143,8 +77141,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -77153,7 +77151,7 @@
           "matches_observed": 110,
           "matches_observed_season": 8,
           "matches_observed_total": 110,
-          "rank_in_league": 3,
+          "rank_in_league": 2,
           "rating_pre_match": 1710.18
         },
         "diff_home_minus_away": -171.65,
@@ -77165,8 +77163,1990 @@
           "matches_observed": 76,
           "matches_observed_season": 8,
           "matches_observed_total": 76,
-          "rank_in_league": 5,
+          "rank_in_league": 6,
           "rating_pre_match": 1538.53
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sporting CP",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Casa Pia AC",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_CASAPIAAC_SPORTINGCP",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.54,
+          "opp_strength_l5_contextualized_gap_avg": -5.11,
+          "schedule_difficulty_vs_active_mean": -5.11,
+          "schedule_difficulty_vs_nominal_anchor": 19.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.7,
+          "opp_strength_l5_contextualized_gap_avg": -0.95,
+          "schedule_difficulty_vs_active_mean": -0.95,
+          "schedule_difficulty_vs_nominal_anchor": 23.7
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 3,
+          "rating_pre_match": 1695.3
+        },
+        "diff_home_minus_away": -261.67,
+        "expected_score_away": 0.786642,
+        "expected_score_home": 0.213358,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 15,
+          "rating_pre_match": 1433.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Estoril Praia",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "FC Porto",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FCPORTO_ESTORILPRAIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.63,
+          "opp_strength_l5_contextualized_gap_avg": -20.02,
+          "schedule_difficulty_vs_active_mean": -20.02,
+          "schedule_difficulty_vs_nominal_anchor": 4.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.63,
+          "opp_strength_l5_contextualized_gap_avg": 1.98,
+          "schedule_difficulty_vs_active_mean": 1.98,
+          "schedule_difficulty_vs_nominal_anchor": 26.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 17,
+          "rating_pre_match": 1422.26
+        },
+        "diff_home_minus_away": 311.74,
+        "expected_score_away": 0.119622,
+        "expected_score_home": 0.880378,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 1,
+          "rating_pre_match": 1734.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Estrela da Amadora",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Moreirense FC",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_MOREIRENSEFC_ESTRELADAAMADORA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.63,
+          "opp_strength_l5_contextualized_gap_avg": -24.02,
+          "schedule_difficulty_vs_active_mean": -24.02,
+          "schedule_difficulty_vs_nominal_anchor": 0.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.85,
+          "opp_strength_l5_contextualized_gap_avg": -2.8,
+          "schedule_difficulty_vs_active_mean": -2.8,
+          "schedule_difficulty_vs_nominal_anchor": 21.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 15,
+          "rating_pre_match": 1430.6
+        },
+        "diff_home_minus_away": 53.14,
+        "expected_score_away": 0.375812,
+        "expected_score_home": 0.624188,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 11,
+          "rating_pre_match": 1483.74
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rio Ave FC",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Académico Viseu",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_ACADÉMICOVISEU_RIOAVEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1478.32,
+          "opp_strength_l5_contextualized_gap_avg": -46.33,
+          "schedule_difficulty_vs_active_mean": -46.33,
+          "schedule_difficulty_vs_nominal_anchor": -21.68
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.15,
+          "opp_strength_l5_contextualized_gap_avg": -4.5,
+          "schedule_difficulty_vs_active_mean": -4.5,
+          "schedule_difficulty_vs_nominal_anchor": 20.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 14,
+          "rating_pre_match": 1442.4
+        },
+        "diff_home_minus_away": 100.13,
+        "expected_score_away": 0.314782,
+        "expected_score_home": 0.685218,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 5,
+          "rating_pre_match": 1542.53
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CD Nacional",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "FC Arouca",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_FCAROUCA_CDNACIONAL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.85,
+          "opp_strength_l5_contextualized_gap_avg": 21.2,
+          "schedule_difficulty_vs_active_mean": 21.2,
+          "schedule_difficulty_vs_nominal_anchor": 45.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.96,
+          "opp_strength_l5_contextualized_gap_avg": 1.31,
+          "schedule_difficulty_vs_active_mean": 1.31,
+          "schedule_difficulty_vs_nominal_anchor": 25.96
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 9,
+          "matches_observed_total": 77,
+          "rank_in_league": 17,
+          "rating_pre_match": 1421.94
+        },
+        "diff_home_minus_away": 108.05,
+        "expected_score_away": 0.305035,
+        "expected_score_home": 0.694965,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 8,
+          "rating_pre_match": 1529.99
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CD Santa Clara",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Marítimo",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_MARÍTIMO_CDSANTACLARA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.08,
+          "opp_strength_l5_contextualized_gap_avg": 18.43,
+          "schedule_difficulty_vs_active_mean": 18.43,
+          "schedule_difficulty_vs_nominal_anchor": 43.08
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1572.61,
+          "opp_strength_l5_contextualized_gap_avg": 47.96,
+          "schedule_difficulty_vs_active_mean": 47.96,
+          "schedule_difficulty_vs_nominal_anchor": 72.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 9,
+          "matches_observed_total": 77,
+          "rank_in_league": 7,
+          "rating_pre_match": 1532.28
+        },
+        "diff_home_minus_away": -52.4,
+        "expected_score_away": 0.525026,
+        "expected_score_home": 0.474974,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 12,
+          "rating_pre_match": 1479.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Famalicão",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "SC Braga",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_SCBRAGA_FCFAMALICÃO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.34,
+          "opp_strength_l5_contextualized_gap_avg": -21.31,
+          "schedule_difficulty_vs_active_mean": -21.31,
+          "schedule_difficulty_vs_nominal_anchor": 3.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.34,
+          "opp_strength_l5_contextualized_gap_avg": -4.31,
+          "schedule_difficulty_vs_active_mean": -4.31,
+          "schedule_difficulty_vs_nominal_anchor": 20.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 6,
+          "rating_pre_match": 1537.94
+        },
+        "diff_home_minus_away": 24.18,
+        "expected_score_away": 0.415641,
+        "expected_score_home": 0.584359,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 4,
+          "rating_pre_match": 1562.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Vitória de Guimarães",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Gil Vicente FC",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_GILVICENTEFC_VITÓRIADEGUIMARÃES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.32,
+          "opp_strength_l5_contextualized_gap_avg": -4.33,
+          "schedule_difficulty_vs_active_mean": -4.33,
+          "schedule_difficulty_vs_nominal_anchor": 20.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1601.51,
+          "opp_strength_l5_contextualized_gap_avg": 76.86,
+          "schedule_difficulty_vs_active_mean": 76.86,
+          "schedule_difficulty_vs_nominal_anchor": 101.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 12,
+          "rating_pre_match": 1478.4
+        },
+        "diff_home_minus_away": 34.48,
+        "expected_score_away": 0.401327,
+        "expected_score_home": 0.598673,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 9,
+          "rating_pre_match": 1512.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Alverca",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "SL Benfica",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_SLBENFICA_FCALVERCA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.13,
+          "opp_strength_l5_contextualized_gap_avg": -15.52,
+          "schedule_difficulty_vs_active_mean": -15.52,
+          "schedule_difficulty_vs_nominal_anchor": 9.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.76,
+          "opp_strength_l5_contextualized_gap_avg": 16.11,
+          "schedule_difficulty_vs_active_mean": 16.11,
+          "schedule_difficulty_vs_nominal_anchor": 40.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 9,
+          "matches_observed_total": 43,
+          "rank_in_league": 11,
+          "rating_pre_match": 1487.32
+        },
+        "diff_home_minus_away": 229.12,
+        "expected_score_away": 0.179403,
+        "expected_score_home": 0.820597,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 2,
+          "rating_pre_match": 1716.44
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Arouca",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "FC Famalicão",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_FCFAMALICÃO_FCAROUCA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.27,
+          "opp_strength_l5_contextualized_gap_avg": -5.38,
+          "schedule_difficulty_vs_active_mean": -5.38,
+          "schedule_difficulty_vs_nominal_anchor": 19.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.14,
+          "opp_strength_l5_contextualized_gap_avg": 2.49,
+          "schedule_difficulty_vs_active_mean": 2.49,
+          "schedule_difficulty_vs_nominal_anchor": 27.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 7,
+          "rating_pre_match": 1536.09
+        },
+        "diff_home_minus_away": -6.46,
+        "expected_score_away": 0.459025,
+        "expected_score_home": 0.540975,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 8,
+          "rating_pre_match": 1529.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Casa Pia AC",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "FC Alverca",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FCALVERCA_CASAPIAAC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1565.91,
+          "opp_strength_l5_contextualized_gap_avg": 41.26,
+          "schedule_difficulty_vs_active_mean": 41.26,
+          "schedule_difficulty_vs_nominal_anchor": 65.91
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.7,
+          "opp_strength_l5_contextualized_gap_avg": 8.05,
+          "schedule_difficulty_vs_active_mean": 8.05,
+          "schedule_difficulty_vs_nominal_anchor": 32.7
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 15,
+          "rating_pre_match": 1429.36
+        },
+        "diff_home_minus_away": 54.37,
+        "expected_score_away": 0.374148,
+        "expected_score_home": 0.625852,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 11,
+          "rating_pre_match": 1483.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Moreirense FC",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Sporting CP",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_SPORTINGCP_MOREIRENSEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1466.6,
+          "opp_strength_l5_contextualized_gap_avg": -58.05,
+          "schedule_difficulty_vs_active_mean": -58.05,
+          "schedule_difficulty_vs_nominal_anchor": -33.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.78,
+          "opp_strength_l5_contextualized_gap_avg": -5.87,
+          "schedule_difficulty_vs_active_mean": -5.87,
+          "schedule_difficulty_vs_nominal_anchor": 18.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 10,
+          "rating_pre_match": 1491.26
+        },
+        "diff_home_minus_away": 208.31,
+        "expected_score_away": 0.197721,
+        "expected_score_home": 0.802279,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 3,
+          "rating_pre_match": 1699.56
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Académico Viseu",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "CD Nacional",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_CDNACIONAL_ACADÉMICOVISEU",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.49,
+          "opp_strength_l5_contextualized_gap_avg": -18.15,
+          "schedule_difficulty_vs_active_mean": -18.16,
+          "schedule_difficulty_vs_nominal_anchor": 6.49
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.86,
+          "opp_strength_l5_contextualized_gap_avg": -14.79,
+          "schedule_difficulty_vs_active_mean": -14.79,
+          "schedule_difficulty_vs_nominal_anchor": 9.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 5,
+          "rating_pre_match": 1548.82
+        },
+        "diff_home_minus_away": -132.98,
+        "expected_score_away": 0.637379,
+        "expected_score_home": 0.362621,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 18,
+          "rating_pre_match": 1415.84
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Gil Vicente FC",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "CD Santa Clara",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_CDSANTACLARA_GILVICENTEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.82,
+          "opp_strength_l5_contextualized_gap_avg": 30.18,
+          "schedule_difficulty_vs_active_mean": 30.17,
+          "schedule_difficulty_vs_nominal_anchor": 54.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.13,
+          "opp_strength_l5_contextualized_gap_avg": 22.48,
+          "schedule_difficulty_vs_active_mean": 22.48,
+          "schedule_difficulty_vs_nominal_anchor": 47.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 9,
+          "rating_pre_match": 1510.9
+        },
+        "diff_home_minus_away": 30.88,
+        "expected_score_away": 0.406318,
+        "expected_score_home": 0.593682,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 6,
+          "rating_pre_match": 1541.78
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SL Benfica",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Estrela da Amadora",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ESTRELADAAMADORA_SLBENFICA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.4,
+          "opp_strength_l5_contextualized_gap_avg": 17.75,
+          "schedule_difficulty_vs_active_mean": 17.75,
+          "schedule_difficulty_vs_nominal_anchor": 42.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1476.16,
+          "opp_strength_l5_contextualized_gap_avg": -48.48,
+          "schedule_difficulty_vs_active_mean": -48.49,
+          "schedule_difficulty_vs_nominal_anchor": -23.84
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 2,
+          "rating_pre_match": 1720.03
+        },
+        "diff_home_minus_away": -296.94,
+        "expected_score_away": 0.818746,
+        "expected_score_home": 0.181254,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 16,
+          "rating_pre_match": 1423.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Braga",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Rio Ave FC",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_RIOAVEFC_SCBRAGA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.69,
+          "opp_strength_l5_contextualized_gap_avg": 12.04,
+          "schedule_difficulty_vs_active_mean": 12.04,
+          "schedule_difficulty_vs_nominal_anchor": 36.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.64,
+          "opp_strength_l5_contextualized_gap_avg": -40.0,
+          "schedule_difficulty_vs_active_mean": -40.01,
+          "schedule_difficulty_vs_nominal_anchor": -15.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 4,
+          "rating_pre_match": 1570.44
+        },
+        "diff_home_minus_away": -134.33,
+        "expected_score_away": 0.639182,
+        "expected_score_home": 0.360818,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 14,
+          "rating_pre_match": 1436.1
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Porto",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Vitória de Guimarães",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_VITÓRIADEGUIMARÃES_FCPORTO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.52,
+          "opp_strength_l5_contextualized_gap_avg": -10.13,
+          "schedule_difficulty_vs_active_mean": -10.13,
+          "schedule_difficulty_vs_nominal_anchor": 14.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.05,
+          "opp_strength_l5_contextualized_gap_avg": 14.4,
+          "schedule_difficulty_vs_active_mean": 14.4,
+          "schedule_difficulty_vs_nominal_anchor": 39.05
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 1,
+          "rating_pre_match": 1736.4
+        },
+        "diff_home_minus_away": -256.03,
+        "expected_score_away": 0.781141,
+        "expected_score_home": 0.218859,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 12,
+          "rating_pre_match": 1480.37
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CD Nacional",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Marítimo",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_MARÍTIMO_CDNACIONAL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.27,
+          "opp_strength_l5_contextualized_gap_avg": 1.62,
+          "schedule_difficulty_vs_active_mean": 1.62,
+          "schedule_difficulty_vs_nominal_anchor": 26.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.84,
+          "opp_strength_l5_contextualized_gap_avg": 14.19,
+          "schedule_difficulty_vs_active_mean": 14.19,
+          "schedule_difficulty_vs_nominal_anchor": 38.84
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 16,
+          "rating_pre_match": 1428.59
+        },
+        "diff_home_minus_away": 41.78,
+        "expected_score_away": 0.391266,
+        "expected_score_home": 0.608734,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 13,
+          "rating_pre_match": 1470.37
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rio Ave FC",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "FC Arouca",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_FCAROUCA_RIOAVEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.11,
+          "opp_strength_l5_contextualized_gap_avg": -17.54,
+          "schedule_difficulty_vs_active_mean": -17.54,
+          "schedule_difficulty_vs_nominal_anchor": 7.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.5,
+          "opp_strength_l5_contextualized_gap_avg": -3.14,
+          "schedule_difficulty_vs_active_mean": -3.15,
+          "schedule_difficulty_vs_nominal_anchor": 21.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 15,
+          "rating_pre_match": 1428.89
+        },
+        "diff_home_minus_away": 98.02,
+        "expected_score_away": 0.3174,
+        "expected_score_home": 0.6826,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 8,
+          "rating_pre_match": 1526.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CD Santa Clara",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Moreirense FC",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_MOREIRENSEFC_CDSANTACLARA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.83,
+          "opp_strength_l5_contextualized_gap_avg": 21.18,
+          "schedule_difficulty_vs_active_mean": 21.18,
+          "schedule_difficulty_vs_nominal_anchor": 45.83
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.88,
+          "opp_strength_l5_contextualized_gap_avg": -18.77,
+          "schedule_difficulty_vs_active_mean": -18.77,
+          "schedule_difficulty_vs_nominal_anchor": 5.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 7,
+          "rating_pre_match": 1529.9
+        },
+        "diff_home_minus_away": -42.6,
+        "expected_score_away": 0.510937,
+        "expected_score_home": 0.489063,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 10,
+          "rating_pre_match": 1487.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Alverca",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Académico Viseu",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_ACADÉMICOVISEU_FCALVERCA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.67,
+          "opp_strength_l5_contextualized_gap_avg": 7.02,
+          "schedule_difficulty_vs_active_mean": 7.02,
+          "schedule_difficulty_vs_nominal_anchor": 31.67
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.38,
+          "opp_strength_l5_contextualized_gap_avg": -31.27,
+          "schedule_difficulty_vs_active_mean": -31.27,
+          "schedule_difficulty_vs_nominal_anchor": -6.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 11,
+          "rating_pre_match": 1481.22
+        },
+        "diff_home_minus_away": 54.86,
+        "expected_score_away": 0.373494,
+        "expected_score_home": 0.626506,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 6,
+          "rating_pre_match": 1536.07
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Estrela da Amadora",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Vitória de Guimarães",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_VITÓRIADEGUIMARÃES_ESTRELADAAMADORA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.77,
+          "opp_strength_l5_contextualized_gap_avg": 5.12,
+          "schedule_difficulty_vs_active_mean": 5.12,
+          "schedule_difficulty_vs_nominal_anchor": 29.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1585.88,
+          "opp_strength_l5_contextualized_gap_avg": 61.23,
+          "schedule_difficulty_vs_active_mean": 61.23,
+          "schedule_difficulty_vs_nominal_anchor": 85.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 18,
+          "rating_pre_match": 1419.46
+        },
+        "diff_home_minus_away": 56.53,
+        "expected_score_away": 0.371238,
+        "expected_score_home": 0.628762,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 12,
+          "rating_pre_match": 1475.99
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Estoril Praia",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Gil Vicente FC",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_GILVICENTEFC_ESTORILPRAIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.8,
+          "opp_strength_l5_contextualized_gap_avg": 23.15,
+          "schedule_difficulty_vs_active_mean": 23.15,
+          "schedule_difficulty_vs_nominal_anchor": 47.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1564.51,
+          "opp_strength_l5_contextualized_gap_avg": 39.87,
+          "schedule_difficulty_vs_active_mean": 39.86,
+          "schedule_difficulty_vs_nominal_anchor": 64.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 17,
+          "rating_pre_match": 1419.87
+        },
+        "diff_home_minus_away": 102.91,
+        "expected_score_away": 0.311343,
+        "expected_score_home": 0.688657,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 9,
+          "rating_pre_match": 1522.77
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sporting CP",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "FC Porto",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "HISTORIC_RIVALRY",
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ]
+      },
+      "match_id": "20261129_FCPORTO_SPORTINGCP",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.06,
+          "opp_strength_l5_contextualized_gap_avg": -13.59,
+          "schedule_difficulty_vs_active_mean": -13.59,
+          "schedule_difficulty_vs_nominal_anchor": 11.06
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.19,
+          "opp_strength_l5_contextualized_gap_avg": 1.54,
+          "schedule_difficulty_vs_active_mean": 1.54,
+          "schedule_difficulty_vs_nominal_anchor": 26.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "HISTORIC_RIVALRY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Portugal",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "LIGA_PORTUGAL_SPORTING_PORTO",
+        "rivalry_name": "Clássico Sporting-Porto",
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 3,
+          "rating_pre_match": 1703.52
+        },
+        "diff_home_minus_away": 37.26,
+        "expected_score_away": 0.397489,
+        "expected_score_home": 0.602511,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 1,
+          "rating_pre_match": 1740.78
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Famalicão",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "SL Benfica",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_SLBENFICA_FCFAMALICÃO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.79,
+          "opp_strength_l5_contextualized_gap_avg": -32.86,
+          "schedule_difficulty_vs_active_mean": -32.86,
+          "schedule_difficulty_vs_nominal_anchor": -8.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.19,
+          "opp_strength_l5_contextualized_gap_avg": 2.54,
+          "schedule_difficulty_vs_active_mean": 2.54,
+          "schedule_difficulty_vs_nominal_anchor": 27.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 5,
+          "rating_pre_match": 1538.81
+        },
+        "diff_home_minus_away": 184.85,
+        "expected_score_away": 0.22002,
+        "expected_score_home": 0.77998,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 2,
+          "rating_pre_match": 1723.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1524.65,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Braga",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Casa Pia AC",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_CASAPIAAC_SCBRAGA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.03,
+          "opp_strength_l5_contextualized_gap_avg": -6.62,
+          "schedule_difficulty_vs_active_mean": -6.62,
+          "schedule_difficulty_vs_nominal_anchor": 18.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.47,
+          "opp_strength_l5_contextualized_gap_avg": -4.18,
+          "schedule_difficulty_vs_active_mean": -4.18,
+          "schedule_difficulty_vs_nominal_anchor": 20.47
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_liga_portugal.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 4,
+          "rating_pre_match": 1577.65
+        },
+        "diff_home_minus_away": -145.77,
+        "expected_score_away": 0.654225,
+        "expected_score_home": 0.345775,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 14,
+          "rating_pre_match": 1431.88
         }
       }
     }

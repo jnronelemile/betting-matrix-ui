@@ -1,0 +1,3621 @@
+{
+  "metadata": {
+    "competition": "Ekstraklasa",
+    "fixture": "Widzew Łódź vs Zagłębie Lubin",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:46:49.550901",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "Scoring: 6",
+      "Under 1.5 Team Goals: 5/6",
+      "Over 0.5 Team Goals: 6/6",
+      "Over 3.5 SOT (Team): 4/5",
+      "Over 22.5 Shots: 5/6",
+      "Over 10.5 Shots (Team): 5/6",
+      "Under 38.5 Throws: 4/5",
+      "Opponent Under 11.5 Fouls: 4/5",
+      "Opponent Over 2.5 Keeper Saves: 4/5",
+      "Opponent Over 1.5 Yellow Cards: 4/5",
+      "Opponent Over 3.5 SOT: 5/6"
+    ],
+    "team_streaks": {
+      "home": [
+        "Scoring: 4",
+        "Over 2.5 Goals: 5/7",
+        "Over 0.5 Team Goals: 8/10",
+        "BTTS Yes: 7/10",
+        "Over 9.5 Corners: 7/10",
+        "Over 10.5 Corners: 7/10",
+        "Under 4.5 Corners (Team): 4/5",
+        "Over 22.5 Shots: 9/10",
+        "Over 22.5 Fouls: 8/10",
+        "Over 38.5 Throws: 5/7",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Over 1.5 Yellow Cards (Team): 7/10",
+        "Opponent Over 11.5 Fouls: 8/10",
+        "Opponent Over 18.5 Throws: 5/7",
+        "Opponent Over 4.5 Corners: 7/10",
+        "Opponent Over 3.5 SOT: 7/10"
+      ],
+      "away": [
+        "No losses: 5",
+        "Scoring: 6",
+        "Over 0.5 Team Goals: 9/10",
+        "Under 10.5 Corners: 7/10",
+        "Under 4.5 Corners (Team): 7/10",
+        "Over 8.5 SOT: 7/10",
+        "Over 3.5 SOT (Team): 8/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 7/10",
+        "Over 22.5 Fouls: 8/10",
+        "Over 11.5 Fouls (Team): 7/10",
+        "Under 38.5 Throws: 9/10",
+        "Under 18.5 Throws (Team): 8/10",
+        "Under 3.5 Offsides: 6/8",
+        "Over 5.5 Keeper Saves: 8/10",
+        "Over 2.5 Keeper Saves (Team): 9/10",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Opponent Over 11.5 Fouls: 5/7",
+        "First to score: 8/10",
+        "First half winner: 5/7"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Widzew Łódź",
+      "away": "Zagłębie Lubin"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Opponent Over 6.5 Corners: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Opponent Over 6.5 SOT: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Opponent Over 16.5 Shots: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "opponent_team": "Zagłębie Lubin",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "opponent_team": "Widzew Łódź",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.8,
+          "variance": 10.4,
+          "standard_deviation": 3.22490309931942,
+          "dispersion_index": 1.793103448275862,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.3,
+          "variance": 9.122222222222222,
+          "standard_deviation": 3.020301677353145,
+          "dispersion_index": 1.4479717813051145,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 6.0,
+            "q80": 7.4
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.7,
+          "variance": 3.3444444444444446,
+          "standard_deviation": 1.8287822299126937,
+          "dispersion_index": 0.9039039039039038,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.7,
+          "variance": 4.9,
+          "standard_deviation": 2.2135943621178655,
+          "dispersion_index": 1.0425531914893618,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.9,
+          "variance": 12.988888888888889,
+          "standard_deviation": 3.6040101122068027,
+          "dispersion_index": 0.9344524380495604,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 13.5,
+            "q80": 17.2
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.5,
+          "variance": 23.833333333333332,
+          "standard_deviation": 4.881939505292269,
+          "dispersion_index": 1.4444444444444444,
+          "quantiles": {
+            "q20": 13.6,
+            "q50": 15.0,
+            "q80": 21.4
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.6,
+          "variance": 26.933333333333334,
+          "standard_deviation": 5.18973345494095,
+          "dispersion_index": 1.5303030303030303,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 17.5,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.6,
+          "variance": 47.82222222222222,
+          "standard_deviation": 6.915361322607968,
+          "dispersion_index": 2.321467098166127,
+          "quantiles": {
+            "q20": 14.2,
+            "q50": 21.5,
+            "q80": 25.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.2,
+          "variance": 3.066666666666667,
+          "standard_deviation": 1.7511900715418263,
+          "dispersion_index": 0.9583333333333334,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.5,
+          "variance": 11.833333333333334,
+          "standard_deviation": 3.4399612400917157,
+          "dispersion_index": 1.8205128205128207,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.0,
+            "q80": 10.2
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.3,
+          "variance": 2.4555555555555557,
+          "standard_deviation": 1.5670212364724212,
+          "dispersion_index": 0.5710594315245479,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 5.388888888888889,
+          "standard_deviation": 2.3213980461973533,
+          "dispersion_index": 0.9797979797979799,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 5.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.1,
+          "variance": 21.433333333333334,
+          "standard_deviation": 4.629614814791111,
+          "dispersion_index": 1.6361323155216285,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 12.0,
+            "q80": 16.6
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.7,
+          "variance": 46.455555555555556,
+          "standard_deviation": 6.8158312446506155,
+          "dispersion_index": 2.6246076585059637,
+          "quantiles": {
+            "q20": 12.2,
+            "q50": 16.5,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.3,
+          "variance": 16.455555555555556,
+          "standard_deviation": 4.056544780420347,
+          "dispersion_index": 1.0755265068990558,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 17.0,
+            "q80": 18.2
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.5,
+          "variance": 28.055555555555557,
+          "standard_deviation": 5.296749527356901,
+          "dispersion_index": 1.6031746031746033,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 16.5,
+            "q80": 21.4
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.5,
+          "variance": 15.142857142857142,
+          "standard_deviation": 3.8913824205360674,
+          "dispersion_index": 2.3296703296703294,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.5,
+            "q80": 7.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.75,
+          "variance": 3.642857142857143,
+          "standard_deviation": 1.9086270308410553,
+          "dispersion_index": 0.6335403726708074,
+          "quantiles": {
+            "q20": 4.4,
+            "q50": 5.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.125,
+          "variance": 2.6964285714285716,
+          "standard_deviation": 1.6420805617960927,
+          "dispersion_index": 0.6536796536796537,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.75,
+          "variance": 5.642857142857143,
+          "standard_deviation": 2.3754698783308417,
+          "dispersion_index": 1.1879699248120301,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.125,
+          "variance": 12.125,
+          "standard_deviation": 3.48209706929603,
+          "dispersion_index": 0.8016528925619835,
+          "quantiles": {
+            "q20": 12.200000000000001,
+            "q50": 15.0,
+            "q80": 18.6
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.875,
+          "variance": 19.839285714285715,
+          "standard_deviation": 4.454131308603925,
+          "dispersion_index": 1.249718785151856,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 14.5,
+            "q80": 19.000000000000004
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.25,
+          "variance": 32.214285714285715,
+          "standard_deviation": 5.67576300723398,
+          "dispersion_index": 1.8674948240165632,
+          "quantiles": {
+            "q20": 14.0,
+            "q50": 16.0,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "Widzew Łódź",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.875,
+          "variance": 42.125,
+          "standard_deviation": 6.490377492873585,
+          "dispersion_index": 1.9257142857142857,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 22.0,
+            "q80": 27.000000000000004
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 1.8571428571428572,
+          "variance": 0.47619047619047616,
+          "standard_deviation": 0.6900655593423543,
+          "dispersion_index": 0.2564102564102564,
+          "quantiles": {
+            "q20": 1.2000000000000002,
+            "q50": 2.0,
+            "q80": 2.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.428571428571429,
+          "variance": 6.9523809523809526,
+          "standard_deviation": 2.63673679998231,
+          "dispersion_index": 0.8248587570621468,
+          "quantiles": {
+            "q20": 5.6000000000000005,
+            "q50": 9.0,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5714285714285716,
+          "variance": 1.9523809523809523,
+          "standard_deviation": 1.3972762620115438,
+          "dispersion_index": 0.5466666666666666,
+          "quantiles": {
+            "q20": 2.2,
+            "q50": 4.0,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.857142857142857,
+          "variance": 4.476190476190476,
+          "standard_deviation": 2.1157009420498154,
+          "dispersion_index": 0.6527777777777778,
+          "quantiles": {
+            "q20": 6.2,
+            "q50": 7.0,
+            "q80": 7.800000000000001
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.714285714285714,
+          "variance": 10.571428571428571,
+          "standard_deviation": 3.251373336211726,
+          "dispersion_index": 0.9866666666666667,
+          "quantiles": {
+            "q20": 9.0,
+            "q50": 10.0,
+            "q80": 12.8
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.0,
+          "variance": 21.0,
+          "standard_deviation": 4.58257569495584,
+          "dispersion_index": 0.9545454545454546,
+          "quantiles": {
+            "q20": 18.6,
+            "q50": 22.0,
+            "q80": 24.400000000000002
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.285714285714286,
+          "variance": 21.238095238095237,
+          "standard_deviation": 4.6084807950229365,
+          "dispersion_index": 1.3894080996884735,
+          "quantiles": {
+            "q20": 11.4,
+            "q50": 18.0,
+            "q80": 18.8
+          }
+        },
+        {
+          "subject_team": "Zagłębie Lubin",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.285714285714285,
+          "variance": 14.571428571428571,
+          "standard_deviation": 3.8172540616821107,
+          "dispersion_index": 0.8947368421052632,
+          "quantiles": {
+            "q20": 13.600000000000001,
+            "q50": 17.0,
+            "q80": 19.400000000000002
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Ekstraklasa",
+    "fixture": "Widzew Łódź vs Zagłębie Lubin",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T13:45:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:49.550935+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261122_RAKÓWCZĘSTOCHOWA_WIDZEWŁÓDŹ",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              1
+            ],
+            "SOT": [
+              6,
+              1
+            ],
+            "SHOTS": [
+              23,
+              8
+            ],
+            "THROWS": [
+              23,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_WIDZEWŁÓDŹ_POGOŃSZCZECIN",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              5,
+              1
+            ],
+            "SHOTS": [
+              18,
+              12
+            ],
+            "THROWS": [
+              14,
+              31
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_GKSKATOWICE_WIDZEWŁÓDŹ",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              9,
+              13
+            ],
+            "THROWS": [
+              24,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261023_WIDZEWŁÓDŹ_GÓRNIKZABRZE",
+          "reason": null,
+          "date": "2026-10-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              5,
+              6
+            ],
+            "SHOTS": [
+              11,
+              24
+            ],
+            "THROWS": [
+              16,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261016_WIDZEWŁÓDŹ_WISŁAKRAKÓW",
+          "reason": null,
+          "date": "2026-10-16",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              10,
+              21
+            ],
+            "THROWS": [
+              23,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_PIASTGLIWICE_WIDZEWŁÓDŹ",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              13
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              18,
+              17
+            ],
+            "THROWS": [
+              11,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20260918_WIDZEWŁÓDŹ_WIECZYSTAKRAKÓW",
+          "reason": null,
+          "date": "2026-09-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              3
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              19,
+              14
+            ],
+            "THROWS": [
+              22,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_LEGIAWARSZAWA_WIDZEWŁÓDŹ",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              15,
+              13
+            ],
+            "THROWS": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_WIDZEWŁÓDŹ_RADOMIAKRADOM",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              6
+            ],
+            "SOT": [
+              2,
+              3
+            ],
+            "SHOTS": [
+              16,
+              15
+            ],
+            "THROWS": [
+              25,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20260830_WIDZEWŁÓDŹ_LECHPOZNAŃ",
+          "reason": null,
+          "date": "2026-08-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              9
+            ],
+            "SOT": [
+              7,
+              9
+            ],
+            "SHOTS": [
+              14,
+              14
+            ],
+            "THROWS": [
+              8,
+              29
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261121_ZAGŁĘBIELUBIN_GÓRNIKZABRZE",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              19,
+              9
+            ],
+            "THROWS": [
+              16,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_LECHPOZNAŃ_ZAGŁĘBIELUBIN",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              12,
+              1
+            ],
+            "SOT": [
+              10,
+              4
+            ],
+            "SHOTS": [
+              30,
+              6
+            ],
+            "THROWS": [
+              21,
+              8
+            ]
+          }
+        },
+        {
+          "match_id": "20261102_ZAGŁĘBIELUBIN_KORONAKIELCE",
+          "reason": null,
+          "date": "2026-11-02",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              11
+            ],
+            "SOT": [
+              1,
+              4
+            ],
+            "SHOTS": [
+              11,
+              17
+            ],
+            "THROWS": [
+              17,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261023_MOTORLUBLIN_ZAGŁĘBIELUBIN",
+          "reason": null,
+          "date": "2026-10-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              2
+            ],
+            "SOT": [
+              7,
+              3
+            ],
+            "SHOTS": [
+              25,
+              10
+            ],
+            "THROWS": [
+              17,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_ZAGŁĘBIELUBIN_JAGIELLONIABIAŁYSTOK",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              12,
+              15
+            ],
+            "THROWS": [
+              10,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_CRACOVIA_ZAGŁĘBIELUBIN",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              1
+            ],
+            "SOT": [
+              6,
+              6
+            ],
+            "SHOTS": [
+              16,
+              16
+            ],
+            "THROWS": [
+              20,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_ZAGŁĘBIELUBIN_WISŁAPŁOCK",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              6,
+              5
+            ],
+            "SHOTS": [
+              15,
+              9
+            ],
+            "THROWS": [
+              19,
+              9
+            ]
+          }
+        },
+        {
+          "match_id": "20260915_RAKÓWCZĘSTOCHOWA_ZAGŁĘBIELUBIN",
+          "reason": null,
+          "date": "2026-09-15",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              7,
+              4
+            ],
+            "SHOTS": [
+              21,
+              9
+            ],
+            "THROWS": [
+              13,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_ZAGŁĘBIELUBIN_GKSKATOWICE",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              4
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              21,
+              13
+            ],
+            "THROWS": [
+              17,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20260907_WIECZYSTAKRAKÓW_ZAGŁĘBIELUBIN",
+          "reason": null,
+          "date": "2026-09-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              3
+            ],
+            "SOT": [
+              7,
+              4
+            ],
+            "SHOTS": [
+              22,
+              12
+            ],
+            "THROWS": [
+              16,
+              18
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.14,
+      "label": "Reposé",
+      "days_rest": 6
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 11,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 9,
+          "success_matches": 4,
+          "index": 0.44
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 5,
+          "failed_matches": 3,
+          "index": 0.6
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 2,
+          "index": 0.4
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 2,
+          "index": 1.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 5,
+          "tied": 8,
+          "losing": 8
+        },
+        "conceded": {
+          "winning": 8,
+          "tied": 10,
+          "losing": 4
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 2,
+          "tied": 6,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 5,
+          "tied": 4,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 4,
+          "tied": 14,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 9,
+          "tied": 5,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 1,
+          "tied": 8,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 8,
+          "tied": 3,
+          "losing": 2
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        5,
+        1,
+        1,
+        2,
+        1
+      ],
+      "home_conceded": [
+        2,
+        3,
+        2,
+        1,
+        0,
+        2
+      ],
+      "away_scored": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        7
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        5,
+        1,
+        1,
+        2,
+        1
+      ],
+      "home_conceded": [
+        2,
+        3,
+        2,
+        1,
+        0,
+        2
+      ],
+      "away_scored": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        7
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        0,
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        2,
+        0,
+        0,
+        2
+      ],
+      "away_scored": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        6
+      ]
+    }
+  }
+}

@@ -5,11 +5,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "76e1131dd4dbd4d81c3d8e5a3c467f17ddc606dba67d4074db021c5a118259f8",
-    "historical_matches_replayed": 642,
+    "historical_dataset_sha256": "21b9ea714f8ddb32817acd7b14993fde0f1b45194f7530fdcb663d825cee765b",
+    "historical_matches_replayed": 666,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_policy": "SOURCE_BOUND_OBSERVATIONS_STRICTLY_BEFORE_CUTOFF",
     "history_provenance": {
@@ -158,8 +158,8 @@
           "season_key": "2023-2024"
         }
       ],
-      "normalized_sha256": "a8816f5c6006123f18814fd0f03c0e9d54668645a9f8d1b493dc6691c58f873d",
-      "raw_history_sha256": "608128379c694693d7c1b4d4ffb789759b4c5b1d1fd2dfc68310abeeac1d6386",
+      "normalized_sha256": "6cc3ed4a3a44830579425999bcbc37a74f9e445c6748bd6446af66ac28e8c150",
+      "raw_history_sha256": "d2711831a6e450c1fc42ec2a49c420305a8f82d8518ecd0ed8c58b52e7f14de0",
       "substitutions": 17,
       "version": "1.0.0"
     },
@@ -182,66 +182,66 @@
     "target_admission_evidence": [
       {
         "away": "Brøndby IF",
-        "home": "Randers",
+        "home": "Sønderjyske",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739531",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "DEN_SL_24_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Lyngby",
-        "home": "FC Midtjylland",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
-        "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739532",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "DEN_SL_24_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "FC Nordsjælland",
-        "home": "Silkeborg",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
-        "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739534",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "DEN_SL_24_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Sønderjyske",
-        "home": "AC Horsens",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
-        "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739535",
+        "provider_match_id": "5739555",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "DEN_SL_24_27",
         "season": "2026-2027"
       },
       {
         "away": "Viborg",
-        "home": "AGF",
+        "home": "Lyngby",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739533",
+        "provider_match_id": "5739558",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "DEN_SL_24_27",
         "season": "2026-2027"
       },
       {
-        "away": "Odense Boldklub",
+        "away": "AC Horsens",
+        "home": "Randers",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "phase": "REGULAR_SEASON",
+        "provider_match_id": "5739557",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "DEN_SL_24_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "FC Midtjylland",
         "home": "FC Copenhagen",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-14T17:25:14.246292+00:00",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5739530",
+        "provider_match_id": "5739556",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "DEN_SL_24_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "AGF",
+        "home": "Silkeborg",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "phase": "REGULAR_SEASON",
+        "provider_match_id": "5739559",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "DEN_SL_24_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "FC Nordsjælland",
+        "home": "Odense Boldklub",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "phase": "REGULAR_SEASON",
+        "provider_match_id": "5739554",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "DEN_SL_24_27",
         "season": "2026-2027"
@@ -253,81 +253,81 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 1,
-      "rating": 1651.58,
+      "rating": 1666.44,
       "team_name": "FC Midtjylland"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 2,
-      "rating": 1603.01,
+      "rating": 1603.64,
       "team_name": "FC Copenhagen"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 3,
-      "rating": 1575.53,
+      "rating": 1582.74,
       "team_name": "FC Nordsjælland"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 4,
-      "rating": 1559.5,
+      "rating": 1572.07,
       "team_name": "AGF"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 5,
-      "rating": 1549.76,
+      "rating": 1554.63,
       "team_name": "Viborg"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 111,
       "rank": 6,
-      "rating": 1530.92,
+      "rating": 1534.6,
       "team_name": "Brøndby IF"
     },
     {
-      "matches_observed_total": 11,
+      "matches_observed_total": 79,
       "rank": 7,
-      "rating": 1497.88,
-      "team_name": "AC Horsens"
-    },
-    {
-      "matches_observed_total": 75,
-      "rank": 8,
-      "rating": 1496.16,
+      "rating": 1508.56,
       "team_name": "Odense Boldklub"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 15,
+      "rank": 8,
+      "rating": 1499.49,
+      "team_name": "AC Horsens"
+    },
+    {
+      "matches_observed_total": 111,
       "rank": 9,
-      "rating": 1474.65,
+      "rating": 1468.81,
       "team_name": "Silkeborg"
     },
     {
-      "matches_observed_total": 75,
-      "rank": 10,
-      "rating": 1474.56,
-      "team_name": "Sønderjyske"
-    },
-    {
-      "matches_observed_total": 75,
-      "rank": 11,
-      "rating": 1472.38,
-      "team_name": "Lyngby"
-    },
-    {
       "matches_observed_total": 32,
-      "rank": 12,
+      "rank": 10,
       "rating": 1461.33,
       "team_name": "FC Fredericia"
     },
     {
-      "matches_observed_total": 107,
+      "matches_observed_total": 79,
+      "rank": 11,
+      "rating": 1460.84,
+      "team_name": "Lyngby"
+    },
+    {
+      "matches_observed_total": 79,
+      "rank": 12,
+      "rating": 1454.92,
+      "team_name": "Sønderjyske"
+    },
+    {
+      "matches_observed_total": 111,
       "rank": 13,
-      "rating": 1460.75,
+      "rating": 1439.93,
       "team_name": "Randers"
     },
     {
@@ -351,87 +351,87 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 1,
-      "rating": 1651.58,
+      "rating": 1666.44,
       "team_name": "FC Midtjylland"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 2,
-      "rating": 1603.01,
+      "rating": 1603.64,
       "team_name": "FC Copenhagen"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 3,
-      "rating": 1575.53,
+      "rating": 1582.74,
       "team_name": "FC Nordsjælland"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 4,
-      "rating": 1559.5,
+      "rating": 1572.07,
       "team_name": "AGF"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 5,
-      "rating": 1549.76,
+      "rating": 1554.63,
       "team_name": "Viborg"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 6,
-      "rating": 1530.92,
+      "rating": 1534.6,
       "team_name": "Brøndby IF"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
+      "matches_observed_season": 15,
+      "matches_observed_total": 79,
       "rank": 7,
-      "rating": 1497.88,
-      "team_name": "AC Horsens"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 75,
-      "rank": 8,
-      "rating": 1496.16,
+      "rating": 1508.56,
       "team_name": "Odense Boldklub"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 8,
+      "rating": 1499.49,
+      "team_name": "AC Horsens"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 9,
-      "rating": 1474.65,
+      "rating": 1468.81,
       "team_name": "Silkeborg"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 75,
+      "matches_observed_season": 15,
+      "matches_observed_total": 79,
       "rank": 10,
-      "rating": 1474.56,
-      "team_name": "Sønderjyske"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 75,
-      "rank": 11,
-      "rating": 1472.38,
+      "rating": 1460.84,
       "team_name": "Lyngby"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 107,
+      "matches_observed_season": 15,
+      "matches_observed_total": 79,
+      "rank": 11,
+      "rating": 1454.92,
+      "team_name": "Sønderjyske"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 111,
       "rank": 12,
-      "rating": 1460.75,
+      "rating": 1439.93,
       "team_name": "Randers"
     }
   ],
@@ -49555,9 +49555,7 @@
           "rating_pre_match": 1558.34
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1528.89,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -49607,8 +49605,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -49631,158 +49629,6 @@
           "matches_observed_total": 107,
           "rank_in_league": 12,
           "rating_pre_match": 1460.75
-        }
-      }
-    },
-    {
-      "active_league_mean": 1528.89,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Lyngby",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "FC Midtjylland",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_den1.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_FCMIDTJYLLAND_LYNGBY",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1519.76,
-          "opp_strength_l5_contextualized_gap_avg": -9.13,
-          "schedule_difficulty_vs_active_mean": -9.13,
-          "schedule_difficulty_vs_nominal_anchor": 19.76
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1556.33,
-          "opp_strength_l5_contextualized_gap_avg": 27.44,
-          "schedule_difficulty_vs_active_mean": 27.44,
-          "schedule_difficulty_vs_nominal_anchor": 56.33
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_den1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 75,
-          "matches_observed_season": 11,
-          "matches_observed_total": 75,
-          "rank_in_league": 11,
-          "rating_pre_match": 1472.38
-        },
-        "diff_home_minus_away": 179.2,
-        "expected_score_away": 0.225648,
-        "expected_score_home": 0.774352,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 107,
-          "matches_observed_season": 11,
-          "matches_observed_total": 107,
-          "rank_in_league": 1,
-          "rating_pre_match": 1651.58
-        }
-      }
-    },
-    {
-      "active_league_mean": 1528.89,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "FC Nordsjælland",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Silkeborg",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_den1.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_SILKEBORG_FCNORDSJÆLLAND",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1536.84,
-          "opp_strength_l5_contextualized_gap_avg": 7.95,
-          "schedule_difficulty_vs_active_mean": 7.95,
-          "schedule_difficulty_vs_nominal_anchor": 36.84
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1511.29,
-          "opp_strength_l5_contextualized_gap_avg": -17.6,
-          "schedule_difficulty_vs_active_mean": -17.6,
-          "schedule_difficulty_vs_nominal_anchor": 11.29
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_den1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 107,
-          "matches_observed_season": 11,
-          "matches_observed_total": 107,
-          "rank_in_league": 3,
-          "rating_pre_match": 1575.53
-        },
-        "diff_home_minus_away": -100.88,
-        "expected_score_away": 0.593693,
-        "expected_score_home": 0.406307,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 107,
-          "matches_observed_season": 11,
-          "matches_observed_total": 107,
-          "rank_in_league": 9,
-          "rating_pre_match": 1474.65
         }
       }
     },
@@ -49835,8 +49681,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 5,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -49911,8 +49757,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -49935,6 +49781,158 @@
           "matches_observed_total": 107,
           "rank_in_league": 4,
           "rating_pre_match": 1559.5
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lyngby",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "FC Midtjylland",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_FCMIDTJYLLAND_LYNGBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.76,
+          "opp_strength_l5_contextualized_gap_avg": -9.13,
+          "schedule_difficulty_vs_active_mean": -9.13,
+          "schedule_difficulty_vs_nominal_anchor": 19.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.33,
+          "opp_strength_l5_contextualized_gap_avg": 27.44,
+          "schedule_difficulty_vs_active_mean": 27.44,
+          "schedule_difficulty_vs_nominal_anchor": 56.33
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 11,
+          "matches_observed_total": 75,
+          "rank_in_league": 11,
+          "rating_pre_match": 1472.38
+        },
+        "diff_home_minus_away": 179.2,
+        "expected_score_away": 0.225648,
+        "expected_score_home": 0.774352,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 1,
+          "rating_pre_match": 1651.58
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Nordsjælland",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Silkeborg",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_SILKEBORG_FCNORDSJÆLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.84,
+          "opp_strength_l5_contextualized_gap_avg": 7.95,
+          "schedule_difficulty_vs_active_mean": 7.95,
+          "schedule_difficulty_vs_nominal_anchor": 36.84
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.29,
+          "opp_strength_l5_contextualized_gap_avg": -17.6,
+          "schedule_difficulty_vs_active_mean": -17.6,
+          "schedule_difficulty_vs_nominal_anchor": 11.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 3,
+          "rating_pre_match": 1575.53
+        },
+        "diff_home_minus_away": -100.88,
+        "expected_score_away": 0.593693,
+        "expected_score_home": 0.406307,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 9,
+          "rating_pre_match": 1474.65
         }
       }
     },
@@ -49987,8 +49985,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -50011,6 +50009,1836 @@
           "matches_observed_total": 107,
           "rank_in_league": 2,
           "rating_pre_match": 1603.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Randers",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Lyngby",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_LYNGBY_RANDERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.99,
+          "opp_strength_l5_contextualized_gap_avg": -26.9,
+          "schedule_difficulty_vs_active_mean": -26.9,
+          "schedule_difficulty_vs_nominal_anchor": 1.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.43,
+          "opp_strength_l5_contextualized_gap_avg": 10.54,
+          "schedule_difficulty_vs_active_mean": 10.54,
+          "schedule_difficulty_vs_nominal_anchor": 39.43
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 12,
+          "rating_pre_match": 1451.75
+        },
+        "diff_home_minus_away": 16.11,
+        "expected_score_away": 0.42697,
+        "expected_score_home": 0.57303,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 76,
+          "matches_observed_season": 12,
+          "matches_observed_total": 76,
+          "rank_in_league": 10,
+          "rating_pre_match": 1467.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AGF",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Brøndby IF",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_BRØNDBYIF_AGF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.88,
+          "opp_strength_l5_contextualized_gap_avg": 12.99,
+          "schedule_difficulty_vs_active_mean": 12.99,
+          "schedule_difficulty_vs_nominal_anchor": 41.88
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.97,
+          "opp_strength_l5_contextualized_gap_avg": 3.08,
+          "schedule_difficulty_vs_active_mean": 3.08,
+          "schedule_difficulty_vs_nominal_anchor": 31.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 4,
+          "rating_pre_match": 1568.22
+        },
+        "diff_home_minus_away": -28.3,
+        "expected_score_away": 0.490365,
+        "expected_score_home": 0.509635,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 6,
+          "rating_pre_match": 1539.92
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Midtjylland",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "FC Nordsjælland",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_FCNORDSJÆLLAND_FCMIDTJYLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.61,
+          "opp_strength_l5_contextualized_gap_avg": 5.72,
+          "schedule_difficulty_vs_active_mean": 5.72,
+          "schedule_difficulty_vs_nominal_anchor": 34.61
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.03,
+          "opp_strength_l5_contextualized_gap_avg": -23.86,
+          "schedule_difficulty_vs_active_mean": -23.86,
+          "schedule_difficulty_vs_nominal_anchor": 5.03
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 1,
+          "rating_pre_match": 1656.1
+        },
+        "diff_home_minus_away": -82.44,
+        "expected_score_away": 0.56785,
+        "expected_score_home": 0.43215,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 3,
+          "rating_pre_match": 1573.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Silkeborg",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Odense Boldklub",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_ODENSEBOLDKLUB_SILKEBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.87,
+          "opp_strength_l5_contextualized_gap_avg": -15.02,
+          "schedule_difficulty_vs_active_mean": -15.02,
+          "schedule_difficulty_vs_nominal_anchor": 13.87
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1570.41,
+          "opp_strength_l5_contextualized_gap_avg": 41.53,
+          "schedule_difficulty_vs_active_mean": 41.52,
+          "schedule_difficulty_vs_nominal_anchor": 70.41
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 9,
+          "rating_pre_match": 1476.52
+        },
+        "diff_home_minus_away": 23.51,
+        "expected_score_away": 0.41659,
+        "expected_score_home": 0.58341,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 76,
+          "matches_observed_season": 12,
+          "matches_observed_total": 76,
+          "rank_in_league": 8,
+          "rating_pre_match": 1500.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AC Horsens",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Viborg",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_VIBORG_ACHORSENS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.35,
+          "opp_strength_l5_contextualized_gap_avg": -15.54,
+          "schedule_difficulty_vs_active_mean": -15.54,
+          "schedule_difficulty_vs_nominal_anchor": 13.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.78,
+          "opp_strength_l5_contextualized_gap_avg": 17.88,
+          "schedule_difficulty_vs_active_mean": 17.89,
+          "schedule_difficulty_vs_nominal_anchor": 46.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 7,
+          "rating_pre_match": 1506.22
+        },
+        "diff_home_minus_away": 34.82,
+        "expected_score_away": 0.400853,
+        "expected_score_home": 0.599147,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 5,
+          "rating_pre_match": 1541.04
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Copenhagen",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Sønderjyske",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_SØNDERJYSKE_FCCOPENHAGEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.34,
+          "opp_strength_l5_contextualized_gap_avg": 18.45,
+          "schedule_difficulty_vs_active_mean": 18.45,
+          "schedule_difficulty_vs_nominal_anchor": 47.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.02,
+          "opp_strength_l5_contextualized_gap_avg": -28.88,
+          "schedule_difficulty_vs_active_mean": -28.87,
+          "schedule_difficulty_vs_nominal_anchor": 0.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 2,
+          "rating_pre_match": 1599.14
+        },
+        "diff_home_minus_away": -132.92,
+        "expected_score_away": 0.637304,
+        "expected_score_home": 0.362696,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 76,
+          "matches_observed_season": 12,
+          "matches_observed_total": 76,
+          "rank_in_league": 11,
+          "rating_pre_match": 1466.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lyngby",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Silkeborg",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_SILKEBORG_LYNGBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.67,
+          "opp_strength_l5_contextualized_gap_avg": 8.78,
+          "schedule_difficulty_vs_active_mean": 8.78,
+          "schedule_difficulty_vs_nominal_anchor": 37.67
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.85,
+          "opp_strength_l5_contextualized_gap_avg": -23.04,
+          "schedule_difficulty_vs_active_mean": -23.04,
+          "schedule_difficulty_vs_nominal_anchor": 5.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 13,
+          "matches_observed_total": 77,
+          "rank_in_league": 9,
+          "rating_pre_match": 1476.41
+        },
+        "diff_home_minus_away": -8.22,
+        "expected_score_away": 0.461533,
+        "expected_score_home": 0.538467,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 10,
+          "rating_pre_match": 1468.19
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Viborg",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Odense Boldklub",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_ODENSEBOLDKLUB_VIBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1553.54,
+          "opp_strength_l5_contextualized_gap_avg": 24.65,
+          "schedule_difficulty_vs_active_mean": 24.65,
+          "schedule_difficulty_vs_nominal_anchor": 53.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1568.07,
+          "opp_strength_l5_contextualized_gap_avg": 39.18,
+          "schedule_difficulty_vs_active_mean": 39.18,
+          "schedule_difficulty_vs_nominal_anchor": 68.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 6,
+          "rating_pre_match": 1549.05
+        },
+        "diff_home_minus_away": -40.7,
+        "expected_score_away": 0.508196,
+        "expected_score_home": 0.491804,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 13,
+          "matches_observed_total": 77,
+          "rank_in_league": 7,
+          "rating_pre_match": 1508.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AC Horsens",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "AGF",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_AGF_ACHORSENS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.95,
+          "opp_strength_l5_contextualized_gap_avg": -26.94,
+          "schedule_difficulty_vs_active_mean": -26.94,
+          "schedule_difficulty_vs_nominal_anchor": 1.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.17,
+          "opp_strength_l5_contextualized_gap_avg": 4.29,
+          "schedule_difficulty_vs_active_mean": 4.28,
+          "schedule_difficulty_vs_nominal_anchor": 33.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 8,
+          "rating_pre_match": 1498.2
+        },
+        "diff_home_minus_away": 60.21,
+        "expected_score_away": 0.366309,
+        "expected_score_home": 0.633691,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 5,
+          "rating_pre_match": 1558.41
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Brøndby IF",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC Copenhagen",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261108_FCCOPENHAGEN_BRØNDBYIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.36,
+          "opp_strength_l5_contextualized_gap_avg": -9.53,
+          "schedule_difficulty_vs_active_mean": -9.53,
+          "schedule_difficulty_vs_nominal_anchor": 19.36
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.49,
+          "opp_strength_l5_contextualized_gap_avg": 10.61,
+          "schedule_difficulty_vs_active_mean": 10.6,
+          "schedule_difficulty_vs_nominal_anchor": 39.49
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "DEN1_001",
+        "rivalry_name": "Copenhagen Derby",
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 6,
+          "rating_pre_match": 1549.72
+        },
+        "diff_home_minus_away": 56.67,
+        "expected_score_away": 0.371052,
+        "expected_score_home": 0.628948,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 2,
+          "rating_pre_match": 1606.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sønderjyske",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC Midtjylland",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_FCMIDTJYLLAND_SØNDERJYSKE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.63,
+          "opp_strength_l5_contextualized_gap_avg": -7.26,
+          "schedule_difficulty_vs_active_mean": -7.26,
+          "schedule_difficulty_vs_nominal_anchor": 21.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.31,
+          "opp_strength_l5_contextualized_gap_avg": 10.43,
+          "schedule_difficulty_vs_active_mean": 10.42,
+          "schedule_difficulty_vs_nominal_anchor": 39.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 13,
+          "matches_observed_total": 77,
+          "rank_in_league": 11,
+          "rating_pre_match": 1458.97
+        },
+        "diff_home_minus_away": 205.77,
+        "expected_score_away": 0.200048,
+        "expected_score_home": 0.799952,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 1,
+          "rating_pre_match": 1664.74
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Nordsjælland",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Randers",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_RANDERS_FCNORDSJÆLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.43,
+          "opp_strength_l5_contextualized_gap_avg": -4.46,
+          "schedule_difficulty_vs_active_mean": -4.46,
+          "schedule_difficulty_vs_nominal_anchor": 24.43
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.2,
+          "opp_strength_l5_contextualized_gap_avg": -26.69,
+          "schedule_difficulty_vs_active_mean": -26.69,
+          "schedule_difficulty_vs_nominal_anchor": 2.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 6,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 3,
+          "rating_pre_match": 1565.01
+        },
+        "diff_home_minus_away": -121.8,
+        "expected_score_away": 0.622376,
+        "expected_score_home": 0.377624,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 12,
+          "rating_pre_match": 1443.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lyngby",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "AGF",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_AGF_LYNGBY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.64,
+          "opp_strength_l5_contextualized_gap_avg": 7.75,
+          "schedule_difficulty_vs_active_mean": 7.75,
+          "schedule_difficulty_vs_nominal_anchor": 36.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.02,
+          "opp_strength_l5_contextualized_gap_avg": 4.13,
+          "schedule_difficulty_vs_active_mean": 4.13,
+          "schedule_difficulty_vs_nominal_anchor": 33.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 14,
+          "matches_observed_total": 78,
+          "rank_in_league": 10,
+          "rating_pre_match": 1467.18
+        },
+        "diff_home_minus_away": 98.56,
+        "expected_score_away": 0.316728,
+        "expected_score_home": 0.683272,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 4,
+          "rating_pre_match": 1565.74
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Silkeborg",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "AC Horsens",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_ACHORSENS_SILKEBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.29,
+          "opp_strength_l5_contextualized_gap_avg": -25.6,
+          "schedule_difficulty_vs_active_mean": -25.6,
+          "schedule_difficulty_vs_nominal_anchor": 3.29
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.47,
+          "opp_strength_l5_contextualized_gap_avg": -25.42,
+          "schedule_difficulty_vs_active_mean": -25.42,
+          "schedule_difficulty_vs_nominal_anchor": 3.47
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 9,
+          "rating_pre_match": 1477.42
+        },
+        "diff_home_minus_away": 13.45,
+        "expected_score_away": 0.430716,
+        "expected_score_home": 0.569284,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 8,
+          "rating_pre_match": 1490.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Copenhagen",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Nordsjælland",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCNORDSJÆLLAND_FCCOPENHAGEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.77,
+          "opp_strength_l5_contextualized_gap_avg": 11.88,
+          "schedule_difficulty_vs_active_mean": 11.88,
+          "schedule_difficulty_vs_nominal_anchor": 40.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.23,
+          "opp_strength_l5_contextualized_gap_avg": -23.66,
+          "schedule_difficulty_vs_active_mean": -23.66,
+          "schedule_difficulty_vs_nominal_anchor": 5.23
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 2,
+          "rating_pre_match": 1613.82
+        },
+        "diff_home_minus_away": -41.25,
+        "expected_score_away": 0.508995,
+        "expected_score_home": 0.491005,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 3,
+          "rating_pre_match": 1572.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Odense Boldklub",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Sønderjyske",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_SØNDERJYSKE_ODENSEBOLDKLUB",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1550.28,
+          "opp_strength_l5_contextualized_gap_avg": 21.39,
+          "schedule_difficulty_vs_active_mean": 21.39,
+          "schedule_difficulty_vs_nominal_anchor": 50.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.25,
+          "opp_strength_l5_contextualized_gap_avg": 30.36,
+          "schedule_difficulty_vs_active_mean": 30.36,
+          "schedule_difficulty_vs_nominal_anchor": 59.25
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 14,
+          "matches_observed_total": 78,
+          "rank_in_league": 7,
+          "rating_pre_match": 1498.52
+        },
+        "diff_home_minus_away": -33.56,
+        "expected_score_away": 0.497923,
+        "expected_score_home": 0.502077,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 14,
+          "matches_observed_total": 78,
+          "rank_in_league": 10,
+          "rating_pre_match": 1464.96
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Randers",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Viborg",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_VIBORG_RANDERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.71,
+          "opp_strength_l5_contextualized_gap_avg": -6.18,
+          "schedule_difficulty_vs_active_mean": -6.18,
+          "schedule_difficulty_vs_nominal_anchor": 22.71
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.86,
+          "opp_strength_l5_contextualized_gap_avg": 7.97,
+          "schedule_difficulty_vs_active_mean": 7.97,
+          "schedule_difficulty_vs_nominal_anchor": 36.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 12,
+          "rating_pre_match": 1435.66
+        },
+        "diff_home_minus_away": 123.23,
+        "expected_score_away": 0.28683,
+        "expected_score_home": 0.71317,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 5,
+          "rating_pre_match": 1558.89
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Midtjylland",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Brøndby IF",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_BRØNDBYIF_FCMIDTJYLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.42,
+          "opp_strength_l5_contextualized_gap_avg": 6.53,
+          "schedule_difficulty_vs_active_mean": 6.53,
+          "schedule_difficulty_vs_nominal_anchor": 35.42
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.73,
+          "opp_strength_l5_contextualized_gap_avg": -9.15,
+          "schedule_difficulty_vs_active_mean": -9.16,
+          "schedule_difficulty_vs_nominal_anchor": 19.73
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 1,
+          "rating_pre_match": 1658.74
+        },
+        "diff_home_minus_away": -116.44,
+        "expected_score_away": 0.615098,
+        "expected_score_home": 0.384902,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 14,
+          "matches_observed_total": 110,
+          "rank_in_league": 6,
+          "rating_pre_match": 1542.3
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Brøndby IF",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Sønderjyske",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_SØNDERJYSKE_BRØNDBYIF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.93,
+          "opp_strength_l5_contextualized_gap_avg": 27.04,
+          "schedule_difficulty_vs_active_mean": 27.04,
+          "schedule_difficulty_vs_nominal_anchor": 55.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.89,
+          "opp_strength_l5_contextualized_gap_avg": 20.0,
+          "schedule_difficulty_vs_active_mean": 20.0,
+          "schedule_difficulty_vs_nominal_anchor": 48.89
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 6,
+          "rating_pre_match": 1534.6
+        },
+        "diff_home_minus_away": -79.68,
+        "expected_score_away": 0.563948,
+        "expected_score_home": 0.436052,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 15,
+          "matches_observed_total": 79,
+          "rank_in_league": 11,
+          "rating_pre_match": 1454.92
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Viborg",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Lyngby",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_LYNGBY_VIBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.55,
+          "opp_strength_l5_contextualized_gap_avg": 1.66,
+          "schedule_difficulty_vs_active_mean": 1.66,
+          "schedule_difficulty_vs_nominal_anchor": 30.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.97,
+          "opp_strength_l5_contextualized_gap_avg": 14.08,
+          "schedule_difficulty_vs_active_mean": 14.08,
+          "schedule_difficulty_vs_nominal_anchor": 42.97
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 5,
+          "rating_pre_match": 1554.63
+        },
+        "diff_home_minus_away": -93.79,
+        "expected_score_away": 0.583801,
+        "expected_score_home": 0.416199,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 15,
+          "matches_observed_total": 79,
+          "rank_in_league": 10,
+          "rating_pre_match": 1460.84
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AC Horsens",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Randers",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_RANDERS_ACHORSENS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.0,
+          "opp_strength_l5_contextualized_gap_avg": -26.89,
+          "schedule_difficulty_vs_active_mean": -26.89,
+          "schedule_difficulty_vs_nominal_anchor": 2.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.55,
+          "opp_strength_l5_contextualized_gap_avg": -4.34,
+          "schedule_difficulty_vs_active_mean": -4.34,
+          "schedule_difficulty_vs_nominal_anchor": 24.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 8,
+          "rating_pre_match": 1499.49
+        },
+        "diff_home_minus_away": -59.56,
+        "expected_score_away": 0.535289,
+        "expected_score_home": 0.464711,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 12,
+          "rating_pre_match": 1439.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Midtjylland",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "FC Copenhagen",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FCCOPENHAGEN_FCMIDTJYLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.13,
+          "opp_strength_l5_contextualized_gap_avg": -7.76,
+          "schedule_difficulty_vs_active_mean": -7.76,
+          "schedule_difficulty_vs_nominal_anchor": 21.13
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.36,
+          "opp_strength_l5_contextualized_gap_avg": -0.53,
+          "schedule_difficulty_vs_active_mean": -0.53,
+          "schedule_difficulty_vs_nominal_anchor": 28.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 1,
+          "rating_pre_match": 1666.44
+        },
+        "diff_home_minus_away": -62.8,
+        "expected_score_away": 0.539924,
+        "expected_score_home": 0.460076,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 2,
+          "rating_pre_match": 1603.64
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AGF",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Silkeborg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_SILKEBORG_AGF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.08,
+          "opp_strength_l5_contextualized_gap_avg": 3.19,
+          "schedule_difficulty_vs_active_mean": 3.19,
+          "schedule_difficulty_vs_nominal_anchor": 32.08
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.57,
+          "opp_strength_l5_contextualized_gap_avg": -27.32,
+          "schedule_difficulty_vs_active_mean": -27.32,
+          "schedule_difficulty_vs_nominal_anchor": 1.57
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 4,
+          "rating_pre_match": 1572.07
+        },
+        "diff_home_minus_away": -103.27,
+        "expected_score_away": 0.597001,
+        "expected_score_home": 0.402999,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 9,
+          "rating_pre_match": 1468.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1528.89,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Nordsjælland",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Odense Boldklub",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_ODENSEBOLDKLUB_FCNORDSJÆLLAND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.62,
+          "opp_strength_l5_contextualized_gap_avg": 2.73,
+          "schedule_difficulty_vs_active_mean": 2.73,
+          "schedule_difficulty_vs_nominal_anchor": 31.62
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.02,
+          "opp_strength_l5_contextualized_gap_avg": -1.88,
+          "schedule_difficulty_vs_active_mean": -1.87,
+          "schedule_difficulty_vs_nominal_anchor": 27.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_den1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 15,
+          "matches_observed_total": 111,
+          "rank_in_league": 3,
+          "rating_pre_match": 1582.74
+        },
+        "diff_home_minus_away": -74.18,
+        "expected_score_away": 0.556149,
+        "expected_score_home": 0.443851,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 15,
+          "matches_observed_total": 79,
+          "rank_in_league": 7,
+          "rating_pre_match": 1508.56
         }
       }
     }

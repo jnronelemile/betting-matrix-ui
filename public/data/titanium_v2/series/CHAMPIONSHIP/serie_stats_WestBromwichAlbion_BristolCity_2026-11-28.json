@@ -1,0 +1,3607 @@
+{
+  "metadata": {
+    "competition": "Championship",
+    "fixture": "West Bromwich Albion vs Bristol City",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:45:42.898683",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "Scoring: 5",
+      "Over 0.5 Team Goals: 5/6",
+      "Under 10.5 Corners: 4/5",
+      "Over 3.5 SOT (Team): 5/6",
+      "Over 10.5 Shots (Team): 6/6",
+      "Under 3.5 Offsides: 5/6",
+      "Under 1.5 Offsides (Team): 4/5"
+    ],
+    "team_streaks": {
+      "home": [
+        "No losses: 8",
+        "Scoring: 8",
+        "Over 2.5 Goals: 6/8",
+        "Over 1.5 Team Goals: 6/8",
+        "Over 0.5 Team Goals: 8/10",
+        "BTTS Yes: 7/10",
+        "Over 3.5 SOT (Team): 6/8",
+        "Over 22.5 Fouls: 7/10",
+        "Over 11.5 Fouls (Team): 4/5",
+        "Over 3.5 Offsides: 4/5",
+        "Over 1.5 Offsides (Team): 4/5",
+        "Under 4.5 Yellow Cards: 9/10",
+        "Opponent Over 18.5 Throws: 7/10",
+        "Opponent Over 2.5 Keeper Saves: 5/7",
+        "Opponent Under 1.5 Yellow Cards: 7/10",
+        "First to score: 5/7"
+      ],
+      "away": [
+        "No wins: 4",
+        "No Clean Sheet: 5",
+        "Under 2.5 Goals: 7/10",
+        "Under 1.5 Team Goals: 9/10",
+        "Over 9.5 Corners: 7/10",
+        "Over 10.5 Corners: 6/8",
+        "Over 10.5 Shots (Team): 7/10",
+        "Under 11.5 Fouls (Team): 8/10",
+        "Under 18.5 Throws (Team): 5/7",
+        "Under 3.5 Offsides: 8/10",
+        "Under 5.5 Keeper Saves: 5/7",
+        "Under 2.5 Keeper Saves (Team): 7/10",
+        "Opponent Over 18.5 Throws: 9/10",
+        "Opponent Under 1.5 Offsides: 4/5",
+        "Opponent Over 2.5 Keeper Saves: 4/5",
+        "Opponent Over 4.5 Corners: 9/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "West Bromwich Albion",
+      "away": "Bristol City"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 4/5",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "opponent_team": "Bristol City",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Bristol City",
+          "opponent_team": "West Bromwich Albion",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.6,
+          "variance": 3.3777777777777778,
+          "standard_deviation": 1.837873166945363,
+          "dispersion_index": 0.5117845117845118,
+          "quantiles": {
+            "q20": 5.6,
+            "q50": 7.0,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.8,
+          "variance": 9.066666666666666,
+          "standard_deviation": 3.011090610836324,
+          "dispersion_index": 1.8888888888888888,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 4.5,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 4.277777777777778,
+          "standard_deviation": 2.068278940998476,
+          "dispersion_index": 0.9506172839506173,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 4.0,
+          "standard_deviation": 2.0,
+          "dispersion_index": 1.0,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.3,
+          "variance": 31.788888888888888,
+          "standard_deviation": 5.6381636096240495,
+          "dispersion_index": 2.0777051561365285,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 15.5,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.9,
+          "variance": 14.988888888888889,
+          "standard_deviation": 3.8715486421958962,
+          "dispersion_index": 1.2595704948646125,
+          "quantiles": {
+            "q20": 9.6,
+            "q50": 11.0,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.8,
+          "variance": 12.622222222222222,
+          "standard_deviation": 3.552776691859794,
+          "dispersion_index": 0.6713947990543735,
+          "quantiles": {
+            "q20": 16.6,
+            "q50": 18.0,
+            "q80": 20.6
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.6,
+          "variance": 19.155555555555555,
+          "standard_deviation": 4.376706016578627,
+          "dispersion_index": 0.9298813376483278,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 19.5,
+            "q80": 22.4
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.9,
+          "variance": 6.544444444444444,
+          "standard_deviation": 2.5582111805799856,
+          "dispersion_index": 1.3356009070294783,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 5.555555555555555,
+          "standard_deviation": 2.3570226039551585,
+          "dispersion_index": 0.9259259259259259,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 5.0,
+            "q80": 7.4
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.1,
+          "variance": 7.877777777777778,
+          "standard_deviation": 2.8067379246694513,
+          "dispersion_index": 1.9214092140921413,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 3.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.7,
+          "variance": 6.455555555555556,
+          "standard_deviation": 2.5407785333546005,
+          "dispersion_index": 1.7447447447447446,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.1,
+          "variance": 21.655555555555555,
+          "standard_deviation": 4.653553003411002,
+          "dispersion_index": 1.7897153351698807,
+          "quantiles": {
+            "q20": 7.8,
+            "q50": 12.0,
+            "q80": 15.4
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.6,
+          "variance": 22.488888888888887,
+          "standard_deviation": 4.742245131674331,
+          "dispersion_index": 1.784832451499118,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 11.5,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.0,
+          "variance": 38.0,
+          "standard_deviation": 6.164414002968976,
+          "dispersion_index": 1.9,
+          "quantiles": {
+            "q20": 15.6,
+            "q50": 17.0,
+            "q80": 25.2
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 25.2,
+          "variance": 31.955555555555556,
+          "standard_deviation": 5.65292451352002,
+          "dispersion_index": 1.2680776014109347,
+          "quantiles": {
+            "q20": 21.8,
+            "q50": 24.0,
+            "q80": 28.0
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.75,
+          "variance": 4.214285714285714,
+          "standard_deviation": 2.052872551885702,
+          "dispersion_index": 0.7329192546583851,
+          "quantiles": {
+            "q20": 3.8000000000000003,
+            "q50": 6.0,
+            "q80": 7.6000000000000005
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.625,
+          "variance": 3.6964285714285716,
+          "standard_deviation": 1.9226098333849673,
+          "dispersion_index": 0.7992277992277993,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 2.5714285714285716,
+          "standard_deviation": 1.6035674514745464,
+          "dispersion_index": 0.5714285714285715,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 4.5,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.75,
+          "variance": 3.642857142857143,
+          "standard_deviation": 1.9086270308410553,
+          "dispersion_index": 1.3246753246753247,
+          "quantiles": {
+            "q20": 1.4000000000000001,
+            "q50": 2.5,
+            "q80": 3.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.125,
+          "variance": 24.982142857142858,
+          "standard_deviation": 4.998213966722799,
+          "dispersion_index": 1.6517119244391971,
+          "quantiles": {
+            "q20": 11.4,
+            "q50": 14.5,
+            "q80": 17.6
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.875,
+          "variance": 14.982142857142858,
+          "standard_deviation": 3.8706773124535787,
+          "dispersion_index": 1.688128772635815,
+          "quantiles": {
+            "q20": 4.800000000000001,
+            "q50": 10.0,
+            "q80": 11.0
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.375,
+          "variance": 21.125,
+          "standard_deviation": 4.596194077712559,
+          "dispersion_index": 1.1496598639455782,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 18.0,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "West Bromwich Albion",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.25,
+          "variance": 5.642857142857143,
+          "standard_deviation": 2.3754698783308417,
+          "dispersion_index": 0.29313543599257885,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 19.0,
+            "q80": 21.6
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.75,
+          "variance": 3.357142857142857,
+          "standard_deviation": 1.8322507626258087,
+          "dispersion_index": 0.706766917293233,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 5.0,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.875,
+          "variance": 6.696428571428571,
+          "standard_deviation": 2.5877458475338284,
+          "dispersion_index": 1.1398176291793312,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.75,
+          "variance": 7.928571428571429,
+          "standard_deviation": 2.815771906346718,
+          "dispersion_index": 1.669172932330827,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 5.0,
+            "q80": 6.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 2.857142857142857,
+          "standard_deviation": 1.6903085094570331,
+          "dispersion_index": 0.8163265306122449,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 4.0,
+            "q80": 4.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.75,
+          "variance": 14.785714285714286,
+          "standard_deviation": 3.8452196667699345,
+          "dispersion_index": 1.0753246753246755,
+          "quantiles": {
+            "q20": 11.4,
+            "q50": 13.5,
+            "q80": 15.600000000000001
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.125,
+          "variance": 17.553571428571427,
+          "standard_deviation": 4.189698250300543,
+          "dispersion_index": 1.4477172312223858,
+          "quantiles": {
+            "q20": 8.8,
+            "q50": 11.0,
+            "q80": 15.600000000000003
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.75,
+          "variance": 19.642857142857142,
+          "standard_deviation": 4.432026302139591,
+          "dispersion_index": 1.0476190476190477,
+          "quantiles": {
+            "q20": 15.200000000000001,
+            "q50": 18.5,
+            "q80": 22.6
+          }
+        },
+        {
+          "subject_team": "Bristol City",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.5,
+          "variance": 36.285714285714285,
+          "standard_deviation": 6.023762469230862,
+          "dispersion_index": 1.6126984126984127,
+          "quantiles": {
+            "q20": 18.2,
+            "q50": 23.0,
+            "q80": 27.6
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Championship",
+    "fixture": "West Bromwich Albion vs Bristol City",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T15:00:00+00:00",
+    "captured_at_utc": "2026-11-28T03:45:42.898717+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261125_BOLTONWANDERERS_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-11-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              4
+            ],
+            "SOT": [
+              2,
+              7
+            ],
+            "SHOTS": [
+              10,
+              10
+            ],
+            "THROWS": [
+              20,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_SWANSEACITY_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              6,
+              8
+            ],
+            "SHOTS": [
+              12,
+              20
+            ],
+            "THROWS": [
+              31,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_WESTBROMWICHALBION_MILLWALLFC",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              4
+            ],
+            "SOT": [
+              6,
+              1
+            ],
+            "SHOTS": [
+              18,
+              6
+            ],
+            "THROWS": [
+              18,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261103_WESTBROMWICHALBION_SOUTHAMPTONFC",
+          "reason": null,
+          "date": "2026-11-03",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              17,
+              10
+            ],
+            "THROWS": [
+              19,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_WESTHAMUNITED_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              6
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              14,
+              12
+            ],
+            "THROWS": [
+              20,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_PRESTONNORTHEND_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              9
+            ],
+            "SOT": [
+              4,
+              5
+            ],
+            "SHOTS": [
+              19,
+              20
+            ],
+            "THROWS": [
+              24,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_WESTBROMWICHALBION_BLACKBURNROVERS",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              4
+            ],
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              25,
+              10
+            ],
+            "THROWS": [
+              14,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261013_WREXHAM_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-10-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              7
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              8,
+              10
+            ],
+            "THROWS": [
+              18,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_WESTBROMWICHALBION_BIRMINGHAMCITY",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              9
+            ],
+            "SOT": [
+              2,
+              7
+            ],
+            "SHOTS": [
+              14,
+              15
+            ],
+            "THROWS": [
+              18,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_WOLVERHAMPTONWANDERERS_WESTBROMWICHALBION",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              7
+            ],
+            "SOT": [
+              6,
+              2
+            ],
+            "SHOTS": [
+              15,
+              7
+            ],
+            "THROWS": [
+              19,
+              26
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261124_BRISTOLCITY_WREXHAM",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              9
+            ],
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              11,
+              10
+            ],
+            "THROWS": [
+              16,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_MIDDLESBROUGH_BRISTOLCITY",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              11,
+              11
+            ],
+            "THROWS": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_BRISTOLCITY_NORWICHCITY",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              3
+            ],
+            "SOT": [
+              4,
+              7
+            ],
+            "SHOTS": [
+              15,
+              17
+            ],
+            "THROWS": [
+              17,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261104_BRISTOLCITY_WOLVERHAMPTONWANDERERS",
+          "reason": null,
+          "date": "2026-11-04",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              5
+            ],
+            "SOT": [
+              3,
+              8
+            ],
+            "SHOTS": [
+              5,
+              17
+            ],
+            "THROWS": [
+              13,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_BOLTONWANDERERS_BRISTOLCITY",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              11,
+              4
+            ],
+            "SOT": [
+              6,
+              9
+            ],
+            "SHOTS": [
+              19,
+              14
+            ],
+            "THROWS": [
+              23,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_STOKECITY_BRISTOLCITY",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              6
+            ],
+            "SOT": null,
+            "SHOTS": [
+              11,
+              8
+            ],
+            "THROWS": [
+              23,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_BRISTOLCITY_SHEFFIELDUNITED",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              1,
+              2
+            ],
+            "SHOTS": [
+              7,
+              16
+            ],
+            "THROWS": [
+              26,
+              38
+            ]
+          }
+        },
+        {
+          "match_id": "20261013_BRISTOLCITY_BLACKBURNROVERS",
+          "reason": null,
+          "date": "2026-10-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              5
+            ],
+            "SOT": [
+              7,
+              1
+            ],
+            "SHOTS": [
+              20,
+              3
+            ],
+            "THROWS": [
+              31,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_CHARLTONATHLETIC_BRISTOLCITY",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              5
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              12,
+              13
+            ],
+            "THROWS": [
+              28,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20260918_BRISTOLCITY_WATFORDFC",
+          "reason": null,
+          "date": "2026-09-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              5
+            ],
+            "SOT": [
+              7,
+              2
+            ],
+            "SHOTS": [
+              17,
+              10
+            ],
+            "THROWS": [
+              16,
+              25
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.57,
+      "label": "Fatigué",
+      "days_rest": 3
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 3,
+          "index": 0.3
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 5,
+          "failed_matches": 1,
+          "index": 0.2
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 1,
+          "index": 0.2
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 14,
+          "success_matches": 4,
+          "index": 0.29
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 1,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 4,
+          "index": 0.5
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 6,
+          "tied": 15,
+          "losing": 7
+        },
+        "conceded": {
+          "winning": 7,
+          "tied": 10,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 3,
+          "tied": 6,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 5,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 2,
+          "tied": 10,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 12,
+          "losing": 9
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 1,
+          "tied": 7,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 5,
+          "losing": 4
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        0,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "home_conceded": [
+        3,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "away_scored": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        7
+      ],
+      "away_conceded": [
+        1,
+        1,
+        3,
+        4,
+        1,
+        3
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        0,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "home_conceded": [
+        3,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "away_scored": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        7
+      ],
+      "away_conceded": [
+        1,
+        1,
+        3,
+        4,
+        1,
+        3
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        3
+      ],
+      "home_conceded": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "away_scored": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "away_conceded": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-12-04",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "424ea0eb87b4d0cbafeff82d40f06994695b23c1725648083d8f8f1e6c32eb5b",
-    "historical_matches_replayed": 1072,
+    "historical_dataset_sha256": "ba1deb299af37c7a61e811151f14bc122b41ad8d2a191d4157578ed1f6dd7e98",
+    "historical_matches_replayed": 1108,
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
     "league_id": 105,
     "league_name": "Ligue 2",
@@ -25,7 +25,7 @@
     "rivalry_temporal_policy": "CURRENT_STATIC_REGISTRY_NOT_PIT_CERTIFIED",
     "scope": "ligue_2_descriptive_pilot",
     "season_policy_and_calendar": {
-      "cutoff": "2026-10-23",
+      "cutoff": "2026-12-04",
       "known_absent_match": {
         "away": "Valenciennes FC",
         "date": "2024-05-03",
@@ -36,7 +36,7 @@
         "2023-2024": 379,
         "2024-2025": 306,
         "2025-2026": 306,
-        "2026-2027": 81
+        "2026-2027": 117
       },
       "policy_sha256": "9170556bd40036622a031b4cb5885fdb50f11eb8f4b512d5188a0a9e9d30030b",
       "season_participant_counts": {
@@ -73,16 +73,16 @@
       "team_name": "AJ Auxerre"
     },
     {
-      "matches_observed_total": 34,
+      "matches_observed_total": 85,
       "rank": 4,
-      "rating": 1583.7,
-      "team_name": "Le Mans FC"
+      "rating": 1590.66,
+      "team_name": "AS Saint-Etienne"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 34,
       "rank": 5,
-      "rating": 1581.48,
-      "team_name": "AS Saint-Etienne"
+      "rating": 1583.7,
+      "team_name": "Le Mans FC"
     },
     {
       "matches_observed_total": 105,
@@ -91,130 +91,130 @@
       "team_name": "ESTAC Troyes"
     },
     {
-      "matches_observed_total": 43,
-      "rank": 7,
-      "rating": 1568.33,
-      "team_name": "Stade de Reims"
-    },
-    {
       "matches_observed_total": 38,
-      "rank": 8,
+      "rank": 7,
       "rating": 1557.02,
       "team_name": "Angers SCO"
     },
     {
-      "matches_observed_total": 43,
+      "matches_observed_total": 47,
+      "rank": 8,
+      "rating": 1549.93,
+      "team_name": "Stade de Reims"
+    },
+    {
+      "matches_observed_total": 47,
       "rank": 9,
-      "rating": 1550.26,
+      "rating": 1543.79,
       "team_name": "Montpellier HSC"
     },
     {
-      "matches_observed_total": 77,
+      "matches_observed_total": 47,
       "rank": 10,
-      "rating": 1547.71,
-      "team_name": "Red Star FC"
-    },
-    {
-      "matches_observed_total": 115,
-      "rank": 11,
-      "rating": 1516.6,
-      "team_name": "Annecy FC"
-    },
-    {
-      "matches_observed_total": 43,
-      "rank": 12,
-      "rating": 1510.19,
-      "team_name": "FC Metz"
-    },
-    {
-      "matches_observed_total": 115,
-      "rank": 13,
-      "rating": 1509.34,
-      "team_name": "Rodez AF"
-    },
-    {
-      "matches_observed_total": 9,
-      "rank": 14,
-      "rating": 1502.45,
-      "team_name": "Dijon FCO"
-    },
-    {
-      "matches_observed_total": 9,
-      "rank": 15,
-      "rating": 1495.83,
-      "team_name": "Sochaux"
-    },
-    {
-      "matches_observed_total": 43,
-      "rank": 16,
-      "rating": 1495.82,
+      "rating": 1531.74,
       "team_name": "AS Nancy Lorraine"
     },
     {
+      "matches_observed_total": 119,
+      "rank": 11,
+      "rating": 1525.51,
+      "team_name": "Rodez AF"
+    },
+    {
+      "matches_observed_total": 81,
+      "rank": 12,
+      "rating": 1525.48,
+      "team_name": "Red Star FC"
+    },
+    {
+      "matches_observed_total": 47,
+      "rank": 13,
+      "rating": 1519.38,
+      "team_name": "FC Metz"
+    },
+    {
+      "matches_observed_total": 119,
+      "rank": 14,
+      "rating": 1513.35,
+      "team_name": "Annecy FC"
+    },
+    {
+      "matches_observed_total": 13,
+      "rank": 15,
+      "rating": 1502.6,
+      "team_name": "Dijon FCO"
+    },
+    {
       "matches_observed_total": 38,
-      "rank": 17,
+      "rank": 16,
       "rating": 1495.41,
       "team_name": "Girondins de Bordeaux"
     },
     {
-      "matches_observed_total": 115,
-      "rank": 18,
-      "rating": 1489.22,
+      "matches_observed_total": 119,
+      "rank": 17,
+      "rating": 1488.15,
       "team_name": "Pau FC"
     },
     {
-      "matches_observed_total": 115,
-      "rank": 19,
-      "rating": 1474.58,
+      "matches_observed_total": 119,
+      "rank": 18,
+      "rating": 1486.75,
       "team_name": "US Dunkerque"
     },
     {
-      "matches_observed_total": 9,
-      "rank": 20,
-      "rating": 1472.74,
+      "matches_observed_total": 13,
+      "rank": 19,
+      "rating": 1485.28,
       "team_name": "FC Nantes"
     },
     {
       "matches_observed_total": 72,
-      "rank": 21,
+      "rank": 20,
       "rating": 1470.36,
       "team_name": "AC Ajaccio"
     },
     {
       "matches_observed_total": 38,
-      "rank": 22,
+      "rank": 21,
       "rating": 1467.46,
       "team_name": "Quevilly-Rouen"
     },
     {
-      "matches_observed_total": 115,
-      "rank": 23,
-      "rating": 1461.42,
-      "team_name": "Grenoble Foot 38"
+      "matches_observed_total": 13,
+      "rank": 22,
+      "rating": 1459.81,
+      "team_name": "Sochaux"
     },
     {
-      "matches_observed_total": 43,
-      "rank": 24,
-      "rating": 1459.74,
+      "matches_observed_total": 47,
+      "rank": 23,
+      "rating": 1455.07,
       "team_name": "Boulogne"
     },
     {
-      "matches_observed_total": 115,
-      "rank": 25,
-      "rating": 1444.19,
+      "matches_observed_total": 119,
+      "rank": 24,
+      "rating": 1449.47,
       "team_name": "EA Guingamp"
     },
     {
-      "matches_observed_total": 106,
-      "rank": 26,
-      "rating": 1443.74,
-      "team_name": "SC Bastia"
+      "matches_observed_total": 119,
+      "rank": 25,
+      "rating": 1447.57,
+      "team_name": "Grenoble Foot 38"
     },
     {
-      "matches_observed_total": 77,
+      "matches_observed_total": 119,
+      "rank": 26,
+      "rating": 1444.04,
+      "team_name": "Stade Lavallois"
+    },
+    {
+      "matches_observed_total": 106,
       "rank": 27,
-      "rating": 1441.33,
-      "team_name": "Clermont Foot"
+      "rating": 1443.74,
+      "team_name": "SC Bastia"
     },
     {
       "matches_observed_total": 34,
@@ -223,10 +223,10 @@
       "team_name": "FC Martigues"
     },
     {
-      "matches_observed_total": 115,
+      "matches_observed_total": 81,
       "rank": 29,
-      "rating": 1434.2,
-      "team_name": "Stade Lavallois"
+      "rating": 1436.87,
+      "team_name": "Clermont Foot"
     },
     {
       "matches_observed_total": 38,
@@ -255,130 +255,130 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 81,
+      "matches_observed_season": 13,
+      "matches_observed_total": 85,
       "rank": 1,
-      "rating": 1581.48,
+      "rating": 1590.66,
       "team_name": "AS Saint-Etienne"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
       "rank": 2,
-      "rating": 1568.33,
+      "rating": 1549.93,
       "team_name": "Stade de Reims"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
       "rank": 3,
-      "rating": 1550.26,
+      "rating": 1543.79,
       "team_name": "Montpellier HSC"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 77,
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
       "rank": 4,
-      "rating": 1547.71,
-      "team_name": "Red Star FC"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 5,
-      "rating": 1516.6,
-      "team_name": "Annecy FC"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
-      "rank": 6,
-      "rating": 1510.19,
-      "team_name": "FC Metz"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 7,
-      "rating": 1509.34,
-      "team_name": "Rodez AF"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 8,
-      "rating": 1502.45,
-      "team_name": "Dijon FCO"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 9,
-      "rating": 1495.83,
-      "team_name": "Sochaux"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
-      "rank": 10,
-      "rating": 1495.82,
+      "rating": 1531.74,
       "team_name": "AS Nancy Lorraine"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 11,
-      "rating": 1489.22,
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 5,
+      "rating": 1525.51,
+      "team_name": "Rodez AF"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
+      "rank": 6,
+      "rating": 1525.48,
+      "team_name": "Red Star FC"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
+      "rank": 7,
+      "rating": 1519.38,
+      "team_name": "FC Metz"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 8,
+      "rating": 1513.35,
+      "team_name": "Annecy FC"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 9,
+      "rating": 1502.6,
+      "team_name": "Dijon FCO"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 10,
+      "rating": 1488.15,
       "team_name": "Pau FC"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 12,
-      "rating": 1474.58,
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 11,
+      "rating": 1486.75,
       "team_name": "US Dunkerque"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 13,
-      "rating": 1472.74,
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 12,
+      "rating": 1485.28,
       "team_name": "FC Nantes"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 14,
-      "rating": 1461.42,
-      "team_name": "Grenoble Foot 38"
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 13,
+      "rating": 1459.81,
+      "team_name": "Sochaux"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 43,
-      "rank": 15,
-      "rating": 1459.74,
+      "matches_observed_season": 13,
+      "matches_observed_total": 47,
+      "rank": 14,
+      "rating": 1455.07,
       "team_name": "Boulogne"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 16,
-      "rating": 1444.19,
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 15,
+      "rating": 1449.47,
       "team_name": "EA Guingamp"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 77,
-      "rank": 17,
-      "rating": 1441.33,
-      "team_name": "Clermont Foot"
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 16,
+      "rating": 1447.57,
+      "team_name": "Grenoble Foot 38"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 115,
-      "rank": 18,
-      "rating": 1434.2,
+      "matches_observed_season": 13,
+      "matches_observed_total": 119,
+      "rank": 17,
+      "rating": 1444.04,
       "team_name": "Stade Lavallois"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
+      "rank": 18,
+      "rating": 1436.87,
+      "team_name": "Clermont Foot"
     }
   ],
   "historical_matches": [
@@ -82223,160 +82223,6 @@
           "rating_pre_match": 1519.77
         }
       }
-    }
-  ],
-  "target_matches": [
-    {
-      "active_league_mean": 1497.52,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "EA Guingamp",
-      "date": "2026-10-23",
-      "decision_effect": "NONE",
-      "home_team": "Clermont Foot",
-      "match_context": {
-        "as_of": "2026-10-23",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_ligue_2.json",
-        "static_tags": []
-      },
-      "match_id": "20261023_CLERMONTFOOT_EAGUINGAMP",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1519.39,
-          "opp_strength_l5_contextualized_gap_avg": 21.87,
-          "schedule_difficulty_vs_active_mean": 21.87,
-          "schedule_difficulty_vs_nominal_anchor": 19.39
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1479.01,
-          "opp_strength_l5_contextualized_gap_avg": -18.51,
-          "schedule_difficulty_vs_active_mean": -18.51,
-          "schedule_difficulty_vs_nominal_anchor": -20.99
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_ligue_2.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 115,
-          "matches_observed_season": 9,
-          "matches_observed_total": 115,
-          "rank_in_league": 16,
-          "rating_pre_match": 1444.19
-        },
-        "diff_home_minus_away": -2.86,
-        "expected_score_away": 0.453885,
-        "expected_score_home": 0.546115,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 77,
-          "matches_observed_season": 9,
-          "matches_observed_total": 77,
-          "rank_in_league": 17,
-          "rating_pre_match": 1441.33
-        }
-      }
-    },
-    {
-      "active_league_mean": 1497.52,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "FC Metz",
-      "date": "2026-10-23",
-      "decision_effect": "NONE",
-      "home_team": "US Dunkerque",
-      "match_context": {
-        "as_of": "2026-10-23",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_ligue_2.json",
-        "static_tags": []
-      },
-      "match_id": "20261023_USDUNKERQUE_FCMETZ",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1533.32,
-          "opp_strength_l5_contextualized_gap_avg": 35.8,
-          "schedule_difficulty_vs_active_mean": 35.8,
-          "schedule_difficulty_vs_nominal_anchor": 33.32
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1497.12,
-          "opp_strength_l5_contextualized_gap_avg": -0.4,
-          "schedule_difficulty_vs_active_mean": -0.4,
-          "schedule_difficulty_vs_nominal_anchor": -2.88
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_ligue_2.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 43,
-          "matches_observed_season": 9,
-          "matches_observed_total": 43,
-          "rank_in_league": 6,
-          "rating_pre_match": 1510.19
-        },
-        "diff_home_minus_away": -35.61,
-        "expected_score_away": 0.500876,
-        "expected_score_home": 0.499124,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 115,
-          "matches_observed_season": 9,
-          "matches_observed_total": 115,
-          "rank_in_league": 12,
-          "rating_pre_match": 1474.58
-        }
-      }
     },
     {
       "active_league_mean": 1497.52,
@@ -82427,8 +82273,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82451,6 +82297,82 @@
           "matches_observed_total": 43,
           "rank_in_league": 10,
           "rating_pre_match": 1495.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "EA Guingamp",
+      "date": "2026-10-23",
+      "decision_effect": "NONE",
+      "home_team": "Clermont Foot",
+      "match_context": {
+        "as_of": "2026-10-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261023_CLERMONTFOOT_EAGUINGAMP",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.39,
+          "opp_strength_l5_contextualized_gap_avg": 21.87,
+          "schedule_difficulty_vs_active_mean": 21.87,
+          "schedule_difficulty_vs_nominal_anchor": 19.39
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1479.01,
+          "opp_strength_l5_contextualized_gap_avg": -18.51,
+          "schedule_difficulty_vs_active_mean": -18.51,
+          "schedule_difficulty_vs_nominal_anchor": -20.99
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 9,
+          "matches_observed_total": 115,
+          "rank_in_league": 16,
+          "rating_pre_match": 1444.19
+        },
+        "diff_home_minus_away": -2.86,
+        "expected_score_away": 0.453885,
+        "expected_score_home": 0.546115,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 9,
+          "matches_observed_total": 77,
+          "rank_in_league": 17,
+          "rating_pre_match": 1441.33
         }
       }
     },
@@ -82503,8 +82425,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82579,8 +82501,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82609,37 +82531,37 @@
     {
       "active_league_mean": 1497.52,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Rodez AF",
-      "date": "2026-10-24",
+      "away_team": "FC Metz",
+      "date": "2026-10-23",
       "decision_effect": "NONE",
-      "home_team": "Dijon FCO",
+      "home_team": "US Dunkerque",
       "match_context": {
-        "as_of": "2026-10-24",
+        "as_of": "2026-10-23",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_ligue_2.json",
         "static_tags": []
       },
-      "match_id": "20261024_DIJONFCO_RODEZAF",
+      "match_id": "20261023_USDUNKERQUE_FCMETZ",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1508.31,
-          "opp_strength_l5_contextualized_gap_avg": 10.79,
-          "schedule_difficulty_vs_active_mean": 10.79,
-          "schedule_difficulty_vs_nominal_anchor": 8.31
+          "opp_strength_l5_avg": 1533.32,
+          "opp_strength_l5_contextualized_gap_avg": 35.8,
+          "schedule_difficulty_vs_active_mean": 35.8,
+          "schedule_difficulty_vs_nominal_anchor": 33.32
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1501.67,
-          "opp_strength_l5_contextualized_gap_avg": 4.15,
-          "schedule_difficulty_vs_active_mean": 4.15,
-          "schedule_difficulty_vs_nominal_anchor": 1.67
+          "opp_strength_l5_avg": 1497.12,
+          "opp_strength_l5_contextualized_gap_avg": -0.4,
+          "schedule_difficulty_vs_active_mean": -0.4,
+          "schedule_difficulty_vs_nominal_anchor": -2.88
         }
       },
       "rivalry_intelligence": {
@@ -82655,30 +82577,30 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 115,
+          "matches_observed": 43,
           "matches_observed_season": 9,
-          "matches_observed_total": 115,
-          "rank_in_league": 7,
-          "rating_pre_match": 1509.34
+          "matches_observed_total": 43,
+          "rank_in_league": 6,
+          "rating_pre_match": 1510.19
         },
-        "diff_home_minus_away": -6.89,
-        "expected_score_away": 0.459635,
-        "expected_score_home": 0.540365,
+        "diff_home_minus_away": -35.61,
+        "expected_score_away": 0.500876,
+        "expected_score_home": 0.499124,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 9,
+          "matches_observed": 115,
           "matches_observed_season": 9,
-          "matches_observed_total": 9,
-          "rank_in_league": 8,
-          "rating_pre_match": 1502.45
+          "matches_observed_total": 115,
+          "rank_in_league": 12,
+          "rating_pre_match": 1474.58
         }
       }
     },
@@ -82731,8 +82653,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82755,6 +82677,82 @@
           "matches_observed_total": 81,
           "rank_in_league": 1,
           "rating_pre_match": 1581.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rodez AF",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Dijon FCO",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_DIJONFCO_RODEZAF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.31,
+          "opp_strength_l5_contextualized_gap_avg": 10.79,
+          "schedule_difficulty_vs_active_mean": 10.79,
+          "schedule_difficulty_vs_nominal_anchor": 8.31
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.67,
+          "opp_strength_l5_contextualized_gap_avg": 4.15,
+          "schedule_difficulty_vs_active_mean": 4.15,
+          "schedule_difficulty_vs_nominal_anchor": 1.67
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 9,
+          "matches_observed_total": 115,
+          "rank_in_league": 7,
+          "rating_pre_match": 1509.34
+        },
+        "diff_home_minus_away": -6.89,
+        "expected_score_away": 0.459635,
+        "expected_score_home": 0.540365,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 9,
+          "rating_pre_match": 1502.45
         }
       }
     },
@@ -82807,8 +82805,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82829,7 +82827,7 @@
           "matches_observed": 43,
           "matches_observed_season": 9,
           "matches_observed_total": 43,
-          "rank_in_league": 15,
+          "rank_in_league": 14,
           "rating_pre_match": 1459.74
         }
       }
@@ -82883,8 +82881,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -82907,6 +82905,2744 @@
           "matches_observed_total": 43,
           "rank_in_league": 3,
           "rating_pre_match": 1550.26
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pau FC",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "FC Metz",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_FCMETZ_PAUFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1472.85,
+          "opp_strength_l5_contextualized_gap_avg": -24.67,
+          "schedule_difficulty_vs_active_mean": -24.67,
+          "schedule_difficulty_vs_nominal_anchor": -27.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.25,
+          "opp_strength_l5_contextualized_gap_avg": 17.73,
+          "schedule_difficulty_vs_active_mean": 17.73,
+          "schedule_difficulty_vs_nominal_anchor": 15.25
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 9,
+          "rating_pre_match": 1497.44
+        },
+        "diff_home_minus_away": 12.73,
+        "expected_score_away": 0.431733,
+        "expected_score_home": 0.568267,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 7,
+          "rating_pre_match": 1510.17
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Clermont Foot",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "FC Nantes",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_FCNANTES_CLERMONTFOOT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1473.45,
+          "opp_strength_l5_contextualized_gap_avg": -24.07,
+          "schedule_difficulty_vs_active_mean": -24.07,
+          "schedule_difficulty_vs_nominal_anchor": -26.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.48,
+          "opp_strength_l5_contextualized_gap_avg": 14.96,
+          "schedule_difficulty_vs_active_mean": 14.96,
+          "schedule_difficulty_vs_nominal_anchor": 12.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 17,
+          "rating_pre_match": 1430.4
+        },
+        "diff_home_minus_away": 36.26,
+        "expected_score_away": 0.398869,
+        "expected_score_home": 0.601131,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 13,
+          "rating_pre_match": 1466.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dijon FCO",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Grenoble Foot 38",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_GRENOBLEFOOT38_DIJONFCO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.48,
+          "opp_strength_l5_contextualized_gap_avg": 14.96,
+          "schedule_difficulty_vs_active_mean": 14.96,
+          "schedule_difficulty_vs_nominal_anchor": 12.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.07,
+          "opp_strength_l5_contextualized_gap_avg": -3.45,
+          "schedule_difficulty_vs_active_mean": -3.45,
+          "schedule_difficulty_vs_nominal_anchor": -5.93
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 10,
+          "rating_pre_match": 1491.64
+        },
+        "diff_home_minus_away": -38.43,
+        "expected_score_away": 0.504936,
+        "expected_score_home": 0.495064,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 16,
+          "rating_pre_match": 1453.21
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "US Dunkerque",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Rodez AF",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_RODEZAF_USDUNKERQUE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.04,
+          "opp_strength_l5_contextualized_gap_avg": 12.52,
+          "schedule_difficulty_vs_active_mean": 12.52,
+          "schedule_difficulty_vs_nominal_anchor": 10.04
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.24,
+          "opp_strength_l5_contextualized_gap_avg": 9.72,
+          "schedule_difficulty_vs_active_mean": 9.72,
+          "schedule_difficulty_vs_nominal_anchor": 7.24
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 12,
+          "rating_pre_match": 1474.6
+        },
+        "diff_home_minus_away": 45.55,
+        "expected_score_away": 0.386112,
+        "expected_score_home": 0.613888,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 6,
+          "rating_pre_match": 1520.15
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Boulogne",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Stade Lavallois",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_STADELAVALLOIS_BOULOGNE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.81,
+          "opp_strength_l5_contextualized_gap_avg": -3.71,
+          "schedule_difficulty_vs_active_mean": -3.71,
+          "schedule_difficulty_vs_nominal_anchor": -6.19
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1479.19,
+          "opp_strength_l5_contextualized_gap_avg": -18.33,
+          "schedule_difficulty_vs_active_mean": -18.33,
+          "schedule_difficulty_vs_nominal_anchor": -20.81
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 14,
+          "rating_pre_match": 1461.83
+        },
+        "diff_home_minus_away": -34.92,
+        "expected_score_away": 0.499882,
+        "expected_score_home": 0.500118,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 18,
+          "rating_pre_match": 1426.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Montpellier HSC",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Annecy FC",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_ANNECYFC_MONTPELLIERHSC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.14,
+          "opp_strength_l5_contextualized_gap_avg": 18.62,
+          "schedule_difficulty_vs_active_mean": 18.62,
+          "schedule_difficulty_vs_nominal_anchor": 16.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1480.28,
+          "opp_strength_l5_contextualized_gap_avg": -17.24,
+          "schedule_difficulty_vs_active_mean": -17.24,
+          "schedule_difficulty_vs_nominal_anchor": -19.72
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 3,
+          "rating_pre_match": 1559.19
+        },
+        "diff_home_minus_away": -32.17,
+        "expected_score_away": 0.49593,
+        "expected_score_home": 0.50407,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 6,
+          "rating_pre_match": 1527.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AS Saint-Etienne",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "EA Guingamp",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_EAGUINGAMP_ASSAINTETIENNE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.79,
+          "opp_strength_l5_contextualized_gap_avg": 10.27,
+          "schedule_difficulty_vs_active_mean": 10.27,
+          "schedule_difficulty_vs_nominal_anchor": 7.79
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.82,
+          "opp_strength_l5_contextualized_gap_avg": -1.7,
+          "schedule_difficulty_vs_active_mean": -1.7,
+          "schedule_difficulty_vs_nominal_anchor": -4.18
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 10,
+          "matches_observed_total": 82,
+          "rank_in_league": 1,
+          "rating_pre_match": 1587.56
+        },
+        "diff_home_minus_away": -132.45,
+        "expected_score_away": 0.636672,
+        "expected_score_home": 0.363328,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 10,
+          "matches_observed_total": 116,
+          "rank_in_league": 14,
+          "rating_pre_match": 1455.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AS Nancy Lorraine",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Red Star FC",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_REDSTARFC_ASNANCYLORRAINE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.52,
+          "opp_strength_l5_contextualized_gap_avg": 7.0,
+          "schedule_difficulty_vs_active_mean": 7.0,
+          "schedule_difficulty_vs_nominal_anchor": 4.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.05,
+          "opp_strength_l5_contextualized_gap_avg": 14.53,
+          "schedule_difficulty_vs_active_mean": 14.53,
+          "schedule_difficulty_vs_nominal_anchor": 12.05
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 8,
+          "rating_pre_match": 1503.11
+        },
+        "diff_home_minus_away": 35.68,
+        "expected_score_away": 0.399658,
+        "expected_score_home": 0.600342,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 4,
+          "rating_pre_match": 1538.79
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sochaux",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Stade de Reims",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_STADEDEREIMS_SOCHAUX",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1477.28,
+          "opp_strength_l5_contextualized_gap_avg": -20.24,
+          "schedule_difficulty_vs_active_mean": -20.24,
+          "schedule_difficulty_vs_nominal_anchor": -22.72
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.69,
+          "opp_strength_l5_contextualized_gap_avg": -6.83,
+          "schedule_difficulty_vs_active_mean": -6.83,
+          "schedule_difficulty_vs_nominal_anchor": -9.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 11,
+          "rating_pre_match": 1485.42
+        },
+        "diff_home_minus_away": 80.83,
+        "expected_score_away": 0.339226,
+        "expected_score_home": 0.660774,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 3,
+          "rating_pre_match": 1566.25
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sochaux",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "AS Nancy Lorraine",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_ASNANCYLORRAINE_SOCHAUX",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.32,
+          "opp_strength_l5_contextualized_gap_avg": -3.2,
+          "schedule_difficulty_vs_active_mean": -3.2,
+          "schedule_difficulty_vs_nominal_anchor": -5.68
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.2,
+          "opp_strength_l5_contextualized_gap_avg": 3.68,
+          "schedule_difficulty_vs_active_mean": 3.68,
+          "schedule_difficulty_vs_nominal_anchor": 1.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 11,
+          "rating_pre_match": 1478.64
+        },
+        "diff_home_minus_away": 36.48,
+        "expected_score_away": 0.398564,
+        "expected_score_home": 0.601436,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 7,
+          "rating_pre_match": 1515.11
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Annecy FC",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Boulogne",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_BOULOGNE_ANNECYFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.95,
+          "opp_strength_l5_contextualized_gap_avg": 2.43,
+          "schedule_difficulty_vs_active_mean": 2.43,
+          "schedule_difficulty_vs_nominal_anchor": -0.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.72,
+          "opp_strength_l5_contextualized_gap_avg": -7.8,
+          "schedule_difficulty_vs_active_mean": -7.8,
+          "schedule_difficulty_vs_nominal_anchor": -10.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 6,
+          "rating_pre_match": 1516.93
+        },
+        "diff_home_minus_away": -65.1,
+        "expected_score_away": 0.543214,
+        "expected_score_home": 0.456786,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 15,
+          "rating_pre_match": 1451.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Red Star FC",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Dijon FCO",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_DIJONFCO_REDSTARFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.99,
+          "opp_strength_l5_contextualized_gap_avg": 11.47,
+          "schedule_difficulty_vs_active_mean": 11.47,
+          "schedule_difficulty_vs_nominal_anchor": 8.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.01,
+          "opp_strength_l5_contextualized_gap_avg": 15.49,
+          "schedule_difficulty_vs_active_mean": 15.49,
+          "schedule_difficulty_vs_nominal_anchor": 13.01
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 5,
+          "rating_pre_match": 1526.78
+        },
+        "diff_home_minus_away": -25.24,
+        "expected_score_away": 0.485957,
+        "expected_score_home": 0.514043,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 9,
+          "rating_pre_match": 1501.54
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Stade de Reims",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Grenoble Foot 38",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_GRENOBLEFOOT38_STADEDEREIMS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.72,
+          "opp_strength_l5_contextualized_gap_avg": -3.8,
+          "schedule_difficulty_vs_active_mean": -3.8,
+          "schedule_difficulty_vs_nominal_anchor": -6.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.55,
+          "opp_strength_l5_contextualized_gap_avg": -15.98,
+          "schedule_difficulty_vs_active_mean": -15.97,
+          "schedule_difficulty_vs_nominal_anchor": -18.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 2,
+          "rating_pre_match": 1573.03
+        },
+        "diff_home_minus_away": -129.72,
+        "expected_score_away": 0.633033,
+        "expected_score_home": 0.366967,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 16,
+          "rating_pre_match": 1443.31
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Metz",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Montpellier HSC",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_MONTPELLIERHSC_FCMETZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.21,
+          "opp_strength_l5_contextualized_gap_avg": 10.69,
+          "schedule_difficulty_vs_active_mean": 10.69,
+          "schedule_difficulty_vs_nominal_anchor": 8.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.83,
+          "opp_strength_l5_contextualized_gap_avg": 30.31,
+          "schedule_difficulty_vs_active_mean": 30.31,
+          "schedule_difficulty_vs_nominal_anchor": 27.83
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 10,
+          "rating_pre_match": 1498.81
+        },
+        "diff_home_minus_away": 70.46,
+        "expected_score_away": 0.352724,
+        "expected_score_home": 0.647276,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 3,
+          "rating_pre_match": 1569.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "EA Guingamp",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "US Dunkerque",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_USDUNKERQUE_EAGUINGAMP",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.78,
+          "opp_strength_l5_contextualized_gap_avg": 7.26,
+          "schedule_difficulty_vs_active_mean": 7.26,
+          "schedule_difficulty_vs_nominal_anchor": 4.78
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.0,
+          "opp_strength_l5_contextualized_gap_avg": 1.48,
+          "schedule_difficulty_vs_active_mean": 1.48,
+          "schedule_difficulty_vs_nominal_anchor": -1.0
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 12,
+          "rating_pre_match": 1467.85
+        },
+        "diff_home_minus_away": -0.97,
+        "expected_score_away": 0.451187,
+        "expected_score_home": 0.548813,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 13,
+          "rating_pre_match": 1466.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Stade Lavallois",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "AS Saint-Etienne",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_ASSAINTETIENNE_STADELAVALLOIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.48,
+          "opp_strength_l5_contextualized_gap_avg": -22.04,
+          "schedule_difficulty_vs_active_mean": -22.04,
+          "schedule_difficulty_vs_nominal_anchor": -24.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.76,
+          "opp_strength_l5_contextualized_gap_avg": 7.24,
+          "schedule_difficulty_vs_active_mean": 7.24,
+          "schedule_difficulty_vs_nominal_anchor": 4.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 17,
+          "rating_pre_match": 1436.91
+        },
+        "diff_home_minus_away": 137.92,
+        "expected_score_away": 0.269844,
+        "expected_score_home": 0.730156,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 83,
+          "matches_observed_season": 11,
+          "matches_observed_total": 83,
+          "rank_in_league": 1,
+          "rating_pre_match": 1574.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rodez AF",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Clermont Foot",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_CLERMONTFOOT_RODEZAF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.28,
+          "opp_strength_l5_contextualized_gap_avg": 10.76,
+          "schedule_difficulty_vs_active_mean": 10.76,
+          "schedule_difficulty_vs_nominal_anchor": 8.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.77,
+          "opp_strength_l5_contextualized_gap_avg": -21.75,
+          "schedule_difficulty_vs_active_mean": -21.75,
+          "schedule_difficulty_vs_nominal_anchor": -24.23
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 4,
+          "rating_pre_match": 1527.87
+        },
+        "diff_home_minus_away": -95.44,
+        "expected_score_away": 0.586115,
+        "expected_score_home": 0.413885,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 18,
+          "rating_pre_match": 1432.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Nantes",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Pau FC",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_PAUFC_FCNANTES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.54,
+          "opp_strength_l5_contextualized_gap_avg": 1.02,
+          "schedule_difficulty_vs_active_mean": 1.02,
+          "schedule_difficulty_vs_nominal_anchor": -1.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1470.32,
+          "opp_strength_l5_contextualized_gap_avg": -27.2,
+          "schedule_difficulty_vs_active_mean": -27.2,
+          "schedule_difficulty_vs_nominal_anchor": -29.68
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 13,
+          "rating_pre_match": 1464.64
+        },
+        "diff_home_minus_away": 44.16,
+        "expected_score_away": 0.388007,
+        "expected_score_home": 0.611993,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 11,
+          "matches_observed_total": 117,
+          "rank_in_league": 9,
+          "rating_pre_match": 1508.8
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Clermont Foot",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Annecy FC",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_ANNECYFC_CLERMONTFOOT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.8,
+          "opp_strength_l5_contextualized_gap_avg": -12.71,
+          "schedule_difficulty_vs_active_mean": -12.72,
+          "schedule_difficulty_vs_nominal_anchor": -15.2
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.61,
+          "opp_strength_l5_contextualized_gap_avg": -4.91,
+          "schedule_difficulty_vs_active_mean": -4.91,
+          "schedule_difficulty_vs_nominal_anchor": -7.39
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 17,
+          "rating_pre_match": 1444.15
+        },
+        "diff_home_minus_away": 61.92,
+        "expected_score_away": 0.364032,
+        "expected_score_home": 0.635968,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 9,
+          "rating_pre_match": 1506.07
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dijon FCO",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "AS Nancy Lorraine",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_ASNANCYLORRAINE_DIJONFCO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.09,
+          "opp_strength_l5_contextualized_gap_avg": 14.57,
+          "schedule_difficulty_vs_active_mean": 14.57,
+          "schedule_difficulty_vs_nominal_anchor": 12.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.73,
+          "opp_strength_l5_contextualized_gap_avg": -8.79,
+          "schedule_difficulty_vs_active_mean": -8.79,
+          "schedule_difficulty_vs_nominal_anchor": -11.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 8,
+          "rating_pre_match": 1511.26
+        },
+        "diff_home_minus_away": 11.82,
+        "expected_score_away": 0.433024,
+        "expected_score_home": 0.566976,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 4,
+          "rating_pre_match": 1523.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rodez AF",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "EA Guingamp",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_EAGUINGAMP_RODEZAF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.42,
+          "opp_strength_l5_contextualized_gap_avg": 4.91,
+          "schedule_difficulty_vs_active_mean": 4.9,
+          "schedule_difficulty_vs_nominal_anchor": 2.42
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.91,
+          "opp_strength_l5_contextualized_gap_avg": -7.61,
+          "schedule_difficulty_vs_active_mean": -7.61,
+          "schedule_difficulty_vs_nominal_anchor": -10.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 6,
+          "rating_pre_match": 1516.15
+        },
+        "diff_home_minus_away": -57.32,
+        "expected_score_away": 0.532081,
+        "expected_score_home": 0.467919,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 15,
+          "rating_pre_match": 1458.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Boulogne",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "FC Metz",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_FCMETZ_BOULOGNE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.6,
+          "opp_strength_l5_contextualized_gap_avg": 1.08,
+          "schedule_difficulty_vs_active_mean": 1.08,
+          "schedule_difficulty_vs_nominal_anchor": -1.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.4,
+          "opp_strength_l5_contextualized_gap_avg": 11.88,
+          "schedule_difficulty_vs_active_mean": 11.88,
+          "schedule_difficulty_vs_nominal_anchor": 9.4
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 14,
+          "rating_pre_match": 1462.69
+        },
+        "diff_home_minus_away": 49.06,
+        "expected_score_away": 0.381338,
+        "expected_score_home": 0.618662,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 7,
+          "rating_pre_match": 1511.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pau FC",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Red Star FC",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_REDSTARFC_PAUFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1466.8,
+          "opp_strength_l5_contextualized_gap_avg": -30.72,
+          "schedule_difficulty_vs_active_mean": -30.72,
+          "schedule_difficulty_vs_nominal_anchor": -33.2
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.86,
+          "opp_strength_l5_contextualized_gap_avg": 17.34,
+          "schedule_difficulty_vs_active_mean": 17.34,
+          "schedule_difficulty_vs_nominal_anchor": 14.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 10,
+          "rating_pre_match": 1496.56
+        },
+        "diff_home_minus_away": 20.5,
+        "expected_score_away": 0.420799,
+        "expected_score_home": 0.579201,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 5,
+          "rating_pre_match": 1517.06
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AS Saint-Etienne",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Stade de Reims",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_STADEDEREIMS_ASSAINTETIENNE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.18,
+          "opp_strength_l5_contextualized_gap_avg": -7.34,
+          "schedule_difficulty_vs_active_mean": -7.34,
+          "schedule_difficulty_vs_nominal_anchor": -9.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1476.32,
+          "opp_strength_l5_contextualized_gap_avg": -21.2,
+          "schedule_difficulty_vs_active_mean": -21.2,
+          "schedule_difficulty_vs_nominal_anchor": -23.68
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 12,
+          "matches_observed_total": 84,
+          "rank_in_league": 1,
+          "rating_pre_match": 1580.22
+        },
+        "diff_home_minus_away": -19.86,
+        "expected_score_away": 0.478219,
+        "expected_score_home": 0.521781,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 2,
+          "rating_pre_match": 1560.37
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Montpellier HSC",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Stade Lavallois",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_STADELAVALLOIS_MONTPELLIERHSC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.8,
+          "opp_strength_l5_contextualized_gap_avg": 17.28,
+          "schedule_difficulty_vs_active_mean": 17.28,
+          "schedule_difficulty_vs_nominal_anchor": 14.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.73,
+          "opp_strength_l5_contextualized_gap_avg": -8.79,
+          "schedule_difficulty_vs_active_mean": -8.79,
+          "schedule_difficulty_vs_nominal_anchor": -11.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 3,
+          "rating_pre_match": 1556.32
+        },
+        "diff_home_minus_away": -124.81,
+        "expected_score_away": 0.626446,
+        "expected_score_home": 0.373554,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 18,
+          "rating_pre_match": 1431.51
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Grenoble Foot 38",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "FC Nantes",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_FCNANTES_GRENOBLEFOOT38",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.84,
+          "opp_strength_l5_contextualized_gap_avg": 9.32,
+          "schedule_difficulty_vs_active_mean": 9.32,
+          "schedule_difficulty_vs_nominal_anchor": 6.84
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.13,
+          "opp_strength_l5_contextualized_gap_avg": 11.61,
+          "schedule_difficulty_vs_active_mean": 11.61,
+          "schedule_difficulty_vs_nominal_anchor": 9.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 14,
+          "rating_pre_match": 1455.97
+        },
+        "diff_home_minus_away": 20.91,
+        "expected_score_away": 0.420231,
+        "expected_score_home": 0.579769,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 11,
+          "rating_pre_match": 1476.88
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "US Dunkerque",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Sochaux",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_SOCHAUX_USDUNKERQUE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.35,
+          "opp_strength_l5_contextualized_gap_avg": 2.83,
+          "schedule_difficulty_vs_active_mean": 2.83,
+          "schedule_difficulty_vs_nominal_anchor": 0.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.87,
+          "opp_strength_l5_contextualized_gap_avg": 11.35,
+          "schedule_difficulty_vs_active_mean": 11.35,
+          "schedule_difficulty_vs_nominal_anchor": 8.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 118,
+          "matches_observed_season": 12,
+          "matches_observed_total": 118,
+          "rank_in_league": 12,
+          "rating_pre_match": 1475.9
+        },
+        "diff_home_minus_away": -5.23,
+        "expected_score_away": 0.457268,
+        "expected_score_home": 0.542732,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 13,
+          "rating_pre_match": 1470.66
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Stade Lavallois",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Annecy FC",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261204_ANNECYFC_STADELAVALLOIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.85,
+          "opp_strength_l5_contextualized_gap_avg": 8.34,
+          "schedule_difficulty_vs_active_mean": 8.33,
+          "schedule_difficulty_vs_nominal_anchor": 5.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1486.91,
+          "opp_strength_l5_contextualized_gap_avg": -10.61,
+          "schedule_difficulty_vs_active_mean": -10.61,
+          "schedule_difficulty_vs_nominal_anchor": -13.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 17,
+          "rating_pre_match": 1444.04
+        },
+        "diff_home_minus_away": 69.31,
+        "expected_score_away": 0.354239,
+        "expected_score_home": 0.645761,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 8,
+          "rating_pre_match": 1513.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pau FC",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Boulogne",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261204_BOULOGNE_PAUFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.56,
+          "opp_strength_l5_contextualized_gap_avg": -15.96,
+          "schedule_difficulty_vs_active_mean": -15.96,
+          "schedule_difficulty_vs_nominal_anchor": -18.44
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.41,
+          "opp_strength_l5_contextualized_gap_avg": 1.89,
+          "schedule_difficulty_vs_active_mean": 1.89,
+          "schedule_difficulty_vs_nominal_anchor": -0.59
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 10,
+          "rating_pre_match": 1488.15
+        },
+        "diff_home_minus_away": -33.08,
+        "expected_score_away": 0.497235,
+        "expected_score_home": 0.502765,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 14,
+          "rating_pre_match": 1455.07
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Metz",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Clermont Foot",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261204_CLERMONTFOOT_FCMETZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.78,
+          "opp_strength_l5_contextualized_gap_avg": 4.26,
+          "schedule_difficulty_vs_active_mean": 4.26,
+          "schedule_difficulty_vs_nominal_anchor": 1.78
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1475.97,
+          "opp_strength_l5_contextualized_gap_avg": -21.55,
+          "schedule_difficulty_vs_active_mean": -21.55,
+          "schedule_difficulty_vs_nominal_anchor": -24.03
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 7,
+          "rating_pre_match": 1519.38
+        },
+        "diff_home_minus_away": -82.51,
+        "expected_score_away": 0.567947,
+        "expected_score_home": 0.432053,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 18,
+          "rating_pre_match": 1436.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sochaux",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Dijon FCO",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261204_DIJONFCO_SOCHAUX",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.99,
+          "opp_strength_l5_contextualized_gap_avg": 17.47,
+          "schedule_difficulty_vs_active_mean": 17.47,
+          "schedule_difficulty_vs_nominal_anchor": 14.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.63,
+          "opp_strength_l5_contextualized_gap_avg": 17.11,
+          "schedule_difficulty_vs_active_mean": 17.11,
+          "schedule_difficulty_vs_nominal_anchor": 14.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 13,
+          "rating_pre_match": 1459.81
+        },
+        "diff_home_minus_away": 42.79,
+        "expected_score_away": 0.389882,
+        "expected_score_home": 0.610118,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 9,
+          "rating_pre_match": 1502.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "EA Guingamp",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Grenoble Foot 38",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261204_GRENOBLEFOOT38_EAGUINGAMP",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.17,
+          "opp_strength_l5_contextualized_gap_avg": 0.65,
+          "schedule_difficulty_vs_active_mean": 0.65,
+          "schedule_difficulty_vs_nominal_anchor": -1.83
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.76,
+          "opp_strength_l5_contextualized_gap_avg": -1.76,
+          "schedule_difficulty_vs_active_mean": -1.76,
+          "schedule_difficulty_vs_nominal_anchor": -4.24
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 15,
+          "rating_pre_match": 1449.47
+        },
+        "diff_home_minus_away": -1.9,
+        "expected_score_away": 0.452507,
+        "expected_score_home": 0.547493,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 16,
+          "rating_pre_match": 1447.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Red Star FC",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "US Dunkerque",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_USDUNKERQUE_REDSTARFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.46,
+          "opp_strength_l5_contextualized_gap_avg": 26.94,
+          "schedule_difficulty_vs_active_mean": 26.94,
+          "schedule_difficulty_vs_nominal_anchor": 24.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.64,
+          "opp_strength_l5_contextualized_gap_avg": -6.88,
+          "schedule_difficulty_vs_active_mean": -6.88,
+          "schedule_difficulty_vs_nominal_anchor": -9.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 6,
+          "rating_pre_match": 1525.48
+        },
+        "diff_home_minus_away": -38.73,
+        "expected_score_away": 0.505362,
+        "expected_score_home": 0.494638,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 11,
+          "rating_pre_match": 1486.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Nantes",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "Montpellier HSC",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_MONTPELLIERHSC_FCNANTES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.92,
+          "opp_strength_l5_contextualized_gap_avg": -9.6,
+          "schedule_difficulty_vs_active_mean": -9.6,
+          "schedule_difficulty_vs_nominal_anchor": -12.08
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.96,
+          "opp_strength_l5_contextualized_gap_avg": 7.44,
+          "schedule_difficulty_vs_active_mean": 7.44,
+          "schedule_difficulty_vs_nominal_anchor": 4.96
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 12,
+          "rating_pre_match": 1485.28
+        },
+        "diff_home_minus_away": 58.51,
+        "expected_score_away": 0.368586,
+        "expected_score_home": 0.631414,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 3,
+          "rating_pre_match": 1543.79
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "AS Nancy Lorraine",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "AS Saint-Etienne",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_ASSAINTETIENNE_ASNANCYLORRAINE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.35,
+          "opp_strength_l5_contextualized_gap_avg": 0.83,
+          "schedule_difficulty_vs_active_mean": 0.83,
+          "schedule_difficulty_vs_nominal_anchor": -1.65
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.7,
+          "opp_strength_l5_contextualized_gap_avg": -0.82,
+          "schedule_difficulty_vs_active_mean": -0.82,
+          "schedule_difficulty_vs_nominal_anchor": -3.3
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 4,
+          "rating_pre_match": 1531.74
+        },
+        "diff_home_minus_away": 58.92,
+        "expected_score_away": 0.368042,
+        "expected_score_home": 0.631958,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 13,
+          "matches_observed_total": 85,
+          "rank_in_league": 1,
+          "rating_pre_match": 1590.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1497.52,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Stade de Reims",
+      "date": "2026-12-07",
+      "decision_effect": "NONE",
+      "home_team": "Rodez AF",
+      "match_context": {
+        "as_of": "2026-12-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": []
+      },
+      "match_id": "20261207_RODEZAF_STADEDEREIMS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.75,
+          "opp_strength_l5_contextualized_gap_avg": -1.78,
+          "schedule_difficulty_vs_active_mean": -1.77,
+          "schedule_difficulty_vs_nominal_anchor": -4.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.63,
+          "opp_strength_l5_contextualized_gap_avg": -15.89,
+          "schedule_difficulty_vs_active_mean": -15.89,
+          "schedule_difficulty_vs_nominal_anchor": -18.37
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_ligue_2.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 2,
+          "rating_pre_match": 1549.93
+        },
+        "diff_home_minus_away": -24.43,
+        "expected_score_away": 0.484791,
+        "expected_score_home": 0.515209,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 119,
+          "matches_observed_season": 13,
+          "matches_observed_total": 119,
+          "rank_in_league": 5,
+          "rating_pre_match": 1525.51
         }
       }
     }

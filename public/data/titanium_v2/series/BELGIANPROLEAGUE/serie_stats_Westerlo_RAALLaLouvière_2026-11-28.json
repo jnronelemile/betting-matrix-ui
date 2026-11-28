@@ -1,0 +1,3608 @@
+{
+  "metadata": {
+    "competition": "Belgian Pro League",
+    "fixture": "Westerlo vs RAAL La Louvière",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:46:29.607736",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [],
+    "team_streaks": {
+      "home": [
+        "Losses: 3",
+        "No wins: 4",
+        "No Clean Sheet: 5",
+        "Under 9.5 Corners: 7/10",
+        "Under 10.5 Corners: 8/10",
+        "Under 4.5 Corners (Team): 8/10",
+        "Over 8.5 SOT: 9/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 8/10",
+        "Under 1.5 Offsides (Team): 8/10",
+        "Over 5.5 Keeper Saves: 7/10",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Opponent Under 11.5 Fouls: 7/10",
+        "Opponent Over 18.5 Throws: 7/10",
+        "Opponent Over 1.5 Offsides: 4/5",
+        "Opponent Over 1.5 Yellow Cards: 6/8",
+        "Opponent Over 3.5 SOT: 7/10",
+        "First to concede: 4/5"
+      ],
+      "away": [
+        "Losses: 3",
+        "No wins: 3",
+        "No Clean Sheet: 3",
+        "Over 2.5 Goals: 7/10",
+        "BTTS No: 7/10",
+        "Under 9.5 Corners: 8/10",
+        "Under 10.5 Corners: 9/10",
+        "Over 8.5 SOT: 4/5",
+        "Over 22.5 Fouls: 5/7",
+        "Over 38.5 Throws: 7/10",
+        "Over 18.5 Throws (Team): 8/10",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Over 1.5 Yellow Cards (Team): 7/10",
+        "Opponent Over 18.5 Throws: 7/10",
+        "Opponent Under 4.5 Corners: 7/10",
+        "Opponent Over 3.5 SOT: 9/10",
+        "First to concede: 8/10",
+        "First half loser: 6/8"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Westerlo",
+      "away": "RAAL La Louvière"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 10/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 4/5",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 5/7",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 5/7",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 6/8",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 4/5",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 6/8",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Westerlo",
+          "opponent_team": "RAAL La Louvière",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "opponent_team": "Westerlo",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.3,
+          "variance": 2.4555555555555557,
+          "standard_deviation": 1.5670212364724212,
+          "dispersion_index": 0.7441077441077442,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 3.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.2,
+          "variance": 3.511111111111111,
+          "standard_deviation": 1.8737959096740262,
+          "dispersion_index": 0.6752136752136751,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.7,
+          "variance": 2.4555555555555557,
+          "standard_deviation": 1.5670212364724212,
+          "dispersion_index": 0.4307992202729045,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 6.944444444444445,
+          "standard_deviation": 2.6352313834736494,
+          "dispersion_index": 1.2626262626262628,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.0,
+          "variance": 13.11111111111111,
+          "standard_deviation": 3.6209268304000717,
+          "dispersion_index": 0.874074074074074,
+          "quantiles": {
+            "q20": 11.6,
+            "q50": 15.5,
+            "q80": 17.4
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.4,
+          "variance": 18.266666666666666,
+          "standard_deviation": 4.273952113286562,
+          "dispersion_index": 1.186147186147186,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 15.0,
+            "q80": 18.6
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.7,
+          "variance": 22.233333333333334,
+          "standard_deviation": 4.715223571935199,
+          "dispersion_index": 1.128595600676819,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 19.5,
+            "q80": 23.2
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.4,
+          "variance": 15.822222222222223,
+          "standard_deviation": 3.977715704047013,
+          "dispersion_index": 0.8155784650630012,
+          "quantiles": {
+            "q20": 16.6,
+            "q50": 20.5,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.6,
+          "variance": 6.488888888888889,
+          "standard_deviation": 2.5473297566057065,
+          "dispersion_index": 1.8024691358024691,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 5.0,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 8.277777777777779,
+          "standard_deviation": 2.8771127502720115,
+          "dispersion_index": 1.8395061728395063,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.5,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.8,
+          "variance": 5.066666666666666,
+          "standard_deviation": 2.250925735484551,
+          "dispersion_index": 1.3333333333333333,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.5,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.4,
+          "variance": 2.7111111111111112,
+          "standard_deviation": 1.6465452046971292,
+          "dispersion_index": 0.5020576131687243,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.8,
+          "variance": 18.844444444444445,
+          "standard_deviation": 4.3410188256265885,
+          "dispersion_index": 1.472222222222222,
+          "quantiles": {
+            "q20": 8.6,
+            "q50": 13.5,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.4,
+          "variance": 20.933333333333334,
+          "standard_deviation": 4.575295983139597,
+          "dispersion_index": 1.4537037037037037,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 13.5,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.1,
+          "variance": 16.544444444444444,
+          "standard_deviation": 4.067486256208427,
+          "dispersion_index": 0.7486173956762191,
+          "quantiles": {
+            "q20": 20.2,
+            "q50": 23.0,
+            "q80": 25.2
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.8,
+          "variance": 65.5111111111111,
+          "standard_deviation": 8.0938934457473,
+          "dispersion_index": 2.873294346978557,
+          "quantiles": {
+            "q20": 17.2,
+            "q50": 21.0,
+            "q80": 27.6
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.5,
+          "variance": 1.5,
+          "standard_deviation": 1.224744871391589,
+          "dispersion_index": 0.6,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 3.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.833333333333333,
+          "variance": 3.3666666666666667,
+          "standard_deviation": 1.834847859269718,
+          "dispersion_index": 0.5771428571428572,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.333333333333333,
+          "variance": 3.466666666666667,
+          "standard_deviation": 1.8618986725025255,
+          "dispersion_index": 0.65,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.833333333333333,
+          "variance": 7.766666666666667,
+          "standard_deviation": 2.786873995477131,
+          "dispersion_index": 1.1365853658536587,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.5,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.833333333333334,
+          "variance": 6.566666666666666,
+          "standard_deviation": 2.562550812504343,
+          "dispersion_index": 0.5116883116883116,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 13.0,
+            "q80": 15.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.833333333333334,
+          "variance": 12.566666666666666,
+          "standard_deviation": 3.5449494589721118,
+          "dispersion_index": 0.7936842105263158,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 15.0,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.5,
+          "variance": 13.9,
+          "standard_deviation": 3.7282703764614498,
+          "dispersion_index": 0.7128205128205128,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 18.5,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "Westerlo",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.166666666666668,
+          "variance": 18.166666666666668,
+          "standard_deviation": 4.262237284181474,
+          "dispersion_index": 0.9478260869565217,
+          "quantiles": {
+            "q20": 19.0,
+            "q50": 20.0,
+            "q80": 22.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.0,
+          "variance": 4.8,
+          "standard_deviation": 2.1908902300206643,
+          "dispersion_index": 1.5999999999999999,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.166666666666667,
+          "variance": 14.966666666666667,
+          "standard_deviation": 3.8686776379877745,
+          "dispersion_index": 2.427027027027027,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.8333333333333335,
+          "variance": 2.1666666666666665,
+          "standard_deviation": 1.4719601443879744,
+          "dispersion_index": 0.7647058823529411,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.5,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.666666666666667,
+          "variance": 1.8666666666666667,
+          "standard_deviation": 1.3662601021279464,
+          "dispersion_index": 0.32941176470588235,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.5,
+          "variance": 7.9,
+          "standard_deviation": 2.8106938645110393,
+          "dispersion_index": 0.9294117647058824,
+          "quantiles": {
+            "q20": 7.0,
+            "q50": 8.0,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.0,
+          "variance": 77.2,
+          "standard_deviation": 8.78635305459552,
+          "dispersion_index": 4.541176470588235,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 13.0,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.5,
+          "variance": 27.1,
+          "standard_deviation": 5.205766033928148,
+          "dispersion_index": 1.38974358974359,
+          "quantiles": {
+            "q20": 14.0,
+            "q50": 21.5,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "RAAL La Louvière",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.5,
+          "variance": 24.3,
+          "standard_deviation": 4.929503017546495,
+          "dispersion_index": 1.08,
+          "quantiles": {
+            "q20": 19.0,
+            "q50": 20.5,
+            "q80": 27.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Belgian Pro League",
+    "fixture": "Westerlo vs RAAL La Louvière",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T15:00:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:29.607771+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261120_CERCLEBRUGGE_WESTERLO",
+          "reason": null,
+          "date": "2026-11-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              4
+            ],
+            "SOT": [
+              6,
+              6
+            ],
+            "SHOTS": [
+              18,
+              16
+            ],
+            "THROWS": [
+              24,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_WESTERLO_CHARLEROI",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              5
+            ],
+            "SOT": [
+              3,
+              10
+            ],
+            "SHOTS": [
+              10,
+              21
+            ],
+            "THROWS": [
+              18,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_ANDERLECHT_WESTERLO",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              8,
+              4
+            ],
+            "SHOTS": [
+              22,
+              12
+            ],
+            "THROWS": [
+              15,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_WESTERLO_SKBEVEREN",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              7
+            ],
+            "SOT": [
+              6,
+              7
+            ],
+            "SHOTS": [
+              15,
+              16
+            ],
+            "THROWS": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_WESTERLO_ANTWERP",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              14,
+              13
+            ],
+            "THROWS": [
+              19,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_STVV_WESTERLO",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              3
+            ],
+            "SOT": [
+              3,
+              8
+            ],
+            "SHOTS": [
+              17,
+              19
+            ],
+            "THROWS": [
+              21,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_WESTERLO_STANDARDLIEGE",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              7
+            ],
+            "SOT": [
+              7,
+              6
+            ],
+            "SHOTS": [
+              10,
+              12
+            ],
+            "THROWS": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_MECHELEN_WESTERLO",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              6
+            ],
+            "SOT": [
+              1,
+              6
+            ],
+            "SHOTS": [
+              8,
+              21
+            ],
+            "THROWS": [
+              17,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260830_WESTERLO_ZULTEWAREGEM",
+          "reason": null,
+          "date": "2026-08-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              8
+            ],
+            "SOT": [
+              7,
+              5
+            ],
+            "SHOTS": [
+              16,
+              14
+            ],
+            "THROWS": [
+              23,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260823_LOMMEL_WESTERLO",
+          "reason": null,
+          "date": "2026-08-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              13,
+              17
+            ],
+            "THROWS": [
+              21,
+              24
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261121_GENK_RAALLALOUVIÈRE",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              1
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              11,
+              7
+            ],
+            "THROWS": [
+              22,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_RAALLALOUVIÈRE_CERCLEBRUGGE",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              2
+            ],
+            "SOT": [
+              1,
+              5
+            ],
+            "SHOTS": [
+              19,
+              12
+            ],
+            "THROWS": [
+              27,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_CHARLEROI_RAALLALOUVIÈRE",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              15,
+              10
+            ],
+            "THROWS": [
+              19,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_RAALLALOUVIÈRE_ZULTEWAREGEM",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              8,
+              6
+            ],
+            "SHOTS": [
+              15,
+              15
+            ],
+            "THROWS": [
+              26,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_RAALLALOUVIÈRE_CLUBBRUGGE",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              3
+            ],
+            "SOT": [
+              3,
+              7
+            ],
+            "SHOTS": [
+              17,
+              21
+            ],
+            "THROWS": [
+              17,
+              12
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_OHLEUVEN_RAALLALOUVIÈRE",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              10,
+              7
+            ],
+            "THROWS": [
+              27,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_RAALLALOUVIÈRE_KORTRIJK",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              6,
+              2
+            ],
+            "SHOTS": [
+              17,
+              10
+            ],
+            "THROWS": [
+              21,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_STVV_RAALLALOUVIÈRE",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              12,
+              5
+            ],
+            "SOT": [
+              7,
+              1
+            ],
+            "SHOTS": [
+              23,
+              9
+            ],
+            "THROWS": [
+              18,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_RAALLALOUVIÈRE_MECHELEN",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              6
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              14,
+              16
+            ],
+            "THROWS": [
+              25,
+              39
+            ]
+          }
+        },
+        {
+          "match_id": "20260821_STANDARDLIEGE_RAALLALOUVIÈRE",
+          "reason": null,
+          "date": "2026-08-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              1
+            ],
+            "SOT": [
+              4,
+              5
+            ],
+            "SHOTS": [
+              11,
+              13
+            ],
+            "THROWS": [
+              30,
+              21
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 8
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 2,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 1,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 1,
+          "index": 0.1
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 1,
+          "index": 0.17
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 11,
+          "tied": 12,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 11,
+          "tied": 7,
+          "losing": 13
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 6,
+          "tied": 9,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 9,
+          "tied": 3,
+          "losing": 7
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 4,
+          "tied": 5,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 10,
+          "losing": 14
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 1,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 1,
+          "tied": 6,
+          "losing": 11
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        4,
+        0,
+        2,
+        4,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        3,
+        1,
+        3,
+        7,
+        5
+      ],
+      "away_scored": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        1,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        4,
+        0,
+        2,
+        4,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        3,
+        1,
+        3,
+        7,
+        5
+      ],
+      "away_scored": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        1,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        3,
+        0,
+        2,
+        4,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        2,
+        1,
+        2,
+        6,
+        3
+      ],
+      "away_scored": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        1,
+        4,
+        3,
+        3,
+        3
+      ]
+    }
+  }
+}

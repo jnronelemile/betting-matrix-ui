@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-24",
+    "cutoff": "2026-11-28",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "bd6c836b2c0eadde56a492a820d17ad09945654429305dc39c77bc42f5eda49f",
-    "historical_matches_replayed": 744,
+    "historical_dataset_sha256": "84db2a8fd59795281f00507f37865be5d6432f4df09cf3196ddbe16eaccd4049",
+    "historical_matches_replayed": 768,
     "history_identity_provenance": {
       "league_id": 205,
       "matches": [
@@ -23,13 +23,13 @@
           "source_match_id": null
         }
       ],
-      "normalized_sha256": "bd6c836b2c0eadde56a492a820d17ad09945654429305dc39c77bc42f5eda49f",
+      "normalized_sha256": "84db2a8fd59795281f00507f37865be5d6432f4df09cf3196ddbe16eaccd4049",
       "phase_policy": [
         "Super League Championship Group",
         "Super League Relegation Group",
         "all"
       ],
-      "raw_history_sha256": "1bbdf3c5f94ffdd0f9268dadd27664b493bfc0b6863ba288f957146489b40055",
+      "raw_history_sha256": "a7307d97443aa3feae826f4f25fd2ee34213ed52a39d85a06eaf24f497758b69",
       "rule": {
         "from": "FC Zuerich",
         "season": "2023-2024",
@@ -72,64 +72,64 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 1,
-      "rating": 1635.14,
+      "rating": 1640.88,
       "team_name": "FC Lugano"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 2,
-      "rating": 1587.24,
+      "rating": 1597.07,
       "team_name": "Young Boys"
     },
     {
-      "matches_observed_total": 86,
+      "matches_observed_total": 90,
       "rank": 3,
-      "rating": 1575.31,
+      "rating": 1594.09,
       "team_name": "FC Sion"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 4,
-      "rating": 1569.18,
+      "rating": 1578.62,
       "team_name": "FC St. Gallen"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 5,
-      "rating": 1531.87,
+      "rating": 1521.02,
       "team_name": "Servette FC"
     },
     {
-      "matches_observed_total": 48,
+      "matches_observed_total": 52,
       "rank": 6,
-      "rating": 1519.34,
+      "rating": 1511.55,
       "team_name": "FC Thun"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 7,
-      "rating": 1518.1,
-      "team_name": "FC Basel"
-    },
-    {
-      "matches_observed_total": 124,
-      "rank": 8,
-      "rating": 1509.67,
+      "rating": 1503.32,
       "team_name": "FC Luzern"
     },
     {
-      "matches_observed_total": 10,
-      "rank": 9,
-      "rating": 1469.65,
-      "team_name": "FC Vaduz"
+      "matches_observed_total": 128,
+      "rank": 8,
+      "rating": 1498.41,
+      "team_name": "FC Basel"
     },
     {
-      "matches_observed_total": 124,
-      "rank": 10,
-      "rating": 1457.38,
+      "matches_observed_total": 128,
+      "rank": 9,
+      "rating": 1486.33,
       "team_name": "FC Zurich"
+    },
+    {
+      "matches_observed_total": 14,
+      "rank": 10,
+      "rating": 1454.03,
+      "team_name": "FC Vaduz"
     },
     {
       "matches_observed_total": 76,
@@ -138,16 +138,16 @@
       "team_name": "Yverdon-Sport"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 12,
-      "rating": 1421.39,
-      "team_name": "Lausanne-Sport"
+      "rating": 1409.93,
+      "team_name": "Grasshoppers"
     },
     {
-      "matches_observed_total": 124,
+      "matches_observed_total": 128,
       "rank": 13,
-      "rating": 1410.55,
-      "team_name": "Grasshoppers"
+      "rating": 1409.55,
+      "team_name": "Lausanne-Sport"
     },
     {
       "matches_observed_total": 38,
@@ -164,88 +164,88 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 1,
-      "rating": 1635.14,
+      "rating": 1640.88,
       "team_name": "FC Lugano"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 2,
-      "rating": 1587.24,
+      "rating": 1597.07,
       "team_name": "Young Boys"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 86,
+      "matches_observed_season": 14,
+      "matches_observed_total": 90,
       "rank": 3,
-      "rating": 1575.31,
+      "rating": 1594.09,
       "team_name": "FC Sion"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 4,
-      "rating": 1569.18,
+      "rating": 1578.62,
       "team_name": "FC St. Gallen"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 5,
-      "rating": 1531.87,
+      "rating": 1521.02,
       "team_name": "Servette FC"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 48,
+      "matches_observed_season": 14,
+      "matches_observed_total": 52,
       "rank": 6,
-      "rating": 1519.34,
+      "rating": 1511.55,
       "team_name": "FC Thun"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 7,
-      "rating": 1518.1,
-      "team_name": "FC Basel"
-    },
-    {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
-      "rank": 8,
-      "rating": 1509.67,
+      "rating": 1503.32,
       "team_name": "FC Luzern"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 10,
-      "rank": 9,
-      "rating": 1469.65,
-      "team_name": "FC Vaduz"
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
+      "rank": 8,
+      "rating": 1498.41,
+      "team_name": "FC Basel"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
-      "rank": 10,
-      "rating": 1457.38,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
+      "rank": 9,
+      "rating": 1486.33,
       "team_name": "FC Zurich"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
-      "rank": 11,
-      "rating": 1421.39,
-      "team_name": "Lausanne-Sport"
+      "matches_observed_season": 14,
+      "matches_observed_total": 14,
+      "rank": 10,
+      "rating": 1454.03,
+      "team_name": "FC Vaduz"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 124,
-      "rank": 12,
-      "rating": 1410.55,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
+      "rank": 11,
+      "rating": 1409.93,
       "team_name": "Grasshoppers"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
+      "rank": 12,
+      "rating": 1409.55,
+      "team_name": "Lausanne-Sport"
     }
   ],
   "historical_matches": [
@@ -57052,9 +57052,7 @@
           "rating_pre_match": 1417.0
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1517.07,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -57104,8 +57102,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -57180,8 +57178,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -57256,8 +57254,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -57280,82 +57278,6 @@
           "matches_observed_total": 124,
           "rank_in_league": 2,
           "rating_pre_match": 1587.24
-        }
-      }
-    },
-    {
-      "active_league_mean": 1517.07,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "FC Lugano",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "FC Thun",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_sui1.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_FCTHUN_FCLUGANO",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1523.5,
-          "opp_strength_l5_contextualized_gap_avg": 6.43,
-          "schedule_difficulty_vs_active_mean": 6.43,
-          "schedule_difficulty_vs_nominal_anchor": 23.5
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1482.39,
-          "opp_strength_l5_contextualized_gap_avg": -34.68,
-          "schedule_difficulty_vs_active_mean": -34.68,
-          "schedule_difficulty_vs_nominal_anchor": -17.61
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_sui1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 124,
-          "matches_observed_season": 10,
-          "matches_observed_total": 124,
-          "rank_in_league": 1,
-          "rating_pre_match": 1635.14
-        },
-        "diff_home_minus_away": -115.8,
-        "expected_score_away": 0.614232,
-        "expected_score_home": 0.385768,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 48,
-          "matches_observed_season": 10,
-          "matches_observed_total": 48,
-          "rank_in_league": 6,
-          "rating_pre_match": 1519.34
         }
       }
     },
@@ -57408,8 +57330,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -57484,8 +57406,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -57508,6 +57430,1908 @@
           "matches_observed_total": 86,
           "rank_in_league": 3,
           "rating_pre_match": 1575.31
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Lugano",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "FC Thun",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_FCTHUN_FCLUGANO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.5,
+          "opp_strength_l5_contextualized_gap_avg": 6.43,
+          "schedule_difficulty_vs_active_mean": 6.43,
+          "schedule_difficulty_vs_nominal_anchor": 23.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1482.39,
+          "opp_strength_l5_contextualized_gap_avg": -34.68,
+          "schedule_difficulty_vs_active_mean": -34.68,
+          "schedule_difficulty_vs_nominal_anchor": -17.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 1,
+          "rating_pre_match": 1635.14
+        },
+        "diff_home_minus_away": -115.8,
+        "expected_score_away": 0.614232,
+        "expected_score_home": 0.385768,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 10,
+          "matches_observed_total": 48,
+          "rank_in_league": 6,
+          "rating_pre_match": 1519.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Sion",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "FC Luzern",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FCLUZERN_FCSION",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1477.08,
+          "opp_strength_l5_contextualized_gap_avg": -39.99,
+          "schedule_difficulty_vs_active_mean": -39.99,
+          "schedule_difficulty_vs_nominal_anchor": -22.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.5,
+          "opp_strength_l5_contextualized_gap_avg": 5.43,
+          "schedule_difficulty_vs_active_mean": 5.43,
+          "schedule_difficulty_vs_nominal_anchor": 22.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 3,
+          "rating_pre_match": 1580.35
+        },
+        "diff_home_minus_away": -81.18,
+        "expected_score_away": 0.56607,
+        "expected_score_home": 0.43393,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 8,
+          "rating_pre_match": 1499.17
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Servette FC",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "FC St. Gallen",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FCSTGALLEN_SERVETTEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.66,
+          "opp_strength_l5_contextualized_gap_avg": 3.59,
+          "schedule_difficulty_vs_active_mean": 3.59,
+          "schedule_difficulty_vs_nominal_anchor": 20.66
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.62,
+          "opp_strength_l5_contextualized_gap_avg": 31.55,
+          "schedule_difficulty_vs_active_mean": 31.55,
+          "schedule_difficulty_vs_nominal_anchor": 48.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 5,
+          "rating_pre_match": 1539.14
+        },
+        "diff_home_minus_away": 21.55,
+        "expected_score_away": 0.419323,
+        "expected_score_home": 0.580677,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 4,
+          "rating_pre_match": 1560.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Vaduz",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Grasshoppers",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_GRASSHOPPERS_FCVADUZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.62,
+          "opp_strength_l5_contextualized_gap_avg": -24.44,
+          "schedule_difficulty_vs_active_mean": -24.45,
+          "schedule_difficulty_vs_nominal_anchor": -7.38
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.87,
+          "opp_strength_l5_contextualized_gap_avg": 30.8,
+          "schedule_difficulty_vs_active_mean": 30.8,
+          "schedule_difficulty_vs_nominal_anchor": 47.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 10,
+          "rating_pre_match": 1462.38
+        },
+        "diff_home_minus_away": -47.94,
+        "expected_score_away": 0.51862,
+        "expected_score_home": 0.48138,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 12,
+          "rating_pre_match": 1414.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Basel",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "FC Lugano",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_FCLUGANO_FCBASEL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.26,
+          "opp_strength_l5_contextualized_gap_avg": -6.81,
+          "schedule_difficulty_vs_active_mean": -6.81,
+          "schedule_difficulty_vs_nominal_anchor": 10.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.77,
+          "opp_strength_l5_contextualized_gap_avg": 2.71,
+          "schedule_difficulty_vs_active_mean": 2.7,
+          "schedule_difficulty_vs_nominal_anchor": 19.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 6,
+          "rating_pre_match": 1514.21
+        },
+        "diff_home_minus_away": 128.64,
+        "expected_score_away": 0.280497,
+        "expected_score_home": 0.719503,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 1,
+          "rating_pre_match": 1642.86
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Thun",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Lausanne-Sport",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_LAUSANNESPORT_FCTHUN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.49,
+          "opp_strength_l5_contextualized_gap_avg": -20.58,
+          "schedule_difficulty_vs_active_mean": -20.58,
+          "schedule_difficulty_vs_nominal_anchor": -3.51
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.14,
+          "opp_strength_l5_contextualized_gap_avg": 31.07,
+          "schedule_difficulty_vs_active_mean": 31.07,
+          "schedule_difficulty_vs_nominal_anchor": 48.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 49,
+          "matches_observed_season": 11,
+          "matches_observed_total": 49,
+          "rank_in_league": 7,
+          "rating_pre_match": 1511.62
+        },
+        "diff_home_minus_away": -95.27,
+        "expected_score_away": 0.585877,
+        "expected_score_home": 0.414123,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 11,
+          "rating_pre_match": 1416.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Zurich",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Young Boys",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_YOUNGBOYS_FCZURICH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.3,
+          "opp_strength_l5_contextualized_gap_avg": -11.77,
+          "schedule_difficulty_vs_active_mean": -11.77,
+          "schedule_difficulty_vs_nominal_anchor": 5.3
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.07,
+          "opp_strength_l5_contextualized_gap_avg": 13.0,
+          "schedule_difficulty_vs_active_mean": 13.0,
+          "schedule_difficulty_vs_nominal_anchor": 30.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 9,
+          "rating_pre_match": 1467.87
+        },
+        "diff_home_minus_away": 127.85,
+        "expected_score_away": 0.281421,
+        "expected_score_home": 0.718579,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 2,
+          "rating_pre_match": 1595.72
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Young Boys",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "FC Luzern",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FCLUZERN_YOUNGBOYS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.21,
+          "opp_strength_l5_contextualized_gap_avg": 3.14,
+          "schedule_difficulty_vs_active_mean": 3.14,
+          "schedule_difficulty_vs_nominal_anchor": 20.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.91,
+          "opp_strength_l5_contextualized_gap_avg": 6.84,
+          "schedule_difficulty_vs_active_mean": 6.84,
+          "schedule_difficulty_vs_nominal_anchor": 23.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 2,
+          "rating_pre_match": 1581.35
+        },
+        "diff_home_minus_away": -80.86,
+        "expected_score_away": 0.565613,
+        "expected_score_home": 0.434387,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 8,
+          "rating_pre_match": 1500.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Sion",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "FC Vaduz",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FCVADUZ_FCSION",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1462.6,
+          "opp_strength_l5_contextualized_gap_avg": -54.47,
+          "schedule_difficulty_vs_active_mean": -54.47,
+          "schedule_difficulty_vs_nominal_anchor": -37.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1485.48,
+          "opp_strength_l5_contextualized_gap_avg": -31.59,
+          "schedule_difficulty_vs_active_mean": -31.59,
+          "schedule_difficulty_vs_nominal_anchor": -14.52
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 3,
+          "rating_pre_match": 1579.03
+        },
+        "diff_home_minus_away": -117.02,
+        "expected_score_away": 0.615897,
+        "expected_score_home": 0.384103,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 10,
+          "rating_pre_match": 1462.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lausanne-Sport",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Grasshoppers",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_GRASSHOPPERS_LAUSANNESPORT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.46,
+          "opp_strength_l5_contextualized_gap_avg": 39.39,
+          "schedule_difficulty_vs_active_mean": 39.39,
+          "schedule_difficulty_vs_nominal_anchor": 56.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.91,
+          "opp_strength_l5_contextualized_gap_avg": 13.84,
+          "schedule_difficulty_vs_active_mean": 13.84,
+          "schedule_difficulty_vs_nominal_anchor": 30.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 12,
+          "rating_pre_match": 1408.07
+        },
+        "diff_home_minus_away": 6.74,
+        "expected_score_away": 0.440224,
+        "expected_score_home": 0.559776,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 11,
+          "rating_pre_match": 1414.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Lugano",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC St. Gallen",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_FCSTGALLEN_FCLUGANO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.48,
+          "opp_strength_l5_contextualized_gap_avg": -8.59,
+          "schedule_difficulty_vs_active_mean": -8.59,
+          "schedule_difficulty_vs_nominal_anchor": 8.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.77,
+          "opp_strength_l5_contextualized_gap_avg": 24.7,
+          "schedule_difficulty_vs_active_mean": 24.7,
+          "schedule_difficulty_vs_nominal_anchor": 41.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 1,
+          "rating_pre_match": 1648.47
+        },
+        "diff_home_minus_away": -79.38,
+        "expected_score_away": 0.563525,
+        "expected_score_home": 0.436475,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 4,
+          "rating_pre_match": 1569.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Basel",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "FC Thun",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_FCTHUN_FCBASEL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.98,
+          "opp_strength_l5_contextualized_gap_avg": -0.09,
+          "schedule_difficulty_vs_active_mean": -0.09,
+          "schedule_difficulty_vs_nominal_anchor": 16.98
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.58,
+          "opp_strength_l5_contextualized_gap_avg": -20.5,
+          "schedule_difficulty_vs_active_mean": -20.49,
+          "schedule_difficulty_vs_nominal_anchor": -3.42
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 7,
+          "rating_pre_match": 1508.6
+        },
+        "diff_home_minus_away": 11.3,
+        "expected_score_away": 0.433759,
+        "expected_score_home": 0.566241,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 50,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "rank_in_league": 6,
+          "rating_pre_match": 1519.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Zurich",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Servette FC",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_SERVETTEFC_FCZURICH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.14,
+          "opp_strength_l5_contextualized_gap_avg": 24.07,
+          "schedule_difficulty_vs_active_mean": 24.07,
+          "schedule_difficulty_vs_nominal_anchor": 41.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.45,
+          "opp_strength_l5_contextualized_gap_avg": 27.39,
+          "schedule_difficulty_vs_active_mean": 27.38,
+          "schedule_difficulty_vs_nominal_anchor": 44.45
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 9,
+          "rating_pre_match": 1482.25
+        },
+        "diff_home_minus_away": 48.51,
+        "expected_score_away": 0.382078,
+        "expected_score_home": 0.617922,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 5,
+          "rating_pre_match": 1530.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Grasshoppers",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "FC Lugano",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_FCLUGANO_GRASSHOPPERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.66,
+          "opp_strength_l5_contextualized_gap_avg": -21.41,
+          "schedule_difficulty_vs_active_mean": -21.41,
+          "schedule_difficulty_vs_nominal_anchor": -4.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.18,
+          "opp_strength_l5_contextualized_gap_avg": -6.89,
+          "schedule_difficulty_vs_active_mean": -6.89,
+          "schedule_difficulty_vs_nominal_anchor": 10.18
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 11,
+          "rating_pre_match": 1413.61
+        },
+        "diff_home_minus_away": 223.59,
+        "expected_score_away": 0.184141,
+        "expected_score_home": 0.815859,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 1,
+          "rating_pre_match": 1637.2
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Servette FC",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "FC Sion",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_FCSION_SERVETTEFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.36,
+          "opp_strength_l5_contextualized_gap_avg": 17.29,
+          "schedule_difficulty_vs_active_mean": 17.29,
+          "schedule_difficulty_vs_nominal_anchor": 34.36
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1468.93,
+          "opp_strength_l5_contextualized_gap_avg": -48.14,
+          "schedule_difficulty_vs_active_mean": -48.14,
+          "schedule_difficulty_vs_nominal_anchor": -31.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 5,
+          "rating_pre_match": 1528.4
+        },
+        "diff_home_minus_away": 58.31,
+        "expected_score_away": 0.368851,
+        "expected_score_home": 0.631149,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 3,
+          "rating_pre_match": 1586.71
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Thun",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Young Boys",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_YOUNGBOYS_FCTHUN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.83,
+          "opp_strength_l5_contextualized_gap_avg": -22.24,
+          "schedule_difficulty_vs_active_mean": -22.24,
+          "schedule_difficulty_vs_nominal_anchor": -5.17
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.66,
+          "opp_strength_l5_contextualized_gap_avg": -20.41,
+          "schedule_difficulty_vs_active_mean": -20.41,
+          "schedule_difficulty_vs_nominal_anchor": -3.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 51,
+          "matches_observed_season": 13,
+          "matches_observed_total": 51,
+          "rank_in_league": 6,
+          "rating_pre_match": 1518.58
+        },
+        "diff_home_minus_away": 71.46,
+        "expected_score_away": 0.351418,
+        "expected_score_home": 0.648582,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 2,
+          "rating_pre_match": 1590.04
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Luzern",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Basel",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCBASEL_FCLUZERN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.38,
+          "opp_strength_l5_contextualized_gap_avg": 17.31,
+          "schedule_difficulty_vs_active_mean": 17.31,
+          "schedule_difficulty_vs_nominal_anchor": 34.38
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.02,
+          "opp_strength_l5_contextualized_gap_avg": -0.05,
+          "schedule_difficulty_vs_active_mean": -0.05,
+          "schedule_difficulty_vs_nominal_anchor": 17.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 8,
+          "rating_pre_match": 1491.8
+        },
+        "diff_home_minus_away": 18.12,
+        "expected_score_away": 0.424138,
+        "expected_score_home": 0.575862,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 7,
+          "rating_pre_match": 1509.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC St. Gallen",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Zurich",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCZURICH_FCSTGALLEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.28,
+          "opp_strength_l5_contextualized_gap_avg": 31.21,
+          "schedule_difficulty_vs_active_mean": 31.21,
+          "schedule_difficulty_vs_nominal_anchor": 48.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1551.59,
+          "opp_strength_l5_contextualized_gap_avg": 34.52,
+          "schedule_difficulty_vs_active_mean": 34.52,
+          "schedule_difficulty_vs_nominal_anchor": 51.59
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 4,
+          "rating_pre_match": 1580.36
+        },
+        "diff_home_minus_away": -95.75,
+        "expected_score_away": 0.586549,
+        "expected_score_home": 0.413451,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 9,
+          "rating_pre_match": 1484.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Vaduz",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Lausanne-Sport",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_LAUSANNESPORT_FCVADUZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.15,
+          "opp_strength_l5_contextualized_gap_avg": -1.92,
+          "schedule_difficulty_vs_active_mean": -1.92,
+          "schedule_difficulty_vs_nominal_anchor": 15.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.78,
+          "opp_strength_l5_contextualized_gap_avg": 20.71,
+          "schedule_difficulty_vs_active_mean": 20.71,
+          "schedule_difficulty_vs_nominal_anchor": 37.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 10,
+          "rating_pre_match": 1454.32
+        },
+        "diff_home_minus_away": -45.06,
+        "expected_score_away": 0.514471,
+        "expected_score_home": 0.485529,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 12,
+          "rating_pre_match": 1409.27
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Zurich",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "FC Vaduz",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_FCVADUZ_FCZURICH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.45,
+          "opp_strength_l5_contextualized_gap_avg": 32.38,
+          "schedule_difficulty_vs_active_mean": 32.38,
+          "schedule_difficulty_vs_nominal_anchor": 49.45
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.74,
+          "opp_strength_l5_contextualized_gap_avg": -24.33,
+          "schedule_difficulty_vs_active_mean": -24.33,
+          "schedule_difficulty_vs_nominal_anchor": -7.26
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 9,
+          "rating_pre_match": 1486.33
+        },
+        "diff_home_minus_away": -32.3,
+        "expected_score_away": 0.496115,
+        "expected_score_home": 0.503885,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 10,
+          "rating_pre_match": 1454.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Basel",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Grasshoppers",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_GRASSHOPPERS_FCBASEL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.75,
+          "opp_strength_l5_contextualized_gap_avg": -12.32,
+          "schedule_difficulty_vs_active_mean": -12.32,
+          "schedule_difficulty_vs_nominal_anchor": 4.75
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.31,
+          "opp_strength_l5_contextualized_gap_avg": 4.24,
+          "schedule_difficulty_vs_active_mean": 4.24,
+          "schedule_difficulty_vs_nominal_anchor": 21.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 8,
+          "rating_pre_match": 1498.41
+        },
+        "diff_home_minus_away": -88.48,
+        "expected_score_away": 0.576368,
+        "expected_score_home": 0.423632,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 11,
+          "rating_pre_match": 1409.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lausanne-Sport",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Servette FC",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_SERVETTEFC_LAUSANNESPORT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.97,
+          "opp_strength_l5_contextualized_gap_avg": -13.11,
+          "schedule_difficulty_vs_active_mean": -13.1,
+          "schedule_difficulty_vs_nominal_anchor": 3.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.1,
+          "opp_strength_l5_contextualized_gap_avg": 20.03,
+          "schedule_difficulty_vs_active_mean": 20.03,
+          "schedule_difficulty_vs_nominal_anchor": 37.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 12,
+          "rating_pre_match": 1409.55
+        },
+        "diff_home_minus_away": 111.47,
+        "expected_score_away": 0.300874,
+        "expected_score_home": 0.699126,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 5,
+          "rating_pre_match": 1521.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Lugano",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "FC Luzern",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FCLUZERN_FCLUGANO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.38,
+          "opp_strength_l5_contextualized_gap_avg": -10.69,
+          "schedule_difficulty_vs_active_mean": -10.69,
+          "schedule_difficulty_vs_nominal_anchor": 6.38
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1551.64,
+          "opp_strength_l5_contextualized_gap_avg": 34.57,
+          "schedule_difficulty_vs_active_mean": 34.57,
+          "schedule_difficulty_vs_nominal_anchor": 51.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 1,
+          "rating_pre_match": 1640.88
+        },
+        "diff_home_minus_away": -137.56,
+        "expected_score_away": 0.643449,
+        "expected_score_home": 0.356551,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 7,
+          "rating_pre_match": 1503.32
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Young Boys",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "FC Sion",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FCSION_YOUNGBOYS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.63,
+          "opp_strength_l5_contextualized_gap_avg": -22.45,
+          "schedule_difficulty_vs_active_mean": -22.44,
+          "schedule_difficulty_vs_nominal_anchor": -5.37
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1486.4,
+          "opp_strength_l5_contextualized_gap_avg": -30.67,
+          "schedule_difficulty_vs_active_mean": -30.67,
+          "schedule_difficulty_vs_nominal_anchor": -13.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 2,
+          "rating_pre_match": 1597.07
+        },
+        "diff_home_minus_away": -2.98,
+        "expected_score_away": 0.454045,
+        "expected_score_home": 0.545955,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 3,
+          "rating_pre_match": 1594.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1517.07,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC St. Gallen",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "FC Thun",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_FCTHUN_FCSTGALLEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.25,
+          "opp_strength_l5_contextualized_gap_avg": 20.18,
+          "schedule_difficulty_vs_active_mean": 20.18,
+          "schedule_difficulty_vs_nominal_anchor": 37.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.22,
+          "opp_strength_l5_contextualized_gap_avg": 2.15,
+          "schedule_difficulty_vs_active_mean": 2.15,
+          "schedule_difficulty_vs_nominal_anchor": 19.22
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_sui1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 4,
+          "rating_pre_match": 1578.62
+        },
+        "diff_home_minus_away": -67.07,
+        "expected_score_away": 0.546025,
+        "expected_score_home": 0.453975,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 52,
+          "matches_observed_season": 14,
+          "matches_observed_total": 52,
+          "rank_in_league": 6,
+          "rating_pre_match": 1511.55
         }
       }
     }

@@ -1,0 +1,3621 @@
+{
+  "metadata": {
+    "competition": "Süper Lig",
+    "fixture": "Besiktas vs Galatasaray",
+    "date": "2026-11-30",
+    "generated_at": "2026-11-27T22:46:22.739434",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No Clean Sheet: 6",
+      "Under 1.5 Team Goals: 5/6",
+      "Over 9.5 Corners: 5/6",
+      "Over 10.5 Corners: 5/6",
+      "Over 4.5 Corners (Team): 4/5",
+      "Over 22.5 Shots: 6/6",
+      "Over 10.5 Shots (Team): 4/5",
+      "Over 22.5 Fouls: 5/6",
+      "Over 38.5 Throws: 4/5",
+      "Over 18.5 Throws (Team): 5/6",
+      "Over 1.5 Offsides (Team): 4/5",
+      "Over 4.5 Yellow Cards: 5/6",
+      "Over 1.5 Yellow Cards (Team): 6/6",
+      "Opponent Over 11.5 Fouls: 5/6",
+      "Opponent Over 2.5 Keeper Saves: 4/5"
+    ],
+    "team_streaks": {
+      "home": [
+        "No losses: 3",
+        "Wins: 3",
+        "Scoring: 7",
+        "Over 2.5 Goals: 8/10",
+        "Over 1.5 Team Goals: 9/10",
+        "Over 0.5 Team Goals: 9/10",
+        "BTTS Yes: 7/10",
+        "Over 8.5 SOT: 8/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 8/10",
+        "Over 22.5 Fouls: 9/10",
+        "Under 38.5 Throws: 7/10",
+        "Under 18.5 Throws (Team): 6/8",
+        "Over 1.5 Offsides (Team): 7/10",
+        "Over 5.5 Keeper Saves: 7/10",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Over 1.5 Yellow Cards (Team): 6/8",
+        "Opponent Over 11.5 Fouls: 7/10",
+        "Opponent Under 18.5 Throws: 8/10",
+        "Opponent Under 4.5 Corners: 6/8",
+        "Opponent Over 3.5 SOT: 7/10"
+      ],
+      "away": [
+        "No losses: 8",
+        "Wins: 8",
+        "Scoring: 10",
+        "Over 0.5 Team Goals: 10/10",
+        "Over 4.5 Corners (Team): 7/10",
+        "Under 38.5 Throws: 5/7",
+        "Under 18.5 Throws (Team): 5/7",
+        "Opponent Under 18.5 Throws: 5/7",
+        "Opponent Over 1.5 Offsides: 8/10",
+        "Opponent Over 1.5 Yellow Cards: 7/10",
+        "Opponent Under 4.5 Corners: 5/7",
+        "First to score: 8/10",
+        "First half winner: 5/7"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Besiktas",
+      "away": "Galatasaray"
+    },
+    "cutoff_date_exclusive": "2026-11-30",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 7/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 7,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Besiktas",
+          "opponent_team": "Galatasaray",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Galatasaray",
+          "opponent_team": "Besiktas",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.8,
+          "variance": 7.955555555555556,
+          "standard_deviation": 2.8205594401741574,
+          "dispersion_index": 1.6574074074074074,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 4.222222222222222,
+          "standard_deviation": 2.0548046676563256,
+          "dispersion_index": 1.0555555555555556,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 4.0,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.1,
+          "variance": 6.544444444444444,
+          "standard_deviation": 2.5582111805799856,
+          "dispersion_index": 1.0728597449908925,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.0,
+            "q80": 7.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.2,
+          "variance": 5.955555555555556,
+          "standard_deviation": 2.440400695696417,
+          "dispersion_index": 1.1452991452991452,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.3,
+          "variance": 40.455555555555556,
+          "standard_deviation": 6.3604681868204915,
+          "dispersion_index": 2.481935923653715,
+          "quantiles": {
+            "q20": 13.600000000000001,
+            "q50": 16.5,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.2,
+          "variance": 12.177777777777777,
+          "standard_deviation": 3.4896672875473067,
+          "dispersion_index": 1.1938997821350763,
+          "quantiles": {
+            "q20": 8.8,
+            "q50": 10.0,
+            "q80": 13.0
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.4,
+          "variance": 27.155555555555555,
+          "standard_deviation": 5.211099265563414,
+          "dispersion_index": 1.3997709049255442,
+          "quantiles": {
+            "q20": 15.8,
+            "q50": 17.5,
+            "q80": 24.2
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.0,
+          "variance": 14.222222222222221,
+          "standard_deviation": 3.7712361663282534,
+          "dispersion_index": 0.8888888888888888,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 15.5,
+            "q80": 18.6
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 10.0,
+          "standard_deviation": 3.1622776601683795,
+          "dispersion_index": 1.6666666666666667,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 5.5,
+            "q80": 9.2
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 7.388888888888889,
+          "standard_deviation": 2.718251071716682,
+          "dispersion_index": 1.6419753086419755,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 4.0,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 7.611111111111111,
+          "standard_deviation": 2.758824226207808,
+          "dispersion_index": 1.3838383838383839,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.5,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 9.822222222222223,
+          "standard_deviation": 3.1340424729448424,
+          "dispersion_index": 2.135265700483092,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 5.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.7,
+          "variance": 39.78888888888889,
+          "standard_deviation": 6.307843442008441,
+          "dispersion_index": 2.7067271352985642,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 14.5,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.7,
+          "variance": 37.78888888888889,
+          "standard_deviation": 6.1472667819844045,
+          "dispersion_index": 2.9755030621172356,
+          "quantiles": {
+            "q20": 8.0,
+            "q50": 13.5,
+            "q80": 18.2
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.9,
+          "variance": 18.544444444444444,
+          "standard_deviation": 4.306326095924976,
+          "dispersion_index": 1.0360024829298573,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 16.5,
+            "q80": 20.6
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.5,
+          "variance": 18.27777777777778,
+          "standard_deviation": 4.27525177946022,
+          "dispersion_index": 1.0444444444444445,
+          "quantiles": {
+            "q20": 14.6,
+            "q50": 17.5,
+            "q80": 19.6
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 11.5,
+          "standard_deviation": 3.391164991562634,
+          "dispersion_index": 1.9166666666666667,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 5.0,
+            "q80": 8.8
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.2222222222222223,
+          "variance": 4.444444444444445,
+          "standard_deviation": 2.1081851067789197,
+          "dispersion_index": 1.3793103448275863,
+          "quantiles": {
+            "q20": 1.6,
+            "q50": 3.0,
+            "q80": 4.800000000000001
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.555555555555555,
+          "variance": 6.027777777777778,
+          "standard_deviation": 2.455153310442706,
+          "dispersion_index": 0.9194915254237288,
+          "quantiles": {
+            "q20": 5.6,
+            "q50": 6.0,
+            "q80": 8.200000000000001
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.3333333333333335,
+          "variance": 7.75,
+          "standard_deviation": 2.7838821814150108,
+          "dispersion_index": 2.3249999999999997,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 4.800000000000001
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.0,
+          "variance": 36.0,
+          "standard_deviation": 6.0,
+          "dispersion_index": 2.0,
+          "quantiles": {
+            "q20": 16.6,
+            "q50": 18.0,
+            "q80": 20.4
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.555555555555555,
+          "variance": 11.777777777777779,
+          "standard_deviation": 3.4318767136623336,
+          "dispersion_index": 1.3766233766233766,
+          "quantiles": {
+            "q20": 6.4,
+            "q50": 9.0,
+            "q80": 11.0
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.22222222222222,
+          "variance": 23.944444444444443,
+          "standard_deviation": 4.893306085301066,
+          "dispersion_index": 1.3140243902439024,
+          "quantiles": {
+            "q20": 14.6,
+            "q50": 17.0,
+            "q80": 19.4
+          }
+        },
+        {
+          "subject_team": "Besiktas",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.222222222222221,
+          "variance": 13.944444444444445,
+          "standard_deviation": 3.73422608373468,
+          "dispersion_index": 0.9804687500000001,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 14.0,
+            "q80": 16.200000000000003
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.428571428571429,
+          "variance": 8.952380952380953,
+          "standard_deviation": 2.9920529661723827,
+          "dispersion_index": 1.6491228070175439,
+          "quantiles": {
+            "q20": 3.2,
+            "q50": 5.0,
+            "q80": 8.200000000000003
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5714285714285716,
+          "variance": 8.619047619047619,
+          "standard_deviation": 2.9358214555806383,
+          "dispersion_index": 2.413333333333333,
+          "quantiles": {
+            "q20": 1.2000000000000002,
+            "q50": 3.0,
+            "q80": 5.400000000000002
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.571428571428571,
+          "variance": 3.2857142857142856,
+          "standard_deviation": 1.8126539343499315,
+          "dispersion_index": 0.71875,
+          "quantiles": {
+            "q20": 3.2,
+            "q50": 4.0,
+            "q80": 5.600000000000001
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 2.6666666666666665,
+          "standard_deviation": 1.632993161855452,
+          "dispersion_index": 0.6666666666666666,
+          "quantiles": {
+            "q20": 3.2,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.857142857142858,
+          "variance": 10.142857142857142,
+          "standard_deviation": 3.1847852585154217,
+          "dispersion_index": 0.7888888888888889,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 13.0,
+            "q80": 15.400000000000002
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.714285714285714,
+          "variance": 17.904761904761905,
+          "standard_deviation": 4.231401884099631,
+          "dispersion_index": 1.5284552845528456,
+          "quantiles": {
+            "q20": 8.2,
+            "q50": 12.0,
+            "q80": 14.400000000000002
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.142857142857142,
+          "variance": 12.142857142857142,
+          "standard_deviation": 3.484660262185848,
+          "dispersion_index": 0.7522123893805309,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 16.0,
+            "q80": 19.400000000000002
+          }
+        },
+        {
+          "subject_team": "Galatasaray",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.285714285714286,
+          "variance": 24.238095238095237,
+          "standard_deviation": 4.923220007078217,
+          "dispersion_index": 1.585669781931464,
+          "quantiles": {
+            "q20": 13.2,
+            "q50": 17.0,
+            "q80": 18.6
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Süper Lig",
+    "fixture": "Besiktas vs Galatasaray",
+    "date": "2026-11-30",
+    "kickoff_utc": "2026-11-30T18:00:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:22.739467+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261122_KONYASPOR_BESIKTAS",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              3
+            ],
+            "SOT": [
+              6,
+              7
+            ],
+            "SHOTS": [
+              10,
+              16
+            ],
+            "THROWS": [
+              21,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_BESIKTAS_GENÇLERBIRLIĞI",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              1
+            ],
+            "SOT": [
+              10,
+              1
+            ],
+            "SHOTS": [
+              20,
+              3
+            ],
+            "THROWS": [
+              18,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_KASIMPASA_BESIKTAS",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              16,
+              8
+            ],
+            "THROWS": [
+              17,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261026_BESIKTAS_İSTANBULBAŞAKŞEHIR",
+          "reason": null,
+          "date": "2026-10-26",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              17,
+              9
+            ],
+            "THROWS": [
+              17,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261019_TRABZONSPOR_BESIKTAS",
+          "reason": null,
+          "date": "2026-10-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              6
+            ],
+            "SOT": [
+              8,
+              7
+            ],
+            "SHOTS": [
+              13,
+              19
+            ],
+            "THROWS": [
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_BESIKTAS_KOCAELISPOR",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              6,
+              6
+            ],
+            "SHOTS": [
+              16,
+              11
+            ],
+            "THROWS": [
+              19,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_AMEDSPORTIF_BESIKTAS",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              10
+            ],
+            "SOT": [
+              8,
+              8
+            ],
+            "SHOTS": [
+              10,
+              21
+            ],
+            "THROWS": [
+              12,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20260911_BESIKTAS_ERZURUMSPORFK",
+          "reason": null,
+          "date": "2026-09-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              1
+            ],
+            "SOT": null,
+            "SHOTS": [
+              21,
+              8
+            ],
+            "THROWS": [
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_FENERBAHCE_BESIKTAS",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              7
+            ],
+            "SOT": [
+              2,
+              6
+            ],
+            "SHOTS": [
+              9,
+              14
+            ],
+            "THROWS": [
+              16,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20260831_BESIKTAS_ÇORUMFK",
+          "reason": null,
+          "date": "2026-08-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              6
+            ],
+            "SOT": [
+              7,
+              3
+            ],
+            "SHOTS": [
+              18,
+              11
+            ],
+            "THROWS": [
+              17,
+              11
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261121_GALATASARAY_SAMSUNSPOR",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              8
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              11,
+              18
+            ],
+            "THROWS": [
+              16,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_GALATASARAY_AMEDSPORTIF",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              6
+            ],
+            "SOT": [
+              6,
+              5
+            ],
+            "SHOTS": [
+              17,
+              14
+            ],
+            "THROWS": [
+              12,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261030_KONYASPOR_GALATASARAY",
+          "reason": null,
+          "date": "2026-10-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              9
+            ],
+            "SOT": [
+              1,
+              8
+            ],
+            "SHOTS": [
+              9,
+              16
+            ],
+            "THROWS": [
+              17,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261026_GALATASARAY_FENERBAHCE",
+          "reason": null,
+          "date": "2026-10-26",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              4
+            ],
+            "SOT": [
+              8,
+              3
+            ],
+            "SHOTS": [
+              23,
+              4
+            ],
+            "THROWS": [
+              17,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_GENÇLERBIRLIĞI_GALATASARAY",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              10
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              19,
+              18
+            ],
+            "THROWS": [
+              19,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261009_GALATASARAY_KASIMPASA",
+          "reason": null,
+          "date": "2026-10-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              1
+            ],
+            "SOT": [
+              11,
+              3
+            ],
+            "SHOTS": [
+              25,
+              9
+            ],
+            "THROWS": [
+              26,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_TRABZONSPOR_GALATASARAY",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              5
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              7,
+              13
+            ],
+            "THROWS": [
+              14,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_GALATASARAY_KOCAELISPOR",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              16,
+              3
+            ],
+            "SOT": [
+              9,
+              1
+            ],
+            "SHOTS": [
+              28,
+              12
+            ],
+            "THROWS": [
+              26,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260904_ISTANBULBASAKSEHIR_GALATASARAY",
+          "reason": null,
+          "date": "2026-09-04",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              5
+            ],
+            "SOT": [
+              3,
+              6
+            ],
+            "SHOTS": [
+              12,
+              13
+            ],
+            "THROWS": [
+              6,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_GALATASARAY_GOZTEPE",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              2
+            ],
+            "SOT": [
+              11,
+              4
+            ],
+            "SHOTS": [
+              34,
+              9
+            ],
+            "THROWS": [
+              17,
+              17
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    },
+    "away": {
+      "index_score": 0.14,
+      "label": "Reposé",
+      "days_rest": 6
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 3,
+          "index": 0.6
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 1,
+          "index": 0.25
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 1,
+          "success_matches": 1,
+          "index": 1.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 3,
+          "index": 0.75
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 6,
+          "failed_matches": 3,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 2,
+          "success_matches": 1,
+          "index": 0.5
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 12,
+          "tied": 11,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 7,
+          "tied": 5,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 9,
+          "tied": 7,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 1,
+          "losing": 0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 13,
+          "tied": 14,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 11,
+          "tied": 3,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 6,
+          "tied": 6,
+          "losing": 0
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 1,
+          "losing": 3
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        5,
+        3,
+        1,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "away_scored": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        2
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        5,
+        3,
+        1,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "away_scored": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        3
+      ],
+      "away_conceded": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        2
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        4,
+        3,
+        1,
+        2,
+        5
+      ],
+      "home_conceded": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "away_scored": [
+        1,
+        2,
+        0,
+        2,
+        1,
+        2
+      ],
+      "away_conceded": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}

@@ -1,0 +1,3604 @@
+{
+  "metadata": {
+    "competition": "Serie B",
+    "fixture": "LR Vicenza vs Cesena",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:45:54.169004",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [],
+    "team_streaks": {
+      "home": [
+        "No wins: 5",
+        "No Clean Sheet: 5",
+        "Under 1.5 Team Goals: 7/10",
+        "Under 3.5 SOT (Team): 8/10",
+        "Over 22.5 Fouls: 9/10",
+        "Over 11.5 Fouls (Team): 9/10",
+        "Under 38.5 Throws: 7/10",
+        "Under 3.5 Offsides: 8/10",
+        "Over 1.5 Offsides (Team): 4/5",
+        "Under 2.5 Keeper Saves (Team): 4/5",
+        "Over 1.5 Yellow Cards (Team): 8/10",
+        "Opponent Under 1.5 Offsides: 9/10",
+        "Opponent Under 2.5 Keeper Saves: 8/10",
+        "Opponent Under 4.5 Corners: 8/10"
+      ],
+      "away": [
+        "No losses: 5",
+        "Wins: 3",
+        "Scoring: 5",
+        "Over 0.5 Team Goals: 8/10",
+        "Over 9.5 Corners: 6/8",
+        "Over 3.5 SOT (Team): 5/7",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 7/10",
+        "Over 11.5 Fouls (Team): 7/10",
+        "Under 18.5 Throws (Team): 4/5",
+        "Under 3.5 Offsides: 5/7",
+        "Over 5.5 Keeper Saves: 6/8",
+        "Over 2.5 Keeper Saves (Team): 9/10",
+        "Over 1.5 Yellow Cards (Team): 4/5",
+        "Opponent Under 11.5 Fouls: 7/10",
+        "Opponent Over 18.5 Throws: 8/10",
+        "Opponent Under 1.5 Offsides: 8/10",
+        "Opponent Under 1.5 Yellow Cards: 7/10",
+        "Opponent Over 3.5 SOT: 9/10",
+        "First to score: 7/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "LR Vicenza",
+      "away": "Cesena"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 10/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 10/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 5/7",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 10/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 13,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "opponent_team": "Cesena",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Cesena",
+          "opponent_team": "LR Vicenza",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.2,
+          "variance": 2.6222222222222222,
+          "standard_deviation": 1.6193277068654826,
+          "dispersion_index": 0.5042735042735043,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 4.5,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.3,
+          "variance": 8.455555555555556,
+          "standard_deviation": 2.9078437983419185,
+          "dispersion_index": 1.9664082687338502,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.5,
+          "variance": 2.2777777777777777,
+          "standard_deviation": 1.509230856356236,
+          "dispersion_index": 0.9111111111111111,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.0,
+            "q80": 3.4000000000000004
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 5.555555555555555,
+          "standard_deviation": 2.3570226039551585,
+          "dispersion_index": 0.9259259259259259,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 6.0,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.3,
+          "variance": 12.9,
+          "standard_deviation": 3.591656999213594,
+          "dispersion_index": 1.2524271844660193,
+          "quantiles": {
+            "q20": 8.6,
+            "q50": 9.5,
+            "q80": 12.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.6,
+          "variance": 26.044444444444444,
+          "standard_deviation": 5.103375789067903,
+          "dispersion_index": 1.5689424364123157,
+          "quantiles": {
+            "q20": 12.4,
+            "q50": 16.0,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.4,
+          "variance": 19.6,
+          "standard_deviation": 4.427188724235731,
+          "dispersion_index": 1.065217391304348,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 18.0,
+            "q80": 20.8
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.8,
+          "variance": 17.955555555555556,
+          "standard_deviation": 4.237399621885521,
+          "dispersion_index": 1.0087390761548065,
+          "quantiles": {
+            "q20": 14.6,
+            "q50": 17.5,
+            "q80": 21.4
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.1,
+          "variance": 5.211111111111111,
+          "standard_deviation": 2.282785822435191,
+          "dispersion_index": 1.2710027100271004,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.8,
+          "variance": 6.844444444444444,
+          "standard_deviation": 2.6161889160464775,
+          "dispersion_index": 1.1800766283524904,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 7.4
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 6.888888888888889,
+          "standard_deviation": 2.6246692913372702,
+          "dispersion_index": 1.7222222222222223,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.9,
+          "variance": 0.9888888888888889,
+          "standard_deviation": 0.9944289260117533,
+          "dispersion_index": 0.2018140589569161,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.7,
+          "variance": 51.56666666666667,
+          "standard_deviation": 7.180993431738165,
+          "dispersion_index": 3.7639902676399033,
+          "quantiles": {
+            "q20": 7.4,
+            "q50": 12.5,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.9,
+          "variance": 16.1,
+          "standard_deviation": 4.012480529547776,
+          "dispersion_index": 0.9526627218934913,
+          "quantiles": {
+            "q20": 14.2,
+            "q50": 17.0,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.0,
+          "variance": 27.77777777777778,
+          "standard_deviation": 5.270462766947299,
+          "dispersion_index": 1.5432098765432098,
+          "quantiles": {
+            "q20": 15.8,
+            "q50": 18.5,
+            "q80": 21.4
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 13,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.6,
+          "variance": 15.822222222222223,
+          "standard_deviation": 3.977715704047013,
+          "dispersion_index": 0.7325102880658436,
+          "quantiles": {
+            "q20": 18.6,
+            "q50": 23.0,
+            "q80": 25.0
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.833333333333333,
+          "variance": 4.966666666666667,
+          "standard_deviation": 2.228601953392904,
+          "dispersion_index": 0.726829268292683,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 7.0,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 11.5,
+          "standard_deviation": 3.391164991562634,
+          "dispersion_index": 2.090909090909091,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.3333333333333335,
+          "variance": 10.266666666666667,
+          "standard_deviation": 3.2041639575194445,
+          "dispersion_index": 3.08,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 2.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 6.7,
+          "standard_deviation": 2.588435821108957,
+          "dispersion_index": 1.2181818181818183,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.333333333333334,
+          "variance": 37.46666666666667,
+          "standard_deviation": 6.121002096606949,
+          "dispersion_index": 3.3058823529411763,
+          "quantiles": {
+            "q20": 7.0,
+            "q50": 10.0,
+            "q80": 12.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.333333333333334,
+          "variance": 23.466666666666665,
+          "standard_deviation": 4.844240566555986,
+          "dispersion_index": 1.6372093023255812,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 13.5,
+            "q80": 16.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.166666666666668,
+          "variance": 28.966666666666665,
+          "standard_deviation": 5.382068994974578,
+          "dispersion_index": 1.5113043478260868,
+          "quantiles": {
+            "q20": 15.0,
+            "q50": 18.0,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "LR Vicenza",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.5,
+          "variance": 10.7,
+          "standard_deviation": 3.271085446759225,
+          "dispersion_index": 0.5783783783783784,
+          "quantiles": {
+            "q20": 17.0,
+            "q50": 19.0,
+            "q80": 21.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.5,
+          "variance": 2.7,
+          "standard_deviation": 1.6431676725154984,
+          "dispersion_index": 1.08,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 2.0,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.166666666666667,
+          "variance": 8.566666666666666,
+          "standard_deviation": 2.9268868558020253,
+          "dispersion_index": 1.389189189189189,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.1666666666666665,
+          "variance": 4.966666666666667,
+          "standard_deviation": 2.228601953392904,
+          "dispersion_index": 1.5684210526315792,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.666666666666667,
+          "variance": 1.8666666666666667,
+          "standard_deviation": 1.3662601021279464,
+          "dispersion_index": 0.39999999999999997,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.666666666666666,
+          "variance": 68.66666666666667,
+          "standard_deviation": 8.286535263104035,
+          "dispersion_index": 5.885714285714286,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 9.0,
+            "q80": 18.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.333333333333332,
+          "variance": 3.466666666666667,
+          "standard_deviation": 1.8618986725025255,
+          "dispersion_index": 0.2122448979591837,
+          "quantiles": {
+            "q20": 15.0,
+            "q50": 16.0,
+            "q80": 18.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.333333333333332,
+          "variance": 19.866666666666667,
+          "standard_deviation": 4.457203906785808,
+          "dispersion_index": 1.0275862068965518,
+          "quantiles": {
+            "q20": 19.0,
+            "q50": 20.0,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "Cesena",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.5,
+          "variance": 20.3,
+          "standard_deviation": 4.505552130427524,
+          "dispersion_index": 0.9902439024390244,
+          "quantiles": {
+            "q20": 17.0,
+            "q50": 21.5,
+            "q80": 24.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Serie B",
+    "fixture": "LR Vicenza vs Cesena",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T16:15:00+00:00",
+    "captured_at_utc": "2026-11-28T03:45:54.169048+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261124_LRVICENZA_CARRARESE",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              3
+            ],
+            "SOT": [
+              2,
+              2
+            ],
+            "SHOTS": [
+              12,
+              10
+            ],
+            "THROWS": [
+              17,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_ASCOLI_LRVICENZA",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              8,
+              5
+            ],
+            "SHOTS": [
+              24,
+              9
+            ],
+            "THROWS": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_LRVICENZA_USCREMONESE",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              3
+            ],
+            "SOT": [
+              5,
+              6
+            ],
+            "SHOTS": [
+              10,
+              16
+            ],
+            "THROWS": [
+              15,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_PALERMO_LRVICENZA",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              5,
+              2
+            ],
+            "SHOTS": [
+              22,
+              9
+            ],
+            "THROWS": [
+              23,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261027_LRVICENZA_MODENA",
+          "reason": null,
+          "date": "2026-10-27",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              2,
+              3
+            ],
+            "SHOTS": [
+              6,
+              10
+            ],
+            "THROWS": [
+              27,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261023_EMPOLIFC_LRVICENZA",
+          "reason": null,
+          "date": "2026-10-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              13,
+              19
+            ],
+            "THROWS": [
+              24,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_BENEVENTO_LRVICENZA",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              4
+            ],
+            "SOT": [
+              9,
+              2
+            ],
+            "SHOTS": [
+              18,
+              12
+            ],
+            "THROWS": [
+              11,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_LRVICENZA_PISASC",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              12
+            ],
+            "SOT": null,
+            "SHOTS": [
+              10,
+              23
+            ],
+            "THROWS": [
+              19,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_HELLASVERONA_LRVICENZA",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              5
+            ],
+            "SOT": [
+              6,
+              2
+            ],
+            "SHOTS": [
+              16,
+              9
+            ],
+            "THROWS": [
+              15,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_LRVICENZA_JUVESTABIA",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              5
+            ],
+            "SOT": [
+              2,
+              7
+            ],
+            "SHOTS": [
+              7,
+              14
+            ],
+            "THROWS": [
+              24,
+              20
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261124_CESENA_ASCOLI",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              4
+            ],
+            "SOT": [
+              9,
+              5
+            ],
+            "SHOTS": [
+              23,
+              24
+            ],
+            "THROWS": [
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261120_HELLASVERONA_CESENA",
+          "reason": null,
+          "date": "2026-11-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              11,
+              1
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              16,
+              5
+            ],
+            "THROWS": [
+              14,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_CESENA_CATANZARO",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              9
+            ],
+            "SOT": [
+              4,
+              4
+            ],
+            "SHOTS": [
+              12,
+              11
+            ],
+            "THROWS": [
+              18,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_FCSÜDTIROL_CESENA",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              4
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              16,
+              25
+            ],
+            "THROWS": [
+              24,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20261027_CESENA_EMPOLIFC",
+          "reason": null,
+          "date": "2026-10-27",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              13,
+              11
+            ],
+            "THROWS": [
+              18,
+              26
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_MODENA_CESENA",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              1
+            ],
+            "SOT": [
+              5,
+              1
+            ],
+            "SHOTS": [
+              19,
+              4
+            ],
+            "THROWS": [
+              25,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_CESENA_AVELLINO",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              18,
+              20
+            ],
+            "THROWS": [
+              26,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_BENEVENTO_CESENA",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              5
+            ],
+            "SOT": [
+              6,
+              1
+            ],
+            "SHOTS": [
+              18,
+              11
+            ],
+            "THROWS": [
+              19,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260918_JUVESTABIA_CESENA",
+          "reason": null,
+          "date": "2026-09-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              2
+            ],
+            "SOT": [
+              3,
+              3
+            ],
+            "SHOTS": [
+              15,
+              18
+            ],
+            "THROWS": [
+              17,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_CESENA_USCREMONESE",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              2,
+              6
+            ],
+            "SHOTS": [
+              8,
+              19
+            ],
+            "THROWS": [
+              17,
+              22
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 3,
+          "index": 0.3
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 2,
+          "index": 0.67
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 1,
+          "index": 0.2
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 7,
+          "success_matches": 2,
+          "index": 0.29
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 2,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 1,
+          "tied": 9,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 7,
+          "tied": 12,
+          "losing": 8
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 3,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 7,
+          "losing": 4
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 7,
+          "tied": 10,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 8,
+          "tied": 4,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 2,
+          "tied": 3,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 3,
+          "losing": 3
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "home_conceded": [
+        1,
+        3,
+        1,
+        3,
+        0,
+        5
+      ],
+      "away_scored": [
+        1,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "away_conceded": [
+        0,
+        3,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "home_conceded": [
+        1,
+        3,
+        1,
+        3,
+        0,
+        5
+      ],
+      "away_scored": [
+        1,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "away_conceded": [
+        0,
+        3,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "home_conceded": [
+        1,
+        2,
+        1,
+        2,
+        0,
+        5
+      ],
+      "away_scored": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "away_conceded": [
+        0,
+        3,
+        2,
+        0,
+        1,
+        1
+      ]
+    }
+  }
+}

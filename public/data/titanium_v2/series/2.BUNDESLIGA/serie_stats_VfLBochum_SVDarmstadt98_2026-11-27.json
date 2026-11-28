@@ -1,0 +1,3649 @@
+{
+  "metadata": {
+    "competition": "2. Bundesliga",
+    "fixture": "VfL Bochum vs SV Darmstadt 98",
+    "date": "2026-11-27",
+    "generated_at": "2026-11-27T22:45:45.720195",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No wins: 3",
+      "Scoring: 4",
+      "No Clean Sheet: 4"
+    ],
+    "team_streaks": {
+      "home": [
+        "No Clean Sheet: 10",
+        "Under 1.5 Team Goals: 7/10",
+        "Over 9.5 Corners: 7/10",
+        "Under 4.5 Corners (Team): 4/5",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 8/10",
+        "Under 22.5 Fouls: 7/10",
+        "Under 11.5 Fouls (Team): 6/8",
+        "Over 38.5 Throws: 5/7",
+        "Over 18.5 Throws (Team): 7/10",
+        "Over 3.5 Offsides: 7/10",
+        "Over 1.5 Offsides (Team): 7/10",
+        "Over 1.5 Yellow Cards (Team): 7/10",
+        "Opponent Under 11.5 Fouls: 8/10",
+        "Opponent Under 1.5 Offsides: 4/5",
+        "Opponent Over 2.5 Keeper Saves: 7/10",
+        "Opponent Over 4.5 Corners: 4/5",
+        "Opponent Over 3.5 SOT: 6/8",
+        "First to concede: 7/10",
+        "First half loser: 5/7"
+      ],
+      "away": [
+        "No Clean Sheet: 3",
+        "Over 8.5 SOT: 7/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 7/10",
+        "Under 11.5 Fouls (Team): 5/7",
+        "Under 38.5 Throws: 5/7",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Over 4.5 Yellow Cards: 7/10",
+        "Opponent Over 11.5 Fouls: 8/10",
+        "Opponent Under 1.5 Offsides: 5/7",
+        "Opponent Under 2.5 Keeper Saves: 7/10",
+        "Opponent Over 1.5 Yellow Cards: 8/10",
+        "Opponent Over 3.5 SOT: 8/10",
+        "First to concede: 8/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "VfL Bochum",
+      "away": "SV Darmstadt 98"
+    },
+    "cutoff_date_exclusive": "2026-11-27",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 5/7",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 4/5",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 10/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 5/7",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 7/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/10",
+          "history_count": 12,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 4/5",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 5/6",
+          "history_count": 6,
+          "usable_recent_count": 6,
+          "window": 6,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 4/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Opponent Over 6.5 Corners: 4/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 4/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 4/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 4/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 5/5",
+          "history_count": 5,
+          "usable_recent_count": 5,
+          "window": 5,
+          "successes": 5,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "opponent_team": "SV Darmstadt 98",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "opponent_team": "VfL Bochum",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.9,
+          "variance": 8.322222222222223,
+          "standard_deviation": 2.8848262031225076,
+          "dispersion_index": 1.6984126984126984,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.1,
+          "variance": 9.433333333333334,
+          "standard_deviation": 3.0713731999438516,
+          "dispersion_index": 1.8496732026143792,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 5.5,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.8,
+          "variance": 9.733333333333333,
+          "standard_deviation": 3.119829055146024,
+          "dispersion_index": 2.0277777777777777,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 6.800000000000001
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 4.277777777777778,
+          "standard_deviation": 2.068278940998476,
+          "dispersion_index": 0.9506172839506173,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.8,
+          "variance": 46.4,
+          "standard_deviation": 6.81175454637056,
+          "dispersion_index": 2.761904761904762,
+          "quantiles": {
+            "q20": 11.4,
+            "q50": 15.5,
+            "q80": 21.400000000000002
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.9,
+          "variance": 11.21111111111111,
+          "standard_deviation": 3.3482997343593826,
+          "dispersion_index": 0.8065547561950439,
+          "quantiles": {
+            "q20": 11.6,
+            "q50": 14.0,
+            "q80": 16.4
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.0,
+          "variance": 24.666666666666668,
+          "standard_deviation": 4.96655480858378,
+          "dispersion_index": 1.1212121212121213,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 22.5,
+            "q80": 26.2
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.5,
+          "variance": 22.27777777777778,
+          "standard_deviation": 4.719934086168766,
+          "dispersion_index": 1.2730158730158732,
+          "quantiles": {
+            "q20": 15.0,
+            "q50": 16.5,
+            "q80": 20.8
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.2,
+          "variance": 3.2888888888888888,
+          "standard_deviation": 1.8135294011647258,
+          "dispersion_index": 0.783068783068783,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.3,
+          "variance": 6.011111111111111,
+          "standard_deviation": 2.4517567397911058,
+          "dispersion_index": 0.8234398782343988,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 8.0,
+            "q80": 9.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.2,
+          "variance": 4.844444444444444,
+          "standard_deviation": 2.2010098692292237,
+          "dispersion_index": 1.5138888888888886,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 3.0,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 4.277777777777778,
+          "standard_deviation": 2.068278940998476,
+          "dispersion_index": 0.7777777777777778,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 6.5,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.8,
+          "variance": 5.288888888888889,
+          "standard_deviation": 2.2997584414213788,
+          "dispersion_index": 0.44821092278719393,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 12.0,
+            "q80": 12.600000000000001
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.8,
+          "variance": 22.622222222222224,
+          "standard_deviation": 4.756282395129858,
+          "dispersion_index": 1.2709113607990012,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 18.0,
+            "q80": 21.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.3,
+          "variance": 13.122222222222222,
+          "standard_deviation": 3.6224607965059086,
+          "dispersion_index": 0.6799078871617731,
+          "quantiles": {
+            "q20": 16.0,
+            "q50": 20.0,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 12,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.0,
+          "variance": 5.777777777777778,
+          "standard_deviation": 2.4037008503093262,
+          "dispersion_index": 0.30409356725146197,
+          "quantiles": {
+            "q20": 17.6,
+            "q50": 19.0,
+            "q80": 21.0
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.833333333333333,
+          "variance": 1.3666666666666667,
+          "standard_deviation": 1.1690451944500122,
+          "dispersion_index": 0.2827586206896552,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.6666666666666665,
+          "variance": 7.866666666666666,
+          "standard_deviation": 2.804757862395017,
+          "dispersion_index": 2.1454545454545455,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 9.5,
+          "standard_deviation": 3.082207001484488,
+          "dispersion_index": 2.111111111111111,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 3.1,
+          "standard_deviation": 1.760681686165901,
+          "dispersion_index": 0.8857142857142858,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.333333333333332,
+          "variance": 38.666666666666664,
+          "standard_deviation": 6.2182527020592095,
+          "dispersion_index": 2.230769230769231,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 17.5,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.833333333333334,
+          "variance": 11.366666666666667,
+          "standard_deviation": 3.3714487489307423,
+          "dispersion_index": 0.8857142857142857,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 13.0,
+            "q80": 14.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 23.5,
+          "variance": 24.7,
+          "standard_deviation": 4.969909455915671,
+          "dispersion_index": 1.0510638297872341,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 24.0,
+            "q80": 27.0
+          }
+        },
+        {
+          "subject_team": "VfL Bochum",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 6,
+          "recent_count": 6,
+          "valid_count": 6,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.833333333333332,
+          "variance": 26.166666666666668,
+          "standard_deviation": 5.115336417740935,
+          "dispersion_index": 1.5544554455445547,
+          "quantiles": {
+            "q20": 15.0,
+            "q50": 16.5,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 1.0,
+          "standard_deviation": 1.0,
+          "dispersion_index": 0.25,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.6,
+          "variance": 5.3,
+          "standard_deviation": 2.3021728866442674,
+          "dispersion_index": 0.6973684210526316,
+          "quantiles": {
+            "q20": 6.4,
+            "q50": 8.0,
+            "q80": 9.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 1.8,
+          "variance": 0.7,
+          "standard_deviation": 0.8366600265340756,
+          "dispersion_index": 0.38888888888888884,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 2.0,
+            "q80": 2.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.6,
+          "variance": 0.3,
+          "standard_deviation": 0.5477225575051661,
+          "dispersion_index": 0.045454545454545456,
+          "quantiles": {
+            "q20": 6.0,
+            "q50": 7.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 9.8,
+          "variance": 1.7,
+          "standard_deviation": 1.3038404810405297,
+          "dispersion_index": 0.173469387755102,
+          "quantiles": {
+            "q20": 9.0,
+            "q50": 9.0,
+            "q80": 10.4
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.0,
+          "variance": 18.5,
+          "standard_deviation": 4.301162633521313,
+          "dispersion_index": 1.0277777777777777,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 20.0,
+            "q80": 21.2
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.8,
+          "variance": 24.2,
+          "standard_deviation": 4.919349550499537,
+          "dispersion_index": 1.3595505617977528,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 16.0,
+            "q80": 22.4
+          }
+        },
+        {
+          "subject_team": "SV Darmstadt 98",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 5,
+          "recent_count": 5,
+          "valid_count": 5,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.8,
+          "variance": 1.7,
+          "standard_deviation": 1.3038404810405297,
+          "dispersion_index": 0.09550561797752809,
+          "quantiles": {
+            "q20": 16.8,
+            "q50": 18.0,
+            "q80": 19.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "2. Bundesliga",
+    "fixture": "VfL Bochum vs SV Darmstadt 98",
+    "date": "2026-11-27",
+    "kickoff_utc": "2026-11-27T17:30:00+00:00",
+    "captured_at_utc": "2026-11-28T03:45:45.720230+00:00",
+    "reason": null,
+    "event_cutoff_utc": "2026-11-27T17:30:00+00:00",
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261121_FCSTPAULI_VFLBOCHUM",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              1
+            ],
+            "SOT": [
+              8,
+              3
+            ],
+            "SHOTS": [
+              19,
+              14
+            ],
+            "THROWS": [
+              25,
+              23
+            ]
+          },
+          "kickoff_utc": "2026-11-21T19:30:00.000Z",
+          "observed_at_utc": "2026-11-25T15:18:11.134777+00:00"
+        },
+        {
+          "match_id": "20261108_VFLBOCHUM_KARLSRUHERSC",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              1
+            ],
+            "SOT": [
+              10,
+              4
+            ],
+            "SHOTS": [
+              27,
+              14
+            ],
+            "THROWS": [
+              22,
+              20
+            ]
+          },
+          "kickoff_utc": "2026-11-08T12:30:00.000Z",
+          "observed_at_utc": "2026-11-09T11:50:38.380976+00:00"
+        },
+        {
+          "match_id": "20261030_ENERGIECOTTBUS_VFLBOCHUM",
+          "reason": null,
+          "date": "2026-10-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              14,
+              12
+            ],
+            "THROWS": [
+              16,
+              25
+            ]
+          },
+          "kickoff_utc": "2026-10-30T17:30:00.000Z",
+          "observed_at_utc": "2026-11-03T15:07:45.589760+00:00"
+        },
+        {
+          "match_id": "20261023_VFLBOCHUM_VFLWOLFSBURG",
+          "reason": null,
+          "date": "2026-10-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              7
+            ],
+            "SOT": [
+              5,
+              5
+            ],
+            "SHOTS": [
+              19,
+              14
+            ],
+            "THROWS": [
+              18,
+              9
+            ]
+          },
+          "kickoff_utc": "2026-10-23T16:30:00.000Z",
+          "observed_at_utc": "2026-10-27T17:23:33.372516+00:00"
+        },
+        {
+          "match_id": "20261017_KAISERSLAUTERN_VFLBOCHUM",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              4
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              16,
+              8
+            ],
+            "THROWS": [
+              17,
+              29
+            ]
+          },
+          "kickoff_utc": "2026-10-17T11:00:00.000Z",
+          "observed_at_utc": "2026-10-23T00:06:07.703772Z"
+        },
+        {
+          "match_id": "20261011_VFLBOCHUM_ARMINIABIELEFELD",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              4
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              9,
+              12
+            ],
+            "THROWS": [
+              27,
+              24
+            ]
+          },
+          "kickoff_utc": "2026-10-11T11:30:00.000Z",
+          "observed_at_utc": "2026-10-15T15:59:16+00:00"
+        },
+        {
+          "match_id": "20260920_HANNOVER96_VFLBOCHUM",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              12
+            ],
+            "SOT": [
+              7,
+              10
+            ],
+            "SHOTS": [
+              10,
+              28
+            ],
+            "THROWS": [
+              15,
+              13
+            ]
+          },
+          "kickoff_utc": "2026-09-20T11:30:00.000Z",
+          "observed_at_utc": "2026-09-22T19:56:48+00:00"
+        },
+        {
+          "match_id": "20260912_VFLBOCHUM_GREUTHERFÜRTH",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              7
+            ],
+            "SOT": [
+              5,
+              6
+            ],
+            "SHOTS": [
+              16,
+              18
+            ],
+            "THROWS": [
+              18,
+              15
+            ]
+          },
+          "kickoff_utc": "2026-09-12T11:00:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:27+00:00"
+        },
+        {
+          "match_id": "20260905_DYNAMODRESDEN_VFLBOCHUM",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              4
+            ],
+            "SOT": [
+              3,
+              6
+            ],
+            "SHOTS": [
+              14,
+              15
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          },
+          "kickoff_utc": "2026-09-05T18:30:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:26+00:00"
+        },
+        {
+          "match_id": "20260828_VFLBOCHUM_VFLOSNABRÜCK",
+          "reason": null,
+          "date": "2026-08-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              1
+            ],
+            "SOT": [
+              1,
+              2
+            ],
+            "SHOTS": [
+              20,
+              8
+            ],
+            "THROWS": [
+              26,
+              15
+            ]
+          },
+          "kickoff_utc": "2026-08-28T16:30:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:27+00:00"
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261120_SVDARMSTADT98_1FCHEIDENHEIM",
+          "reason": null,
+          "date": "2026-11-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              12,
+              21
+            ],
+            "THROWS": [
+              20,
+              18
+            ]
+          },
+          "kickoff_utc": "2026-11-20T17:30:00.000Z",
+          "observed_at_utc": "2026-11-25T15:18:11.308587+00:00"
+        },
+        {
+          "match_id": "20261107_NÜRNBERG_SVDARMSTADT98",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              3
+            ],
+            "SOT": [
+              7,
+              2
+            ],
+            "SHOTS": [
+              22,
+              10
+            ],
+            "THROWS": [
+              19,
+              13
+            ]
+          },
+          "kickoff_utc": "2026-11-07T12:00:00.000Z",
+          "observed_at_utc": "2026-11-09T11:50:38.674436+00:00"
+        },
+        {
+          "match_id": "20261031_SVDARMSTADT98_FCMAGDEBURG",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              15,
+              12
+            ],
+            "THROWS": [
+              16,
+              21
+            ]
+          },
+          "kickoff_utc": "2026-10-31T12:00:00.000Z",
+          "observed_at_utc": "2026-11-03T15:07:45.634854+00:00"
+        },
+        {
+          "match_id": "20261023_SVDARMSTADT98_FCSTPAULI",
+          "reason": null,
+          "date": "2026-10-23",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              6
+            ],
+            "SOT": null,
+            "SHOTS": [
+              12,
+              16
+            ],
+            "THROWS": [
+              17,
+              20
+            ]
+          },
+          "kickoff_utc": "2026-10-23T16:30:00.000Z",
+          "observed_at_utc": "2026-10-27T17:23:33.320986+00:00"
+        },
+        {
+          "match_id": "20261018_KARLSRUHERSC_SVDARMSTADT98",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              7,
+              1
+            ],
+            "SHOTS": [
+              15,
+              9
+            ],
+            "THROWS": [
+              18,
+              22
+            ]
+          },
+          "kickoff_utc": "2026-10-18T11:30:00.000Z",
+          "observed_at_utc": "2026-10-23T00:06:14.485945Z"
+        },
+        {
+          "match_id": "20261010_SVDARMSTADT98_ENERGIECOTTBUS",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              8
+            ],
+            "SOT": [
+              7,
+              6
+            ],
+            "SHOTS": [
+              16,
+              10
+            ],
+            "THROWS": [
+              22,
+              21
+            ]
+          },
+          "kickoff_utc": "2026-10-10T11:00:00.000Z",
+          "observed_at_utc": "2026-10-15T15:59:16+00:00"
+        },
+        {
+          "match_id": "20260918_VFLWOLFSBURG_SVDARMSTADT98",
+          "reason": null,
+          "date": "2026-09-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              5
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              20,
+              12
+            ],
+            "THROWS": [
+              16,
+              16
+            ]
+          },
+          "kickoff_utc": "2026-09-18T16:30:00.000Z",
+          "observed_at_utc": "2026-09-22T19:56:48+00:00"
+        },
+        {
+          "match_id": "20260911_SVDARMSTADT98_ARMINIABIELEFELD",
+          "reason": null,
+          "date": "2026-09-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              8
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              12,
+              16
+            ],
+            "THROWS": [
+              23,
+              23
+            ]
+          },
+          "kickoff_utc": "2026-09-11T16:30:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:27+00:00"
+        },
+        {
+          "match_id": "20260905_KAISERSLAUTERN_SVDARMSTADT98",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              3
+            ],
+            "SOT": [
+              7,
+              2
+            ],
+            "SHOTS": [
+              21,
+              9
+            ],
+            "THROWS": [
+              19,
+              24
+            ]
+          },
+          "kickoff_utc": "2026-09-05T11:00:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:26+00:00"
+        },
+        {
+          "match_id": "20260830_SVDARMSTADT98_HANNOVER96",
+          "reason": null,
+          "date": "2026-08-30",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              11
+            ],
+            "SOT": [
+              3,
+              7
+            ],
+            "SHOTS": [
+              11,
+              25
+            ],
+            "THROWS": [
+              20,
+              15
+            ]
+          },
+          "kickoff_utc": "2026-08-30T11:30:00.000Z",
+          "observed_at_utc": "2026-09-17T16:35:27+00:00"
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.14,
+      "label": "Reposé",
+      "days_rest": 6
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 3,
+          "index": 0.3
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 1,
+          "index": 0.17
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 11,
+          "success_matches": 3,
+          "index": 0.27
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 1,
+          "tied": 6,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 9,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 3,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 5,
+          "losing": 0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 2,
+          "tied": 4,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 1,
+          "tied": 11,
+          "losing": 10
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 0,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 0,
+          "tied": 6,
+          "losing": 9
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "home_conceded": [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "away_scored": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "away_conceded": [
+        4,
+        0,
+        2,
+        2,
+        4,
+        3
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "home_conceded": [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "away_scored": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "away_conceded": [
+        4,
+        0,
+        2,
+        2,
+        4,
+        3
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "home_conceded": [
+        3,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "away_scored": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "away_conceded": [
+        3,
+        0,
+        2,
+        2,
+        4,
+        3
+      ]
+    }
+  }
+}

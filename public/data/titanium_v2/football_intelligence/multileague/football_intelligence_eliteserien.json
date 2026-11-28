@@ -5,11 +5,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-24",
+    "cutoff": "2026-11-28",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "316cb9dcf001e4bde482c1dded7ef4705dd22a9a804c62dd3139f27fd840481b",
-    "historical_matches_replayed": 904,
+    "historical_dataset_sha256": "ab26f6a5ec7851e28b4418711d43ca8f2667c7d46c8f2175be76114cdd6be661",
+    "historical_matches_replayed": 936,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_policy": "SOURCE_BOUND_OBSERVATIONS_STRICTLY_BEFORE_CUTOFF",
     "history_provenance": {
@@ -106,7 +106,7 @@
           "season": "2025"
         },
         {
-          "count": 184,
+          "count": 216,
           "phase": "all",
           "season": "2026"
         }
@@ -129,89 +129,89 @@
     "standings_schema_version": "1.0.0",
     "target_admission_evidence": [
       {
-        "away": "Vålerenga",
+        "away": "KFUM",
         "home": "Bodø/Glimt",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5104932",
+        "provider_match_id": "5105057",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "NOR_EL_24_26",
         "season": "2026"
       },
       {
-        "away": "Rosenborg",
-        "home": "HamKam",
+        "away": "Molde",
+        "home": "Rosenborg",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5104937",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "NOR_EL_24_26",
-        "season": "2026"
-      },
-      {
-        "away": "Tromsø",
-        "home": "Viking",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5104930",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "NOR_EL_24_26",
-        "season": "2026"
-      },
-      {
-        "away": "KFUM",
-        "home": "Kristiansund",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5104933",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "NOR_EL_24_26",
-        "season": "2026"
-      },
-      {
-        "away": "Brann",
-        "home": "Lillestrøm",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": null,
-        "phase": null,
-        "provider_match_id": "5104931",
+        "provider_match_id": "5105059",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "NOR_EL_24_26",
         "season": "2026"
       },
       {
         "away": "Aalesund",
-        "home": "Sarpsborg",
+        "home": "Fredrikstad",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5104935",
+        "provider_match_id": "5105061",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "NOR_EL_24_26",
         "season": "2026"
       },
       {
-        "away": "Sandefjord",
+        "away": "Kristiansund",
+        "home": "Brann",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5105060",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "NOR_EL_24_26",
+        "season": "2026"
+      },
+      {
+        "away": "Tromsø",
+        "home": "Sandefjord",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5105062",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "NOR_EL_24_26",
+        "season": "2026"
+      },
+      {
+        "away": "Sarpsborg",
         "home": "Start",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5104936",
+        "provider_match_id": "5105063",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "NOR_EL_24_26",
         "season": "2026"
       },
       {
-        "away": "Fredrikstad",
-        "home": "Molde",
+        "away": "Vålerenga",
+        "home": "Viking",
         "identity_basis": "SOURCE_BOUND_HISTORY",
         "observed_at": null,
         "phase": null,
-        "provider_match_id": "5104934",
+        "provider_match_id": "5105058",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "NOR_EL_24_26",
+        "season": "2026"
+      },
+      {
+        "away": "HamKam",
+        "home": "Lillestrøm",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": null,
+        "phase": null,
+        "provider_match_id": "5105064",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "NOR_EL_24_26",
         "season": "2026"
@@ -223,88 +223,88 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 1,
-      "rating": 1712.39,
+      "rating": 1718.9,
       "team_name": "Bodø/Glimt"
     },
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 2,
-      "rating": 1708.32,
+      "rating": 1694.76,
       "team_name": "Viking"
     },
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 3,
-      "rating": 1573.06,
-      "team_name": "Tromsø"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 4,
-      "rating": 1568.26,
+      "rating": 1588.29,
       "team_name": "Rosenborg"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 5,
-      "rating": 1553.3,
-      "team_name": "Molde"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 6,
-      "rating": 1542.56,
-      "team_name": "Brann"
-    },
-    {
-      "matches_observed_total": 83,
-      "rank": 7,
-      "rating": 1531.01,
+      "matches_observed_total": 87,
+      "rank": 4,
+      "rating": 1564.62,
       "team_name": "Lillestrøm"
     },
     {
-      "matches_observed_total": 83,
+      "matches_observed_total": 117,
+      "rank": 5,
+      "rating": 1563.34,
+      "team_name": "Tromsø"
+    },
+    {
+      "matches_observed_total": 117,
+      "rank": 6,
+      "rating": 1552.37,
+      "team_name": "Brann"
+    },
+    {
+      "matches_observed_total": 117,
+      "rank": 7,
+      "rating": 1544.42,
+      "team_name": "Molde"
+    },
+    {
+      "matches_observed_total": 87,
       "rank": 8,
-      "rating": 1521.5,
+      "rating": 1504.52,
       "team_name": "Fredrikstad"
     },
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 9,
-      "rating": 1505.19,
-      "team_name": "Sarpsborg"
-    },
-    {
-      "matches_observed_total": 83,
-      "rank": 10,
-      "rating": 1495.11,
-      "team_name": "KFUM"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 11,
-      "rating": 1493.35,
+      "rating": 1494.27,
       "team_name": "Sandefjord"
     },
     {
-      "matches_observed_total": 53,
-      "rank": 12,
-      "rating": 1489.85,
-      "team_name": "Aalesund"
-    },
-    {
-      "matches_observed_total": 83,
-      "rank": 13,
-      "rating": 1487.06,
+      "matches_observed_total": 87,
+      "rank": 10,
+      "rating": 1490.36,
       "team_name": "Vålerenga"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 14,
-      "rating": 1472.67,
+      "matches_observed_total": 117,
+      "rank": 11,
+      "rating": 1481.44,
+      "team_name": "Sarpsborg"
+    },
+    {
+      "matches_observed_total": 87,
+      "rank": 12,
+      "rating": 1479.16,
+      "team_name": "KFUM"
+    },
+    {
+      "matches_observed_total": 117,
+      "rank": 13,
+      "rating": 1476.02,
       "team_name": "HamKam"
+    },
+    {
+      "matches_observed_total": 57,
+      "rank": 14,
+      "rating": 1466.07,
+      "team_name": "Aalesund"
     },
     {
       "matches_observed_total": 30,
@@ -313,22 +313,22 @@
       "team_name": "Bryne FK"
     },
     {
-      "matches_observed_total": 30,
+      "matches_observed_total": 87,
       "rank": 16,
-      "rating": 1442.9,
-      "team_name": "Stabæk"
+      "rating": 1458.29,
+      "team_name": "Kristiansund"
     },
     {
-      "matches_observed_total": 23,
+      "matches_observed_total": 27,
       "rank": 17,
-      "rating": 1434.92,
+      "rating": 1445.1,
       "team_name": "Start"
     },
     {
-      "matches_observed_total": 83,
+      "matches_observed_total": 30,
       "rank": 18,
-      "rating": 1433.39,
-      "team_name": "Kristiansund"
+      "rating": 1442.9,
+      "team_name": "Stabæk"
     },
     {
       "matches_observed_total": 60,
@@ -351,116 +351,116 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
       "rank": 1,
-      "rating": 1712.39,
+      "rating": 1718.9,
       "team_name": "Bodø/Glimt"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
       "rank": 2,
-      "rating": 1708.32,
+      "rating": 1694.76,
       "team_name": "Viking"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
       "rank": 3,
-      "rating": 1573.06,
-      "team_name": "Tromsø"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
-      "rank": 4,
-      "rating": 1568.26,
+      "rating": 1588.29,
       "team_name": "Rosenborg"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
-      "rank": 5,
-      "rating": 1553.3,
-      "team_name": "Molde"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
-      "rank": 6,
-      "rating": 1542.56,
-      "team_name": "Brann"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 83,
-      "rank": 7,
-      "rating": 1531.01,
+      "matches_observed_season": 27,
+      "matches_observed_total": 87,
+      "rank": 4,
+      "rating": 1564.62,
       "team_name": "Lillestrøm"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 83,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
+      "rank": 5,
+      "rating": 1563.34,
+      "team_name": "Tromsø"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
+      "rank": 6,
+      "rating": 1552.37,
+      "team_name": "Brann"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
+      "rank": 7,
+      "rating": 1544.42,
+      "team_name": "Molde"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 87,
       "rank": 8,
-      "rating": 1521.5,
+      "rating": 1504.52,
       "team_name": "Fredrikstad"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
       "rank": 9,
-      "rating": 1505.19,
-      "team_name": "Sarpsborg"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 83,
-      "rank": 10,
-      "rating": 1495.11,
-      "team_name": "KFUM"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
-      "rank": 11,
-      "rating": 1493.35,
+      "rating": 1494.27,
       "team_name": "Sandefjord"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 53,
-      "rank": 12,
-      "rating": 1489.85,
-      "team_name": "Aalesund"
-    },
-    {
-      "matches_observed_season": 23,
-      "matches_observed_total": 83,
-      "rank": 13,
-      "rating": 1487.06,
+      "matches_observed_season": 27,
+      "matches_observed_total": 87,
+      "rank": 10,
+      "rating": 1490.36,
       "team_name": "Vålerenga"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 113,
-      "rank": 14,
-      "rating": 1472.67,
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
+      "rank": 11,
+      "rating": 1481.44,
+      "team_name": "Sarpsborg"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 87,
+      "rank": 12,
+      "rating": 1479.16,
+      "team_name": "KFUM"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 117,
+      "rank": 13,
+      "rating": 1476.02,
       "team_name": "HamKam"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 23,
-      "rank": 15,
-      "rating": 1434.92,
-      "team_name": "Start"
+      "matches_observed_season": 27,
+      "matches_observed_total": 57,
+      "rank": 14,
+      "rating": 1466.07,
+      "team_name": "Aalesund"
     },
     {
-      "matches_observed_season": 23,
-      "matches_observed_total": 83,
-      "rank": 16,
-      "rating": 1433.39,
+      "matches_observed_season": 27,
+      "matches_observed_total": 87,
+      "rank": 15,
+      "rating": 1458.29,
       "team_name": "Kristiansund"
+    },
+    {
+      "matches_observed_season": 27,
+      "matches_observed_total": 27,
+      "rank": 16,
+      "rating": 1445.1,
+      "team_name": "Start"
     }
   ],
   "historical_matches": [
@@ -65311,9 +65311,7 @@
           "rating_pre_match": 1475.83
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1532.62,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -65358,8 +65356,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 0,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65429,8 +65427,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 0,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65453,77 +65451,6 @@
           "matches_observed_total": 113,
           "rank_in_league": 14,
           "rating_pre_match": 1472.67
-        }
-      }
-    },
-    {
-      "active_league_mean": 1532.62,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Tromsø",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Viking",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": null,
-        "static_tags": []
-      },
-      "match_id": "20261025_VIKING_TROMSØ",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1495.75,
-          "opp_strength_l5_contextualized_gap_avg": -36.87,
-          "schedule_difficulty_vs_active_mean": -36.87,
-          "schedule_difficulty_vs_nominal_anchor": -4.25
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1512.66,
-          "opp_strength_l5_contextualized_gap_avg": -19.96,
-          "schedule_difficulty_vs_active_mean": -19.96,
-          "schedule_difficulty_vs_nominal_anchor": 12.66
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "is_rivalry": null,
-        "source": null,
-        "static_tags": [],
-        "status": "NOT_EVALUATED"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 113,
-          "matches_observed_season": 23,
-          "matches_observed_total": 113,
-          "rank_in_league": 3,
-          "rating_pre_match": 1573.06
-        },
-        "diff_home_minus_away": 135.26,
-        "expected_score_away": 0.272871,
-        "expected_score_home": 0.727129,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 113,
-          "matches_observed_season": 23,
-          "matches_observed_total": 113,
-          "rank_in_league": 2,
-          "rating_pre_match": 1708.32
         }
       }
     },
@@ -65571,8 +65498,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65581,7 +65508,7 @@
           "matches_observed": 83,
           "matches_observed_season": 23,
           "matches_observed_total": 83,
-          "rank_in_league": 10,
+          "rank_in_league": 11,
           "rating_pre_match": 1495.11
         },
         "diff_home_minus_away": -61.72,
@@ -65642,8 +65569,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 3,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65666,6 +65593,77 @@
           "matches_observed_total": 83,
           "rank_in_league": 7,
           "rating_pre_match": 1531.01
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fredrikstad",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Molde",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261025_MOLDE_FREDRIKSTAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1597.74,
+          "opp_strength_l5_contextualized_gap_avg": 65.12,
+          "schedule_difficulty_vs_active_mean": 65.12,
+          "schedule_difficulty_vs_nominal_anchor": 97.74
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1477.81,
+          "opp_strength_l5_contextualized_gap_avg": -54.81,
+          "schedule_difficulty_vs_active_mean": -54.81,
+          "schedule_difficulty_vs_nominal_anchor": -22.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 5,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 83,
+          "matches_observed_season": 23,
+          "matches_observed_total": 83,
+          "rank_in_league": 8,
+          "rating_pre_match": 1521.5
+        },
+        "diff_home_minus_away": 31.8,
+        "expected_score_away": 0.405041,
+        "expected_score_home": 0.594959,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 23,
+          "matches_observed_total": 113,
+          "rank_in_league": 5,
+          "rating_pre_match": 1553.3
         }
       }
     },
@@ -65713,8 +65711,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65723,7 +65721,7 @@
           "matches_observed": 53,
           "matches_observed_season": 23,
           "matches_observed_total": 53,
-          "rank_in_league": 12,
+          "rank_in_league": 13,
           "rating_pre_match": 1489.85
         },
         "diff_home_minus_away": 15.34,
@@ -65784,8 +65782,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026",
       "team_strength": {
         "away": {
@@ -65794,7 +65792,7 @@
           "matches_observed": 113,
           "matches_observed_season": 23,
           "matches_observed_total": 113,
-          "rank_in_league": 11,
+          "rank_in_league": 12,
           "rating_pre_match": 1493.35
         },
         "diff_home_minus_away": -58.42,
@@ -65814,10 +65812,10 @@
     {
       "active_league_mean": 1532.62,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Fredrikstad",
+      "away_team": "Tromsø",
       "date": "2026-10-25",
       "decision_effect": "NONE",
-      "home_team": "Molde",
+      "home_team": "Viking",
       "match_context": {
         "as_of": "2026-10-25",
         "decision_effect": "NONE",
@@ -65826,25 +65824,1802 @@
         "source": null,
         "static_tags": []
       },
-      "match_id": "20261025_MOLDE_FREDRIKSTAD",
+      "match_id": "20261025_VIKING_TROMSØ",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1597.74,
-          "opp_strength_l5_contextualized_gap_avg": 65.12,
-          "schedule_difficulty_vs_active_mean": 65.12,
-          "schedule_difficulty_vs_nominal_anchor": 97.74
+          "opp_strength_l5_avg": 1495.75,
+          "opp_strength_l5_contextualized_gap_avg": -36.87,
+          "schedule_difficulty_vs_active_mean": -36.87,
+          "schedule_difficulty_vs_nominal_anchor": -4.25
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1477.81,
-          "opp_strength_l5_contextualized_gap_avg": -54.81,
-          "schedule_difficulty_vs_active_mean": -54.81,
-          "schedule_difficulty_vs_nominal_anchor": -22.19
+          "opp_strength_l5_avg": 1512.66,
+          "opp_strength_l5_contextualized_gap_avg": -19.96,
+          "schedule_difficulty_vs_active_mean": -19.96,
+          "schedule_difficulty_vs_nominal_anchor": 12.66
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 23,
+          "matches_observed_total": 113,
+          "rank_in_league": 4,
+          "rating_pre_match": 1573.06
+        },
+        "diff_home_minus_away": 135.26,
+        "expected_score_away": 0.272871,
+        "expected_score_home": 0.727129,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 23,
+          "matches_observed_total": 113,
+          "rank_in_league": 1,
+          "rating_pre_match": 1708.32
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Viking",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Bodø/Glimt",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261030_BODØGLIMT_VIKING",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.77,
+          "opp_strength_l5_contextualized_gap_avg": -3.86,
+          "schedule_difficulty_vs_active_mean": -3.85,
+          "schedule_difficulty_vs_nominal_anchor": 28.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.06,
+          "opp_strength_l5_contextualized_gap_avg": -41.56,
+          "schedule_difficulty_vs_active_mean": -41.56,
+          "schedule_difficulty_vs_nominal_anchor": -8.94
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 1,
+          "rating_pre_match": 1713.78
+        },
+        "diff_home_minus_away": -17.74,
+        "expected_score_away": 0.475183,
+        "expected_score_home": 0.524817,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 2,
+          "rating_pre_match": 1696.04
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sandefjord",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Aalesund",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261031_AALESUND_SANDEFJORD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.11,
+          "opp_strength_l5_contextualized_gap_avg": 5.49,
+          "schedule_difficulty_vs_active_mean": 5.49,
+          "schedule_difficulty_vs_nominal_anchor": 38.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.74,
+          "opp_strength_l5_contextualized_gap_avg": -37.88,
+          "schedule_difficulty_vs_active_mean": -37.88,
+          "schedule_difficulty_vs_nominal_anchor": -5.26
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 4,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 12,
+          "rating_pre_match": 1482.68
+        },
+        "diff_home_minus_away": -1.39,
+        "expected_score_away": 0.451779,
+        "expected_score_home": 0.548221,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 54,
+          "matches_observed_season": 24,
+          "matches_observed_total": 54,
+          "rank_in_league": 13,
+          "rating_pre_match": 1481.29
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rosenborg",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Fredrikstad",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261031_FREDRIKSTAD_ROSENBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.81,
+          "opp_strength_l5_contextualized_gap_avg": -27.81,
+          "schedule_difficulty_vs_active_mean": -27.81,
+          "schedule_difficulty_vs_nominal_anchor": 4.81
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1566.78,
+          "opp_strength_l5_contextualized_gap_avg": 34.16,
+          "schedule_difficulty_vs_active_mean": 34.16,
+          "schedule_difficulty_vs_nominal_anchor": 66.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 3,
+          "rating_pre_match": 1576.54
+        },
+        "diff_home_minus_away": -63.14,
+        "expected_score_away": 0.540406,
+        "expected_score_home": 0.459594,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 9,
+          "rating_pre_match": 1513.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Molde",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Brann",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_BRANN_MOLDE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.59,
+          "opp_strength_l5_contextualized_gap_avg": -44.03,
+          "schedule_difficulty_vs_active_mean": -44.03,
+          "schedule_difficulty_vs_nominal_anchor": -11.41
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1573.8,
+          "opp_strength_l5_contextualized_gap_avg": 41.18,
+          "schedule_difficulty_vs_active_mean": 41.18,
+          "schedule_difficulty_vs_nominal_anchor": 73.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 5,
+          "rating_pre_match": 1561.4
+        },
+        "diff_home_minus_away": -28.16,
+        "expected_score_away": 0.490159,
+        "expected_score_home": 0.509841,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 7,
+          "rating_pre_match": 1533.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "HamKam",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "KFUM",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_KFUM_HAMKAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1569.8,
+          "opp_strength_l5_contextualized_gap_avg": 37.18,
+          "schedule_difficulty_vs_active_mean": 37.18,
+          "schedule_difficulty_vs_nominal_anchor": 69.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.65,
+          "opp_strength_l5_contextualized_gap_avg": -32.97,
+          "schedule_difficulty_vs_active_mean": -32.97,
+          "schedule_difficulty_vs_nominal_anchor": -0.35
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 14,
+          "rating_pre_match": 1464.39
+        },
+        "diff_home_minus_away": 29.95,
+        "expected_score_away": 0.407608,
+        "expected_score_home": 0.592392,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 11,
+          "rating_pre_match": 1494.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kristiansund",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Sarpsborg",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_SARPSBORG_KRISTIANSUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1584.12,
+          "opp_strength_l5_contextualized_gap_avg": 51.5,
+          "schedule_difficulty_vs_active_mean": 51.5,
+          "schedule_difficulty_vs_nominal_anchor": 84.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.28,
+          "opp_strength_l5_contextualized_gap_avg": -25.34,
+          "schedule_difficulty_vs_active_mean": -25.34,
+          "schedule_difficulty_vs_nominal_anchor": 7.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 16,
+          "rating_pre_match": 1434.16
+        },
+        "diff_home_minus_away": 79.59,
+        "expected_score_away": 0.340823,
+        "expected_score_home": 0.659177,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 8,
+          "rating_pre_match": 1513.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lillestrøm",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Start",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_START_LILLESTRØM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1555.64,
+          "opp_strength_l5_contextualized_gap_avg": 23.01,
+          "schedule_difficulty_vs_active_mean": 23.02,
+          "schedule_difficulty_vs_nominal_anchor": 55.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.02,
+          "opp_strength_l5_contextualized_gap_avg": -20.6,
+          "schedule_difficulty_vs_active_mean": -20.6,
+          "schedule_difficulty_vs_nominal_anchor": 12.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 6,
+          "rating_pre_match": 1540.33
+        },
+        "diff_home_minus_away": -94.74,
+        "expected_score_away": 0.585131,
+        "expected_score_home": 0.414869,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 24,
+          "matches_observed_season": 24,
+          "matches_observed_total": 24,
+          "rank_in_league": 15,
+          "rating_pre_match": 1445.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Tromsø",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Vålerenga",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261101_VÅLERENGA_TROMSØ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.4,
+          "opp_strength_l5_contextualized_gap_avg": 15.78,
+          "schedule_difficulty_vs_active_mean": 15.78,
+          "schedule_difficulty_vs_nominal_anchor": 48.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.37,
+          "opp_strength_l5_contextualized_gap_avg": 25.75,
+          "schedule_difficulty_vs_active_mean": 25.75,
+          "schedule_difficulty_vs_nominal_anchor": 58.37
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 24,
+          "matches_observed_total": 114,
+          "rank_in_league": 4,
+          "rating_pre_match": 1567.61
+        },
+        "diff_home_minus_away": -64.2,
+        "expected_score_away": 0.541927,
+        "expected_score_home": 0.458073,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 84,
+          "matches_observed_season": 24,
+          "matches_observed_total": 84,
+          "rank_in_league": 10,
+          "rating_pre_match": 1503.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Start",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Rosenborg",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261107_ROSENBORG_START",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.2,
+          "opp_strength_l5_contextualized_gap_avg": -24.42,
+          "schedule_difficulty_vs_active_mean": -24.42,
+          "schedule_difficulty_vs_nominal_anchor": 8.2
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.38,
+          "opp_strength_l5_contextualized_gap_avg": -41.24,
+          "schedule_difficulty_vs_active_mean": -41.24,
+          "schedule_difficulty_vs_nominal_anchor": -8.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 4,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 25,
+          "matches_observed_season": 25,
+          "matches_observed_total": 25,
+          "rank_in_league": 16,
+          "rating_pre_match": 1437.3
+        },
+        "diff_home_minus_away": 148.43,
+        "expected_score_away": 0.258094,
+        "expected_score_home": 0.741906,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 3,
+          "rating_pre_match": 1585.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Brann",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Fredrikstad",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_FREDRIKSTAD_BRANN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1596.58,
+          "opp_strength_l5_contextualized_gap_avg": 63.96,
+          "schedule_difficulty_vs_active_mean": 63.96,
+          "schedule_difficulty_vs_nominal_anchor": 96.58
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1579.03,
+          "opp_strength_l5_contextualized_gap_avg": 46.41,
+          "schedule_difficulty_vs_active_mean": 46.41,
+          "schedule_difficulty_vs_nominal_anchor": 79.03
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 7,
+          "rating_pre_match": 1543.04
+        },
+        "diff_home_minus_away": -38.83,
+        "expected_score_away": 0.505514,
+        "expected_score_home": 0.494486,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 9,
+          "rating_pre_match": 1504.21
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sarpsborg",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "HamKam",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_HAMKAM_SARPSBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.69,
+          "opp_strength_l5_contextualized_gap_avg": -43.93,
+          "schedule_difficulty_vs_active_mean": -43.93,
+          "schedule_difficulty_vs_nominal_anchor": -11.31
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.44,
+          "opp_strength_l5_contextualized_gap_avg": 25.82,
+          "schedule_difficulty_vs_active_mean": 25.82,
+          "schedule_difficulty_vs_nominal_anchor": 58.44
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 10,
+          "rating_pre_match": 1500.57
+        },
+        "diff_home_minus_away": -34.32,
+        "expected_score_away": 0.499027,
+        "expected_score_home": 0.500973,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 14,
+          "rating_pre_match": 1466.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Aalesund",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Lillestrøm",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_LILLESTRØM_AALESUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.14,
+          "opp_strength_l5_contextualized_gap_avg": -33.48,
+          "schedule_difficulty_vs_active_mean": -33.48,
+          "schedule_difficulty_vs_nominal_anchor": -0.86
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.15,
+          "opp_strength_l5_contextualized_gap_avg": 13.53,
+          "schedule_difficulty_vs_active_mean": 13.53,
+          "schedule_difficulty_vs_nominal_anchor": 46.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 55,
+          "matches_observed_season": 25,
+          "matches_observed_total": 55,
+          "rank_in_league": 13,
+          "rating_pre_match": 1470.32
+        },
+        "diff_home_minus_away": 78.31,
+        "expected_score_away": 0.34248,
+        "expected_score_home": 0.65752,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 6,
+          "rating_pre_match": 1548.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Molde",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Sandefjord",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_SANDEFJORD_MOLDE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.75,
+          "opp_strength_l5_contextualized_gap_avg": -33.87,
+          "schedule_difficulty_vs_active_mean": -33.87,
+          "schedule_difficulty_vs_nominal_anchor": -1.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.51,
+          "opp_strength_l5_contextualized_gap_avg": -41.11,
+          "schedule_difficulty_vs_active_mean": -41.11,
+          "schedule_difficulty_vs_nominal_anchor": -8.49
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 5,
+      "score_home": 5,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 5,
+          "rating_pre_match": 1551.59
+        },
+        "diff_home_minus_away": -57.95,
+        "expected_score_away": 0.532984,
+        "expected_score_home": 0.467016,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 11,
+          "rating_pre_match": 1493.64
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bodø/Glimt",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Tromsø",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_TROMSØ_BODØGLIMT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.43,
+          "opp_strength_l5_contextualized_gap_avg": 1.81,
+          "schedule_difficulty_vs_active_mean": 1.81,
+          "schedule_difficulty_vs_nominal_anchor": 34.43
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.5,
+          "opp_strength_l5_contextualized_gap_avg": 7.88,
+          "schedule_difficulty_vs_active_mean": 7.88,
+          "schedule_difficulty_vs_nominal_anchor": 40.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 1,
+          "rating_pre_match": 1705.55
+        },
+        "diff_home_minus_away": -148.78,
+        "expected_score_away": 0.658127,
+        "expected_score_home": 0.341873,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 4,
+          "rating_pre_match": 1556.77
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "KFUM",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Viking",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261108_VIKING_KFUM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.13,
+          "opp_strength_l5_contextualized_gap_avg": -37.49,
+          "schedule_difficulty_vs_active_mean": -37.49,
+          "schedule_difficulty_vs_nominal_anchor": -4.87
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1576.33,
+          "opp_strength_l5_contextualized_gap_avg": 43.7,
+          "schedule_difficulty_vs_active_mean": 43.71,
+          "schedule_difficulty_vs_nominal_anchor": 76.33
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 5,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 12,
+          "rating_pre_match": 1492.49
+        },
+        "diff_home_minus_away": 211.79,
+        "expected_score_away": 0.194565,
+        "expected_score_home": 0.805435,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 25,
+          "matches_observed_total": 115,
+          "rank_in_league": 2,
+          "rating_pre_match": 1704.28
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Vålerenga",
+      "date": "2026-11-09",
+      "decision_effect": "NONE",
+      "home_team": "Kristiansund",
+      "match_context": {
+        "as_of": "2026-11-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261109_KRISTIANSUND_VÅLERENGA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1568.45,
+          "opp_strength_l5_contextualized_gap_avg": 35.84,
+          "schedule_difficulty_vs_active_mean": 35.83,
+          "schedule_difficulty_vs_nominal_anchor": 68.45
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.22,
+          "opp_strength_l5_contextualized_gap_avg": 16.6,
+          "schedule_difficulty_vs_active_mean": 16.6,
+          "schedule_difficulty_vs_nominal_anchor": 49.22
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 8,
+          "rating_pre_match": 1514.24
+        },
+        "diff_home_minus_away": -66.9,
+        "expected_score_away": 0.545778,
+        "expected_score_home": 0.454222,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 25,
+          "matches_observed_total": 85,
+          "rank_in_league": 15,
+          "rating_pre_match": 1447.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bodø/Glimt",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Molde",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261120_MOLDE_BODØGLIMT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.33,
+          "opp_strength_l5_contextualized_gap_avg": 3.71,
+          "schedule_difficulty_vs_active_mean": 3.71,
+          "schedule_difficulty_vs_nominal_anchor": 36.33
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.04,
+          "opp_strength_l5_contextualized_gap_avg": -30.58,
+          "schedule_difficulty_vs_active_mean": -30.58,
+          "schedule_difficulty_vs_nominal_anchor": 2.04
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 1,
+          "rating_pre_match": 1712.38
+        },
+        "diff_home_minus_away": -161.45,
+        "expected_score_away": 0.674345,
+        "expected_score_home": 0.325655,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 5,
+          "rating_pre_match": 1550.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Fredrikstad",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "HamKam",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_HAMKAM_FREDRIKSTAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1590.7,
+          "opp_strength_l5_contextualized_gap_avg": 58.08,
+          "schedule_difficulty_vs_active_mean": 58.08,
+          "schedule_difficulty_vs_nominal_anchor": 90.7
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.46,
+          "opp_strength_l5_contextualized_gap_avg": 11.84,
+          "schedule_difficulty_vs_active_mean": 11.84,
+          "schedule_difficulty_vs_nominal_anchor": 44.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 8,
+          "rating_pre_match": 1504.32
+        },
+        "diff_home_minus_away": -28.1,
+        "expected_score_away": 0.490065,
+        "expected_score_home": 0.509935,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 13,
+          "rating_pre_match": 1476.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Viking",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Tromsø",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_TROMSØ_VIKING",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1569.72,
+          "opp_strength_l5_contextualized_gap_avg": 37.1,
+          "schedule_difficulty_vs_active_mean": 37.1,
+          "schedule_difficulty_vs_nominal_anchor": 69.72
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1586.93,
+          "opp_strength_l5_contextualized_gap_avg": 54.31,
+          "schedule_difficulty_vs_active_mean": 54.31,
+          "schedule_difficulty_vs_nominal_anchor": 86.93
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 2,
+          "rating_pre_match": 1708.17
+        },
+        "diff_home_minus_away": -158.24,
+        "expected_score_away": 0.670274,
+        "expected_score_home": 0.329726,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 5,
+          "rating_pre_match": 1549.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Start",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Vålerenga",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261121_VÅLERENGA_START",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.71,
+          "opp_strength_l5_contextualized_gap_avg": -5.9,
+          "schedule_difficulty_vs_active_mean": -5.91,
+          "schedule_difficulty_vs_nominal_anchor": 26.71
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.77,
+          "opp_strength_l5_contextualized_gap_avg": 20.15,
+          "schedule_difficulty_vs_active_mean": 20.15,
+          "schedule_difficulty_vs_nominal_anchor": 52.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 26,
+          "matches_observed_season": 26,
+          "matches_observed_total": 26,
+          "rank_in_league": 16,
+          "rating_pre_match": 1432.14
+        },
+        "diff_home_minus_away": 71.19,
+        "expected_score_away": 0.351771,
+        "expected_score_home": 0.648229,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 9,
+          "rating_pre_match": 1503.33
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rosenborg",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Aalesund",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_AALESUND_ROSENBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.9,
+          "opp_strength_l5_contextualized_gap_avg": -44.72,
+          "schedule_difficulty_vs_active_mean": -44.72,
+          "schedule_difficulty_vs_nominal_anchor": -12.1
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.83,
+          "opp_strength_l5_contextualized_gap_avg": -35.78,
+          "schedule_difficulty_vs_active_mean": -35.79,
+          "schedule_difficulty_vs_nominal_anchor": -3.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 3,
+          "rating_pre_match": 1590.89
+        },
+        "diff_home_minus_away": -127.42,
+        "expected_score_away": 0.62995,
+        "expected_score_home": 0.37005,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 56,
+          "matches_observed_season": 26,
+          "matches_observed_total": 56,
+          "rank_in_league": 14,
+          "rating_pre_match": 1463.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Brann",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "KFUM",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_KFUM_BRANN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1553.81,
+          "opp_strength_l5_contextualized_gap_avg": 21.19,
+          "schedule_difficulty_vs_active_mean": 21.19,
+          "schedule_difficulty_vs_nominal_anchor": 53.81
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.66,
+          "opp_strength_l5_contextualized_gap_avg": 0.04,
+          "schedule_difficulty_vs_active_mean": 0.04,
+          "schedule_difficulty_vs_nominal_anchor": 32.66
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 4,
+      "score_home": 3,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 7,
+          "rating_pre_match": 1542.93
+        },
+        "diff_home_minus_away": -54.33,
+        "expected_score_away": 0.527785,
+        "expected_score_home": 0.472215,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 12,
+          "rating_pre_match": 1488.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sandefjord",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Kristiansund",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_KRISTIANSUND_SANDEFJORD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.89,
+          "opp_strength_l5_contextualized_gap_avg": -22.73,
+          "schedule_difficulty_vs_active_mean": -22.73,
+          "schedule_difficulty_vs_nominal_anchor": 9.89
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.47,
+          "opp_strength_l5_contextualized_gap_avg": 8.85,
+          "schedule_difficulty_vs_active_mean": 8.85,
+          "schedule_difficulty_vs_nominal_anchor": 41.47
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 9,
+          "rating_pre_match": 1494.3
+        },
+        "diff_home_minus_away": -36.04,
+        "expected_score_away": 0.501498,
+        "expected_score_home": 0.498502,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 15,
+          "rating_pre_match": 1458.26
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lillestrøm",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Sarpsborg",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261122_SARPSBORG_LILLESTRØM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.85,
+          "opp_strength_l5_contextualized_gap_avg": -30.77,
+          "schedule_difficulty_vs_active_mean": -30.77,
+          "schedule_difficulty_vs_nominal_anchor": 1.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.85,
+          "opp_strength_l5_contextualized_gap_avg": -44.77,
+          "schedule_difficulty_vs_active_mean": -44.77,
+          "schedule_difficulty_vs_nominal_anchor": -12.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 26,
+          "matches_observed_total": 86,
+          "rank_in_league": 5,
+          "rating_pre_match": 1555.48
+        },
+        "diff_home_minus_away": -64.9,
+        "expected_score_away": 0.54292,
+        "expected_score_home": 0.45708,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 26,
+          "matches_observed_total": 116,
+          "rank_in_league": 10,
+          "rating_pre_match": 1490.58
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "KFUM",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Bodø/Glimt",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_BODØGLIMT_KFUM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.27,
+          "opp_strength_l5_contextualized_gap_avg": 11.65,
+          "schedule_difficulty_vs_active_mean": 11.65,
+          "schedule_difficulty_vs_nominal_anchor": 44.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.22,
+          "opp_strength_l5_contextualized_gap_avg": 24.6,
+          "schedule_difficulty_vs_active_mean": 24.6,
+          "schedule_difficulty_vs_nominal_anchor": 57.22
         }
       },
       "rivalry_intelligence": {
@@ -65862,23 +67637,520 @@
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 83,
-          "matches_observed_season": 23,
-          "matches_observed_total": 83,
-          "rank_in_league": 8,
-          "rating_pre_match": 1521.5
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 12,
+          "rating_pre_match": 1479.16
         },
-        "diff_home_minus_away": 31.8,
-        "expected_score_away": 0.405041,
-        "expected_score_home": 0.594959,
+        "diff_home_minus_away": 239.74,
+        "expected_score_away": 0.17058,
+        "expected_score_home": 0.82942,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 113,
-          "matches_observed_season": 23,
-          "matches_observed_total": 113,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 1,
+          "rating_pre_match": 1718.9
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Molde",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Rosenborg",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261128_ROSENBORG_MOLDE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.37,
+          "opp_strength_l5_contextualized_gap_avg": 7.75,
+          "schedule_difficulty_vs_active_mean": 7.75,
+          "schedule_difficulty_vs_nominal_anchor": 40.37
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1480.36,
+          "opp_strength_l5_contextualized_gap_avg": -52.26,
+          "schedule_difficulty_vs_active_mean": -52.26,
+          "schedule_difficulty_vs_nominal_anchor": -19.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 7,
+          "rating_pre_match": 1544.42
+        },
+        "diff_home_minus_away": 43.87,
+        "expected_score_away": 0.388404,
+        "expected_score_home": 0.611596,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 3,
+          "rating_pre_match": 1588.29
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Aalesund",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Fredrikstad",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_FREDRIKSTAD_AALESUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.15,
+          "opp_strength_l5_contextualized_gap_avg": -18.47,
+          "schedule_difficulty_vs_active_mean": -18.47,
+          "schedule_difficulty_vs_nominal_anchor": 14.15
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1570.58,
+          "opp_strength_l5_contextualized_gap_avg": 37.96,
+          "schedule_difficulty_vs_active_mean": 37.96,
+          "schedule_difficulty_vs_nominal_anchor": 70.58
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 57,
+          "matches_observed_season": 27,
+          "matches_observed_total": 57,
+          "rank_in_league": 14,
+          "rating_pre_match": 1466.07
+        },
+        "diff_home_minus_away": 38.44,
+        "expected_score_away": 0.395852,
+        "expected_score_home": 0.604148,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 8,
+          "rating_pre_match": 1504.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Kristiansund",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Brann",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_BRANN_KRISTIANSUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.46,
+          "opp_strength_l5_contextualized_gap_avg": -33.16,
+          "schedule_difficulty_vs_active_mean": -33.16,
+          "schedule_difficulty_vs_nominal_anchor": -0.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.21,
+          "opp_strength_l5_contextualized_gap_avg": -20.41,
+          "schedule_difficulty_vs_active_mean": -20.41,
+          "schedule_difficulty_vs_nominal_anchor": 12.21
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 15,
+          "rating_pre_match": 1458.29
+        },
+        "diff_home_minus_away": 94.08,
+        "expected_score_away": 0.322334,
+        "expected_score_home": 0.677666,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 6,
+          "rating_pre_match": 1552.37
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Tromsø",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Sandefjord",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_SANDEFJORD_TROMSØ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1623.45,
+          "opp_strength_l5_contextualized_gap_avg": 90.83,
+          "schedule_difficulty_vs_active_mean": 90.83,
+          "schedule_difficulty_vs_nominal_anchor": 123.45
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.31,
+          "opp_strength_l5_contextualized_gap_avg": -43.31,
+          "schedule_difficulty_vs_active_mean": -43.31,
+          "schedule_difficulty_vs_nominal_anchor": -10.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
           "rank_in_league": 5,
-          "rating_pre_match": 1553.3
+          "rating_pre_match": 1563.34
+        },
+        "diff_home_minus_away": -69.07,
+        "expected_score_away": 0.548868,
+        "expected_score_home": 0.451132,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 9,
+          "rating_pre_match": 1494.27
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sarpsborg",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Start",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_START_SARPSBORG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.85,
+          "opp_strength_l5_contextualized_gap_avg": -31.77,
+          "schedule_difficulty_vs_active_mean": -31.77,
+          "schedule_difficulty_vs_nominal_anchor": 0.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.98,
+          "opp_strength_l5_contextualized_gap_avg": 1.36,
+          "schedule_difficulty_vs_active_mean": 1.36,
+          "schedule_difficulty_vs_nominal_anchor": 33.98
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 11,
+          "rating_pre_match": 1481.44
+        },
+        "diff_home_minus_away": -36.34,
+        "expected_score_away": 0.501928,
+        "expected_score_home": 0.498072,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 27,
+          "matches_observed_season": 27,
+          "matches_observed_total": 27,
+          "rank_in_league": 16,
+          "rating_pre_match": 1445.1
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Vålerenga",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Viking",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261129_VIKING_VÅLERENGA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.65,
+          "opp_strength_l5_contextualized_gap_avg": 10.03,
+          "schedule_difficulty_vs_active_mean": 10.03,
+          "schedule_difficulty_vs_nominal_anchor": 42.65
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1567.51,
+          "opp_strength_l5_contextualized_gap_avg": 34.89,
+          "schedule_difficulty_vs_active_mean": 34.89,
+          "schedule_difficulty_vs_nominal_anchor": 67.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 10,
+          "rating_pre_match": 1490.36
+        },
+        "diff_home_minus_away": 204.4,
+        "expected_score_away": 0.201312,
+        "expected_score_home": 0.798688,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 2,
+          "rating_pre_match": 1694.76
+        }
+      }
+    },
+    {
+      "active_league_mean": 1532.62,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "HamKam",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Lillestrøm",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261130_LILLESTRØM_HAMKAM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.99,
+          "opp_strength_l5_contextualized_gap_avg": 22.37,
+          "schedule_difficulty_vs_active_mean": 22.37,
+          "schedule_difficulty_vs_nominal_anchor": 54.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.59,
+          "opp_strength_l5_contextualized_gap_avg": -42.03,
+          "schedule_difficulty_vs_active_mean": -42.03,
+          "schedule_difficulty_vs_nominal_anchor": -9.41
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 27,
+          "matches_observed_total": 117,
+          "rank_in_league": 13,
+          "rating_pre_match": 1476.02
+        },
+        "diff_home_minus_away": 88.6,
+        "expected_score_away": 0.329267,
+        "expected_score_home": 0.670733,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 27,
+          "matches_observed_total": 87,
+          "rank_in_league": 4,
+          "rating_pre_match": 1564.62
         }
       }
     }

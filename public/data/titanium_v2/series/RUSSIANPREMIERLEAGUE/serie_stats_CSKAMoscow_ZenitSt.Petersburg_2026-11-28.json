@@ -1,0 +1,3617 @@
+{
+  "metadata": {
+    "competition": "Russian Premier League",
+    "fixture": "CSKA Moscow vs Zenit St. Petersburg",
+    "date": "2026-11-28",
+    "generated_at": "2026-11-27T22:46:24.113207",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "Scoring: 3",
+      "No Clean Sheet: 3",
+      "Over 0.5 Team Goals: 5/7",
+      "Over 9.5 Corners: 5/7",
+      "Under 4.5 Corners (Team): 5/7",
+      "Over 22.5 Shots: 5/7",
+      "Over 22.5 Fouls: 6/7",
+      "Over 11.5 Fouls (Team): 7/7",
+      "Under 38.5 Throws: 7/7",
+      "Under 18.5 Throws (Team): 7/7",
+      "Under 3.5 Offsides: 6/7",
+      "Over 5.5 Keeper Saves: 6/7",
+      "Over 2.5 Keeper Saves (Team): 6/7",
+      "Over 4.5 Yellow Cards: 6/7",
+      "Over 1.5 Yellow Cards (Team): 7/7",
+      "Opponent Over 1.5 Yellow Cards: 6/7",
+      "Opponent Over 4.5 Corners: 6/7",
+      "Opponent Over 3.5 SOT: 6/7"
+    ],
+    "team_streaks": {
+      "home": [
+        "No wins: 3",
+        "Over 2.5 Goals: 7/10",
+        "Over 0.5 Team Goals: 9/10",
+        "BTTS Yes: 7/10",
+        "Over 4.5 Corners (Team): 7/10",
+        "Over 3.5 SOT (Team): 9/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 10/10",
+        "Over 22.5 Fouls: 4/5",
+        "Over 11.5 Fouls (Team): 4/5",
+        "Over 38.5 Throws: 7/10",
+        "Over 3.5 Offsides: 7/10",
+        "Over 4.5 Yellow Cards: 7/10",
+        "Opponent Over 11.5 Fouls: 8/10",
+        "Opponent Over 18.5 Throws: 7/10",
+        "Opponent Over 1.5 Offsides: 8/10",
+        "Opponent Over 2.5 Keeper Saves: 9/10",
+        "Opponent Over 1.5 Yellow Cards: 9/10"
+      ],
+      "away": [
+        "Scoring: 10",
+        "Over 2.5 Goals: 8/10",
+        "Over 0.5 Team Goals: 10/10",
+        "BTTS Yes: 7/10",
+        "Under 10.5 Corners: 7/10",
+        "Over 22.5 Shots: 7/10",
+        "Over 10.5 Shots (Team): 10/10",
+        "Over 22.5 Fouls: 10/10",
+        "Over 18.5 Throws (Team): 7/10",
+        "Over 1.5 Offsides (Team): 4/5",
+        "Over 1.5 Yellow Cards (Team): 5/7",
+        "Opponent Over 11.5 Fouls: 10/10",
+        "Opponent Under 18.5 Throws: 7/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "CSKA Moscow",
+      "away": "Zenit St. Petersburg"
+    },
+    "cutoff_date_exclusive": "2026-11-28",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 5/7",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 4/5",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 4/5",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "opponent_team": "Zenit St. Petersburg",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "opponent_team": "CSKA Moscow",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.2,
+          "variance": 4.4,
+          "standard_deviation": 2.0976176963403033,
+          "dispersion_index": 0.8461538461538461,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.8,
+          "variance": 6.844444444444444,
+          "standard_deviation": 2.6161889160464775,
+          "dispersion_index": 1.4259259259259258,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 4.5,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 4.944444444444445,
+          "standard_deviation": 2.223610677354389,
+          "dispersion_index": 0.898989898989899,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.2,
+          "variance": 7.955555555555556,
+          "standard_deviation": 2.8205594401741574,
+          "dispersion_index": 1.5299145299145298,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.9,
+          "variance": 40.32222222222222,
+          "standard_deviation": 6.349978127696364,
+          "dispersion_index": 2.3859303090072324,
+          "quantiles": {
+            "q20": 11.8,
+            "q50": 15.0,
+            "q80": 21.200000000000003
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.3,
+          "variance": 32.233333333333334,
+          "standard_deviation": 5.6774407379851475,
+          "dispersion_index": 2.254079254079254,
+          "quantiles": {
+            "q20": 10.4,
+            "q50": 13.0,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.0,
+          "variance": 42.666666666666664,
+          "standard_deviation": 6.531972647421808,
+          "dispersion_index": 2.1333333333333333,
+          "quantiles": {
+            "q20": 14.6,
+            "q50": 19.0,
+            "q80": 27.0
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.7,
+          "variance": 16.455555555555556,
+          "standard_deviation": 4.056544780420347,
+          "dispersion_index": 0.7949543746645197,
+          "quantiles": {
+            "q20": 17.6,
+            "q50": 20.5,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.8,
+          "variance": 5.511111111111111,
+          "standard_deviation": 2.3475755815545347,
+          "dispersion_index": 0.9501915708812261,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 5.833333333333333,
+          "standard_deviation": 2.41522945769824,
+          "dispersion_index": 1.6666666666666665,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.5,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 5.333333333333333,
+          "standard_deviation": 2.309401076758503,
+          "dispersion_index": 0.8888888888888888,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 5.5,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.7,
+          "variance": 6.011111111111111,
+          "standard_deviation": 2.4517567397911058,
+          "dispersion_index": 1.6246246246246245,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 3.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.1,
+          "variance": 12.988888888888889,
+          "standard_deviation": 3.6040101122068027,
+          "dispersion_index": 0.8067632850241545,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 14.5,
+            "q80": 20.2
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.1,
+          "variance": 9.21111111111111,
+          "standard_deviation": 3.0349812373573433,
+          "dispersion_index": 0.911991199119912,
+          "quantiles": {
+            "q20": 8.0,
+            "q50": 9.5,
+            "q80": 13.2
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.8,
+          "variance": 15.066666666666666,
+          "standard_deviation": 3.8815804341359033,
+          "dispersion_index": 0.7243589743589743,
+          "quantiles": {
+            "q20": 17.8,
+            "q50": 21.5,
+            "q80": 24.2
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.1,
+          "variance": 32.766666666666666,
+          "standard_deviation": 5.7242175593408975,
+          "dispersion_index": 2.0351966873706,
+          "quantiles": {
+            "q20": 12.4,
+            "q50": 16.5,
+            "q80": 19.8
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.0,
+          "variance": 5.5,
+          "standard_deviation": 2.345207879911715,
+          "dispersion_index": 1.1,
+          "quantiles": {
+            "q20": 3.2,
+            "q50": 5.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 4.25,
+          "standard_deviation": 2.0615528128088303,
+          "dispersion_index": 1.0625,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.666666666666667,
+          "variance": 9.0,
+          "standard_deviation": 3.0,
+          "dispersion_index": 1.588235294117647,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 5.0,
+            "q80": 7.600000000000001
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 7.25,
+          "standard_deviation": 2.692582403567252,
+          "dispersion_index": 1.8125,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.555555555555557,
+          "variance": 32.77777777777778,
+          "standard_deviation": 5.725188012439223,
+          "dispersion_index": 1.8670886075949367,
+          "quantiles": {
+            "q20": 12.2,
+            "q50": 18.0,
+            "q80": 20.6
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.555555555555555,
+          "variance": 24.27777777777778,
+          "standard_deviation": 4.927248499698161,
+          "dispersion_index": 1.7909836065573772,
+          "quantiles": {
+            "q20": 10.6,
+            "q50": 13.0,
+            "q80": 14.8
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.555555555555557,
+          "variance": 34.27777777777778,
+          "standard_deviation": 5.854722690083432,
+          "dispersion_index": 1.519704433497537,
+          "quantiles": {
+            "q20": 16.8,
+            "q50": 24.0,
+            "q80": 27.4
+          }
+        },
+        {
+          "subject_team": "CSKA Moscow",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.444444444444443,
+          "variance": 36.27777777777778,
+          "standard_deviation": 6.023103666530884,
+          "dispersion_index": 1.6163366336633664,
+          "quantiles": {
+            "q20": 17.4,
+            "q50": 22.0,
+            "q80": 27.0
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.625,
+          "variance": 3.982142857142857,
+          "standard_deviation": 1.9955307206712847,
+          "dispersion_index": 0.8610038610038611,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.125,
+          "variance": 6.696428571428571,
+          "standard_deviation": 2.5877458475338284,
+          "dispersion_index": 1.3066202090592334,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 4.5,
+            "q80": 7.400000000000002
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.625,
+          "variance": 7.696428571428571,
+          "standard_deviation": 2.774243783705493,
+          "dispersion_index": 1.3682539682539683,
+          "quantiles": {
+            "q20": 3.2,
+            "q50": 5.5,
+            "q80": 7.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.875,
+          "variance": 5.839285714285714,
+          "standard_deviation": 2.416461403433896,
+          "dispersion_index": 1.5069124423963134,
+          "quantiles": {
+            "q20": 2.4000000000000004,
+            "q50": 3.5,
+            "q80": 4.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.125,
+          "variance": 12.696428571428571,
+          "standard_deviation": 3.563204817496262,
+          "dispersion_index": 0.8394332939787486,
+          "quantiles": {
+            "q20": 12.8,
+            "q50": 14.0,
+            "q80": 18.000000000000004
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.0,
+          "variance": 7.714285714285714,
+          "standard_deviation": 2.7774602993176543,
+          "dispersion_index": 0.7012987012987013,
+          "quantiles": {
+            "q20": 8.0,
+            "q50": 11.5,
+            "q80": 13.600000000000001
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.375,
+          "variance": 17.125,
+          "standard_deviation": 4.138236339311712,
+          "dispersion_index": 0.8838709677419355,
+          "quantiles": {
+            "q20": 17.4,
+            "q50": 19.0,
+            "q80": 22.8
+          }
+        },
+        {
+          "subject_team": "Zenit St. Petersburg",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.875,
+          "variance": 26.125,
+          "standard_deviation": 5.111262075065218,
+          "dispersion_index": 1.548148148148148,
+          "quantiles": {
+            "q20": 13.4,
+            "q50": 15.5,
+            "q80": 20.6
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "league": "Russian Premier League",
+    "fixture": "CSKA Moscow vs Zenit St. Petersburg",
+    "date": "2026-11-28",
+    "kickoff_utc": "2026-11-28T13:30:00+00:00",
+    "captured_at_utc": "2026-11-28T03:46:24.113241+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261121_CSKAMOSCOW_AKHMATGROZNY",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              5
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              18,
+              8
+            ],
+            "THROWS": [
+              27,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_KRASNODAR_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              7
+            ],
+            "SOT": [
+              9,
+              5
+            ],
+            "SHOTS": [
+              19,
+              26
+            ],
+            "THROWS": [
+              21,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_ORENBURG_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              13,
+              12
+            ],
+            "THROWS": [
+              18,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_CSKAMOSCOW_SPARTAKMOSCOW",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              5
+            ],
+            "SOT": [
+              6,
+              10
+            ],
+            "SHOTS": [
+              19,
+              25
+            ],
+            "THROWS": [
+              13,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_DYNAMOMOSCOW_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              5,
+              5
+            ],
+            "SHOTS": [
+              13,
+              12
+            ],
+            "THROWS": [
+              22,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_CSKAMOSCOW_RODINA",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              4
+            ],
+            "SOT": [
+              11,
+              3
+            ],
+            "SHOTS": [
+              28,
+              11
+            ],
+            "THROWS": [
+              15,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20260917_DYNAMOMAKHACHKALA_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-09-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              2,
+              5
+            ],
+            "SHOTS": [
+              11,
+              11
+            ],
+            "THROWS": [
+              27,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_CSKAMOSCOW_RUBINKAZAN",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              8
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              11,
+              16
+            ],
+            "THROWS": [
+              18,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_ZENITSTPETERSBURG_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              2
+            ],
+            "SOT": [
+              8,
+              5
+            ],
+            "SHOTS": [
+              20,
+              12
+            ],
+            "THROWS": [
+              20,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20260828_AKRONTOGLIATTI_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-08-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              7
+            ],
+            "SOT": [
+              3,
+              7
+            ],
+            "SHOTS": [
+              7,
+              20
+            ],
+            "THROWS": [
+              16,
+              22
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261121_RUBINKAZAN_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              9,
+              2
+            ],
+            "SHOTS": [
+              13,
+              14
+            ],
+            "THROWS": [
+              13,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_ZENITSTPETERSBURG_ROSTOV",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              13,
+              9
+            ],
+            "THROWS": [
+              25,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261102_KRYLYASOVETOV_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-11-02",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              6
+            ],
+            "SOT": [
+              1,
+              6
+            ],
+            "SHOTS": [
+              8,
+              14
+            ],
+            "THROWS": [
+              23,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_ZENITSTPETERSBURG_DYNAMOMAKHACHKALA",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              2
+            ],
+            "SOT": null,
+            "SHOTS": [
+              21,
+              5
+            ],
+            "THROWS": [
+              13,
+              7
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_ZENITSTPETERSBURG_AKHMATGROZNY",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              4
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              14,
+              10
+            ],
+            "THROWS": [
+              22,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_KRASNODAR_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              14,
+              15
+            ],
+            "THROWS": [
+              26,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260916_BALTIKAKALININGRAD_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-09-16",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              8
+            ],
+            "SOT": [
+              4,
+              8
+            ],
+            "SHOTS": [
+              8,
+              11
+            ],
+            "THROWS": [
+              17,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_ZENITSTPETERSBURG_LOKOMOTIVMOSCOW",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              4,
+              4
+            ],
+            "SHOTS": [
+              18,
+              14
+            ],
+            "THROWS": [
+              23,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_ZENITSTPETERSBURG_CSKAMOSCOW",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              2
+            ],
+            "SOT": [
+              8,
+              5
+            ],
+            "SHOTS": [
+              20,
+              12
+            ],
+            "THROWS": [
+              20,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20260829_FAKELVORONEZH_ZENITSTPETERSBURG",
+          "reason": null,
+          "date": "2026-08-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              6
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              8,
+              21
+            ],
+            "THROWS": [
+              16,
+              24
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    },
+    "away": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 7
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 2,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 5,
+          "failed_matches": 1,
+          "index": 0.2
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 3,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 2,
+          "index": 0.4
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 5,
+          "failed_matches": 2,
+          "index": 0.4
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 3,
+          "success_matches": 1,
+          "index": 0.33
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 5,
+          "tied": 12,
+          "losing": 7
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 8,
+          "losing": 4
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 4,
+          "tied": 7,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 3,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 15,
+          "tied": 14,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 8,
+          "tied": 7,
+          "losing": 3
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 12,
+          "tied": 6,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 2,
+          "losing": 3
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        2,
+        3,
+        4,
+        1,
+        3,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      "away_scored": [
+        3,
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      "away_conceded": [
+        1,
+        3,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        2,
+        3,
+        4,
+        1,
+        3,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      "away_scored": [
+        3,
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      "away_conceded": [
+        1,
+        3,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        2,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "away_scored": [
+        1,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "away_conceded": [
+        0,
+        3,
+        0,
+        1,
+        2,
+        1
+      ]
+    }
+  }
+}

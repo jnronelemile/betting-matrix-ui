@@ -4,85 +4,85 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
     "fixture_identity_provenance": [
       {
-        "normalized_away": "Zagłębie Lubin",
-        "normalized_home": "Motor Lublin",
+        "normalized_away": "Piast Gliwice",
+        "normalized_home": "Raków Częstochowa",
         "original_fields": {
-          "away": "Zagłębie Lubin",
-          "home": "Motor Lublin"
-        }
-      },
-      {
-        "normalized_away": "Górnik Zabrze",
-        "normalized_home": "Widzew Łódź",
-        "original_fields": {
-          "away": "Górnik Zabrze",
-          "home": "Widzew Łódź"
-        }
-      },
-      {
-        "normalized_away": "Cracovia",
-        "normalized_home": "Piast Gliwice",
-        "original_fields": {
-          "away": "Cracovia",
-          "home": "Piast Gliwice"
-        }
-      },
-      {
-        "normalized_away": "GKS Katowice",
-        "normalized_home": "Korona Kielce",
-        "original_fields": {
-          "away": "GKS Katowice",
-          "home": "Korona Kielce"
-        }
-      },
-      {
-        "normalized_away": "Radomiak Radom",
-        "normalized_home": "Pogoń Szczecin",
-        "original_fields": {
-          "away": "Radomiak Radom",
-          "home": "Pogoń Szczecin"
-        }
-      },
-      {
-        "normalized_away": "Raków Częstochowa",
-        "normalized_home": "Wisła Kraków",
-        "original_fields": {
-          "away": "Raków Częstochowa",
-          "home": "Wisła Kraków"
-        }
-      },
-      {
-        "normalized_away": "Wieczysta Kraków",
-        "normalized_home": "Śląsk Wrocław",
-        "original_fields": {
-          "away": "Wieczysta Kraków",
-          "home": "Śląsk Wrocław"
+          "away": "Piast Gliwice",
+          "home": "Raków Częstochowa"
         }
       },
       {
         "normalized_away": "Wisła Płock",
-        "normalized_home": "Jagiellonia Białystok",
+        "normalized_home": "Górnik Zabrze",
         "original_fields": {
           "away": "Wisła Płock",
+          "home": "Górnik Zabrze"
+        }
+      },
+      {
+        "normalized_away": "Zagłębie Lubin",
+        "normalized_home": "Widzew Łódź",
+        "original_fields": {
+          "away": "Zagłębie Lubin",
+          "home": "Widzew Łódź"
+        }
+      },
+      {
+        "normalized_away": "GKS Katowice",
+        "normalized_home": "Śląsk Wrocław",
+        "original_fields": {
+          "away": "GKS Katowice",
+          "home": "Śląsk Wrocław"
+        }
+      },
+      {
+        "normalized_away": "Motor Lublin",
+        "normalized_home": "Wisła Kraków",
+        "original_fields": {
+          "away": "Motor Lublin",
+          "home": "Wisła Kraków"
+        }
+      },
+      {
+        "normalized_away": "Pogoń Szczecin",
+        "normalized_home": "Lech Poznań",
+        "original_fields": {
+          "away": "Pogoń Szczecin",
+          "home": "Lech Poznań"
+        }
+      },
+      {
+        "normalized_away": "Wieczysta Kraków",
+        "normalized_home": "Legia Warszawa",
+        "original_fields": {
+          "away": "Wieczysta Kraków",
+          "home": "Legia Warszawa"
+        }
+      },
+      {
+        "normalized_away": "Radomiak Radom",
+        "normalized_home": "Jagiellonia Białystok",
+        "original_fields": {
+          "away": "Radomiak Radom",
           "home": "Jagiellonia Białystok"
         }
       },
       {
-        "normalized_away": "Lech Poznań",
-        "normalized_home": "Legia Warszawa",
+        "normalized_away": "Cracovia",
+        "normalized_home": "Korona Kielce",
         "original_fields": {
-          "away": "Lech Poznań",
-          "home": "Legia Warszawa"
+          "away": "Cracovia",
+          "home": "Korona Kielce"
         }
       }
     ],
-    "historical_dataset_sha256": "93230478a9164ff44545675c342ee76dc5d1408d0b719cc9514e2010508e0663",
-    "historical_matches_replayed": 1014,
+    "historical_dataset_sha256": "d9847f75d42cb2afda4bec42e2d768fcd3d9e71c822a38690ab3435553dac0e4",
+    "historical_matches_replayed": 1050,
     "history_identity_provenance": {
       "league_id": 209,
       "matches": [
@@ -9211,16 +9211,340 @@
           "raw_home": "Wisła Płock",
           "season_key": "2026-2027",
           "source_match_id": null
+        },
+        {
+          "match_id": "20261023_MOTORLUBLIN_ZAGŁĘBIELUBIN",
+          "normalized_away": "Zagłębie Lubin",
+          "normalized_home": "Motor Lublin",
+          "raw_away": "Zagłębie Lubin",
+          "raw_home": "Motor Lublin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261023_WIDZEWŁÓDŹ_GÓRNIKZABRZE",
+          "normalized_away": "Górnik Zabrze",
+          "normalized_home": "Widzew Łódź",
+          "raw_away": "Górnik Zabrze",
+          "raw_home": "Widzew Łódź",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_KORONAKIELCE_GKSKATOWICE",
+          "normalized_away": "GKS Katowice",
+          "normalized_home": "Korona Kielce",
+          "raw_away": "GKS Katowice",
+          "raw_home": "Korona Kielce",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_PIASTGLIWICE_CRACOVIA",
+          "normalized_away": "Cracovia",
+          "normalized_home": "Piast Gliwice",
+          "raw_away": "Cracovia",
+          "raw_home": "Piast Gliwice",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_POGOŃSZCZECIN_RADOMIAKRADOM",
+          "normalized_away": "Radomiak Radom",
+          "normalized_home": "Pogoń Szczecin",
+          "raw_away": "Radomiak Radom",
+          "raw_home": "Pogoń Szczecin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261024_WISŁAKRAKÓW_RAKÓWCZĘSTOCHOWA",
+          "normalized_away": "Raków Częstochowa",
+          "normalized_home": "Wisła Kraków",
+          "raw_away": "Raków Częstochowa",
+          "raw_home": "Wisła Kraków",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261025_JAGIELLONIABIAŁYSTOK_WISŁAPŁOCK",
+          "normalized_away": "Wisła Płock",
+          "normalized_home": "Jagiellonia Białystok",
+          "raw_away": "Wisła Płock",
+          "raw_home": "Jagiellonia Białystok",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261025_LEGIAWARSZAWA_LECHPOZNAŃ",
+          "normalized_away": "Lech Poznań",
+          "normalized_home": "Legia Warszawa",
+          "raw_away": "Lech Poznań",
+          "raw_home": "Legia Warszawa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261025_ŚLĄSKWROCŁAW_WIECZYSTAKRAKÓW",
+          "normalized_away": "Wieczysta Kraków",
+          "normalized_home": "Śląsk Wrocław",
+          "raw_away": "Wieczysta Kraków",
+          "raw_home": "Śląsk Wrocław",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261030_CRACOVIA_MOTORLUBLIN",
+          "normalized_away": "Motor Lublin",
+          "normalized_home": "Cracovia",
+          "raw_away": "Motor Lublin",
+          "raw_home": "Cracovia",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261030_GÓRNIKZABRZE_LEGIAWARSZAWA",
+          "normalized_away": "Legia Warszawa",
+          "normalized_home": "Górnik Zabrze",
+          "raw_away": "Legia Warszawa",
+          "raw_home": "Górnik Zabrze",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_GKSKATOWICE_WIDZEWŁÓDŹ",
+          "normalized_away": "Widzew Łódź",
+          "normalized_home": "GKS Katowice",
+          "raw_away": "Widzew Łódź",
+          "raw_home": "GKS Katowice",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_LECHPOZNAŃ_WISŁAKRAKÓW",
+          "normalized_away": "Wisła Kraków",
+          "normalized_home": "Lech Poznań",
+          "raw_away": "Wisła Kraków",
+          "raw_home": "Lech Poznań",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_WIECZYSTAKRAKÓW_JAGIELLONIABIAŁYSTOK",
+          "normalized_away": "Jagiellonia Białystok",
+          "normalized_home": "Wieczysta Kraków",
+          "raw_away": "Jagiellonia Białystok",
+          "raw_home": "Wieczysta Kraków",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261031_WISŁAPŁOCK_PIASTGLIWICE",
+          "normalized_away": "Piast Gliwice",
+          "normalized_home": "Wisła Płock",
+          "raw_away": "Piast Gliwice",
+          "raw_home": "Wisła Płock",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261102_RADOMIAKRADOM_ŚLĄSKWROCŁAW",
+          "normalized_away": "Śląsk Wrocław",
+          "normalized_home": "Radomiak Radom",
+          "raw_away": "Śląsk Wrocław",
+          "raw_home": "Radomiak Radom",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261102_RAKÓWCZĘSTOCHOWA_POGOŃSZCZECIN",
+          "normalized_away": "Pogoń Szczecin",
+          "normalized_home": "Raków Częstochowa",
+          "raw_away": "Pogoń Szczecin",
+          "raw_home": "Raków Częstochowa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261102_ZAGŁĘBIELUBIN_KORONAKIELCE",
+          "normalized_away": "Korona Kielce",
+          "normalized_home": "Zagłębie Lubin",
+          "raw_away": "Korona Kielce",
+          "raw_home": "Zagłębie Lubin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261106_MOTORLUBLIN_WISŁAPŁOCK",
+          "normalized_away": "Wisła Płock",
+          "normalized_home": "Motor Lublin",
+          "raw_away": "Wisła Płock",
+          "raw_home": "Motor Lublin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261106_WISŁAKRAKÓW_CRACOVIA",
+          "normalized_away": "Cracovia",
+          "normalized_home": "Wisła Kraków",
+          "raw_away": "Cracovia",
+          "raw_home": "Wisła Kraków",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_GÓRNIKZABRZE_WIECZYSTAKRAKÓW",
+          "normalized_away": "Wieczysta Kraków",
+          "normalized_home": "Górnik Zabrze",
+          "raw_away": "Wieczysta Kraków",
+          "raw_home": "Górnik Zabrze",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_KORONAKIELCE_RADOMIAKRADOM",
+          "normalized_away": "Radomiak Radom",
+          "normalized_home": "Korona Kielce",
+          "raw_away": "Radomiak Radom",
+          "raw_home": "Korona Kielce",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_WIDZEWŁÓDŹ_POGOŃSZCZECIN",
+          "normalized_away": "Pogoń Szczecin",
+          "normalized_home": "Widzew Łódź",
+          "raw_away": "Pogoń Szczecin",
+          "raw_home": "Widzew Łódź",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261107_ŚLĄSKWROCŁAW_PIASTGLIWICE",
+          "normalized_away": "Piast Gliwice",
+          "normalized_home": "Śląsk Wrocław",
+          "raw_away": "Piast Gliwice",
+          "raw_home": "Śląsk Wrocław",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_JAGIELLONIABIAŁYSTOK_GKSKATOWICE",
+          "normalized_away": "GKS Katowice",
+          "normalized_home": "Jagiellonia Białystok",
+          "raw_away": "GKS Katowice",
+          "raw_home": "Jagiellonia Białystok",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_LECHPOZNAŃ_ZAGŁĘBIELUBIN",
+          "normalized_away": "Zagłębie Lubin",
+          "normalized_home": "Lech Poznań",
+          "raw_away": "Zagłębie Lubin",
+          "raw_home": "Lech Poznań",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261108_LEGIAWARSZAWA_RAKÓWCZĘSTOCHOWA",
+          "normalized_away": "Raków Częstochowa",
+          "normalized_home": "Legia Warszawa",
+          "raw_away": "Raków Częstochowa",
+          "raw_home": "Legia Warszawa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261120_PIASTGLIWICE_KORONAKIELCE",
+          "normalized_away": "Korona Kielce",
+          "normalized_home": "Piast Gliwice",
+          "raw_away": "Korona Kielce",
+          "raw_home": "Piast Gliwice",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261120_POGOŃSZCZECIN_ŚLĄSKWROCŁAW",
+          "normalized_away": "Śląsk Wrocław",
+          "normalized_home": "Pogoń Szczecin",
+          "raw_away": "Śląsk Wrocław",
+          "raw_home": "Pogoń Szczecin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_CRACOVIA_JAGIELLONIABIAŁYSTOK",
+          "normalized_away": "Jagiellonia Białystok",
+          "normalized_home": "Cracovia",
+          "raw_away": "Jagiellonia Białystok",
+          "raw_home": "Cracovia",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_RADOMIAKRADOM_WISŁAKRAKÓW",
+          "normalized_away": "Wisła Kraków",
+          "normalized_home": "Radomiak Radom",
+          "raw_away": "Wisła Kraków",
+          "raw_home": "Radomiak Radom",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261121_ZAGŁĘBIELUBIN_GÓRNIKZABRZE",
+          "normalized_away": "Górnik Zabrze",
+          "normalized_home": "Zagłębie Lubin",
+          "raw_away": "Górnik Zabrze",
+          "raw_home": "Zagłębie Lubin",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_GKSKATOWICE_LECHPOZNAŃ",
+          "normalized_away": "Lech Poznań",
+          "normalized_home": "GKS Katowice",
+          "raw_away": "Lech Poznań",
+          "raw_home": "GKS Katowice",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_RAKÓWCZĘSTOCHOWA_WIDZEWŁÓDŹ",
+          "normalized_away": "Widzew Łódź",
+          "normalized_home": "Raków Częstochowa",
+          "raw_away": "Widzew Łódź",
+          "raw_home": "Raków Częstochowa",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261122_WISŁAPŁOCK_LEGIAWARSZAWA",
+          "normalized_away": "Legia Warszawa",
+          "normalized_home": "Wisła Płock",
+          "raw_away": "Legia Warszawa",
+          "raw_home": "Wisła Płock",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261123_WIECZYSTAKRAKÓW_MOTORLUBLIN",
+          "normalized_away": "Motor Lublin",
+          "normalized_home": "Wieczysta Kraków",
+          "raw_away": "Motor Lublin",
+          "raw_home": "Wieczysta Kraków",
+          "season_key": "2026-2027",
+          "source_match_id": null
         }
       ],
-      "normalized_sha256": "93230478a9164ff44545675c342ee76dc5d1408d0b719cc9514e2010508e0663",
+      "normalized_sha256": "d9847f75d42cb2afda4bec42e2d768fcd3d9e71c822a38690ab3435553dac0e4",
       "qualified_seasons": [
         "2023-2024",
         "2024-2025",
         "2025-2026",
         "2026-2027"
       ],
-      "raw_history_sha256": "360f74072d62701f7a083e602361096f626cda6d4f6ec6e067c6de1a67c8e9f4",
+      "raw_history_sha256": "1a8ec99f5ce3a321c7a5442a0c53acc05b5491a1efebfb14ef81ced7a7722486",
       "rules": {
         "2023-2024": {
           "Gornik Zabrze": "Górnik Zabrze",
@@ -9309,142 +9633,142 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 112,
+      "matches_observed_total": 116,
       "rank": 1,
-      "rating": 1635.84,
+      "rating": 1654.49,
       "team_name": "Lech Poznań"
     },
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 2,
-      "rating": 1599.52,
+      "rating": 1589.57,
       "team_name": "Górnik Zabrze"
     },
     {
-      "matches_observed_total": 113,
+      "matches_observed_total": 117,
       "rank": 3,
-      "rating": 1589.36,
+      "rating": 1576.52,
       "team_name": "Legia Warszawa"
     },
     {
-      "matches_observed_total": 112,
+      "matches_observed_total": 116,
       "rank": 4,
-      "rating": 1562.45,
-      "team_name": "Pogoń Szczecin"
-    },
-    {
-      "matches_observed_total": 112,
-      "rank": 5,
-      "rating": 1536.98,
+      "rating": 1549.77,
       "team_name": "Jagiellonia Białystok"
     },
     {
-      "matches_observed_total": 78,
-      "rank": 6,
-      "rating": 1530.31,
-      "team_name": "GKS Katowice"
-    },
-    {
-      "matches_observed_total": 11,
-      "rank": 7,
-      "rating": 1523.46,
-      "team_name": "Wisła Kraków"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 8,
-      "rating": 1513.21,
+      "matches_observed_total": 117,
+      "rank": 5,
+      "rating": 1538.15,
       "team_name": "Zagłębie Lubin"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 9,
-      "rating": 1508.92,
+      "matches_observed_total": 15,
+      "rank": 6,
+      "rating": 1532.3,
+      "team_name": "Wisła Kraków"
+    },
+    {
+      "matches_observed_total": 116,
+      "rank": 7,
+      "rating": 1532.26,
+      "team_name": "Pogoń Szczecin"
+    },
+    {
+      "matches_observed_total": 117,
+      "rank": 8,
+      "rating": 1524.99,
       "team_name": "Piast Gliwice"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 10,
-      "rating": 1505.83,
-      "team_name": "Korona Kielce"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 11,
-      "rating": 1498.76,
+      "matches_observed_total": 117,
+      "rank": 9,
+      "rating": 1522.85,
       "team_name": "Raków Częstochowa"
     },
     {
-      "matches_observed_total": 44,
-      "rank": 12,
-      "rating": 1497.84,
-      "team_name": "Wisła Płock"
+      "matches_observed_total": 82,
+      "rank": 10,
+      "rating": 1512.62,
+      "team_name": "GKS Katowice"
     },
     {
-      "matches_observed_total": 79,
-      "rank": 13,
-      "rating": 1491.94,
+      "matches_observed_total": 83,
+      "rank": 11,
+      "rating": 1499.88,
       "team_name": "Motor Lublin"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 14,
-      "rating": 1483.97,
-      "team_name": "Cracovia"
+      "matches_observed_total": 117,
+      "rank": 12,
+      "rating": 1485.75,
+      "team_name": "Korona Kielce"
     },
     {
-      "matches_observed_total": 113,
-      "rank": 15,
-      "rating": 1471.87,
-      "team_name": "Widzew Łódź"
+      "matches_observed_total": 48,
+      "rank": 13,
+      "rating": 1472.56,
+      "team_name": "Wisła Płock"
     },
     {
       "matches_observed_total": 68,
-      "rank": 16,
+      "rank": 14,
       "rating": 1471.64,
       "team_name": "Lechia Gdańsk"
     },
     {
-      "matches_observed_total": 10,
+      "matches_observed_total": 117,
+      "rank": 15,
+      "rating": 1470.71,
+      "team_name": "Radomiak Radom"
+    },
+    {
+      "matches_observed_total": 117,
+      "rank": 16,
+      "rating": 1470.39,
+      "team_name": "Widzew Łódź"
+    },
+    {
+      "matches_observed_total": 117,
       "rank": 17,
-      "rating": 1469.04,
-      "team_name": "Wieczysta Kraków"
+      "rating": 1469.77,
+      "team_name": "Cracovia"
+    },
+    {
+      "matches_observed_total": 83,
+      "rank": 18,
+      "rating": 1468.63,
+      "team_name": "Śląsk Wrocław"
     },
     {
       "matches_observed_total": 34,
-      "rank": 18,
+      "rank": 19,
       "rating": 1463.6,
       "team_name": "Ruch Chorzow"
     },
     {
       "matches_observed_total": 34,
-      "rank": 19,
+      "rank": 20,
       "rating": 1459.72,
       "team_name": "Arka Gdynia"
     },
     {
       "matches_observed_total": 34,
-      "rank": 20,
+      "rank": 21,
       "rating": 1457.92,
       "team_name": "Warta Poznań"
     },
     {
+      "matches_observed_total": 14,
+      "rank": 22,
+      "rating": 1456.67,
+      "team_name": "Wieczysta Kraków"
+    },
+    {
       "matches_observed_total": 34,
-      "rank": 21,
+      "rank": 23,
       "rating": 1454.88,
       "team_name": "Bruk-Bet Termalica Nieciecza"
-    },
-    {
-      "matches_observed_total": 79,
-      "rank": 22,
-      "rating": 1454.39,
-      "team_name": "Śląsk Wrocław"
-    },
-    {
-      "matches_observed_total": 113,
-      "rank": 23,
-      "rating": 1454.18,
-      "team_name": "Radomiak Radom"
     },
     {
       "matches_observed_total": 68,
@@ -9467,130 +9791,130 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 112,
+      "matches_observed_season": 14,
+      "matches_observed_total": 116,
       "rank": 1,
-      "rating": 1635.84,
+      "rating": 1654.49,
       "team_name": "Lech Poznań"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
       "rank": 2,
-      "rating": 1599.52,
+      "rating": 1589.57,
       "team_name": "Górnik Zabrze"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
       "rank": 3,
-      "rating": 1589.36,
+      "rating": 1576.52,
       "team_name": "Legia Warszawa"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 112,
+      "matches_observed_season": 14,
+      "matches_observed_total": 116,
       "rank": 4,
-      "rating": 1562.45,
-      "team_name": "Pogoń Szczecin"
-    },
-    {
-      "matches_observed_season": 10,
-      "matches_observed_total": 112,
-      "rank": 5,
-      "rating": 1536.98,
+      "rating": 1549.77,
       "team_name": "Jagiellonia Białystok"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 78,
-      "rank": 6,
-      "rating": 1530.31,
-      "team_name": "GKS Katowice"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 11,
-      "rank": 7,
-      "rating": 1523.46,
-      "team_name": "Wisła Kraków"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
-      "rank": 8,
-      "rating": 1513.21,
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
+      "rank": 5,
+      "rating": 1538.15,
       "team_name": "Zagłębie Lubin"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
-      "rank": 9,
-      "rating": 1508.92,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 6,
+      "rating": 1532.3,
+      "team_name": "Wisła Kraków"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 116,
+      "rank": 7,
+      "rating": 1532.26,
+      "team_name": "Pogoń Szczecin"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
+      "rank": 8,
+      "rating": 1524.99,
       "team_name": "Piast Gliwice"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
-      "rank": 10,
-      "rating": 1505.83,
-      "team_name": "Korona Kielce"
-    },
-    {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
-      "rank": 11,
-      "rating": 1498.76,
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
+      "rank": 9,
+      "rating": 1522.85,
       "team_name": "Raków Częstochowa"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 44,
-      "rank": 12,
-      "rating": 1497.84,
-      "team_name": "Wisła Płock"
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
+      "rank": 10,
+      "rating": 1512.62,
+      "team_name": "GKS Katowice"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 79,
-      "rank": 13,
-      "rating": 1491.94,
+      "matches_observed_season": 15,
+      "matches_observed_total": 83,
+      "rank": 11,
+      "rating": 1499.88,
       "team_name": "Motor Lublin"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
-      "rank": 14,
-      "rating": 1483.97,
-      "team_name": "Cracovia"
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
+      "rank": 12,
+      "rating": 1485.75,
+      "team_name": "Korona Kielce"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
+      "matches_observed_season": 14,
+      "matches_observed_total": 48,
+      "rank": 13,
+      "rating": 1472.56,
+      "team_name": "Wisła Płock"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
+      "rank": 14,
+      "rating": 1470.71,
+      "team_name": "Radomiak Radom"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
       "rank": 15,
-      "rating": 1471.87,
+      "rating": 1470.39,
       "team_name": "Widzew Łódź"
     },
     {
-      "matches_observed_season": 10,
-      "matches_observed_total": 10,
+      "matches_observed_season": 15,
+      "matches_observed_total": 117,
       "rank": 16,
-      "rating": 1469.04,
-      "team_name": "Wieczysta Kraków"
+      "rating": 1469.77,
+      "team_name": "Cracovia"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 79,
+      "matches_observed_season": 15,
+      "matches_observed_total": 83,
       "rank": 17,
-      "rating": 1454.39,
+      "rating": 1468.63,
       "team_name": "Śląsk Wrocław"
     },
     {
-      "matches_observed_season": 11,
-      "matches_observed_total": 113,
+      "matches_observed_season": 14,
+      "matches_observed_total": 14,
       "rank": 18,
-      "rating": 1454.18,
-      "team_name": "Radomiak Radom"
+      "rating": 1456.67,
+      "team_name": "Wieczysta Kraków"
     }
   ],
   "historical_matches": [
@@ -86439,9 +86763,7 @@
           "rating_pre_match": 1489.62
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1518.22,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -86491,8 +86813,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -86567,8 +86889,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -86591,82 +86913,6 @@
           "matches_observed_total": 113,
           "rank_in_league": 15,
           "rating_pre_match": 1471.87
-        }
-      }
-    },
-    {
-      "active_league_mean": 1518.22,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Cracovia",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Piast Gliwice",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_pol1.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_PIASTGLIWICE_CRACOVIA",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1534.6,
-          "opp_strength_l5_contextualized_gap_avg": 16.38,
-          "schedule_difficulty_vs_active_mean": 16.38,
-          "schedule_difficulty_vs_nominal_anchor": 34.6
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1529.9,
-          "opp_strength_l5_contextualized_gap_avg": 11.68,
-          "schedule_difficulty_vs_active_mean": 11.68,
-          "schedule_difficulty_vs_nominal_anchor": 29.9
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_pol1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 113,
-          "matches_observed_season": 11,
-          "matches_observed_total": 113,
-          "rank_in_league": 14,
-          "rating_pre_match": 1483.97
-        },
-        "diff_home_minus_away": 24.95,
-        "expected_score_away": 0.414567,
-        "expected_score_home": 0.585433,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 113,
-          "matches_observed_season": 11,
-          "matches_observed_total": 113,
-          "rank_in_league": 9,
-          "rating_pre_match": 1508.92
         }
       }
     },
@@ -86719,8 +86965,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -86743,6 +86989,82 @@
           "matches_observed_total": 113,
           "rank_in_league": 10,
           "rating_pre_match": 1505.83
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cracovia",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Piast Gliwice",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_PIASTGLIWICE_CRACOVIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.6,
+          "opp_strength_l5_contextualized_gap_avg": 16.38,
+          "schedule_difficulty_vs_active_mean": 16.38,
+          "schedule_difficulty_vs_nominal_anchor": 34.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.9,
+          "opp_strength_l5_contextualized_gap_avg": 11.68,
+          "schedule_difficulty_vs_active_mean": 11.68,
+          "schedule_difficulty_vs_nominal_anchor": 29.9
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 14,
+          "rating_pre_match": 1483.97
+        },
+        "diff_home_minus_away": 24.95,
+        "expected_score_away": 0.414567,
+        "expected_score_home": 0.585433,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 9,
+          "rating_pre_match": 1508.92
         }
       }
     },
@@ -86795,8 +87117,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 4,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -86871,8 +87193,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -86895,82 +87217,6 @@
           "matches_observed_total": 11,
           "rank_in_league": 7,
           "rating_pre_match": 1523.46
-        }
-      }
-    },
-    {
-      "active_league_mean": 1518.22,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Wieczysta Kraków",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Śląsk Wrocław",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_pol1.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_ŚLĄSKWROCŁAW_WIECZYSTAKRAKÓW",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1499.66,
-          "opp_strength_l5_contextualized_gap_avg": -18.56,
-          "schedule_difficulty_vs_active_mean": -18.56,
-          "schedule_difficulty_vs_nominal_anchor": -0.34
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1542.52,
-          "opp_strength_l5_contextualized_gap_avg": 24.3,
-          "schedule_difficulty_vs_active_mean": 24.3,
-          "schedule_difficulty_vs_nominal_anchor": 42.52
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_pol1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 10,
-          "matches_observed_season": 10,
-          "matches_observed_total": 10,
-          "rank_in_league": 16,
-          "rating_pre_match": 1469.04
-        },
-        "diff_home_minus_away": -14.65,
-        "expected_score_away": 0.470749,
-        "expected_score_home": 0.529251,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 79,
-          "matches_observed_season": 11,
-          "matches_observed_total": 79,
-          "rank_in_league": 17,
-          "rating_pre_match": 1454.39
         }
       }
     },
@@ -87023,8 +87269,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -87033,7 +87279,7 @@
           "matches_observed": 44,
           "matches_observed_season": 10,
           "matches_observed_total": 44,
-          "rank_in_league": 12,
+          "rank_in_league": 11,
           "rating_pre_match": 1497.84
         },
         "diff_home_minus_away": 39.14,
@@ -87103,8 +87349,8 @@
         ],
         "status": "RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -87127,6 +87373,2820 @@
           "matches_observed_total": 113,
           "rank_in_league": 3,
           "rating_pre_match": 1589.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wieczysta Kraków",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Śląsk Wrocław",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_ŚLĄSKWROCŁAW_WIECZYSTAKRAKÓW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.66,
+          "opp_strength_l5_contextualized_gap_avg": -18.56,
+          "schedule_difficulty_vs_active_mean": -18.56,
+          "schedule_difficulty_vs_nominal_anchor": -0.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.52,
+          "opp_strength_l5_contextualized_gap_avg": 24.3,
+          "schedule_difficulty_vs_active_mean": 24.3,
+          "schedule_difficulty_vs_nominal_anchor": 42.52
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 16,
+          "rating_pre_match": 1469.04
+        },
+        "diff_home_minus_away": -14.65,
+        "expected_score_away": 0.470749,
+        "expected_score_home": 0.529251,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 17,
+          "rating_pre_match": 1454.39
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Motor Lublin",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Cracovia",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_CRACOVIA_MOTORLUBLIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.03,
+          "opp_strength_l5_contextualized_gap_avg": -7.19,
+          "schedule_difficulty_vs_active_mean": -7.19,
+          "schedule_difficulty_vs_nominal_anchor": 11.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.96,
+          "opp_strength_l5_contextualized_gap_avg": 4.74,
+          "schedule_difficulty_vs_active_mean": 4.74,
+          "schedule_difficulty_vs_nominal_anchor": 22.96
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 11,
+          "rating_pre_match": 1491.54
+        },
+        "diff_home_minus_away": -15.86,
+        "expected_score_away": 0.472489,
+        "expected_score_home": 0.527511,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 14,
+          "rating_pre_match": 1475.68
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Legia Warszawa",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Górnik Zabrze",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_GÓRNIKZABRZE_LEGIAWARSZAWA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.97,
+          "opp_strength_l5_contextualized_gap_avg": 20.75,
+          "schedule_difficulty_vs_active_mean": 20.75,
+          "schedule_difficulty_vs_nominal_anchor": 38.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.91,
+          "opp_strength_l5_contextualized_gap_avg": -13.31,
+          "schedule_difficulty_vs_active_mean": -13.31,
+          "schedule_difficulty_vs_nominal_anchor": 4.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 3,
+          "rating_pre_match": 1579.69
+        },
+        "diff_home_minus_away": 17.23,
+        "expected_score_away": 0.425394,
+        "expected_score_home": 0.574606,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 2,
+          "rating_pre_match": 1596.92
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Widzew Łódź",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "GKS Katowice",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_GKSKATOWICE_WIDZEWŁÓDŹ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1533.12,
+          "opp_strength_l5_contextualized_gap_avg": 14.9,
+          "schedule_difficulty_vs_active_mean": 14.9,
+          "schedule_difficulty_vs_nominal_anchor": 33.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.87,
+          "opp_strength_l5_contextualized_gap_avg": -10.35,
+          "schedule_difficulty_vs_active_mean": -10.35,
+          "schedule_difficulty_vs_nominal_anchor": 7.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 14,
+          "rating_pre_match": 1474.48
+        },
+        "diff_home_minus_away": 46.13,
+        "expected_score_away": 0.385321,
+        "expected_score_home": 0.614679,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 79,
+          "matches_observed_season": 11,
+          "matches_observed_total": 79,
+          "rank_in_league": 7,
+          "rating_pre_match": 1520.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wisła Kraków",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Lech Poznań",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_LECHPOZNAŃ_WISŁAKRAKÓW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.05,
+          "opp_strength_l5_contextualized_gap_avg": 3.83,
+          "schedule_difficulty_vs_active_mean": 3.83,
+          "schedule_difficulty_vs_nominal_anchor": 22.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.1,
+          "opp_strength_l5_contextualized_gap_avg": 6.88,
+          "schedule_difficulty_vs_active_mean": 6.88,
+          "schedule_difficulty_vs_nominal_anchor": 25.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 6,
+          "rating_pre_match": 1531.76
+        },
+        "diff_home_minus_away": 113.76,
+        "expected_score_away": 0.298112,
+        "expected_score_home": 0.701888,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 1,
+          "rating_pre_match": 1645.51
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Jagiellonia Białystok",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Wieczysta Kraków",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_WIECZYSTAKRAKÓW_JAGIELLONIABIAŁYSTOK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.99,
+          "opp_strength_l5_contextualized_gap_avg": 17.77,
+          "schedule_difficulty_vs_active_mean": 17.77,
+          "schedule_difficulty_vs_nominal_anchor": 35.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.73,
+          "opp_strength_l5_contextualized_gap_avg": -28.49,
+          "schedule_difficulty_vs_active_mean": -28.49,
+          "schedule_difficulty_vs_nominal_anchor": -10.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 5,
+          "rating_pre_match": 1544.88
+        },
+        "diff_home_minus_away": -85.26,
+        "expected_score_away": 0.571829,
+        "expected_score_home": 0.428171,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 17,
+          "rating_pre_match": 1459.62
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Piast Gliwice",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Wisła Płock",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_WISŁAPŁOCK_PIASTGLIWICE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.96,
+          "opp_strength_l5_contextualized_gap_avg": -0.26,
+          "schedule_difficulty_vs_active_mean": -0.26,
+          "schedule_difficulty_vs_nominal_anchor": 17.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.66,
+          "opp_strength_l5_contextualized_gap_avg": -21.56,
+          "schedule_difficulty_vs_active_mean": -21.56,
+          "schedule_difficulty_vs_nominal_anchor": -3.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 8,
+          "rating_pre_match": 1517.21
+        },
+        "diff_home_minus_away": -27.27,
+        "expected_score_away": 0.488873,
+        "expected_score_home": 0.511127,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 11,
+          "matches_observed_total": 45,
+          "rank_in_league": 13,
+          "rating_pre_match": 1489.95
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Śląsk Wrocław",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Radomiak Radom",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_RADOMIAKRADOM_ŚLĄSKWROCŁAW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.9,
+          "opp_strength_l5_contextualized_gap_avg": 3.68,
+          "schedule_difficulty_vs_active_mean": 3.68,
+          "schedule_difficulty_vs_nominal_anchor": 21.9
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.73,
+          "opp_strength_l5_contextualized_gap_avg": 9.51,
+          "schedule_difficulty_vs_active_mean": 9.51,
+          "schedule_difficulty_vs_nominal_anchor": 27.73
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 16,
+          "rating_pre_match": 1463.8
+        },
+        "diff_home_minus_away": -15.72,
+        "expected_score_away": 0.472277,
+        "expected_score_home": 0.527723,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 18,
+          "rating_pre_match": 1448.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pogoń Szczecin",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Raków Częstochowa",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_RAKÓWCZĘSTOCHOWA_POGOŃSZCZECIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.69,
+          "opp_strength_l5_contextualized_gap_avg": -18.53,
+          "schedule_difficulty_vs_active_mean": -18.53,
+          "schedule_difficulty_vs_nominal_anchor": -0.31
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.88,
+          "opp_strength_l5_contextualized_gap_avg": -6.34,
+          "schedule_difficulty_vs_active_mean": -6.34,
+          "schedule_difficulty_vs_nominal_anchor": 11.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 113,
+          "matches_observed_season": 11,
+          "matches_observed_total": 113,
+          "rank_in_league": 4,
+          "rating_pre_match": 1568.55
+        },
+        "diff_home_minus_away": -78.08,
+        "expected_score_away": 0.561685,
+        "expected_score_home": 0.438315,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 12,
+          "rating_pre_match": 1490.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Korona Kielce",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Zagłębie Lubin",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_ZAGŁĘBIELUBIN_KORONAKIELCE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.46,
+          "opp_strength_l5_contextualized_gap_avg": 41.24,
+          "schedule_difficulty_vs_active_mean": 41.24,
+          "schedule_difficulty_vs_nominal_anchor": 59.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.26,
+          "opp_strength_l5_contextualized_gap_avg": -14.96,
+          "schedule_difficulty_vs_active_mean": -14.96,
+          "schedule_difficulty_vs_nominal_anchor": 3.26
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 9,
+          "rating_pre_match": 1515.53
+        },
+        "diff_home_minus_away": -1.92,
+        "expected_score_away": 0.452542,
+        "expected_score_home": 0.547458,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 10,
+          "rating_pre_match": 1513.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wisła Płock",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Motor Lublin",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_MOTORLUBLIN_WISŁAPŁOCK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.35,
+          "opp_strength_l5_contextualized_gap_avg": -15.87,
+          "schedule_difficulty_vs_active_mean": -15.87,
+          "schedule_difficulty_vs_nominal_anchor": 2.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.18,
+          "opp_strength_l5_contextualized_gap_avg": -14.04,
+          "schedule_difficulty_vs_active_mean": -14.04,
+          "schedule_difficulty_vs_nominal_anchor": 4.18
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 46,
+          "matches_observed_season": 12,
+          "matches_observed_total": 46,
+          "rank_in_league": 13,
+          "rating_pre_match": 1489.72
+        },
+        "diff_home_minus_away": 12.37,
+        "expected_score_away": 0.432251,
+        "expected_score_home": 0.567749,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 11,
+          "rating_pre_match": 1502.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cracovia",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Wisła Kraków",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_WISŁAKRAKÓW_CRACOVIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.65,
+          "opp_strength_l5_contextualized_gap_avg": 7.43,
+          "schedule_difficulty_vs_active_mean": 7.43,
+          "schedule_difficulty_vs_nominal_anchor": 25.65
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.36,
+          "opp_strength_l5_contextualized_gap_avg": 17.14,
+          "schedule_difficulty_vs_active_mean": 17.14,
+          "schedule_difficulty_vs_nominal_anchor": 35.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 15,
+          "rating_pre_match": 1465.13
+        },
+        "diff_home_minus_away": 60.67,
+        "expected_score_away": 0.365703,
+        "expected_score_home": 0.634297,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 7,
+          "rating_pre_match": 1525.79
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wieczysta Kraków",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Górnik Zabrze",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_GÓRNIKZABRZE_WIECZYSTAKRAKÓW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.59,
+          "opp_strength_l5_contextualized_gap_avg": -24.63,
+          "schedule_difficulty_vs_active_mean": -24.63,
+          "schedule_difficulty_vs_nominal_anchor": -6.41
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.8,
+          "opp_strength_l5_contextualized_gap_avg": -1.42,
+          "schedule_difficulty_vs_active_mean": -1.42,
+          "schedule_difficulty_vs_nominal_anchor": 16.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 18,
+          "rating_pre_match": 1451.06
+        },
+        "diff_home_minus_away": 144.37,
+        "expected_score_away": 0.262596,
+        "expected_score_home": 0.737404,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 2,
+          "rating_pre_match": 1595.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Radomiak Radom",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Korona Kielce",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_KORONAKIELCE_RADOMIAKRADOM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.26,
+          "opp_strength_l5_contextualized_gap_avg": 3.04,
+          "schedule_difficulty_vs_active_mean": 3.04,
+          "schedule_difficulty_vs_nominal_anchor": 21.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.85,
+          "opp_strength_l5_contextualized_gap_avg": 26.63,
+          "schedule_difficulty_vs_active_mean": 26.63,
+          "schedule_difficulty_vs_nominal_anchor": 44.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 16,
+          "rating_pre_match": 1457.53
+        },
+        "diff_home_minus_away": 48.94,
+        "expected_score_away": 0.381493,
+        "expected_score_home": 0.618507,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 11,
+          "rating_pre_match": 1506.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pogoń Szczecin",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Widzew Łódź",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_WIDZEWŁÓDŹ_POGOŃSZCZECIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.54,
+          "opp_strength_l5_contextualized_gap_avg": -15.68,
+          "schedule_difficulty_vs_active_mean": -15.68,
+          "schedule_difficulty_vs_nominal_anchor": 2.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.89,
+          "opp_strength_l5_contextualized_gap_avg": 3.67,
+          "schedule_difficulty_vs_active_mean": 3.67,
+          "schedule_difficulty_vs_nominal_anchor": 21.89
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 4,
+          "rating_pre_match": 1557.31
+        },
+        "diff_home_minus_away": -90.54,
+        "expected_score_away": 0.579259,
+        "expected_score_home": 0.420741,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 14,
+          "rating_pre_match": 1466.77
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Piast Gliwice",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Śląsk Wrocław",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_ŚLĄSKWROCŁAW_PIASTGLIWICE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.03,
+          "opp_strength_l5_contextualized_gap_avg": -0.19,
+          "schedule_difficulty_vs_active_mean": -0.19,
+          "schedule_difficulty_vs_nominal_anchor": 18.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.55,
+          "opp_strength_l5_contextualized_gap_avg": -8.67,
+          "schedule_difficulty_vs_active_mean": -8.67,
+          "schedule_difficulty_vs_nominal_anchor": 9.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 9,
+          "rating_pre_match": 1517.44
+        },
+        "diff_home_minus_away": -63.08,
+        "expected_score_away": 0.540321,
+        "expected_score_home": 0.459679,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 17,
+          "rating_pre_match": 1454.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "GKS Katowice",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Jagiellonia Białystok",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_JAGIELLONIABIAŁYSTOK_GKSKATOWICE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.91,
+          "opp_strength_l5_contextualized_gap_avg": -16.31,
+          "schedule_difficulty_vs_active_mean": -16.31,
+          "schedule_difficulty_vs_nominal_anchor": 1.91
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.34,
+          "opp_strength_l5_contextualized_gap_avg": 7.12,
+          "schedule_difficulty_vs_active_mean": 7.12,
+          "schedule_difficulty_vs_nominal_anchor": 25.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 7,
+          "rating_pre_match": 1528.31
+        },
+        "diff_home_minus_away": 25.13,
+        "expected_score_away": 0.414317,
+        "expected_score_home": 0.585683,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 4,
+          "rating_pre_match": 1553.45
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Zagłębie Lubin",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Lech Poznań",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_LECHPOZNAŃ_ZAGŁĘBIELUBIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.76,
+          "opp_strength_l5_contextualized_gap_avg": -15.46,
+          "schedule_difficulty_vs_active_mean": -15.46,
+          "schedule_difficulty_vs_nominal_anchor": 2.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.22,
+          "opp_strength_l5_contextualized_gap_avg": -2.0,
+          "schedule_difficulty_vs_active_mean": -2.0,
+          "schedule_difficulty_vs_nominal_anchor": 16.22
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 8,
+          "rating_pre_match": 1522.65
+        },
+        "diff_home_minus_away": 128.82,
+        "expected_score_away": 0.28029,
+        "expected_score_home": 0.71971,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 114,
+          "matches_observed_season": 12,
+          "matches_observed_total": 114,
+          "rank_in_league": 1,
+          "rating_pre_match": 1651.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Raków Częstochowa",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Legia Warszawa",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_LEGIAWARSZAWA_RAKÓWCZĘSTOCHOWA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.78,
+          "opp_strength_l5_contextualized_gap_avg": 4.56,
+          "schedule_difficulty_vs_active_mean": 4.56,
+          "schedule_difficulty_vs_nominal_anchor": 22.78
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1562.84,
+          "opp_strength_l5_contextualized_gap_avg": 44.62,
+          "schedule_difficulty_vs_active_mean": 44.62,
+          "schedule_difficulty_vs_nominal_anchor": 62.84
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 11,
+          "rating_pre_match": 1501.7
+        },
+        "diff_home_minus_away": 79.48,
+        "expected_score_away": 0.340965,
+        "expected_score_home": 0.659035,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 3,
+          "rating_pre_match": 1581.18
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Korona Kielce",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Piast Gliwice",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_PIASTGLIWICE_KORONAKIELCE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.97,
+          "opp_strength_l5_contextualized_gap_avg": 16.75,
+          "schedule_difficulty_vs_active_mean": 16.75,
+          "schedule_difficulty_vs_nominal_anchor": 34.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.27,
+          "opp_strength_l5_contextualized_gap_avg": -15.95,
+          "schedule_difficulty_vs_active_mean": -15.95,
+          "schedule_difficulty_vs_nominal_anchor": 2.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 12,
+          "rating_pre_match": 1494.1
+        },
+        "diff_home_minus_away": 22.52,
+        "expected_score_away": 0.417963,
+        "expected_score_home": 0.582037,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 9,
+          "rating_pre_match": 1516.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Śląsk Wrocław",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Pogoń Szczecin",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_POGOŃSZCZECIN_ŚLĄSKWROCŁAW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.27,
+          "opp_strength_l5_contextualized_gap_avg": -9.94,
+          "schedule_difficulty_vs_active_mean": -9.95,
+          "schedule_difficulty_vs_nominal_anchor": 8.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.49,
+          "opp_strength_l5_contextualized_gap_avg": -23.73,
+          "schedule_difficulty_vs_active_mean": -23.73,
+          "schedule_difficulty_vs_nominal_anchor": -5.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 17,
+          "rating_pre_match": 1455.16
+        },
+        "diff_home_minus_away": 90.57,
+        "expected_score_away": 0.326773,
+        "expected_score_home": 0.673227,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 5,
+          "rating_pre_match": 1545.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Jagiellonia Białystok",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Cracovia",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_CRACOVIA_JAGIELLONIABIAŁYSTOK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.38,
+          "opp_strength_l5_contextualized_gap_avg": -1.84,
+          "schedule_difficulty_vs_active_mean": -1.84,
+          "schedule_difficulty_vs_nominal_anchor": 16.38
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.17,
+          "opp_strength_l5_contextualized_gap_avg": 7.95,
+          "schedule_difficulty_vs_active_mean": 7.95,
+          "schedule_difficulty_vs_nominal_anchor": 26.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 4,
+          "rating_pre_match": 1561.73
+        },
+        "diff_home_minus_away": -103.92,
+        "expected_score_away": 0.597902,
+        "expected_score_home": 0.402098,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 17,
+          "rating_pre_match": 1457.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wisła Kraków",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Radomiak Radom",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_RADOMIAKRADOM_WISŁAKRAKÓW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.94,
+          "opp_strength_l5_contextualized_gap_avg": 14.72,
+          "schedule_difficulty_vs_active_mean": 14.72,
+          "schedule_difficulty_vs_nominal_anchor": 32.94
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.97,
+          "opp_strength_l5_contextualized_gap_avg": -19.25,
+          "schedule_difficulty_vs_active_mean": -19.25,
+          "schedule_difficulty_vs_nominal_anchor": -1.03
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 5,
+          "rating_pre_match": 1533.11
+        },
+        "diff_home_minus_away": -63.21,
+        "expected_score_away": 0.540503,
+        "expected_score_home": 0.459497,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 15,
+          "rating_pre_match": 1469.9
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Górnik Zabrze",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Zagłębie Lubin",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_ZAGŁĘBIELUBIN_GÓRNIKZABRZE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.02,
+          "opp_strength_l5_contextualized_gap_avg": -5.2,
+          "schedule_difficulty_vs_active_mean": -5.2,
+          "schedule_difficulty_vs_nominal_anchor": 13.02
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.57,
+          "opp_strength_l5_contextualized_gap_avg": 17.35,
+          "schedule_difficulty_vs_active_mean": 17.35,
+          "schedule_difficulty_vs_nominal_anchor": 35.57
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 2,
+          "rating_pre_match": 1600.68
+        },
+        "diff_home_minus_away": -73.63,
+        "expected_score_away": 0.555367,
+        "expected_score_home": 0.444633,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 7,
+          "rating_pre_match": 1527.05
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Lech Poznań",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "GKS Katowice",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_GKSKATOWICE_LECHPOZNAŃ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.99,
+          "opp_strength_l5_contextualized_gap_avg": 6.77,
+          "schedule_difficulty_vs_active_mean": 6.77,
+          "schedule_difficulty_vs_nominal_anchor": 24.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.71,
+          "opp_strength_l5_contextualized_gap_avg": -1.5,
+          "schedule_difficulty_vs_active_mean": -1.51,
+          "schedule_difficulty_vs_nominal_anchor": 16.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 115,
+          "matches_observed_season": 13,
+          "matches_observed_total": 115,
+          "rank_in_league": 1,
+          "rating_pre_match": 1647.08
+        },
+        "diff_home_minus_away": -127.05,
+        "expected_score_away": 0.629457,
+        "expected_score_home": 0.370543,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 9,
+          "rating_pre_match": 1520.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Widzew Łódź",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Raków Częstochowa",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_RAKÓWCZĘSTOCHOWA_WIDZEWŁÓDŹ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.63,
+          "opp_strength_l5_contextualized_gap_avg": 21.41,
+          "schedule_difficulty_vs_active_mean": 21.41,
+          "schedule_difficulty_vs_nominal_anchor": 39.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.79,
+          "opp_strength_l5_contextualized_gap_avg": 18.57,
+          "schedule_difficulty_vs_active_mean": 18.57,
+          "schedule_difficulty_vs_nominal_anchor": 36.79
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 14,
+          "rating_pre_match": 1478.36
+        },
+        "diff_home_minus_away": 36.52,
+        "expected_score_away": 0.398499,
+        "expected_score_home": 0.601501,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 10,
+          "rating_pre_match": 1514.88
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Legia Warszawa",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Wisła Płock",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_WISŁAPŁOCK_LEGIAWARSZAWA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.56,
+          "opp_strength_l5_contextualized_gap_avg": 31.34,
+          "schedule_difficulty_vs_active_mean": 31.34,
+          "schedule_difficulty_vs_nominal_anchor": 49.56
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.73,
+          "opp_strength_l5_contextualized_gap_avg": -20.49,
+          "schedule_difficulty_vs_active_mean": -20.49,
+          "schedule_difficulty_vs_nominal_anchor": -2.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 3,
+          "rating_pre_match": 1568.0
+        },
+        "diff_home_minus_away": -86.92,
+        "expected_score_away": 0.574167,
+        "expected_score_home": 0.425833,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 13,
+          "rating_pre_match": 1481.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Motor Lublin",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Wieczysta Kraków",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_WIECZYSTAKRAKÓW_MOTORLUBLIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1482.97,
+          "opp_strength_l5_contextualized_gap_avg": -35.25,
+          "schedule_difficulty_vs_active_mean": -35.25,
+          "schedule_difficulty_vs_nominal_anchor": -17.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.43,
+          "opp_strength_l5_contextualized_gap_avg": -1.79,
+          "schedule_difficulty_vs_active_mean": -1.79,
+          "schedule_difficulty_vs_nominal_anchor": 16.43
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 11,
+          "rating_pre_match": 1510.74
+        },
+        "diff_home_minus_away": -64.93,
+        "expected_score_away": 0.542965,
+        "expected_score_home": 0.457035,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 18,
+          "rating_pre_match": 1445.81
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Piast Gliwice",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Raków Częstochowa",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_RAKÓWCZĘSTOCHOWA_PIASTGLIWICE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.11,
+          "opp_strength_l5_contextualized_gap_avg": -13.11,
+          "schedule_difficulty_vs_active_mean": -13.11,
+          "schedule_difficulty_vs_nominal_anchor": 5.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.27,
+          "opp_strength_l5_contextualized_gap_avg": 8.05,
+          "schedule_difficulty_vs_active_mean": 8.05,
+          "schedule_difficulty_vs_nominal_anchor": 26.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 8,
+          "rating_pre_match": 1524.99
+        },
+        "diff_home_minus_away": -2.14,
+        "expected_score_away": 0.452849,
+        "expected_score_home": 0.547151,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 9,
+          "rating_pre_match": 1522.85
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wisła Płock",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Górnik Zabrze",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_GÓRNIKZABRZE_WISŁAPŁOCK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.34,
+          "opp_strength_l5_contextualized_gap_avg": -0.88,
+          "schedule_difficulty_vs_active_mean": -0.88,
+          "schedule_difficulty_vs_nominal_anchor": 17.34
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.99,
+          "opp_strength_l5_contextualized_gap_avg": -11.23,
+          "schedule_difficulty_vs_active_mean": -11.23,
+          "schedule_difficulty_vs_nominal_anchor": 6.99
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 14,
+          "matches_observed_total": 48,
+          "rank_in_league": 13,
+          "rating_pre_match": 1472.56
+        },
+        "diff_home_minus_away": 117.01,
+        "expected_score_away": 0.294208,
+        "expected_score_home": 0.705792,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 2,
+          "rating_pre_match": 1589.57
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Zagłębie Lubin",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Widzew Łódź",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_WIDZEWŁÓDŹ_ZAGŁĘBIELUBIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1561.37,
+          "opp_strength_l5_contextualized_gap_avg": 43.15,
+          "schedule_difficulty_vs_active_mean": 43.15,
+          "schedule_difficulty_vs_nominal_anchor": 61.37
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.26,
+          "opp_strength_l5_contextualized_gap_avg": 25.04,
+          "schedule_difficulty_vs_active_mean": 25.04,
+          "schedule_difficulty_vs_nominal_anchor": 43.26
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 5,
+          "rating_pre_match": 1538.15
+        },
+        "diff_home_minus_away": -67.77,
+        "expected_score_away": 0.547018,
+        "expected_score_home": 0.452982,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 15,
+          "rating_pre_match": 1470.39
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "GKS Katowice",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Śląsk Wrocław",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_ŚLĄSKWROCŁAW_GKSKATOWICE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.52,
+          "opp_strength_l5_contextualized_gap_avg": 28.3,
+          "schedule_difficulty_vs_active_mean": 28.3,
+          "schedule_difficulty_vs_nominal_anchor": 46.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1492.76,
+          "opp_strength_l5_contextualized_gap_avg": -25.45,
+          "schedule_difficulty_vs_active_mean": -25.46,
+          "schedule_difficulty_vs_nominal_anchor": -7.24
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 10,
+          "rating_pre_match": 1512.62
+        },
+        "diff_home_minus_away": -43.99,
+        "expected_score_away": 0.512934,
+        "expected_score_home": 0.487066,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 83,
+          "matches_observed_season": 15,
+          "matches_observed_total": 83,
+          "rank_in_league": 17,
+          "rating_pre_match": 1468.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Motor Lublin",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Wisła Kraków",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_WISŁAKRAKÓW_MOTORLUBLIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1477.44,
+          "opp_strength_l5_contextualized_gap_avg": -40.78,
+          "schedule_difficulty_vs_active_mean": -40.78,
+          "schedule_difficulty_vs_nominal_anchor": -22.56
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.13,
+          "opp_strength_l5_contextualized_gap_avg": -8.09,
+          "schedule_difficulty_vs_active_mean": -8.09,
+          "schedule_difficulty_vs_nominal_anchor": 10.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 83,
+          "matches_observed_season": 15,
+          "matches_observed_total": 83,
+          "rank_in_league": 11,
+          "rating_pre_match": 1499.88
+        },
+        "diff_home_minus_away": 32.42,
+        "expected_score_away": 0.404175,
+        "expected_score_home": 0.595825,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 6,
+          "rating_pre_match": 1532.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pogoń Szczecin",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Lech Poznań",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_LECHPOZNAŃ_POGOŃSZCZECIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.52,
+          "opp_strength_l5_contextualized_gap_avg": -36.7,
+          "schedule_difficulty_vs_active_mean": -36.7,
+          "schedule_difficulty_vs_nominal_anchor": -18.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.1,
+          "opp_strength_l5_contextualized_gap_avg": 16.88,
+          "schedule_difficulty_vs_active_mean": 16.88,
+          "schedule_difficulty_vs_nominal_anchor": 35.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 7,
+          "rating_pre_match": 1532.26
+        },
+        "diff_home_minus_away": 122.23,
+        "expected_score_away": 0.288012,
+        "expected_score_home": 0.711988,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 1,
+          "rating_pre_match": 1654.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wieczysta Kraków",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Legia Warszawa",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_LEGIAWARSZAWA_WIECZYSTAKRAKÓW",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.69,
+          "opp_strength_l5_contextualized_gap_avg": 0.47,
+          "schedule_difficulty_vs_active_mean": 0.47,
+          "schedule_difficulty_vs_nominal_anchor": 18.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.48,
+          "opp_strength_l5_contextualized_gap_avg": 21.26,
+          "schedule_difficulty_vs_active_mean": 21.26,
+          "schedule_difficulty_vs_nominal_anchor": 39.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 18,
+          "rating_pre_match": 1456.67
+        },
+        "diff_home_minus_away": 119.85,
+        "expected_score_away": 0.290826,
+        "expected_score_home": 0.709174,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 3,
+          "rating_pre_match": 1576.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Radomiak Radom",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Jagiellonia Białystok",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_JAGIELLONIABIAŁYSTOK_RADOMIAKRADOM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.09,
+          "opp_strength_l5_contextualized_gap_avg": -7.13,
+          "schedule_difficulty_vs_active_mean": -7.13,
+          "schedule_difficulty_vs_nominal_anchor": 11.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.31,
+          "opp_strength_l5_contextualized_gap_avg": -28.92,
+          "schedule_difficulty_vs_active_mean": -28.91,
+          "schedule_difficulty_vs_nominal_anchor": -10.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 14,
+          "rating_pre_match": 1470.71
+        },
+        "diff_home_minus_away": 79.06,
+        "expected_score_away": 0.341504,
+        "expected_score_home": 0.658496,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 116,
+          "matches_observed_season": 14,
+          "matches_observed_total": 116,
+          "rank_in_league": 4,
+          "rating_pre_match": 1549.77
+        }
+      }
+    },
+    {
+      "active_league_mean": 1518.22,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cracovia",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "Korona Kielce",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_KORONAKIELCE_CRACOVIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.89,
+          "opp_strength_l5_contextualized_gap_avg": 17.67,
+          "schedule_difficulty_vs_active_mean": 17.67,
+          "schedule_difficulty_vs_nominal_anchor": 35.89
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.61,
+          "opp_strength_l5_contextualized_gap_avg": 11.39,
+          "schedule_difficulty_vs_active_mean": 11.39,
+          "schedule_difficulty_vs_nominal_anchor": 29.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_pol1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 16,
+          "rating_pre_match": 1469.77
+        },
+        "diff_home_minus_away": 15.97,
+        "expected_score_away": 0.427165,
+        "expected_score_home": 0.572835,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 117,
+          "matches_observed_season": 15,
+          "matches_observed_total": 117,
+          "rank_in_league": 12,
+          "rating_pre_match": 1485.75
         }
       }
     }

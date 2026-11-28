@@ -5,11 +5,11 @@
       "opponent_quality_l5_contextualized",
       "derby_and_rivalry_intelligence"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "c21dce89716d1bb7da8a49d000ac1a6e3f2c471c3e4786580a57b642c26993c6",
-    "historical_matches_replayed": 972,
+    "historical_dataset_sha256": "b77338ff80fbbe0031d9c48119d55342119b68a56bfa1bd1b57b7da67b8804ab",
+    "historical_matches_replayed": 1008,
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
     "league_id": 54,
     "league_name": "Bundesliga",
@@ -35,111 +35,111 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
       "rank": 1,
-      "rating": 1720.55,
+      "rating": 1721.16,
       "team_name": "Bayern Munich"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
       "rank": 2,
-      "rating": 1639.75,
+      "rating": 1659.28,
       "team_name": "Borussia Dortmund"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
       "rank": 3,
-      "rating": 1615.62,
+      "rating": 1604.38,
       "team_name": "Bayer Leverkusen"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
       "rank": 4,
-      "rating": 1571.69,
+      "rating": 1600.98,
       "team_name": "RB Leipzig"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
       "rank": 5,
-      "rating": 1558.28,
-      "team_name": "VfB Stuttgart"
-    },
-    {
-      "matches_observed_total": 108,
-      "rank": 6,
-      "rating": 1543.52,
+      "rating": 1563.81,
       "team_name": "SC Freiburg"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
+      "rank": 6,
+      "rating": 1562.23,
+      "team_name": "VfB Stuttgart"
+    },
+    {
+      "matches_observed_total": 112,
       "rank": 7,
-      "rating": 1517.93,
-      "team_name": "FSV Mainz 05"
-    },
-    {
-      "matches_observed_total": 108,
-      "rank": 8,
-      "rating": 1515.94,
-      "team_name": "TSG Hoffenheim"
-    },
-    {
-      "matches_observed_total": 6,
-      "rank": 9,
-      "rating": 1514.78,
-      "team_name": "SV Elversberg"
-    },
-    {
-      "matches_observed_total": 108,
-      "rank": 10,
-      "rating": 1511.53,
+      "rating": 1524.15,
       "team_name": "Eintracht Frankfurt"
     },
     {
-      "matches_observed_total": 108,
-      "rank": 11,
-      "rating": 1503.23,
-      "team_name": "FC Augsburg"
+      "matches_observed_total": 112,
+      "rank": 8,
+      "rating": 1516.24,
+      "team_name": "TSG Hoffenheim"
     },
     {
-      "matches_observed_total": 40,
-      "rank": 12,
-      "rating": 1496.21,
-      "team_name": "Hamburger SV"
+      "matches_observed_total": 10,
+      "rank": 9,
+      "rating": 1501.03,
+      "team_name": "SV Elversberg"
     },
     {
-      "matches_observed_total": 6,
-      "rank": 13,
-      "rating": 1487.52,
-      "team_name": "SC Paderborn 07"
-    },
-    {
-      "matches_observed_total": 6,
-      "rank": 14,
-      "rating": 1486.52,
-      "team_name": "Schalke 04"
-    },
-    {
-      "matches_observed_total": 108,
-      "rank": 15,
-      "rating": 1476.32,
+      "matches_observed_total": 112,
+      "rank": 10,
+      "rating": 1500.09,
       "team_name": "Werder Bremen"
     },
     {
-      "matches_observed_total": 108,
-      "rank": 16,
-      "rating": 1462.5,
-      "team_name": "1. FC Union Berlin"
+      "matches_observed_total": 112,
+      "rank": 11,
+      "rating": 1493.93,
+      "team_name": "FC Augsburg"
     },
     {
-      "matches_observed_total": 74,
-      "rank": 17,
-      "rating": 1448.26,
+      "matches_observed_total": 10,
+      "rank": 12,
+      "rating": 1489.49,
+      "team_name": "SC Paderborn 07"
+    },
+    {
+      "matches_observed_total": 112,
+      "rank": 13,
+      "rating": 1482.63,
+      "team_name": "FSV Mainz 05"
+    },
+    {
+      "matches_observed_total": 44,
+      "rank": 14,
+      "rating": 1477.65,
+      "team_name": "Hamburger SV"
+    },
+    {
+      "matches_observed_total": 10,
+      "rank": 15,
+      "rating": 1471.86,
+      "team_name": "Schalke 04"
+    },
+    {
+      "matches_observed_total": 78,
+      "rank": 16,
+      "rating": 1450.06,
       "team_name": "1. FC Köln"
     },
     {
-      "matches_observed_total": 108,
+      "matches_observed_total": 112,
+      "rank": 17,
+      "rating": 1449.35,
+      "team_name": "1. FC Union Berlin"
+    },
+    {
+      "matches_observed_total": 112,
       "rank": 18,
-      "rating": 1428.28,
+      "rating": 1430.09,
       "team_name": "Borussia Monchengladbach"
     },
     {
@@ -181,129 +181,129 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 1,
-      "rating": 1720.55,
+      "rating": 1721.16,
       "team_name": "Bayern Munich"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 2,
-      "rating": 1639.75,
+      "rating": 1659.28,
       "team_name": "Borussia Dortmund"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 3,
-      "rating": 1615.62,
+      "rating": 1604.38,
       "team_name": "Bayer Leverkusen"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 4,
-      "rating": 1571.69,
+      "rating": 1600.98,
       "team_name": "RB Leipzig"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 5,
-      "rating": 1558.28,
-      "team_name": "VfB Stuttgart"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 6,
-      "rating": 1543.52,
+      "rating": 1563.81,
       "team_name": "SC Freiburg"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 6,
+      "rating": 1562.23,
+      "team_name": "VfB Stuttgart"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 7,
-      "rating": 1517.93,
-      "team_name": "FSV Mainz 05"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 8,
-      "rating": 1515.94,
-      "team_name": "TSG Hoffenheim"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 6,
-      "rank": 9,
-      "rating": 1514.78,
-      "team_name": "SV Elversberg"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 10,
-      "rating": 1511.53,
+      "rating": 1524.15,
       "team_name": "Eintracht Frankfurt"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 11,
-      "rating": 1503.23,
-      "team_name": "FC Augsburg"
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 8,
+      "rating": 1516.24,
+      "team_name": "TSG Hoffenheim"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 40,
-      "rank": 12,
-      "rating": 1496.21,
-      "team_name": "Hamburger SV"
+      "matches_observed_season": 10,
+      "matches_observed_total": 10,
+      "rank": 9,
+      "rating": 1501.03,
+      "team_name": "SV Elversberg"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 6,
-      "rank": 13,
-      "rating": 1487.52,
-      "team_name": "SC Paderborn 07"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 6,
-      "rank": 14,
-      "rating": 1486.52,
-      "team_name": "Schalke 04"
-    },
-    {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 15,
-      "rating": 1476.32,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 10,
+      "rating": 1500.09,
       "team_name": "Werder Bremen"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
-      "rank": 16,
-      "rating": 1462.5,
-      "team_name": "1. FC Union Berlin"
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 11,
+      "rating": 1493.93,
+      "team_name": "FC Augsburg"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 74,
-      "rank": 17,
-      "rating": 1448.26,
+      "matches_observed_season": 10,
+      "matches_observed_total": 10,
+      "rank": 12,
+      "rating": 1489.49,
+      "team_name": "SC Paderborn 07"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 13,
+      "rating": 1482.63,
+      "team_name": "FSV Mainz 05"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 44,
+      "rank": 14,
+      "rating": 1477.65,
+      "team_name": "Hamburger SV"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 10,
+      "rank": 15,
+      "rating": 1471.86,
+      "team_name": "Schalke 04"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 78,
+      "rank": 16,
+      "rating": 1450.06,
       "team_name": "1. FC Köln"
     },
     {
-      "matches_observed_season": 6,
-      "matches_observed_total": 108,
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
+      "rank": 17,
+      "rating": 1449.35,
+      "team_name": "1. FC Union Berlin"
+    },
+    {
+      "matches_observed_season": 10,
+      "matches_observed_total": 112,
       "rank": 18,
-      "rating": 1428.28,
+      "rating": 1430.09,
       "team_name": "Borussia Monchengladbach"
     }
   ],
@@ -74997,9 +74997,7 @@
           "rating_pre_match": 1437.29
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1527.69,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -75049,8 +75047,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -75073,82 +75071,6 @@
           "matches_observed_total": 108,
           "rank_in_league": 5,
           "rating_pre_match": 1558.28
-        }
-      }
-    },
-    {
-      "active_league_mean": 1527.69,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "1. FC Union Berlin",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "FC Augsburg",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_FCAUGSBURG_1FCUNIONBERLIN",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1591.89,
-          "opp_strength_l5_contextualized_gap_avg": 64.2,
-          "schedule_difficulty_vs_active_mean": 64.2,
-          "schedule_difficulty_vs_nominal_anchor": 91.89
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1557.9,
-          "opp_strength_l5_contextualized_gap_avg": 30.2,
-          "schedule_difficulty_vs_active_mean": 30.21,
-          "schedule_difficulty_vs_nominal_anchor": 57.9
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 108,
-          "matches_observed_season": 6,
-          "matches_observed_total": 108,
-          "rank_in_league": 16,
-          "rating_pre_match": 1462.5
-        },
-        "diff_home_minus_away": 40.73,
-        "expected_score_away": 0.392716,
-        "expected_score_home": 0.607284,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 108,
-          "matches_observed_season": 6,
-          "matches_observed_total": 108,
-          "rank_in_league": 11,
-          "rating_pre_match": 1503.23
         }
       }
     },
@@ -75201,8 +75123,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -75225,234 +75147,6 @@
           "matches_observed_total": 74,
           "rank_in_league": 17,
           "rating_pre_match": 1448.26
-        }
-      }
-    },
-    {
-      "active_league_mean": 1527.69,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Werder Bremen",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "FSV Mainz 05",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_FSVMAINZ05_WERDERBREMEN",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1539.21,
-          "opp_strength_l5_contextualized_gap_avg": 11.52,
-          "schedule_difficulty_vs_active_mean": 11.52,
-          "schedule_difficulty_vs_nominal_anchor": 39.21
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1506.53,
-          "opp_strength_l5_contextualized_gap_avg": -21.16,
-          "schedule_difficulty_vs_active_mean": -21.16,
-          "schedule_difficulty_vs_nominal_anchor": 6.53
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 108,
-          "matches_observed_season": 6,
-          "matches_observed_total": 108,
-          "rank_in_league": 15,
-          "rating_pre_match": 1476.32
-        },
-        "diff_home_minus_away": 41.6,
-        "expected_score_away": 0.39151,
-        "expected_score_home": 0.60849,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 108,
-          "matches_observed_season": 6,
-          "matches_observed_total": 108,
-          "rank_in_league": 7,
-          "rating_pre_match": 1517.93
-        }
-      }
-    },
-    {
-      "active_league_mean": 1527.69,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Hamburger SV",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "SC Paderborn 07",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_SCPADERBORN07_HAMBURGERSV",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1524.86,
-          "opp_strength_l5_contextualized_gap_avg": -2.83,
-          "schedule_difficulty_vs_active_mean": -2.83,
-          "schedule_difficulty_vs_nominal_anchor": 24.86
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1545.55,
-          "opp_strength_l5_contextualized_gap_avg": 17.86,
-          "schedule_difficulty_vs_active_mean": 17.86,
-          "schedule_difficulty_vs_nominal_anchor": 45.55
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 40,
-          "matches_observed_season": 6,
-          "matches_observed_total": 40,
-          "rank_in_league": 12,
-          "rating_pre_match": 1496.21
-        },
-        "diff_home_minus_away": -8.69,
-        "expected_score_away": 0.46221,
-        "expected_score_home": 0.53779,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 6,
-          "matches_observed_season": 6,
-          "matches_observed_total": 6,
-          "rank_in_league": 13,
-          "rating_pre_match": 1487.52
-        }
-      }
-    },
-    {
-      "active_league_mean": 1527.69,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "SV Elversberg",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "RB Leipzig",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_RBLEIPZIG_SVELVERSBERG",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1529.89,
-          "opp_strength_l5_contextualized_gap_avg": 2.2,
-          "schedule_difficulty_vs_active_mean": 2.2,
-          "schedule_difficulty_vs_nominal_anchor": 29.89
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1546.9,
-          "opp_strength_l5_contextualized_gap_avg": 19.21,
-          "schedule_difficulty_vs_active_mean": 19.21,
-          "schedule_difficulty_vs_nominal_anchor": 46.9
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_bundesliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 6,
-          "matches_observed_season": 6,
-          "matches_observed_total": 6,
-          "rank_in_league": 9,
-          "rating_pre_match": 1514.78
-        },
-        "diff_home_minus_away": 56.91,
-        "expected_score_away": 0.370738,
-        "expected_score_home": 0.629262,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 108,
-          "matches_observed_season": 6,
-          "matches_observed_total": 108,
-          "rank_in_league": 4,
-          "rating_pre_match": 1571.69
         }
       }
     },
@@ -75505,8 +75199,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -75535,37 +75229,37 @@
     {
       "active_league_mean": 1527.69,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Bayer Leverkusen",
-      "date": "2026-10-25",
+      "away_team": "1. FC Union Berlin",
+      "date": "2026-10-24",
       "decision_effect": "NONE",
-      "home_team": "TSG Hoffenheim",
+      "home_team": "FC Augsburg",
       "match_context": {
-        "as_of": "2026-10-25",
+        "as_of": "2026-10-24",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_bundesliga.json",
         "static_tags": []
       },
-      "match_id": "20261025_TSGHOFFENHEIM_BAYERLEVERKUSEN",
+      "match_id": "20261024_FCAUGSBURG_1FCUNIONBERLIN",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1525.71,
-          "opp_strength_l5_contextualized_gap_avg": -1.98,
-          "schedule_difficulty_vs_active_mean": -1.98,
-          "schedule_difficulty_vs_nominal_anchor": 25.71
+          "opp_strength_l5_avg": 1591.89,
+          "opp_strength_l5_contextualized_gap_avg": 64.2,
+          "schedule_difficulty_vs_active_mean": 64.2,
+          "schedule_difficulty_vs_nominal_anchor": 91.89
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1520.53,
-          "opp_strength_l5_contextualized_gap_avg": -7.16,
-          "schedule_difficulty_vs_active_mean": -7.16,
-          "schedule_difficulty_vs_nominal_anchor": 20.53
+          "opp_strength_l5_avg": 1557.9,
+          "opp_strength_l5_contextualized_gap_avg": 30.2,
+          "schedule_difficulty_vs_active_mean": 30.21,
+          "schedule_difficulty_vs_nominal_anchor": 57.9
         }
       },
       "rivalry_intelligence": {
@@ -75581,8 +75275,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -75591,20 +75285,248 @@
           "matches_observed": 108,
           "matches_observed_season": 6,
           "matches_observed_total": 108,
-          "rank_in_league": 3,
-          "rating_pre_match": 1615.62
+          "rank_in_league": 16,
+          "rating_pre_match": 1462.5
         },
-        "diff_home_minus_away": -99.68,
-        "expected_score_away": 0.592021,
-        "expected_score_home": 0.407979,
+        "diff_home_minus_away": 40.73,
+        "expected_score_away": 0.392716,
+        "expected_score_home": 0.607284,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
           "matches_observed": 108,
           "matches_observed_season": 6,
           "matches_observed_total": 108,
-          "rank_in_league": 8,
-          "rating_pre_match": 1515.94
+          "rank_in_league": 11,
+          "rating_pre_match": 1503.23
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Werder Bremen",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "FSV Mainz 05",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_FSVMAINZ05_WERDERBREMEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.21,
+          "opp_strength_l5_contextualized_gap_avg": 11.52,
+          "schedule_difficulty_vs_active_mean": 11.52,
+          "schedule_difficulty_vs_nominal_anchor": 39.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.53,
+          "opp_strength_l5_contextualized_gap_avg": -21.16,
+          "schedule_difficulty_vs_active_mean": -21.16,
+          "schedule_difficulty_vs_nominal_anchor": 6.53
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 6,
+          "matches_observed_total": 108,
+          "rank_in_league": 15,
+          "rating_pre_match": 1476.32
+        },
+        "diff_home_minus_away": 41.6,
+        "expected_score_away": 0.39151,
+        "expected_score_home": 0.60849,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 6,
+          "matches_observed_total": 108,
+          "rank_in_league": 7,
+          "rating_pre_match": 1517.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Elversberg",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "RB Leipzig",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_RBLEIPZIG_SVELVERSBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.89,
+          "opp_strength_l5_contextualized_gap_avg": 2.2,
+          "schedule_difficulty_vs_active_mean": 2.2,
+          "schedule_difficulty_vs_nominal_anchor": 29.89
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.9,
+          "opp_strength_l5_contextualized_gap_avg": 19.21,
+          "schedule_difficulty_vs_active_mean": 19.21,
+          "schedule_difficulty_vs_nominal_anchor": 46.9
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 6,
+          "matches_observed_season": 6,
+          "matches_observed_total": 6,
+          "rank_in_league": 9,
+          "rating_pre_match": 1514.78
+        },
+        "diff_home_minus_away": 56.91,
+        "expected_score_away": 0.370738,
+        "expected_score_home": 0.629262,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 6,
+          "matches_observed_total": 108,
+          "rank_in_league": 4,
+          "rating_pre_match": 1571.69
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hamburger SV",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "SC Paderborn 07",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_SCPADERBORN07_HAMBURGERSV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.86,
+          "opp_strength_l5_contextualized_gap_avg": -2.83,
+          "schedule_difficulty_vs_active_mean": -2.83,
+          "schedule_difficulty_vs_nominal_anchor": 24.86
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.55,
+          "opp_strength_l5_contextualized_gap_avg": 17.86,
+          "schedule_difficulty_vs_active_mean": 17.86,
+          "schedule_difficulty_vs_nominal_anchor": 45.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 40,
+          "matches_observed_season": 6,
+          "matches_observed_total": 40,
+          "rank_in_league": 12,
+          "rating_pre_match": 1496.21
+        },
+        "diff_home_minus_away": -8.69,
+        "expected_score_away": 0.46221,
+        "expected_score_home": 0.53779,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 6,
+          "matches_observed_season": 6,
+          "matches_observed_total": 6,
+          "rank_in_league": 13,
+          "rating_pre_match": 1487.52
         }
       }
     },
@@ -75657,8 +75579,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -75681,6 +75603,2828 @@
           "matches_observed_total": 108,
           "rank_in_league": 6,
           "rating_pre_match": 1543.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bayer Leverkusen",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "TSG Hoffenheim",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_TSGHOFFENHEIM_BAYERLEVERKUSEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.71,
+          "opp_strength_l5_contextualized_gap_avg": -1.98,
+          "schedule_difficulty_vs_active_mean": -1.98,
+          "schedule_difficulty_vs_nominal_anchor": 25.71
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.53,
+          "opp_strength_l5_contextualized_gap_avg": -7.16,
+          "schedule_difficulty_vs_active_mean": -7.16,
+          "schedule_difficulty_vs_nominal_anchor": 20.53
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 6,
+          "matches_observed_total": 108,
+          "rank_in_league": 3,
+          "rating_pre_match": 1615.62
+        },
+        "diff_home_minus_away": -99.68,
+        "expected_score_away": 0.592021,
+        "expected_score_home": 0.407979,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 6,
+          "matches_observed_total": 108,
+          "rank_in_league": 7,
+          "rating_pre_match": 1515.94
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FSV Mainz 05",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "SV Elversberg",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_SVELVERSBERG_FSVMAINZ05",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.76,
+          "opp_strength_l5_contextualized_gap_avg": -21.93,
+          "schedule_difficulty_vs_active_mean": -21.93,
+          "schedule_difficulty_vs_nominal_anchor": 5.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.69,
+          "opp_strength_l5_contextualized_gap_avg": 22.0,
+          "schedule_difficulty_vs_active_mean": 22.0,
+          "schedule_difficulty_vs_nominal_anchor": 49.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 10,
+          "rating_pre_match": 1505.76
+        },
+        "diff_home_minus_away": 1.61,
+        "expected_score_away": 0.447512,
+        "expected_score_home": 0.552488,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 7,
+          "matches_observed_season": 7,
+          "matches_observed_total": 7,
+          "rank_in_league": 8,
+          "rating_pre_match": 1507.37
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "VfB Stuttgart",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Bayer Leverkusen",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_BAYERLEVERKUSEN_VFBSTUTTGART",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.61,
+          "opp_strength_l5_contextualized_gap_avg": -14.08,
+          "schedule_difficulty_vs_active_mean": -14.08,
+          "schedule_difficulty_vs_nominal_anchor": 13.61
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.65,
+          "opp_strength_l5_contextualized_gap_avg": 7.96,
+          "schedule_difficulty_vs_active_mean": 7.96,
+          "schedule_difficulty_vs_nominal_anchor": 35.65
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 5,
+          "rating_pre_match": 1543.85
+        },
+        "diff_home_minus_away": 59.92,
+        "expected_score_away": 0.366695,
+        "expected_score_home": 0.633305,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 3,
+          "rating_pre_match": 1603.78
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Borussia Dortmund",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Bayern Munich",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "HISTORIC_RIVALRY",
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ]
+      },
+      "match_id": "20261031_BAYERNMUNICH_BORUSSIADORTMUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.4,
+          "opp_strength_l5_contextualized_gap_avg": -27.28,
+          "schedule_difficulty_vs_active_mean": -27.29,
+          "schedule_difficulty_vs_nominal_anchor": 0.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.09,
+          "opp_strength_l5_contextualized_gap_avg": -7.6,
+          "schedule_difficulty_vs_active_mean": -7.6,
+          "schedule_difficulty_vs_nominal_anchor": 20.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "HISTORIC_RIVALRY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Germany",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "BUNDESLIGA_DER_KLASSIKER",
+        "rivalry_name": "Der Klassiker",
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [
+          "HISTORIC_RIVALRY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 2,
+          "rating_pre_match": 1645.37
+        },
+        "diff_home_minus_away": 81.3,
+        "expected_score_away": 0.338613,
+        "expected_score_home": 0.661387,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 1,
+          "rating_pre_match": 1726.67
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Paderborn 07",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Borussia Monchengladbach",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_BORUSSIAMONCHENGLADBACH_SCPADERBORN07",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.67,
+          "opp_strength_l5_contextualized_gap_avg": 11.98,
+          "schedule_difficulty_vs_active_mean": 11.98,
+          "schedule_difficulty_vs_nominal_anchor": 39.67
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.86,
+          "opp_strength_l5_contextualized_gap_avg": -16.83,
+          "schedule_difficulty_vs_active_mean": -16.83,
+          "schedule_difficulty_vs_nominal_anchor": 10.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 7,
+          "matches_observed_season": 7,
+          "matches_observed_total": 7,
+          "rank_in_league": 12,
+          "rating_pre_match": 1496.76
+        },
+        "diff_home_minus_away": -54.06,
+        "expected_score_away": 0.527402,
+        "expected_score_home": 0.472598,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 18,
+          "rating_pre_match": 1442.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Freiburg",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "FC Augsburg",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FCAUGSBURG_SCFREIBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1561.62,
+          "opp_strength_l5_contextualized_gap_avg": 33.93,
+          "schedule_difficulty_vs_active_mean": 33.93,
+          "schedule_difficulty_vs_nominal_anchor": 61.62
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.2,
+          "opp_strength_l5_contextualized_gap_avg": 20.51,
+          "schedule_difficulty_vs_active_mean": 20.51,
+          "schedule_difficulty_vs_nominal_anchor": 48.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 6,
+          "rating_pre_match": 1537.39
+        },
+        "diff_home_minus_away": -36.31,
+        "expected_score_away": 0.501881,
+        "expected_score_home": 0.498119,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 10,
+          "rating_pre_match": 1501.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RB Leipzig",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Schalke 04",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_SCHALKE04_RBLEIPZIG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.42,
+          "opp_strength_l5_contextualized_gap_avg": 32.73,
+          "schedule_difficulty_vs_active_mean": 32.73,
+          "schedule_difficulty_vs_nominal_anchor": 60.42
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.95,
+          "opp_strength_l5_contextualized_gap_avg": -32.74,
+          "schedule_difficulty_vs_active_mean": -32.74,
+          "schedule_difficulty_vs_nominal_anchor": -5.05
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 4,
+          "rating_pre_match": 1579.1
+        },
+        "diff_home_minus_away": -92.68,
+        "expected_score_away": 0.582253,
+        "expected_score_home": 0.417747,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 7,
+          "matches_observed_season": 7,
+          "matches_observed_total": 7,
+          "rank_in_league": 15,
+          "rating_pre_match": 1486.42
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "TSG Hoffenheim",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Werder Bremen",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_WERDERBREMEN_TSGHOFFENHEIM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.27,
+          "opp_strength_l5_contextualized_gap_avg": -9.42,
+          "schedule_difficulty_vs_active_mean": -9.42,
+          "schedule_difficulty_vs_nominal_anchor": 18.27
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.8,
+          "opp_strength_l5_contextualized_gap_avg": -1.89,
+          "schedule_difficulty_vs_active_mean": -1.89,
+          "schedule_difficulty_vs_nominal_anchor": 25.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 7,
+          "rating_pre_match": 1527.78
+        },
+        "diff_home_minus_away": -39.28,
+        "expected_score_away": 0.506165,
+        "expected_score_home": 0.493835,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 13,
+          "rating_pre_match": 1488.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "1. FC Köln",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "1. FC Union Berlin",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_1FCUNIONBERLIN_1FCKÖLN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1472.08,
+          "opp_strength_l5_contextualized_gap_avg": -55.61,
+          "schedule_difficulty_vs_active_mean": -55.61,
+          "schedule_difficulty_vs_nominal_anchor": -27.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1575.28,
+          "opp_strength_l5_contextualized_gap_avg": 47.59,
+          "schedule_difficulty_vs_active_mean": 47.59,
+          "schedule_difficulty_vs_nominal_anchor": 75.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 7,
+          "matches_observed_total": 75,
+          "rank_in_league": 17,
+          "rating_pre_match": 1448.36
+        },
+        "diff_home_minus_away": 16.29,
+        "expected_score_away": 0.426718,
+        "expected_score_home": 0.573282,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 16,
+          "rating_pre_match": 1464.65
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hamburger SV",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Eintracht Frankfurt",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_EINTRACHTFRANKFURT_HAMBURGERSV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.86,
+          "opp_strength_l5_contextualized_gap_avg": -6.84,
+          "schedule_difficulty_vs_active_mean": -6.83,
+          "schedule_difficulty_vs_nominal_anchor": 20.86
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.21,
+          "opp_strength_l5_contextualized_gap_avg": 17.52,
+          "schedule_difficulty_vs_active_mean": 17.52,
+          "schedule_difficulty_vs_nominal_anchor": 45.21
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 41,
+          "matches_observed_season": 7,
+          "matches_observed_total": 41,
+          "rank_in_league": 14,
+          "rating_pre_match": 1486.97
+        },
+        "diff_home_minus_away": 18.94,
+        "expected_score_away": 0.422989,
+        "expected_score_home": 0.577011,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 7,
+          "matches_observed_total": 109,
+          "rank_in_league": 9,
+          "rating_pre_match": 1505.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Borussia Monchengladbach",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Hamburger SV",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_HAMBURGERSV_BORUSSIAMONCHENGLADBACH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.03,
+          "opp_strength_l5_contextualized_gap_avg": -24.66,
+          "schedule_difficulty_vs_active_mean": -24.66,
+          "schedule_difficulty_vs_nominal_anchor": 3.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.62,
+          "opp_strength_l5_contextualized_gap_avg": -20.07,
+          "schedule_difficulty_vs_active_mean": -20.07,
+          "schedule_difficulty_vs_nominal_anchor": 7.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 18,
+          "rating_pre_match": 1443.25
+        },
+        "diff_home_minus_away": 35.25,
+        "expected_score_away": 0.400252,
+        "expected_score_home": 0.599748,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 42,
+          "matches_observed_season": 8,
+          "matches_observed_total": 42,
+          "rank_in_league": 14,
+          "rating_pre_match": 1478.51
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Elversberg",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Borussia Dortmund",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_BORUSSIADORTMUND_SVELVERSBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.64,
+          "opp_strength_l5_contextualized_gap_avg": -19.05,
+          "schedule_difficulty_vs_active_mean": -19.05,
+          "schedule_difficulty_vs_nominal_anchor": 8.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.55,
+          "opp_strength_l5_contextualized_gap_avg": 19.86,
+          "schedule_difficulty_vs_active_mean": 19.86,
+          "schedule_difficulty_vs_nominal_anchor": 47.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 8,
+          "matches_observed_season": 8,
+          "matches_observed_total": 8,
+          "rank_in_league": 8,
+          "rating_pre_match": 1516.32
+        },
+        "diff_home_minus_away": 132.28,
+        "expected_score_away": 0.276287,
+        "expected_score_home": 0.723713,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 2,
+          "rating_pre_match": 1648.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bayern Munich",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "FSV Mainz 05",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_FSVMAINZ05_BAYERNMUNICH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.83,
+          "opp_strength_l5_contextualized_gap_avg": 17.14,
+          "schedule_difficulty_vs_active_mean": 17.14,
+          "schedule_difficulty_vs_nominal_anchor": 44.83
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.27,
+          "opp_strength_l5_contextualized_gap_avg": -20.42,
+          "schedule_difficulty_vs_active_mean": -20.42,
+          "schedule_difficulty_vs_nominal_anchor": 7.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 1,
+          "rating_pre_match": 1723.44
+        },
+        "diff_home_minus_away": -226.64,
+        "expected_score_away": 0.750849,
+        "expected_score_home": 0.249151,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 11,
+          "rating_pre_match": 1496.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Augsburg",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "RB Leipzig",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_RBLEIPZIG_FCAUGSBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.26,
+          "opp_strength_l5_contextualized_gap_avg": 9.57,
+          "schedule_difficulty_vs_active_mean": 9.57,
+          "schedule_difficulty_vs_nominal_anchor": 37.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1563.71,
+          "opp_strength_l5_contextualized_gap_avg": 36.02,
+          "schedule_difficulty_vs_active_mean": 36.02,
+          "schedule_difficulty_vs_nominal_anchor": 63.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 13,
+          "rating_pre_match": 1491.12
+        },
+        "diff_home_minus_away": 96.34,
+        "expected_score_away": 0.319508,
+        "expected_score_home": 0.680492,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 4,
+          "rating_pre_match": 1587.46
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Eintracht Frankfurt",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "SC Paderborn 07",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_SCPADERBORN07_EINTRACHTFRANKFURT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.05,
+          "opp_strength_l5_contextualized_gap_avg": 11.36,
+          "schedule_difficulty_vs_active_mean": 11.36,
+          "schedule_difficulty_vs_nominal_anchor": 39.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.2,
+          "opp_strength_l5_contextualized_gap_avg": -26.49,
+          "schedule_difficulty_vs_active_mean": -26.49,
+          "schedule_difficulty_vs_nominal_anchor": 1.2
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 9,
+          "rating_pre_match": 1514.37
+        },
+        "diff_home_minus_away": -18.15,
+        "expected_score_away": 0.475773,
+        "expected_score_home": 0.524227,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 8,
+          "matches_observed_season": 8,
+          "matches_observed_total": 8,
+          "rank_in_league": 12,
+          "rating_pre_match": 1496.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Werder Bremen",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "VfB Stuttgart",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_VFBSTUTTGART_WERDERBREMEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.03,
+          "opp_strength_l5_contextualized_gap_avg": 12.34,
+          "schedule_difficulty_vs_active_mean": 12.34,
+          "schedule_difficulty_vs_nominal_anchor": 40.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.62,
+          "opp_strength_l5_contextualized_gap_avg": 2.93,
+          "schedule_difficulty_vs_active_mean": 2.93,
+          "schedule_difficulty_vs_nominal_anchor": 30.62
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 10,
+          "rating_pre_match": 1498.62
+        },
+        "diff_home_minus_away": 57.9,
+        "expected_score_away": 0.3694,
+        "expected_score_home": 0.6306,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 5,
+          "rating_pre_match": 1556.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bayer Leverkusen",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "1. FC Köln",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_1FCKÖLN_BAYERLEVERKUSEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.97,
+          "opp_strength_l5_contextualized_gap_avg": 13.28,
+          "schedule_difficulty_vs_active_mean": 13.28,
+          "schedule_difficulty_vs_nominal_anchor": 40.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1473.0,
+          "opp_strength_l5_contextualized_gap_avg": -54.69,
+          "schedule_difficulty_vs_active_mean": -54.69,
+          "schedule_difficulty_vs_nominal_anchor": -27.0
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 4,
+          "rating_pre_match": 1591.11
+        },
+        "diff_home_minus_away": -141.29,
+        "expected_score_away": 0.64836,
+        "expected_score_home": 0.35164,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 76,
+          "matches_observed_season": 8,
+          "matches_observed_total": 76,
+          "rank_in_league": 17,
+          "rating_pre_match": 1449.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "1. FC Union Berlin",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "SC Freiburg",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_SCFREIBURG_1FCUNIONBERLIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1565.77,
+          "opp_strength_l5_contextualized_gap_avg": 38.08,
+          "schedule_difficulty_vs_active_mean": 38.08,
+          "schedule_difficulty_vs_nominal_anchor": 65.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1569.27,
+          "opp_strength_l5_contextualized_gap_avg": 41.58,
+          "schedule_difficulty_vs_active_mean": 41.58,
+          "schedule_difficulty_vs_nominal_anchor": 69.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 16,
+          "rating_pre_match": 1463.18
+        },
+        "diff_home_minus_away": 84.17,
+        "expected_score_away": 0.334925,
+        "expected_score_home": 0.665075,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 6,
+          "rating_pre_match": 1547.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Schalke 04",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "TSG Hoffenheim",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_TSGHOFFENHEIM_SCHALKE04",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.68,
+          "opp_strength_l5_contextualized_gap_avg": -9.01,
+          "schedule_difficulty_vs_active_mean": -9.01,
+          "schedule_difficulty_vs_nominal_anchor": 18.68
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.91,
+          "opp_strength_l5_contextualized_gap_avg": -27.78,
+          "schedule_difficulty_vs_active_mean": -27.78,
+          "schedule_difficulty_vs_nominal_anchor": -0.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 8,
+          "matches_observed_season": 8,
+          "matches_observed_total": 8,
+          "rank_in_league": 15,
+          "rating_pre_match": 1478.07
+        },
+        "diff_home_minus_away": 39.59,
+        "expected_score_away": 0.394279,
+        "expected_score_home": 0.605721,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 8,
+          "matches_observed_total": 110,
+          "rank_in_league": 7,
+          "rating_pre_match": 1517.65
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "1. FC Köln",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Bayern Munich",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_BAYERNMUNICH_1FCKÖLN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.48,
+          "opp_strength_l5_contextualized_gap_avg": -29.21,
+          "schedule_difficulty_vs_active_mean": -29.21,
+          "schedule_difficulty_vs_nominal_anchor": -1.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.1,
+          "opp_strength_l5_contextualized_gap_avg": 26.41,
+          "schedule_difficulty_vs_active_mean": 26.41,
+          "schedule_difficulty_vs_nominal_anchor": 54.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 9,
+          "matches_observed_total": 77,
+          "rank_in_league": 17,
+          "rating_pre_match": 1442.79
+        },
+        "diff_home_minus_away": 285.64,
+        "expected_score_away": 0.136375,
+        "expected_score_home": 0.863625,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 1,
+          "rating_pre_match": 1728.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RB Leipzig",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "1. FC Union Berlin",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_1FCUNIONBERLIN_RBLEIPZIG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.74,
+          "opp_strength_l5_contextualized_gap_avg": 16.05,
+          "schedule_difficulty_vs_active_mean": 16.05,
+          "schedule_difficulty_vs_nominal_anchor": 43.74
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.87,
+          "opp_strength_l5_contextualized_gap_avg": 4.18,
+          "schedule_difficulty_vs_active_mean": 4.18,
+          "schedule_difficulty_vs_nominal_anchor": 31.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 5,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 4,
+          "rating_pre_match": 1593.85
+        },
+        "diff_home_minus_away": -137.36,
+        "expected_score_away": 0.643192,
+        "expected_score_home": 0.356808,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 16,
+          "rating_pre_match": 1456.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Paderborn 07",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Bayer Leverkusen",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_BAYERLEVERKUSEN_SCPADERBORN07",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.18,
+          "opp_strength_l5_contextualized_gap_avg": -29.51,
+          "schedule_difficulty_vs_active_mean": -29.51,
+          "schedule_difficulty_vs_nominal_anchor": -1.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.27,
+          "opp_strength_l5_contextualized_gap_avg": -12.42,
+          "schedule_difficulty_vs_active_mean": -12.42,
+          "schedule_difficulty_vs_nominal_anchor": 15.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 10,
+          "rating_pre_match": 1495.73
+        },
+        "diff_home_minus_away": 102.41,
+        "expected_score_away": 0.311952,
+        "expected_score_home": 0.688048,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 3,
+          "rating_pre_match": 1598.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Borussia Dortmund",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Borussia Monchengladbach",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_BORUSSIAMONCHENGLADBACH_BORUSSIADORTMUND",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.91,
+          "opp_strength_l5_contextualized_gap_avg": 9.22,
+          "schedule_difficulty_vs_active_mean": 9.22,
+          "schedule_difficulty_vs_nominal_anchor": 36.91
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.48,
+          "opp_strength_l5_contextualized_gap_avg": -30.21,
+          "schedule_difficulty_vs_active_mean": -30.21,
+          "schedule_difficulty_vs_nominal_anchor": -2.52
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 2,
+          "rating_pre_match": 1654.12
+        },
+        "diff_home_minus_away": -218.88,
+        "expected_score_away": 0.742402,
+        "expected_score_home": 0.257598,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 18,
+          "rating_pre_match": 1435.25
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "TSG Hoffenheim",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Eintracht Frankfurt",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_EINTRACHTFRANKFURT_TSGHOFFENHEIM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.39,
+          "opp_strength_l5_contextualized_gap_avg": -29.3,
+          "schedule_difficulty_vs_active_mean": -29.3,
+          "schedule_difficulty_vs_nominal_anchor": -1.61
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.71,
+          "opp_strength_l5_contextualized_gap_avg": 2.02,
+          "schedule_difficulty_vs_active_mean": 2.02,
+          "schedule_difficulty_vs_nominal_anchor": 29.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 7,
+          "rating_pre_match": 1525.54
+        },
+        "diff_home_minus_away": -10.69,
+        "expected_score_away": 0.46507,
+        "expected_score_home": 0.53493,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 8,
+          "rating_pre_match": 1514.85
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "VfB Stuttgart",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Schalke 04",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_SCHALKE04_VFBSTUTTGART",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.28,
+          "opp_strength_l5_contextualized_gap_avg": -25.41,
+          "schedule_difficulty_vs_active_mean": -25.41,
+          "schedule_difficulty_vs_nominal_anchor": 2.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.04,
+          "opp_strength_l5_contextualized_gap_avg": -8.65,
+          "schedule_difficulty_vs_active_mean": -8.65,
+          "schedule_difficulty_vs_nominal_anchor": 19.04
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.91
+        },
+        "diff_home_minus_away": -93.73,
+        "expected_score_away": 0.583718,
+        "expected_score_home": 0.416282,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 15,
+          "rating_pre_match": 1470.18
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SC Freiburg",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "SV Elversberg",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_SVELVERSBERG_SCFREIBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1559.64,
+          "opp_strength_l5_contextualized_gap_avg": 31.95,
+          "schedule_difficulty_vs_active_mean": 31.95,
+          "schedule_difficulty_vs_nominal_anchor": 59.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.18,
+          "opp_strength_l5_contextualized_gap_avg": 9.49,
+          "schedule_difficulty_vs_active_mean": 9.49,
+          "schedule_difficulty_vs_nominal_anchor": 37.18
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 6,
+          "rating_pre_match": 1554.05
+        },
+        "diff_home_minus_away": -43.26,
+        "expected_score_away": 0.511884,
+        "expected_score_home": 0.488116,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 9,
+          "rating_pre_match": 1510.79
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FSV Mainz 05",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Augsburg",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCAUGSBURG_FSVMAINZ05",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.8,
+          "opp_strength_l5_contextualized_gap_avg": 33.1,
+          "schedule_difficulty_vs_active_mean": 33.11,
+          "schedule_difficulty_vs_nominal_anchor": 60.8
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1562.56,
+          "opp_strength_l5_contextualized_gap_avg": 34.87,
+          "schedule_difficulty_vs_active_mean": 34.87,
+          "schedule_difficulty_vs_nominal_anchor": 62.56
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 10,
+          "rating_pre_match": 1491.83
+        },
+        "diff_home_minus_away": -7.1,
+        "expected_score_away": 0.459929,
+        "expected_score_home": 0.540071,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 14,
+          "rating_pre_match": 1484.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hamburger SV",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Werder Bremen",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261122_WERDERBREMEN_HAMBURGERSV",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.12,
+          "opp_strength_l5_contextualized_gap_avg": -22.57,
+          "schedule_difficulty_vs_active_mean": -22.57,
+          "schedule_difficulty_vs_nominal_anchor": 5.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.66,
+          "opp_strength_l5_contextualized_gap_avg": 19.97,
+          "schedule_difficulty_vs_active_mean": 19.97,
+          "schedule_difficulty_vs_nominal_anchor": 47.66
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Northern Germany",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "BUNDESLIGA_NORDDERBY",
+        "rivalry_name": "Nordderby",
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 4,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 9,
+          "matches_observed_total": 43,
+          "rank_in_league": 13,
+          "rating_pre_match": 1486.51
+        },
+        "diff_home_minus_away": 4.72,
+        "expected_score_away": 0.443087,
+        "expected_score_home": 0.556913,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 9,
+          "matches_observed_total": 111,
+          "rank_in_league": 11,
+          "rating_pre_match": 1491.23
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Borussia Monchengladbach",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Werder Bremen",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_WERDERBREMEN_BORUSSIAMONCHENGLADBACH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.92,
+          "opp_strength_l5_contextualized_gap_avg": 11.23,
+          "schedule_difficulty_vs_active_mean": 11.23,
+          "schedule_difficulty_vs_nominal_anchor": 38.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.11,
+          "opp_strength_l5_contextualized_gap_avg": -12.58,
+          "schedule_difficulty_vs_active_mean": -12.58,
+          "schedule_difficulty_vs_nominal_anchor": 15.11
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 18,
+          "rating_pre_match": 1430.09
+        },
+        "diff_home_minus_away": 70.0,
+        "expected_score_away": 0.353335,
+        "expected_score_home": 0.646665,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 10,
+          "rating_pre_match": 1500.09
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Elversberg",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "1. FC Köln",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_1FCKÖLN_SVELVERSBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1558.5,
+          "opp_strength_l5_contextualized_gap_avg": 30.81,
+          "schedule_difficulty_vs_active_mean": 30.81,
+          "schedule_difficulty_vs_nominal_anchor": 58.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.91,
+          "opp_strength_l5_contextualized_gap_avg": 27.23,
+          "schedule_difficulty_vs_active_mean": 27.22,
+          "schedule_difficulty_vs_nominal_anchor": 54.91
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 9,
+          "rating_pre_match": 1501.03
+        },
+        "diff_home_minus_away": -50.97,
+        "expected_score_away": 0.52296,
+        "expected_score_home": 0.47704,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 78,
+          "matches_observed_season": 10,
+          "matches_observed_total": 78,
+          "rank_in_league": 16,
+          "rating_pre_match": 1450.06
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bayern Munich",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Hamburger SV",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_HAMBURGERSV_BAYERNMUNICH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.11,
+          "opp_strength_l5_contextualized_gap_avg": 13.42,
+          "schedule_difficulty_vs_active_mean": 13.42,
+          "schedule_difficulty_vs_nominal_anchor": 41.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.52,
+          "opp_strength_l5_contextualized_gap_avg": -28.17,
+          "schedule_difficulty_vs_active_mean": -28.17,
+          "schedule_difficulty_vs_nominal_anchor": -0.48
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 1,
+          "rating_pre_match": 1721.16
+        },
+        "diff_home_minus_away": -243.51,
+        "expected_score_away": 0.768571,
+        "expected_score_home": 0.231429,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 10,
+          "matches_observed_total": 44,
+          "rank_in_league": 14,
+          "rating_pre_match": 1477.65
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "1. FC Union Berlin",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "FSV Mainz 05",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_FSVMAINZ05_1FCUNIONBERLIN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.32,
+          "opp_strength_l5_contextualized_gap_avg": 19.63,
+          "schedule_difficulty_vs_active_mean": 19.63,
+          "schedule_difficulty_vs_nominal_anchor": 47.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.82,
+          "opp_strength_l5_contextualized_gap_avg": 10.13,
+          "schedule_difficulty_vs_active_mean": 10.13,
+          "schedule_difficulty_vs_nominal_anchor": 37.82
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 17,
+          "rating_pre_match": 1449.35
+        },
+        "diff_home_minus_away": 33.28,
+        "expected_score_away": 0.402985,
+        "expected_score_home": 0.597015,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 13,
+          "rating_pre_match": 1482.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Schalke 04",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "SC Paderborn 07",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_SCPADERBORN07_SCHALKE04",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.23,
+          "opp_strength_l5_contextualized_gap_avg": -4.46,
+          "schedule_difficulty_vs_active_mean": -4.46,
+          "schedule_difficulty_vs_nominal_anchor": 23.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.69,
+          "opp_strength_l5_contextualized_gap_avg": -22.0,
+          "schedule_difficulty_vs_active_mean": -22.0,
+          "schedule_difficulty_vs_nominal_anchor": 5.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 15,
+          "rating_pre_match": 1471.86
+        },
+        "diff_home_minus_away": 17.64,
+        "expected_score_away": 0.424826,
+        "expected_score_home": 0.575174,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 12,
+          "rating_pre_match": 1489.49
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Eintracht Frankfurt",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "VfB Stuttgart",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_VFBSTUTTGART_EINTRACHTFRANKFURT",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.88,
+          "opp_strength_l5_contextualized_gap_avg": -6.81,
+          "schedule_difficulty_vs_active_mean": -6.81,
+          "schedule_difficulty_vs_nominal_anchor": 20.88
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.13,
+          "opp_strength_l5_contextualized_gap_avg": -30.56,
+          "schedule_difficulty_vs_active_mean": -30.56,
+          "schedule_difficulty_vs_nominal_anchor": -2.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 7,
+          "rating_pre_match": 1524.15
+        },
+        "diff_home_minus_away": 38.08,
+        "expected_score_away": 0.396353,
+        "expected_score_home": 0.603647,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 6,
+          "rating_pre_match": 1562.23
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RB Leipzig",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "SC Freiburg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_SCFREIBURG_RBLEIPZIG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1532.79,
+          "opp_strength_l5_contextualized_gap_avg": 5.1,
+          "schedule_difficulty_vs_active_mean": 5.1,
+          "schedule_difficulty_vs_nominal_anchor": 32.79
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.76,
+          "opp_strength_l5_contextualized_gap_avg": 33.07,
+          "schedule_difficulty_vs_active_mean": 33.07,
+          "schedule_difficulty_vs_nominal_anchor": 60.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 4,
+          "rating_pre_match": 1600.98
+        },
+        "diff_home_minus_away": -37.17,
+        "expected_score_away": 0.503123,
+        "expected_score_home": 0.496877,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Augsburg",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "TSG Hoffenheim",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_TSGHOFFENHEIM_FCAUGSBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.95,
+          "opp_strength_l5_contextualized_gap_avg": -10.74,
+          "schedule_difficulty_vs_active_mean": -10.74,
+          "schedule_difficulty_vs_nominal_anchor": 16.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.86,
+          "opp_strength_l5_contextualized_gap_avg": -20.83,
+          "schedule_difficulty_vs_active_mean": -20.83,
+          "schedule_difficulty_vs_nominal_anchor": 6.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 11,
+          "rating_pre_match": 1493.93
+        },
+        "diff_home_minus_away": 22.31,
+        "expected_score_away": 0.418263,
+        "expected_score_home": 0.581737,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 8,
+          "rating_pre_match": 1516.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1527.69,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bayer Leverkusen",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Borussia Dortmund",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_BORUSSIADORTMUND_BAYERLEVERKUSEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.25,
+          "opp_strength_l5_contextualized_gap_avg": -16.44,
+          "schedule_difficulty_vs_active_mean": -16.44,
+          "schedule_difficulty_vs_nominal_anchor": 11.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.64,
+          "opp_strength_l5_contextualized_gap_avg": 1.95,
+          "schedule_difficulty_vs_active_mean": 1.95,
+          "schedule_difficulty_vs_nominal_anchor": 29.64
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_bundesliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 3,
+          "rating_pre_match": 1604.38
+        },
+        "diff_home_minus_away": 54.89,
+        "expected_score_away": 0.373443,
+        "expected_score_home": 0.626557,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 112,
+          "matches_observed_season": 10,
+          "matches_observed_total": 112,
+          "rank_in_league": 2,
+          "rating_pre_match": 1659.28
         }
       }
     }

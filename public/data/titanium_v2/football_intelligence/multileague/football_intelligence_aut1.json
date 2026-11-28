@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "bece93978be2f6bac4d6dadf5710e8cb597a9a32f789dad25a2df5c853655502",
-    "historical_matches_replayed": 630,
+    "historical_dataset_sha256": "88f31e5b7b7b7b3dffb5a47d4a344d38d93d83d6e2bb1cc69248ffff326eaa00",
+    "historical_matches_replayed": 654,
     "history_identity_provenance": {
       "excluded_playoff_count": 9,
       "excluded_playoffs": [
@@ -50,7 +50,7 @@
         }
       ],
       "league_id": 206,
-      "normalized_sha256": "c01c9d8ffadaa187b86f81cf444dccba3511f3e2a21cdaf514aa9926d441f953",
+      "normalized_sha256": "1401cb5c4f6113438622320e96e0eace457b0dc721bfaadf82f2087a6d344c54",
       "version": "1.0.0"
     },
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
@@ -76,76 +76,76 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 109,
       "rank": 1,
-      "rating": 1613.2,
+      "rating": 1621.8,
       "team_name": "LASK Linz"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 109,
       "rank": 2,
-      "rating": 1607.47,
-      "team_name": "Sturm Graz"
-    },
-    {
-      "matches_observed_total": 105,
-      "rank": 3,
-      "rating": 1592.63,
+      "rating": 1607.5,
       "team_name": "Salzburg"
     },
     {
-      "matches_observed_total": 105,
-      "rank": 4,
-      "rating": 1574.42,
+      "matches_observed_total": 109,
+      "rank": 3,
+      "rating": 1601.43,
       "team_name": "Rapid Wien"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 109,
+      "rank": 4,
+      "rating": 1576.36,
+      "team_name": "Sturm Graz"
+    },
+    {
+      "matches_observed_total": 109,
       "rank": 5,
-      "rating": 1510.07,
+      "rating": 1527.1,
       "team_name": "Hartberg"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 45,
       "rank": 6,
-      "rating": 1502.24,
-      "team_name": "Austria Wien"
-    },
-    {
-      "matches_observed_total": 41,
-      "rank": 7,
-      "rating": 1500.88,
+      "rating": 1505.58,
       "team_name": "SV Ried"
     },
     {
-      "matches_observed_total": 41,
+      "matches_observed_total": 109,
+      "rank": 7,
+      "rating": 1495.98,
+      "team_name": "Austria Wien"
+    },
+    {
+      "matches_observed_total": 45,
       "rank": 8,
-      "rating": 1473.07,
+      "rating": 1480.84,
       "team_name": "Austria Lustenau"
     },
     {
-      "matches_observed_total": 73,
+      "matches_observed_total": 109,
       "rank": 9,
-      "rating": 1464.87,
-      "team_name": "Grazer AK"
+      "rating": 1453.33,
+      "team_name": "Altach"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 109,
       "rank": 10,
-      "rating": 1462.4,
+      "rating": 1445.29,
       "team_name": "WSG Tirol"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 77,
       "rank": 11,
-      "rating": 1456.03,
-      "team_name": "Wolfsberger AC"
+      "rating": 1440.55,
+      "team_name": "Grazer AK"
     },
     {
-      "matches_observed_total": 105,
+      "matches_observed_total": 109,
       "rank": 12,
-      "rating": 1435.37,
-      "team_name": "Altach"
+      "rating": 1436.87,
+      "team_name": "Wolfsberger AC"
     },
     {
       "matches_observed_total": 96,
@@ -162,88 +162,88 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 1,
-      "rating": 1613.2,
+      "rating": 1621.8,
       "team_name": "LASK Linz"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 2,
-      "rating": 1607.47,
-      "team_name": "Sturm Graz"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
-      "rank": 3,
-      "rating": 1592.63,
+      "rating": 1607.5,
       "team_name": "Salzburg"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
-      "rank": 4,
-      "rating": 1574.42,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
+      "rank": 3,
+      "rating": 1601.43,
       "team_name": "Rapid Wien"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
+      "rank": 4,
+      "rating": 1576.36,
+      "team_name": "Sturm Graz"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 5,
-      "rating": 1510.07,
+      "rating": 1527.1,
       "team_name": "Hartberg"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 45,
       "rank": 6,
-      "rating": 1502.24,
-      "team_name": "Austria Wien"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 41,
-      "rank": 7,
-      "rating": 1500.88,
+      "rating": 1505.58,
       "team_name": "SV Ried"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 41,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
+      "rank": 7,
+      "rating": 1495.98,
+      "team_name": "Austria Wien"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 45,
       "rank": 8,
-      "rating": 1473.07,
+      "rating": 1480.84,
       "team_name": "Austria Lustenau"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 73,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 9,
-      "rating": 1464.87,
-      "team_name": "Grazer AK"
+      "rating": 1453.33,
+      "team_name": "Altach"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 10,
-      "rating": 1462.4,
+      "rating": 1445.29,
       "team_name": "WSG Tirol"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 77,
       "rank": 11,
-      "rating": 1456.03,
-      "team_name": "Wolfsberger AC"
+      "rating": 1440.55,
+      "team_name": "Grazer AK"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 105,
+      "matches_observed_season": 13,
+      "matches_observed_total": 109,
       "rank": 12,
-      "rating": 1435.37,
-      "team_name": "Altach"
+      "rating": 1436.87,
+      "team_name": "Wolfsberger AC"
     }
   ],
   "historical_matches": [
@@ -48588,9 +48588,7 @@
           "rating_pre_match": 1467.5
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1516.05,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -48640,8 +48638,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -48716,8 +48714,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -48740,82 +48738,6 @@
           "matches_observed_total": 105,
           "rank_in_league": 5,
           "rating_pre_match": 1510.07
-        }
-      }
-    },
-    {
-      "active_league_mean": 1516.05,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Grazer AK",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "WSG Tirol",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_aut1.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_WSGTIROL_GRAZERAK",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1533.42,
-          "opp_strength_l5_contextualized_gap_avg": 17.37,
-          "schedule_difficulty_vs_active_mean": 17.37,
-          "schedule_difficulty_vs_nominal_anchor": 33.42
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1505.72,
-          "opp_strength_l5_contextualized_gap_avg": -10.33,
-          "schedule_difficulty_vs_active_mean": -10.33,
-          "schedule_difficulty_vs_nominal_anchor": 5.72
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_aut1.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 73,
-          "matches_observed_season": 9,
-          "matches_observed_total": 73,
-          "rank_in_league": 9,
-          "rating_pre_match": 1464.87
-        },
-        "diff_home_minus_away": -2.47,
-        "expected_score_away": 0.453319,
-        "expected_score_home": 0.546681,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 105,
-          "matches_observed_season": 9,
-          "matches_observed_total": 105,
-          "rank_in_league": 10,
-          "rating_pre_match": 1462.4
         }
       }
     },
@@ -48868,8 +48790,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 5,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -48898,37 +48820,37 @@
     {
       "active_league_mean": 1516.05,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "SV Ried",
-      "date": "2026-10-25",
+      "away_team": "Grazer AK",
+      "date": "2026-10-24",
       "decision_effect": "NONE",
-      "home_team": "Sturm Graz",
+      "home_team": "WSG Tirol",
       "match_context": {
-        "as_of": "2026-10-25",
+        "as_of": "2026-10-24",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": "rivalry_registry_aut1.json",
         "static_tags": []
       },
-      "match_id": "20261025_STURMGRAZ_SVRIED",
+      "match_id": "20261024_WSGTIROL_GRAZERAK",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1508.35,
-          "opp_strength_l5_contextualized_gap_avg": -7.7,
-          "schedule_difficulty_vs_active_mean": -7.7,
-          "schedule_difficulty_vs_nominal_anchor": 8.35
+          "opp_strength_l5_avg": 1533.42,
+          "opp_strength_l5_contextualized_gap_avg": 17.37,
+          "schedule_difficulty_vs_active_mean": 17.37,
+          "schedule_difficulty_vs_nominal_anchor": 33.42
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1547.36,
-          "opp_strength_l5_contextualized_gap_avg": 31.31,
-          "schedule_difficulty_vs_active_mean": 31.31,
-          "schedule_difficulty_vs_nominal_anchor": 47.36
+          "opp_strength_l5_avg": 1505.72,
+          "opp_strength_l5_contextualized_gap_avg": -10.33,
+          "schedule_difficulty_vs_active_mean": -10.33,
+          "schedule_difficulty_vs_nominal_anchor": 5.72
         }
       },
       "rivalry_intelligence": {
@@ -48944,30 +48866,30 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 41,
+          "matches_observed": 73,
           "matches_observed_season": 9,
-          "matches_observed_total": 41,
-          "rank_in_league": 7,
-          "rating_pre_match": 1500.88
+          "matches_observed_total": 73,
+          "rank_in_league": 9,
+          "rating_pre_match": 1464.87
         },
-        "diff_home_minus_away": 106.59,
-        "expected_score_away": 0.306819,
-        "expected_score_home": 0.693181,
+        "diff_home_minus_away": -2.47,
+        "expected_score_away": 0.453319,
+        "expected_score_home": 0.546681,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
           "matches_observed": 105,
           "matches_observed_season": 9,
           "matches_observed_total": 105,
-          "rank_in_league": 2,
-          "rating_pre_match": 1607.47
+          "rank_in_league": 10,
+          "rating_pre_match": 1462.4
         }
       }
     },
@@ -49020,8 +48942,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 3,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -49044,6 +48966,1912 @@
           "matches_observed_total": 105,
           "rank_in_league": 1,
           "rating_pre_match": 1613.2
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Ried",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Sturm Graz",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_STURMGRAZ_SVRIED",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.35,
+          "opp_strength_l5_contextualized_gap_avg": -7.7,
+          "schedule_difficulty_vs_active_mean": -7.7,
+          "schedule_difficulty_vs_nominal_anchor": 8.35
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.36,
+          "opp_strength_l5_contextualized_gap_avg": 31.31,
+          "schedule_difficulty_vs_active_mean": 31.31,
+          "schedule_difficulty_vs_nominal_anchor": 47.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 41,
+          "matches_observed_season": 9,
+          "matches_observed_total": 41,
+          "rank_in_league": 6,
+          "rating_pre_match": 1500.88
+        },
+        "diff_home_minus_away": 106.59,
+        "expected_score_away": 0.306819,
+        "expected_score_home": 0.693181,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 105,
+          "matches_observed_season": 9,
+          "matches_observed_total": 105,
+          "rank_in_league": 2,
+          "rating_pre_match": 1607.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hartberg",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Grazer AK",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_GRAZERAK_HARTBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.12,
+          "opp_strength_l5_contextualized_gap_avg": 4.07,
+          "schedule_difficulty_vs_active_mean": 4.07,
+          "schedule_difficulty_vs_nominal_anchor": 20.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.85,
+          "opp_strength_l5_contextualized_gap_avg": 8.8,
+          "schedule_difficulty_vs_active_mean": 8.8,
+          "schedule_difficulty_vs_nominal_anchor": 24.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 5,
+          "rating_pre_match": 1517.56
+        },
+        "diff_home_minus_away": -51.76,
+        "expected_score_away": 0.524098,
+        "expected_score_home": 0.475902,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 74,
+          "matches_observed_season": 10,
+          "matches_observed_total": 74,
+          "rank_in_league": 9,
+          "rating_pre_match": 1465.8
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Ried",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Altach",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_ALTACH_SVRIED",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.09,
+          "opp_strength_l5_contextualized_gap_avg": 14.04,
+          "schedule_difficulty_vs_active_mean": 14.04,
+          "schedule_difficulty_vs_nominal_anchor": 30.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.07,
+          "opp_strength_l5_contextualized_gap_avg": -14.98,
+          "schedule_difficulty_vs_active_mean": -14.98,
+          "schedule_difficulty_vs_nominal_anchor": 1.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 42,
+          "matches_observed_season": 10,
+          "matches_observed_total": 42,
+          "rank_in_league": 6,
+          "rating_pre_match": 1504.74
+        },
+        "diff_home_minus_away": -58.46,
+        "expected_score_away": 0.533711,
+        "expected_score_home": 0.466289,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 12,
+          "rating_pre_match": 1446.28
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "WSG Tirol",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "LASK Linz",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_LASKLINZ_WSGTIROL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.51,
+          "opp_strength_l5_contextualized_gap_avg": -22.54,
+          "schedule_difficulty_vs_active_mean": -22.54,
+          "schedule_difficulty_vs_nominal_anchor": -6.49
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.35,
+          "opp_strength_l5_contextualized_gap_avg": 29.3,
+          "schedule_difficulty_vs_active_mean": 29.3,
+          "schedule_difficulty_vs_nominal_anchor": 45.35
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 9,
+          "rating_pre_match": 1461.47
+        },
+        "diff_home_minus_away": 140.14,
+        "expected_score_away": 0.267331,
+        "expected_score_home": 0.732669,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 3,
+          "rating_pre_match": 1601.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rapid Wien",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Austria Wien",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261101_AUSTRIAWIEN_RAPIDWIEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.93,
+          "opp_strength_l5_contextualized_gap_avg": -1.12,
+          "schedule_difficulty_vs_active_mean": -1.12,
+          "schedule_difficulty_vs_nominal_anchor": 14.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.31,
+          "opp_strength_l5_contextualized_gap_avg": -20.73,
+          "schedule_difficulty_vs_active_mean": -20.74,
+          "schedule_difficulty_vs_nominal_anchor": -4.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "AUT1_001",
+        "rivalry_name": "Vienna Derby",
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 4,
+          "rating_pre_match": 1580.68
+        },
+        "diff_home_minus_away": -89.36,
+        "expected_score_away": 0.577596,
+        "expected_score_home": 0.422404,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 7,
+          "rating_pre_match": 1491.33
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Austria Lustenau",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Salzburg",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_SALZBURG_AUSTRIALUSTENAU",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.08,
+          "opp_strength_l5_contextualized_gap_avg": 12.03,
+          "schedule_difficulty_vs_active_mean": 12.03,
+          "schedule_difficulty_vs_nominal_anchor": 28.08
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.71,
+          "opp_strength_l5_contextualized_gap_avg": 2.66,
+          "schedule_difficulty_vs_active_mean": 2.66,
+          "schedule_difficulty_vs_nominal_anchor": 18.71
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 5,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 42,
+          "matches_observed_season": 10,
+          "matches_observed_total": 42,
+          "rank_in_league": 8,
+          "rating_pre_match": 1466.81
+        },
+        "diff_home_minus_away": 137.4,
+        "expected_score_away": 0.270431,
+        "expected_score_home": 0.729569,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 2,
+          "rating_pre_match": 1604.21
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sturm Graz",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Wolfsberger AC",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_WOLFSBERGERAC_STURMGRAZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.63,
+          "opp_strength_l5_contextualized_gap_avg": 24.58,
+          "schedule_difficulty_vs_active_mean": 24.58,
+          "schedule_difficulty_vs_nominal_anchor": 40.63
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1479.98,
+          "opp_strength_l5_contextualized_gap_avg": -36.07,
+          "schedule_difficulty_vs_active_mean": -36.07,
+          "schedule_difficulty_vs_nominal_anchor": -20.02
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 3,
+          "rating_pre_match": 1603.6
+        },
+        "diff_home_minus_away": -155.07,
+        "expected_score_away": 0.666224,
+        "expected_score_home": 0.333776,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 106,
+          "matches_observed_season": 10,
+          "matches_observed_total": 106,
+          "rank_in_league": 11,
+          "rating_pre_match": 1448.54
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wolfsberger AC",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Rapid Wien",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_RAPIDWIEN_WOLFSBERGERAC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.24,
+          "opp_strength_l5_contextualized_gap_avg": -22.81,
+          "schedule_difficulty_vs_active_mean": -22.81,
+          "schedule_difficulty_vs_nominal_anchor": -6.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.76,
+          "opp_strength_l5_contextualized_gap_avg": -2.29,
+          "schedule_difficulty_vs_active_mean": -2.29,
+          "schedule_difficulty_vs_nominal_anchor": 13.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 6,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 11,
+          "rating_pre_match": 1451.86
+        },
+        "diff_home_minus_away": 137.27,
+        "expected_score_away": 0.270581,
+        "expected_score_home": 0.729419,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 4,
+          "rating_pre_match": 1589.13
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Grazer AK",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Austria Lustenau",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_AUSTRIALUSTENAU_GRAZERAK",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.61,
+          "opp_strength_l5_contextualized_gap_avg": 22.56,
+          "schedule_difficulty_vs_active_mean": 22.56,
+          "schedule_difficulty_vs_nominal_anchor": 38.61
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.33,
+          "opp_strength_l5_contextualized_gap_avg": 30.28,
+          "schedule_difficulty_vs_active_mean": 30.28,
+          "schedule_difficulty_vs_nominal_anchor": 46.33
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 75,
+          "matches_observed_season": 11,
+          "matches_observed_total": 75,
+          "rank_in_league": 9,
+          "rating_pre_match": 1456.28
+        },
+        "diff_home_minus_away": 5.11,
+        "expected_score_away": 0.442525,
+        "expected_score_home": 0.557475,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 11,
+          "matches_observed_total": 43,
+          "rank_in_league": 8,
+          "rating_pre_match": 1461.4
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "LASK Linz",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "SV Ried",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_SVRIED_LASKLINZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.14,
+          "opp_strength_l5_contextualized_gap_avg": 3.09,
+          "schedule_difficulty_vs_active_mean": 3.09,
+          "schedule_difficulty_vs_nominal_anchor": 19.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1502.85,
+          "opp_strength_l5_contextualized_gap_avg": -13.2,
+          "schedule_difficulty_vs_active_mean": -13.2,
+          "schedule_difficulty_vs_nominal_anchor": 2.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 2,
+          "rating_pre_match": 1606.96
+        },
+        "diff_home_minus_away": -102.89,
+        "expected_score_away": 0.596472,
+        "expected_score_home": 0.403528,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 43,
+          "matches_observed_season": 11,
+          "matches_observed_total": 43,
+          "rank_in_league": 6,
+          "rating_pre_match": 1504.07
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Altach",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Hartberg",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_HARTBERG_ALTACH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.69,
+          "opp_strength_l5_contextualized_gap_avg": -5.36,
+          "schedule_difficulty_vs_active_mean": -5.36,
+          "schedule_difficulty_vs_nominal_anchor": 10.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.67,
+          "opp_strength_l5_contextualized_gap_avg": 3.61,
+          "schedule_difficulty_vs_active_mean": 3.62,
+          "schedule_difficulty_vs_nominal_anchor": 19.67
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 11,
+          "rating_pre_match": 1446.96
+        },
+        "diff_home_minus_away": 80.12,
+        "expected_score_away": 0.340137,
+        "expected_score_home": 0.659863,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 5,
+          "rating_pre_match": 1527.08
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Salzburg",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Sturm Graz",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_STURMGRAZ_SALZBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.23,
+          "opp_strength_l5_contextualized_gap_avg": 2.18,
+          "schedule_difficulty_vs_active_mean": 2.18,
+          "schedule_difficulty_vs_nominal_anchor": 18.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.17,
+          "opp_strength_l5_contextualized_gap_avg": -11.88,
+          "schedule_difficulty_vs_active_mean": -11.88,
+          "schedule_difficulty_vs_nominal_anchor": 4.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 4,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 2,
+          "rating_pre_match": 1609.62
+        },
+        "diff_home_minus_away": -9.34,
+        "expected_score_away": 0.463142,
+        "expected_score_home": 0.536858,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 3,
+          "rating_pre_match": 1600.28
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Austria Wien",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "WSG Tirol",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_WSGTIROL_AUSTRIAWIEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.55,
+          "opp_strength_l5_contextualized_gap_avg": -2.5,
+          "schedule_difficulty_vs_active_mean": -2.5,
+          "schedule_difficulty_vs_nominal_anchor": 13.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.4,
+          "opp_strength_l5_contextualized_gap_avg": -3.65,
+          "schedule_difficulty_vs_active_mean": -3.65,
+          "schedule_difficulty_vs_nominal_anchor": 12.4
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 7,
+          "rating_pre_match": 1482.88
+        },
+        "diff_home_minus_away": -26.76,
+        "expected_score_away": 0.488142,
+        "expected_score_home": 0.511858,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 107,
+          "matches_observed_season": 11,
+          "matches_observed_total": 107,
+          "rank_in_league": 9,
+          "rating_pre_match": 1456.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rapid Wien",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Grazer AK",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_GRAZERAK_RAPIDWIEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.5,
+          "opp_strength_l5_contextualized_gap_avg": -5.56,
+          "schedule_difficulty_vs_active_mean": -5.55,
+          "schedule_difficulty_vs_nominal_anchor": 10.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.63,
+          "opp_strength_l5_contextualized_gap_avg": 10.58,
+          "schedule_difficulty_vs_active_mean": 10.58,
+          "schedule_difficulty_vs_nominal_anchor": 26.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 3,
+          "rating_pre_match": 1594.54
+        },
+        "diff_home_minus_away": -147.11,
+        "expected_score_away": 0.655965,
+        "expected_score_home": 0.344035,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 76,
+          "matches_observed_season": 12,
+          "matches_observed_total": 76,
+          "rank_in_league": 10,
+          "rating_pre_match": 1447.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hartberg",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "LASK Linz",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_LASKLINZ_HARTBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.91,
+          "opp_strength_l5_contextualized_gap_avg": -31.14,
+          "schedule_difficulty_vs_active_mean": -31.14,
+          "schedule_difficulty_vs_nominal_anchor": -15.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.54,
+          "opp_strength_l5_contextualized_gap_avg": 2.49,
+          "schedule_difficulty_vs_active_mean": 2.49,
+          "schedule_difficulty_vs_nominal_anchor": 18.54
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 5,
+          "rating_pre_match": 1533.88
+        },
+        "diff_home_minus_away": 81.15,
+        "expected_score_away": 0.338812,
+        "expected_score_home": 0.661188,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 2,
+          "rating_pre_match": 1615.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Austria Lustenau",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "WSG Tirol",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_WSGTIROL_AUSTRIALUSTENAU",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.98,
+          "opp_strength_l5_contextualized_gap_avg": 33.93,
+          "schedule_difficulty_vs_active_mean": 33.93,
+          "schedule_difficulty_vs_nominal_anchor": 49.98
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.54,
+          "opp_strength_l5_contextualized_gap_avg": -16.51,
+          "schedule_difficulty_vs_active_mean": -16.51,
+          "schedule_difficulty_vs_nominal_anchor": -0.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 12,
+          "matches_observed_total": 44,
+          "rank_in_league": 8,
+          "rating_pre_match": 1470.25
+        },
+        "diff_home_minus_away": -14.37,
+        "expected_score_away": 0.470341,
+        "expected_score_home": 0.529659,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 9,
+          "rating_pre_match": 1455.88
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sturm Graz",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Altach",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_ALTACH_STURMGRAZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.04,
+          "opp_strength_l5_contextualized_gap_avg": -6.01,
+          "schedule_difficulty_vs_active_mean": -6.01,
+          "schedule_difficulty_vs_nominal_anchor": 10.04
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.87,
+          "opp_strength_l5_contextualized_gap_avg": 3.82,
+          "schedule_difficulty_vs_active_mean": 3.82,
+          "schedule_difficulty_vs_nominal_anchor": 19.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 4,
+          "rating_pre_match": 1589.54
+        },
+        "diff_home_minus_away": -149.39,
+        "expected_score_away": 0.658913,
+        "expected_score_home": 0.341087,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 12,
+          "rating_pre_match": 1440.16
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Salzburg",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Austria Wien",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_AUSTRIAWIEN_SALZBURG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.76,
+          "opp_strength_l5_contextualized_gap_avg": 1.71,
+          "schedule_difficulty_vs_active_mean": 1.71,
+          "schedule_difficulty_vs_nominal_anchor": 17.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.29,
+          "opp_strength_l5_contextualized_gap_avg": -4.76,
+          "schedule_difficulty_vs_active_mean": -4.76,
+          "schedule_difficulty_vs_nominal_anchor": 11.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 2,
+          "rating_pre_match": 1620.36
+        },
+        "diff_home_minus_away": -137.24,
+        "expected_score_away": 0.643033,
+        "expected_score_home": 0.356967,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 7,
+          "rating_pre_match": 1483.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "SV Ried",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Wolfsberger AC",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_WOLFSBERGERAC_SVRIED",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.78,
+          "opp_strength_l5_contextualized_gap_avg": 10.73,
+          "schedule_difficulty_vs_active_mean": 10.73,
+          "schedule_difficulty_vs_nominal_anchor": 26.78
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.79,
+          "opp_strength_l5_contextualized_gap_avg": 0.74,
+          "schedule_difficulty_vs_active_mean": 0.74,
+          "schedule_difficulty_vs_nominal_anchor": 16.79
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 44,
+          "matches_observed_season": 12,
+          "matches_observed_total": 44,
+          "rank_in_league": 6,
+          "rating_pre_match": 1496.0
+        },
+        "diff_home_minus_away": -49.55,
+        "expected_score_away": 0.520927,
+        "expected_score_home": 0.479073,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 108,
+          "matches_observed_season": 12,
+          "matches_observed_total": 108,
+          "rank_in_league": 9,
+          "rating_pre_match": 1446.45
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Altach",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Grazer AK",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_GRAZERAK_ALTACH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.21,
+          "opp_strength_l5_contextualized_gap_avg": 26.16,
+          "schedule_difficulty_vs_active_mean": 26.16,
+          "schedule_difficulty_vs_nominal_anchor": 42.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.57,
+          "opp_strength_l5_contextualized_gap_avg": 11.51,
+          "schedule_difficulty_vs_active_mean": 11.52,
+          "schedule_difficulty_vs_nominal_anchor": 27.57
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 9,
+          "rating_pre_match": 1453.33
+        },
+        "diff_home_minus_away": -12.78,
+        "expected_score_away": 0.468067,
+        "expected_score_home": 0.531933,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 77,
+          "matches_observed_season": 13,
+          "matches_observed_total": 77,
+          "rank_in_league": 11,
+          "rating_pre_match": 1440.55
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wolfsberger AC",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Austria Wien",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_AUSTRIAWIEN_WOLFSBERGERAC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.95,
+          "opp_strength_l5_contextualized_gap_avg": 13.9,
+          "schedule_difficulty_vs_active_mean": 13.9,
+          "schedule_difficulty_vs_nominal_anchor": 29.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.77,
+          "opp_strength_l5_contextualized_gap_avg": 0.72,
+          "schedule_difficulty_vs_active_mean": 0.72,
+          "schedule_difficulty_vs_nominal_anchor": 16.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 12,
+          "rating_pre_match": 1436.87
+        },
+        "diff_home_minus_away": 59.11,
+        "expected_score_away": 0.367785,
+        "expected_score_home": 0.632215,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 7,
+          "rating_pre_match": 1495.98
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rapid Wien",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Austria Lustenau",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_AUSTRIALUSTENAU_RAPIDWIEN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1476.28,
+          "opp_strength_l5_contextualized_gap_avg": -39.77,
+          "schedule_difficulty_vs_active_mean": -39.77,
+          "schedule_difficulty_vs_nominal_anchor": -23.72
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.31,
+          "opp_strength_l5_contextualized_gap_avg": 23.26,
+          "schedule_difficulty_vs_active_mean": 23.26,
+          "schedule_difficulty_vs_nominal_anchor": 39.31
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 3,
+          "rating_pre_match": 1601.43
+        },
+        "diff_home_minus_away": -120.58,
+        "expected_score_away": 0.620731,
+        "expected_score_home": 0.379269,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 13,
+          "matches_observed_total": 45,
+          "rank_in_league": 8,
+          "rating_pre_match": 1480.84
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hartberg",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "SV Ried",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_SVRIED_HARTBERG",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.12,
+          "opp_strength_l5_contextualized_gap_avg": -5.93,
+          "schedule_difficulty_vs_active_mean": -5.93,
+          "schedule_difficulty_vs_nominal_anchor": 10.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.8,
+          "opp_strength_l5_contextualized_gap_avg": 7.75,
+          "schedule_difficulty_vs_active_mean": 7.75,
+          "schedule_difficulty_vs_nominal_anchor": 23.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 5,
+          "rating_pre_match": 1527.1
+        },
+        "diff_home_minus_away": -21.52,
+        "expected_score_away": 0.480616,
+        "expected_score_home": 0.519384,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 45,
+          "matches_observed_season": 13,
+          "matches_observed_total": 45,
+          "rank_in_league": 6,
+          "rating_pre_match": 1505.58
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "WSG Tirol",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Sturm Graz",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_STURMGRAZ_WSGTIROL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.42,
+          "opp_strength_l5_contextualized_gap_avg": -18.63,
+          "schedule_difficulty_vs_active_mean": -18.63,
+          "schedule_difficulty_vs_nominal_anchor": -2.58
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.92,
+          "opp_strength_l5_contextualized_gap_avg": -22.13,
+          "schedule_difficulty_vs_active_mean": -22.13,
+          "schedule_difficulty_vs_nominal_anchor": -6.08
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 10,
+          "rating_pre_match": 1445.29
+        },
+        "diff_home_minus_away": 131.07,
+        "expected_score_away": 0.277681,
+        "expected_score_home": 0.722319,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 4,
+          "rating_pre_match": 1576.36
+        }
+      }
+    },
+    {
+      "active_league_mean": 1516.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "LASK Linz",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Salzburg",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_SALZBURG_LASKLINZ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.52,
+          "opp_strength_l5_contextualized_gap_avg": -1.53,
+          "schedule_difficulty_vs_active_mean": -1.53,
+          "schedule_difficulty_vs_nominal_anchor": 14.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.79,
+          "opp_strength_l5_contextualized_gap_avg": 4.75,
+          "schedule_difficulty_vs_active_mean": 4.74,
+          "schedule_difficulty_vs_nominal_anchor": 20.79
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_aut1.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 1,
+          "rating_pre_match": 1621.8
+        },
+        "diff_home_minus_away": -14.31,
+        "expected_score_away": 0.470256,
+        "expected_score_home": 0.529744,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 109,
+          "matches_observed_season": 13,
+          "matches_observed_total": 109,
+          "rank_in_league": 2,
+          "rating_pre_match": 1607.5
         }
       }
     }

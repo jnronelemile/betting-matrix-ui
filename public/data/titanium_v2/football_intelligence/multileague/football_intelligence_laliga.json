@@ -5,11 +5,11 @@
       "opponent_quality_l5_contextualized",
       "derby_and_rivalry_intelligence"
     ],
-    "cutoff": "2026-10-23",
+    "cutoff": "2026-11-27",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "ab08a384419e4028ebb5203b5afc930470556fe6a44e46114cabb2bcab8af145",
-    "historical_matches_replayed": 1230,
+    "historical_dataset_sha256": "eb1f94289e51665ea01ebfdebe5593627b3ebd65c82ce3c27f908c52f39ba83c",
+    "historical_matches_replayed": 1270,
     "history_policy": "fotmob_scores_complete_phase_not_playoff_including_2023_2024",
     "league_id": 87,
     "league_name": "La Liga",
@@ -35,118 +35,118 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 1,
-      "rating": 1740.98,
+      "rating": 1744.46,
       "team_name": "FC Barcelona"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 2,
-      "rating": 1680.6,
+      "rating": 1708.24,
       "team_name": "Real Madrid"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 3,
-      "rating": 1626.35,
+      "rating": 1637.32,
       "team_name": "Atletico Madrid"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 4,
-      "rating": 1596.17,
+      "rating": 1605.56,
       "team_name": "Real Betis"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 5,
-      "rating": 1562.1,
+      "rating": 1559.01,
       "team_name": "Villarreal CF"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
       "rank": 6,
-      "rating": 1519.66,
-      "team_name": "Celta Vigo"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 7,
-      "rating": 1518.99,
+      "rating": 1516.61,
       "team_name": "Real Sociedad"
     },
     {
-      "matches_observed_total": 123,
+      "matches_observed_total": 127,
+      "rank": 7,
+      "rating": 1505.31,
+      "team_name": "Celta Vigo"
+    },
+    {
+      "matches_observed_total": 127,
       "rank": 8,
-      "rating": 1518.67,
-      "team_name": "Rayo Vallecano"
-    },
-    {
-      "matches_observed_total": 9,
-      "rank": 9,
-      "rating": 1500.36,
-      "team_name": "Deportivo La Coruña"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 10,
-      "rating": 1497.36,
+      "rating": 1502.31,
       "team_name": "Athletic Club"
     },
     {
-      "matches_observed_total": 47,
-      "rank": 11,
-      "rating": 1494.17,
-      "team_name": "Levante UD"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 12,
-      "rating": 1491.73,
-      "team_name": "Sevilla FC"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 13,
-      "rating": 1485.08,
-      "team_name": "Valencia CF"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 14,
-      "rating": 1484.25,
-      "team_name": "Getafe CF"
-    },
-    {
-      "matches_observed_total": 123,
-      "rank": 15,
-      "rating": 1478.31,
-      "team_name": "Deportivo Alaves"
-    },
-    {
-      "matches_observed_total": 9,
-      "rank": 16,
-      "rating": 1478.23,
+      "matches_observed_total": 13,
+      "rank": 9,
+      "rating": 1501.36,
       "team_name": "Racing Santander"
     },
     {
-      "matches_observed_total": 47,
-      "rank": 17,
-      "rating": 1474.59,
-      "team_name": "Elche CF"
+      "matches_observed_total": 127,
+      "rank": 10,
+      "rating": 1495.19,
+      "team_name": "Rayo Vallecano"
     },
     {
-      "matches_observed_total": 123,
-      "rank": 18,
-      "rating": 1471.84,
-      "team_name": "CA Osasuna"
+      "matches_observed_total": 127,
+      "rank": 11,
+      "rating": 1493.97,
+      "team_name": "Valencia CF"
+    },
+    {
+      "matches_observed_total": 13,
+      "rank": 12,
+      "rating": 1492.75,
+      "team_name": "Deportivo La Coruña"
+    },
+    {
+      "matches_observed_total": 127,
+      "rank": 13,
+      "rating": 1491.35,
+      "team_name": "Sevilla FC"
+    },
+    {
+      "matches_observed_total": 127,
+      "rank": 14,
+      "rating": 1484.81,
+      "team_name": "Deportivo Alaves"
+    },
+    {
+      "matches_observed_total": 51,
+      "rank": 15,
+      "rating": 1479.52,
+      "team_name": "Levante UD"
+    },
+    {
+      "matches_observed_total": 127,
+      "rank": 16,
+      "rating": 1471.55,
+      "team_name": "Getafe CF"
+    },
+    {
+      "matches_observed_total": 89,
+      "rank": 17,
+      "rating": 1471.53,
+      "team_name": "RCD Espanyol"
     },
     {
       "matches_observed_total": 114,
-      "rank": 19,
+      "rank": 18,
       "rating": 1469.76,
       "team_name": "Girona FC"
+    },
+    {
+      "matches_observed_total": 51,
+      "rank": 19,
+      "rating": 1469.42,
+      "team_name": "Elche CF"
     },
     {
       "matches_observed_total": 114,
@@ -161,16 +161,16 @@
       "team_name": "CD Leganes"
     },
     {
-      "matches_observed_total": 9,
+      "matches_observed_total": 127,
       "rank": 22,
-      "rating": 1459.43,
-      "team_name": "Málaga CF"
+      "rating": 1464.71,
+      "team_name": "CA Osasuna"
     },
     {
-      "matches_observed_total": 85,
+      "matches_observed_total": 13,
       "rank": 23,
-      "rating": 1452.64,
-      "team_name": "RCD Espanyol"
+      "rating": 1436.52,
+      "team_name": "Málaga CF"
     },
     {
       "matches_observed_total": 38,
@@ -211,144 +211,144 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 1,
-      "rating": 1740.98,
+      "rating": 1744.46,
       "team_name": "FC Barcelona"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 2,
-      "rating": 1680.6,
+      "rating": 1708.24,
       "team_name": "Real Madrid"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 3,
-      "rating": 1626.35,
+      "rating": 1637.32,
       "team_name": "Atletico Madrid"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 4,
-      "rating": 1596.17,
+      "rating": 1605.56,
       "team_name": "Real Betis"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 5,
-      "rating": 1562.1,
+      "rating": 1559.01,
       "team_name": "Villarreal CF"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 6,
-      "rating": 1519.66,
-      "team_name": "Celta Vigo"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 7,
-      "rating": 1518.99,
+      "rating": 1516.61,
       "team_name": "Real Sociedad"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 7,
+      "rating": 1505.31,
+      "team_name": "Celta Vigo"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
       "rank": 8,
-      "rating": 1518.67,
-      "team_name": "Rayo Vallecano"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 9,
-      "rating": 1500.36,
-      "team_name": "Deportivo La Coruña"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 10,
-      "rating": 1497.36,
+      "rating": 1502.31,
       "team_name": "Athletic Club"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 47,
-      "rank": 11,
-      "rating": 1494.17,
-      "team_name": "Levante UD"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 12,
-      "rating": 1491.73,
-      "team_name": "Sevilla FC"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 13,
-      "rating": 1485.08,
-      "team_name": "Valencia CF"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 14,
-      "rating": 1484.25,
-      "team_name": "Getafe CF"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 15,
-      "rating": 1478.31,
-      "team_name": "Deportivo Alaves"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 16,
-      "rating": 1478.23,
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 9,
+      "rating": 1501.36,
       "team_name": "Racing Santander"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 47,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 10,
+      "rating": 1495.19,
+      "team_name": "Rayo Vallecano"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 11,
+      "rating": 1493.97,
+      "team_name": "Valencia CF"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
+      "rank": 12,
+      "rating": 1492.75,
+      "team_name": "Deportivo La Coruña"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 13,
+      "rating": 1491.35,
+      "team_name": "Sevilla FC"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 14,
+      "rating": 1484.81,
+      "team_name": "Deportivo Alaves"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 51,
+      "rank": 15,
+      "rating": 1479.52,
+      "team_name": "Levante UD"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 16,
+      "rating": 1471.55,
+      "team_name": "Getafe CF"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 89,
       "rank": 17,
-      "rating": 1474.59,
+      "rating": 1471.53,
+      "team_name": "RCD Espanyol"
+    },
+    {
+      "matches_observed_season": 13,
+      "matches_observed_total": 51,
+      "rank": 18,
+      "rating": 1469.42,
       "team_name": "Elche CF"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 123,
-      "rank": 18,
-      "rating": 1471.84,
+      "matches_observed_season": 13,
+      "matches_observed_total": 127,
+      "rank": 19,
+      "rating": 1464.71,
       "team_name": "CA Osasuna"
     },
     {
-      "matches_observed_season": 9,
-      "matches_observed_total": 9,
-      "rank": 19,
-      "rating": 1459.43,
-      "team_name": "Málaga CF"
-    },
-    {
-      "matches_observed_season": 9,
-      "matches_observed_total": 85,
+      "matches_observed_season": 13,
+      "matches_observed_total": 13,
       "rank": 20,
-      "rating": 1452.64,
-      "team_name": "RCD Espanyol"
+      "rating": 1436.52,
+      "team_name": "Málaga CF"
     }
   ],
   "historical_matches": [
@@ -94853,9 +94853,7 @@
           "rating_pre_match": 1484.53
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1526.57,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -94905,8 +94903,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -94929,234 +94927,6 @@
           "matches_observed_total": 123,
           "rank_in_league": 15,
           "rating_pre_match": 1478.31
-        }
-      }
-    },
-    {
-      "active_league_mean": 1526.57,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Elche CF",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Rayo Vallecano",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_RAYOVALLECANO_ELCHECF",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1546.17,
-          "opp_strength_l5_contextualized_gap_avg": 19.6,
-          "schedule_difficulty_vs_active_mean": 19.6,
-          "schedule_difficulty_vs_nominal_anchor": 46.17
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1520.86,
-          "opp_strength_l5_contextualized_gap_avg": -5.71,
-          "schedule_difficulty_vs_active_mean": -5.71,
-          "schedule_difficulty_vs_nominal_anchor": 20.86
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 47,
-          "matches_observed_season": 9,
-          "matches_observed_total": 47,
-          "rank_in_league": 17,
-          "rating_pre_match": 1474.59
-        },
-        "diff_home_minus_away": 44.08,
-        "expected_score_away": 0.388119,
-        "expected_score_home": 0.611881,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 123,
-          "matches_observed_season": 9,
-          "matches_observed_total": 123,
-          "rank_in_league": 8,
-          "rating_pre_match": 1518.67
-        }
-      }
-    },
-    {
-      "active_league_mean": 1526.57,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "RCD Espanyol",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Racing Santander",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_RACINGSANTANDER_RCDESPANYOL",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1509.42,
-          "opp_strength_l5_contextualized_gap_avg": -17.15,
-          "schedule_difficulty_vs_active_mean": -17.15,
-          "schedule_difficulty_vs_nominal_anchor": 9.42
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1536.94,
-          "opp_strength_l5_contextualized_gap_avg": 10.37,
-          "schedule_difficulty_vs_active_mean": 10.37,
-          "schedule_difficulty_vs_nominal_anchor": 36.94
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 85,
-          "matches_observed_season": 9,
-          "matches_observed_total": 85,
-          "rank_in_league": 20,
-          "rating_pre_match": 1452.64
-        },
-        "diff_home_minus_away": 25.59,
-        "expected_score_away": 0.41368,
-        "expected_score_home": 0.58632,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 9,
-          "matches_observed_season": 9,
-          "matches_observed_total": 9,
-          "rank_in_league": 16,
-          "rating_pre_match": 1478.23
-        }
-      }
-    },
-    {
-      "active_league_mean": 1526.57,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Villarreal CF",
-      "date": "2026-10-24",
-      "decision_effect": "NONE",
-      "home_team": "Valencia CF",
-      "match_context": {
-        "as_of": "2026-10-24",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261024_VALENCIACF_VILLARREALCF",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1540.6,
-          "opp_strength_l5_contextualized_gap_avg": 14.03,
-          "schedule_difficulty_vs_active_mean": 14.03,
-          "schedule_difficulty_vs_nominal_anchor": 40.6
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1493.6,
-          "opp_strength_l5_contextualized_gap_avg": -32.96,
-          "schedule_difficulty_vs_active_mean": -32.97,
-          "schedule_difficulty_vs_nominal_anchor": -6.4
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 123,
-          "matches_observed_season": 9,
-          "matches_observed_total": 123,
-          "rank_in_league": 5,
-          "rating_pre_match": 1562.1
-        },
-        "diff_home_minus_away": -77.01,
-        "expected_score_away": 0.560166,
-        "expected_score_home": 0.439834,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 123,
-          "matches_observed_season": 9,
-          "matches_observed_total": 123,
-          "rank_in_league": 13,
-          "rating_pre_match": 1485.08
         }
       }
     },
@@ -95209,8 +94979,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -95233,6 +95003,234 @@
           "matches_observed_total": 123,
           "rank_in_league": 3,
           "rating_pre_match": 1626.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RCD Espanyol",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Racing Santander",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_RACINGSANTANDER_RCDESPANYOL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.42,
+          "opp_strength_l5_contextualized_gap_avg": -17.15,
+          "schedule_difficulty_vs_active_mean": -17.15,
+          "schedule_difficulty_vs_nominal_anchor": 9.42
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1536.94,
+          "opp_strength_l5_contextualized_gap_avg": 10.37,
+          "schedule_difficulty_vs_active_mean": 10.37,
+          "schedule_difficulty_vs_nominal_anchor": 36.94
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 85,
+          "matches_observed_season": 9,
+          "matches_observed_total": 85,
+          "rank_in_league": 20,
+          "rating_pre_match": 1452.64
+        },
+        "diff_home_minus_away": 25.59,
+        "expected_score_away": 0.41368,
+        "expected_score_home": 0.58632,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 9,
+          "matches_observed_season": 9,
+          "matches_observed_total": 9,
+          "rank_in_league": 15,
+          "rating_pre_match": 1478.23
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Elche CF",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Rayo Vallecano",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_RAYOVALLECANO_ELCHECF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.17,
+          "opp_strength_l5_contextualized_gap_avg": 19.6,
+          "schedule_difficulty_vs_active_mean": 19.6,
+          "schedule_difficulty_vs_nominal_anchor": 46.17
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1520.86,
+          "opp_strength_l5_contextualized_gap_avg": -5.71,
+          "schedule_difficulty_vs_active_mean": -5.71,
+          "schedule_difficulty_vs_nominal_anchor": 20.86
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 9,
+          "matches_observed_total": 47,
+          "rank_in_league": 17,
+          "rating_pre_match": 1474.59
+        },
+        "diff_home_minus_away": 44.08,
+        "expected_score_away": 0.388119,
+        "expected_score_home": 0.611881,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 123,
+          "matches_observed_season": 9,
+          "matches_observed_total": 123,
+          "rank_in_league": 8,
+          "rating_pre_match": 1518.67
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Villarreal CF",
+      "date": "2026-10-24",
+      "decision_effect": "NONE",
+      "home_team": "Valencia CF",
+      "match_context": {
+        "as_of": "2026-10-24",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261024_VALENCIACF_VILLARREALCF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.6,
+          "opp_strength_l5_contextualized_gap_avg": 14.03,
+          "schedule_difficulty_vs_active_mean": 14.03,
+          "schedule_difficulty_vs_nominal_anchor": 40.6
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.6,
+          "opp_strength_l5_contextualized_gap_avg": -32.96,
+          "schedule_difficulty_vs_active_mean": -32.97,
+          "schedule_difficulty_vs_nominal_anchor": -6.4
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 123,
+          "matches_observed_season": 9,
+          "matches_observed_total": 123,
+          "rank_in_league": 5,
+          "rating_pre_match": 1562.1
+        },
+        "diff_home_minus_away": -77.01,
+        "expected_score_away": 0.560166,
+        "expected_score_home": 0.439834,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 123,
+          "matches_observed_season": 9,
+          "matches_observed_total": 123,
+          "rank_in_league": 13,
+          "rating_pre_match": 1485.08
         }
       }
     },
@@ -95285,8 +95283,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 4,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -95295,7 +95293,7 @@
           "matches_observed": 123,
           "matches_observed_season": 9,
           "matches_observed_total": 123,
-          "rank_in_league": 14,
+          "rank_in_league": 15,
           "rating_pre_match": 1484.25
         },
         "diff_home_minus_away": 13.11,
@@ -95307,7 +95305,7 @@
           "matches_observed": 123,
           "matches_observed_season": 9,
           "matches_observed_total": 123,
-          "rank_in_league": 10,
+          "rank_in_league": 9,
           "rating_pre_match": 1497.36
         }
       }
@@ -95361,8 +95359,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -95385,82 +95383,6 @@
           "matches_observed_total": 123,
           "rank_in_league": 6,
           "rating_pre_match": 1519.66
-        }
-      }
-    },
-    {
-      "active_league_mean": 1526.57,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Levante UD",
-      "date": "2026-10-25",
-      "decision_effect": "NONE",
-      "home_team": "Real Sociedad",
-      "match_context": {
-        "as_of": "2026-10-25",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": []
-      },
-      "match_id": "20261025_REALSOCIEDAD_LEVANTEUD",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1557.19,
-          "opp_strength_l5_contextualized_gap_avg": 30.62,
-          "schedule_difficulty_vs_active_mean": 30.62,
-          "schedule_difficulty_vs_nominal_anchor": 57.19
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1507.19,
-          "opp_strength_l5_contextualized_gap_avg": -19.38,
-          "schedule_difficulty_vs_active_mean": -19.38,
-          "schedule_difficulty_vs_nominal_anchor": 7.19
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_laliga.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 47,
-          "matches_observed_season": 9,
-          "matches_observed_total": 47,
-          "rank_in_league": 11,
-          "rating_pre_match": 1494.17
-        },
-        "diff_home_minus_away": 24.82,
-        "expected_score_away": 0.414751,
-        "expected_score_home": 0.585249,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 123,
-          "matches_observed_season": 9,
-          "matches_observed_total": 123,
-          "rank_in_league": 7,
-          "rating_pre_match": 1518.99
         }
       }
     },
@@ -95517,8 +95439,8 @@
         ],
         "status": "RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -95541,6 +95463,82 @@
           "matches_observed_total": 123,
           "rank_in_league": 1,
           "rating_pre_match": 1740.98
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Levante UD",
+      "date": "2026-10-25",
+      "decision_effect": "NONE",
+      "home_team": "Real Sociedad",
+      "match_context": {
+        "as_of": "2026-10-25",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261025_REALSOCIEDAD_LEVANTEUD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1557.19,
+          "opp_strength_l5_contextualized_gap_avg": 30.62,
+          "schedule_difficulty_vs_active_mean": 30.62,
+          "schedule_difficulty_vs_nominal_anchor": 57.19
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.19,
+          "opp_strength_l5_contextualized_gap_avg": -19.38,
+          "schedule_difficulty_vs_active_mean": -19.38,
+          "schedule_difficulty_vs_nominal_anchor": 7.19
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 9,
+          "matches_observed_total": 47,
+          "rank_in_league": 11,
+          "rating_pre_match": 1494.17
+        },
+        "diff_home_minus_away": 24.82,
+        "expected_score_away": 0.414751,
+        "expected_score_home": 0.585249,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 123,
+          "matches_observed_season": 9,
+          "matches_observed_total": 123,
+          "rank_in_league": 7,
+          "rating_pre_match": 1518.99
         }
       }
     },
@@ -95593,8 +95591,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -95615,8 +95613,3058 @@
           "matches_observed": 123,
           "matches_observed_season": 9,
           "matches_observed_total": 123,
-          "rank_in_league": 12,
+          "rank_in_league": 11,
           "rating_pre_match": 1491.73
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RCD Espanyol",
+      "date": "2026-10-30",
+      "decision_effect": "NONE",
+      "home_team": "Villarreal CF",
+      "match_context": {
+        "as_of": "2026-10-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261030_VILLARREALCF_RCDESPANYOL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.18,
+          "opp_strength_l5_contextualized_gap_avg": -18.39,
+          "schedule_difficulty_vs_active_mean": -18.39,
+          "schedule_difficulty_vs_nominal_anchor": 8.18
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.04,
+          "opp_strength_l5_contextualized_gap_avg": -5.53,
+          "schedule_difficulty_vs_active_mean": -5.53,
+          "schedule_difficulty_vs_nominal_anchor": 21.04
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 86,
+          "matches_observed_season": 10,
+          "matches_observed_total": 86,
+          "rank_in_league": 20,
+          "rating_pre_match": 1444.36
+        },
+        "diff_home_minus_away": 126.53,
+        "expected_score_away": 0.28296,
+        "expected_score_home": 0.71704,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 5,
+          "rating_pre_match": 1570.89
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Deportivo Alaves",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "FC Barcelona",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_FCBARCELONA_DEPORTIVOALAVES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.7,
+          "opp_strength_l5_contextualized_gap_avg": -11.87,
+          "schedule_difficulty_vs_active_mean": -11.87,
+          "schedule_difficulty_vs_nominal_anchor": 14.7
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.81,
+          "opp_strength_l5_contextualized_gap_avg": 28.24,
+          "schedule_difficulty_vs_active_mean": 28.24,
+          "schedule_difficulty_vs_nominal_anchor": 54.81
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 6,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 15,
+          "rating_pre_match": 1476.77
+        },
+        "diff_home_minus_away": 251.53,
+        "expected_score_away": 0.161187,
+        "expected_score_home": 0.838813,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 1,
+          "rating_pre_match": 1728.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Atletico Madrid",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Levante UD",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_LEVANTEUD_ATLETICOMADRID",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1521.55,
+          "opp_strength_l5_contextualized_gap_avg": -5.02,
+          "schedule_difficulty_vs_active_mean": -5.02,
+          "schedule_difficulty_vs_nominal_anchor": 21.55
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.7,
+          "opp_strength_l5_contextualized_gap_avg": -8.87,
+          "schedule_difficulty_vs_active_mean": -8.87,
+          "schedule_difficulty_vs_nominal_anchor": 17.7
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 3,
+          "rating_pre_match": 1632.02
+        },
+        "diff_home_minus_away": -146.15,
+        "expected_score_away": 0.654714,
+        "expected_score_home": 0.345286,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 10,
+          "matches_observed_total": 48,
+          "rank_in_league": 14,
+          "rating_pre_match": 1485.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Celta Vigo",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Rayo Vallecano",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_RAYOVALLECANO_CELTAVIGO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.77,
+          "opp_strength_l5_contextualized_gap_avg": -18.8,
+          "schedule_difficulty_vs_active_mean": -18.8,
+          "schedule_difficulty_vs_nominal_anchor": 7.77
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.65,
+          "opp_strength_l5_contextualized_gap_avg": -44.92,
+          "schedule_difficulty_vs_active_mean": -44.92,
+          "schedule_difficulty_vs_nominal_anchor": -18.35
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 7,
+          "rating_pre_match": 1520.85
+        },
+        "diff_home_minus_away": -14.42,
+        "expected_score_away": 0.470421,
+        "expected_score_home": 0.529579,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 8,
+          "rating_pre_match": 1506.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Málaga CF",
+      "date": "2026-10-31",
+      "decision_effect": "NONE",
+      "home_team": "Real Betis",
+      "match_context": {
+        "as_of": "2026-10-31",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261031_REALBETIS_MÁLAGACF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.97,
+          "opp_strength_l5_contextualized_gap_avg": -30.6,
+          "schedule_difficulty_vs_active_mean": -30.6,
+          "schedule_difficulty_vs_nominal_anchor": -4.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.07,
+          "opp_strength_l5_contextualized_gap_avg": 16.5,
+          "schedule_difficulty_vs_active_mean": 16.5,
+          "schedule_difficulty_vs_nominal_anchor": 43.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 19,
+          "rating_pre_match": 1460.97
+        },
+        "diff_home_minus_away": 134.01,
+        "expected_score_away": 0.274298,
+        "expected_score_home": 0.725702,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 4,
+          "rating_pre_match": 1594.98
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Sociedad",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Athletic Club",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261101_ATHLETICCLUB_REALSOCIEDAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.38,
+          "opp_strength_l5_contextualized_gap_avg": -15.19,
+          "schedule_difficulty_vs_active_mean": -15.19,
+          "schedule_difficulty_vs_nominal_anchor": 11.38
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.44,
+          "opp_strength_l5_contextualized_gap_avg": -33.13,
+          "schedule_difficulty_vs_active_mean": -33.13,
+          "schedule_difficulty_vs_nominal_anchor": -6.56
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Basque Country",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "LALIGA_BASQUE_DERBY",
+        "rivalry_name": "El Derbi Vasco",
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 6,
+          "rating_pre_match": 1527.28
+        },
+        "diff_home_minus_away": -21.3,
+        "expected_score_away": 0.480288,
+        "expected_score_home": 0.519712,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 9,
+          "rating_pre_match": 1505.99
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Valencia CF",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Elche CF",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_ELCHECF_VALENCIACF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.17,
+          "opp_strength_l5_contextualized_gap_avg": -16.4,
+          "schedule_difficulty_vs_active_mean": -16.4,
+          "schedule_difficulty_vs_nominal_anchor": 10.17
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.13,
+          "opp_strength_l5_contextualized_gap_avg": 21.56,
+          "schedule_difficulty_vs_active_mean": 21.56,
+          "schedule_difficulty_vs_nominal_anchor": 48.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 15,
+          "rating_pre_match": 1476.29
+        },
+        "diff_home_minus_away": 10.54,
+        "expected_score_away": 0.434842,
+        "expected_score_home": 0.565158,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 10,
+          "matches_observed_total": 48,
+          "rank_in_league": 12,
+          "rating_pre_match": 1486.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sevilla FC",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Getafe CF",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_GETAFECF_SEVILLAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1575.69,
+          "opp_strength_l5_contextualized_gap_avg": 49.12,
+          "schedule_difficulty_vs_active_mean": 49.12,
+          "schedule_difficulty_vs_nominal_anchor": 75.69
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1563.88,
+          "opp_strength_l5_contextualized_gap_avg": 37.31,
+          "schedule_difficulty_vs_active_mean": 37.31,
+          "schedule_difficulty_vs_nominal_anchor": 63.88
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 10,
+          "rating_pre_match": 1500.16
+        },
+        "diff_home_minus_away": -24.53,
+        "expected_score_away": 0.484939,
+        "expected_score_home": 0.515061,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 16,
+          "rating_pre_match": 1475.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Madrid",
+      "date": "2026-11-01",
+      "decision_effect": "NONE",
+      "home_team": "Racing Santander",
+      "match_context": {
+        "as_of": "2026-11-01",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261101_RACINGSANTANDER_REALMADRID",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1575.0,
+          "opp_strength_l5_contextualized_gap_avg": 48.43,
+          "schedule_difficulty_vs_active_mean": 48.43,
+          "schedule_difficulty_vs_nominal_anchor": 75.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.65,
+          "opp_strength_l5_contextualized_gap_avg": -1.91,
+          "schedule_difficulty_vs_active_mean": -1.92,
+          "schedule_difficulty_vs_nominal_anchor": 24.65
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 2,
+          "rating_pre_match": 1693.28
+        },
+        "diff_home_minus_away": -206.78,
+        "expected_score_away": 0.728855,
+        "expected_score_home": 0.271145,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 13,
+          "rating_pre_match": 1486.5
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CA Osasuna",
+      "date": "2026-11-02",
+      "decision_effect": "NONE",
+      "home_team": "Deportivo La Coruña",
+      "match_context": {
+        "as_of": "2026-11-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261102_DEPORTIVOLACORUÑA_CAOSASUNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.66,
+          "opp_strength_l5_contextualized_gap_avg": 12.1,
+          "schedule_difficulty_vs_active_mean": 12.09,
+          "schedule_difficulty_vs_nominal_anchor": 38.66
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1539.46,
+          "opp_strength_l5_contextualized_gap_avg": 12.89,
+          "schedule_difficulty_vs_active_mean": 12.89,
+          "schedule_difficulty_vs_nominal_anchor": 39.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 124,
+          "matches_observed_season": 10,
+          "matches_observed_total": 124,
+          "rank_in_league": 18,
+          "rating_pre_match": 1463.41
+        },
+        "diff_home_minus_away": 31.27,
+        "expected_score_away": 0.405765,
+        "expected_score_home": 0.594235,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 10,
+          "matches_observed_season": 10,
+          "matches_observed_total": 10,
+          "rank_in_league": 10,
+          "rating_pre_match": 1494.68
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Deportivo Alaves",
+      "date": "2026-11-06",
+      "decision_effect": "NONE",
+      "home_team": "Sevilla FC",
+      "match_context": {
+        "as_of": "2026-11-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261106_SEVILLAFC_DEPORTIVOALAVES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1563.57,
+          "opp_strength_l5_contextualized_gap_avg": 37.0,
+          "schedule_difficulty_vs_active_mean": 37.0,
+          "schedule_difficulty_vs_nominal_anchor": 63.57
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1566.5,
+          "opp_strength_l5_contextualized_gap_avg": 39.93,
+          "schedule_difficulty_vs_active_mean": 39.93,
+          "schedule_difficulty_vs_nominal_anchor": 66.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 17,
+          "rating_pre_match": 1473.55
+        },
+        "diff_home_minus_away": 16.92,
+        "expected_score_away": 0.425839,
+        "expected_score_home": 0.574161,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 11,
+          "rating_pre_match": 1490.46
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Athletic Club",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "CA Osasuna",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_CAOSASUNA_ATHLETICCLUB",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.32,
+          "opp_strength_l5_contextualized_gap_avg": -26.25,
+          "schedule_difficulty_vs_active_mean": -26.25,
+          "schedule_difficulty_vs_nominal_anchor": 0.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.58,
+          "opp_strength_l5_contextualized_gap_avg": -7.99,
+          "schedule_difficulty_vs_active_mean": -7.99,
+          "schedule_difficulty_vs_nominal_anchor": 18.58
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 8,
+          "rating_pre_match": 1515.59
+        },
+        "diff_home_minus_away": -60.3,
+        "expected_score_away": 0.536343,
+        "expected_score_home": 0.463657,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 20,
+          "rating_pre_match": 1455.3
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Racing Santander",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Málaga CF",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_MÁLAGACF_RACINGSANTANDER",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.01,
+          "opp_strength_l5_contextualized_gap_avg": -7.56,
+          "schedule_difficulty_vs_active_mean": -7.56,
+          "schedule_difficulty_vs_nominal_anchor": 19.01
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.77,
+          "opp_strength_l5_contextualized_gap_avg": -22.8,
+          "schedule_difficulty_vs_active_mean": -22.8,
+          "schedule_difficulty_vs_nominal_anchor": 3.77
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 14,
+          "rating_pre_match": 1481.08
+        },
+        "diff_home_minus_away": -25.6,
+        "expected_score_away": 0.486468,
+        "expected_score_home": 0.513532,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 19,
+          "rating_pre_match": 1455.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Deportivo La Coruña",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "RCD Espanyol",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_RCDESPANYOL_DEPORTIVOLACORUÑA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.41,
+          "opp_strength_l5_contextualized_gap_avg": 7.84,
+          "schedule_difficulty_vs_active_mean": 7.84,
+          "schedule_difficulty_vs_nominal_anchor": 34.41
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.84,
+          "opp_strength_l5_contextualized_gap_avg": -6.73,
+          "schedule_difficulty_vs_active_mean": -6.73,
+          "schedule_difficulty_vs_nominal_anchor": 19.84
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 11,
+          "matches_observed_season": 11,
+          "matches_observed_total": 11,
+          "rank_in_league": 10,
+          "rating_pre_match": 1502.8
+        },
+        "diff_home_minus_away": -44.09,
+        "expected_score_away": 0.513085,
+        "expected_score_home": 0.486915,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 87,
+          "matches_observed_season": 11,
+          "matches_observed_total": 87,
+          "rank_in_league": 18,
+          "rating_pre_match": 1458.71
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Madrid",
+      "date": "2026-11-07",
+      "decision_effect": "NONE",
+      "home_team": "Valencia CF",
+      "match_context": {
+        "as_of": "2026-11-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261107_VALENCIACF_REALMADRID",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1579.32,
+          "opp_strength_l5_contextualized_gap_avg": 52.75,
+          "schedule_difficulty_vs_active_mean": 52.75,
+          "schedule_difficulty_vs_nominal_anchor": 79.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.65,
+          "opp_strength_l5_contextualized_gap_avg": -19.92,
+          "schedule_difficulty_vs_active_mean": -19.92,
+          "schedule_difficulty_vs_nominal_anchor": 6.65
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 2,
+          "rating_pre_match": 1698.7
+        },
+        "diff_home_minus_away": -211.11,
+        "expected_score_away": 0.733754,
+        "expected_score_home": 0.266246,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 12,
+          "rating_pre_match": 1487.59
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Barcelona",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Atletico Madrid",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ATLETICOMADRID_FCBARCELONA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1549.82,
+          "opp_strength_l5_contextualized_gap_avg": 23.25,
+          "schedule_difficulty_vs_active_mean": 23.25,
+          "schedule_difficulty_vs_nominal_anchor": 49.82
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1524.14,
+          "opp_strength_l5_contextualized_gap_avg": -2.43,
+          "schedule_difficulty_vs_active_mean": -2.43,
+          "schedule_difficulty_vs_nominal_anchor": 24.14
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 1,
+          "rating_pre_match": 1731.53
+        },
+        "diff_home_minus_away": -92.6,
+        "expected_score_away": 0.582141,
+        "expected_score_home": 0.417859,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 3,
+          "rating_pre_match": 1638.93
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Levante UD",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Celta Vigo",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_CELTAVIGO_LEVANTEUD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.09,
+          "opp_strength_l5_contextualized_gap_avg": 4.52,
+          "schedule_difficulty_vs_active_mean": 4.52,
+          "schedule_difficulty_vs_nominal_anchor": 31.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.6,
+          "opp_strength_l5_contextualized_gap_avg": -14.97,
+          "schedule_difficulty_vs_active_mean": -14.97,
+          "schedule_difficulty_vs_nominal_anchor": 11.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 49,
+          "matches_observed_season": 11,
+          "matches_observed_total": 49,
+          "rank_in_league": 15,
+          "rating_pre_match": 1478.97
+        },
+        "diff_home_minus_away": 32.48,
+        "expected_score_away": 0.404098,
+        "expected_score_home": 0.595902,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 9,
+          "rating_pre_match": 1511.44
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Betis",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Elche CF",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_ELCHECF_REALBETIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.32,
+          "opp_strength_l5_contextualized_gap_avg": 11.75,
+          "schedule_difficulty_vs_active_mean": 11.75,
+          "schedule_difficulty_vs_nominal_anchor": 38.32
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.24,
+          "opp_strength_l5_contextualized_gap_avg": -18.32,
+          "schedule_difficulty_vs_active_mean": -18.33,
+          "schedule_difficulty_vs_nominal_anchor": 8.24
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 4,
+          "rating_pre_match": 1600.47
+        },
+        "diff_home_minus_away": -124.95,
+        "expected_score_away": 0.626629,
+        "expected_score_home": 0.373371,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 49,
+          "matches_observed_season": 11,
+          "matches_observed_total": 49,
+          "rank_in_league": 16,
+          "rating_pre_match": 1475.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rayo Vallecano",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Real Sociedad",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_REALSOCIEDAD_RAYOVALLECANO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.41,
+          "opp_strength_l5_contextualized_gap_avg": -36.16,
+          "schedule_difficulty_vs_active_mean": -36.16,
+          "schedule_difficulty_vs_nominal_anchor": -9.59
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.24,
+          "opp_strength_l5_contextualized_gap_avg": -31.33,
+          "schedule_difficulty_vs_active_mean": -31.33,
+          "schedule_difficulty_vs_nominal_anchor": -4.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 7,
+          "rating_pre_match": 1515.84
+        },
+        "diff_home_minus_away": 1.84,
+        "expected_score_away": 0.447179,
+        "expected_score_home": 0.552821,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 6,
+          "rating_pre_match": 1517.68
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Getafe CF",
+      "date": "2026-11-08",
+      "decision_effect": "NONE",
+      "home_team": "Villarreal CF",
+      "match_context": {
+        "as_of": "2026-11-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261108_VILLARREALCF_GETAFECF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1545.23,
+          "opp_strength_l5_contextualized_gap_avg": 18.66,
+          "schedule_difficulty_vs_active_mean": 18.66,
+          "schedule_difficulty_vs_nominal_anchor": 45.23
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1512.16,
+          "opp_strength_l5_contextualized_gap_avg": -14.41,
+          "schedule_difficulty_vs_active_mean": -14.41,
+          "schedule_difficulty_vs_nominal_anchor": 12.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 13,
+          "rating_pre_match": 1485.33
+        },
+        "diff_home_minus_away": 71.22,
+        "expected_score_away": 0.351722,
+        "expected_score_home": 0.648278,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 125,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "rank_in_league": 5,
+          "rating_pre_match": 1556.55
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "RCD Espanyol",
+      "date": "2026-11-20",
+      "decision_effect": "NONE",
+      "home_team": "Athletic Club",
+      "match_context": {
+        "as_of": "2026-11-20",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261120_ATHLETICCLUB_RCDESPANYOL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.48,
+          "opp_strength_l5_contextualized_gap_avg": 1.91,
+          "schedule_difficulty_vs_active_mean": 1.91,
+          "schedule_difficulty_vs_nominal_anchor": 28.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.37,
+          "opp_strength_l5_contextualized_gap_avg": -39.2,
+          "schedule_difficulty_vs_active_mean": -39.2,
+          "schedule_difficulty_vs_nominal_anchor": -12.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 88,
+          "matches_observed_season": 12,
+          "matches_observed_total": 88,
+          "rank_in_league": 18,
+          "rating_pre_match": 1458.97
+        },
+        "diff_home_minus_away": 55.9,
+        "expected_score_away": 0.372089,
+        "expected_score_home": 0.627911,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 7,
+          "rating_pre_match": 1514.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Deportivo La Coruña",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Deportivo Alaves",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_DEPORTIVOALAVES_DEPORTIVOLACORUÑA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.25,
+          "opp_strength_l5_contextualized_gap_avg": -20.32,
+          "schedule_difficulty_vs_active_mean": -20.32,
+          "schedule_difficulty_vs_nominal_anchor": 6.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.34,
+          "opp_strength_l5_contextualized_gap_avg": 33.77,
+          "schedule_difficulty_vs_active_mean": 33.77,
+          "schedule_difficulty_vs_nominal_anchor": 60.34
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 9,
+          "rating_pre_match": 1502.54
+        },
+        "diff_home_minus_away": -27.51,
+        "expected_score_away": 0.489223,
+        "expected_score_home": 0.510777,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 16,
+          "rating_pre_match": 1475.03
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Valencia CF",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Rayo Vallecano",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_RAYOVALLECANO_VALENCIACF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1548.66,
+          "opp_strength_l5_contextualized_gap_avg": 22.1,
+          "schedule_difficulty_vs_active_mean": 22.09,
+          "schedule_difficulty_vs_nominal_anchor": 48.66
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.51,
+          "opp_strength_l5_contextualized_gap_avg": -26.06,
+          "schedule_difficulty_vs_active_mean": -26.06,
+          "schedule_difficulty_vs_nominal_anchor": 0.51
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 13,
+          "rating_pre_match": 1482.27
+        },
+        "diff_home_minus_away": 24.63,
+        "expected_score_away": 0.415022,
+        "expected_score_home": 0.584978,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 8,
+          "rating_pre_match": 1506.89
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Celta Vigo",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Real Madrid",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261121_REALMADRID_CELTAVIGO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.81,
+          "opp_strength_l5_contextualized_gap_avg": -18.76,
+          "schedule_difficulty_vs_active_mean": -18.76,
+          "schedule_difficulty_vs_nominal_anchor": 7.81
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.66,
+          "opp_strength_l5_contextualized_gap_avg": 30.09,
+          "schedule_difficulty_vs_active_mean": 30.09,
+          "schedule_difficulty_vs_nominal_anchor": 56.66
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 7,
+          "rating_pre_match": 1509.52
+        },
+        "diff_home_minus_away": 194.5,
+        "expected_score_away": 0.210636,
+        "expected_score_home": 0.789364,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 2,
+          "rating_pre_match": 1704.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Betis",
+      "date": "2026-11-21",
+      "decision_effect": "NONE",
+      "home_team": "Sevilla FC",
+      "match_context": {
+        "as_of": "2026-11-21",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [
+          "DERBY"
+        ]
+      },
+      "match_id": "20261121_SEVILLAFC_REALBETIS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.5,
+          "opp_strength_l5_contextualized_gap_avg": 4.93,
+          "schedule_difficulty_vs_active_mean": 4.93,
+          "schedule_difficulty_vs_nominal_anchor": 31.5
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1516.15,
+          "opp_strength_l5_contextualized_gap_avg": -10.42,
+          "schedule_difficulty_vs_active_mean": -10.42,
+          "schedule_difficulty_vs_nominal_anchor": 16.15
+        }
+      },
+      "rivalry_intelligence": {
+        "category": "LOCAL_DERBY",
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": "Seville",
+        "is_rivalry": true,
+        "provenance_count": 1,
+        "rivalry_id": "LALIGA_SEVILLE_DERBY",
+        "rivalry_name": "El Gran Derbi",
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [
+          "DERBY"
+        ],
+        "status": "RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 4,
+          "rating_pre_match": 1607.94
+        },
+        "diff_home_minus_away": -118.96,
+        "expected_score_away": 0.618527,
+        "expected_score_home": 0.381473,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 12,
+          "rating_pre_match": 1488.98
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Málaga CF",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "CA Osasuna",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_CAOSASUNA_MÁLAGACF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.26,
+          "opp_strength_l5_contextualized_gap_avg": -22.31,
+          "schedule_difficulty_vs_active_mean": -22.31,
+          "schedule_difficulty_vs_nominal_anchor": 4.26
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.58,
+          "opp_strength_l5_contextualized_gap_avg": -8.99,
+          "schedule_difficulty_vs_active_mean": -8.99,
+          "schedule_difficulty_vs_nominal_anchor": 17.58
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 20,
+          "rating_pre_match": 1445.21
+        },
+        "diff_home_minus_away": 10.81,
+        "expected_score_away": 0.434451,
+        "expected_score_home": 0.565549,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 19,
+          "rating_pre_match": 1456.02
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Villarreal CF",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "FC Barcelona",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_FCBARCELONA_VILLARREALCF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.11,
+          "opp_strength_l5_contextualized_gap_avg": -15.46,
+          "schedule_difficulty_vs_active_mean": -15.46,
+          "schedule_difficulty_vs_nominal_anchor": 11.11
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1577.49,
+          "opp_strength_l5_contextualized_gap_avg": 50.92,
+          "schedule_difficulty_vs_active_mean": 50.92,
+          "schedule_difficulty_vs_nominal_anchor": 77.49
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 5,
+          "rating_pre_match": 1563.59
+        },
+        "diff_home_minus_away": 176.3,
+        "expected_score_away": 0.228583,
+        "expected_score_home": 0.771417,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 1,
+          "rating_pre_match": 1739.88
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Atletico Madrid",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Getafe CF",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_GETAFECF_ATLETICOMADRID",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.24,
+          "opp_strength_l5_contextualized_gap_avg": 7.67,
+          "schedule_difficulty_vs_active_mean": 7.67,
+          "schedule_difficulty_vs_nominal_anchor": 34.24
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1560.6,
+          "opp_strength_l5_contextualized_gap_avg": 34.03,
+          "schedule_difficulty_vs_active_mean": 34.03,
+          "schedule_difficulty_vs_nominal_anchor": 60.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 3,
+      "score_home": 0,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 3,
+          "rating_pre_match": 1630.57
+        },
+        "diff_home_minus_away": -152.28,
+        "expected_score_away": 0.662646,
+        "expected_score_home": 0.337354,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 16,
+          "rating_pre_match": 1478.29
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Real Sociedad",
+      "date": "2026-11-22",
+      "decision_effect": "NONE",
+      "home_team": "Racing Santander",
+      "match_context": {
+        "as_of": "2026-11-22",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261122_RACINGSANTANDER_REALSOCIEDAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1499.3,
+          "opp_strength_l5_contextualized_gap_avg": -27.27,
+          "schedule_difficulty_vs_active_mean": -27.27,
+          "schedule_difficulty_vs_nominal_anchor": -0.7
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.57,
+          "opp_strength_l5_contextualized_gap_avg": -17.0,
+          "schedule_difficulty_vs_active_mean": -17.0,
+          "schedule_difficulty_vs_nominal_anchor": 9.57
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 126,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "rank_in_league": 6,
+          "rating_pre_match": 1526.62
+        },
+        "diff_home_minus_away": -35.27,
+        "expected_score_away": 0.500396,
+        "expected_score_home": 0.499604,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 13,
+          "rating_pre_match": 1491.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Elche CF",
+      "date": "2026-11-23",
+      "decision_effect": "NONE",
+      "home_team": "Levante UD",
+      "match_context": {
+        "as_of": "2026-11-23",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261123_LEVANTEUD_ELCHECF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.52,
+          "opp_strength_l5_contextualized_gap_avg": 7.95,
+          "schedule_difficulty_vs_active_mean": 7.95,
+          "schedule_difficulty_vs_nominal_anchor": 34.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1534.27,
+          "opp_strength_l5_contextualized_gap_avg": 7.7,
+          "schedule_difficulty_vs_active_mean": 7.7,
+          "schedule_difficulty_vs_nominal_anchor": 34.27
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 50,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "rank_in_league": 18,
+          "rating_pre_match": 1468.05
+        },
+        "diff_home_minus_away": 12.83,
+        "expected_score_away": 0.431595,
+        "expected_score_home": 0.568405,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 50,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "rank_in_league": 15,
+          "rating_pre_match": 1480.89
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Racing Santander",
+      "date": "2026-11-27",
+      "decision_effect": "NONE",
+      "home_team": "Levante UD",
+      "match_context": {
+        "as_of": "2026-11-27",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261127_LEVANTEUD_RACINGSANTANDER",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1518.03,
+          "opp_strength_l5_contextualized_gap_avg": -8.54,
+          "schedule_difficulty_vs_active_mean": -8.54,
+          "schedule_difficulty_vs_nominal_anchor": 18.03
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1527.5,
+          "opp_strength_l5_contextualized_gap_avg": 0.93,
+          "schedule_difficulty_vs_active_mean": 0.93,
+          "schedule_difficulty_vs_nominal_anchor": 27.5
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 9,
+          "rating_pre_match": 1501.36
+        },
+        "diff_home_minus_away": -21.84,
+        "expected_score_away": 0.481067,
+        "expected_score_home": 0.518933,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 51,
+          "matches_observed_season": 13,
+          "matches_observed_total": 51,
+          "rank_in_league": 15,
+          "rating_pre_match": 1479.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Rayo Vallecano",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Real Betis",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_REALBETIS_RAYOVALLECANO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.93,
+          "opp_strength_l5_contextualized_gap_avg": -30.64,
+          "schedule_difficulty_vs_active_mean": -30.64,
+          "schedule_difficulty_vs_nominal_anchor": -4.07
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.76,
+          "opp_strength_l5_contextualized_gap_avg": 9.19,
+          "schedule_difficulty_vs_active_mean": 9.19,
+          "schedule_difficulty_vs_nominal_anchor": 35.76
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 10,
+          "rating_pre_match": 1495.19
+        },
+        "diff_home_minus_away": 110.37,
+        "expected_score_away": 0.302205,
+        "expected_score_home": 0.697795,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 4,
+          "rating_pre_match": 1605.56
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Athletic Club",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Málaga CF",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_MÁLAGACF_ATHLETICCLUB",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1482.07,
+          "opp_strength_l5_contextualized_gap_avg": -44.5,
+          "schedule_difficulty_vs_active_mean": -44.5,
+          "schedule_difficulty_vs_nominal_anchor": -17.93
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.9,
+          "opp_strength_l5_contextualized_gap_avg": -22.67,
+          "schedule_difficulty_vs_active_mean": -22.67,
+          "schedule_difficulty_vs_nominal_anchor": 3.9
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 8,
+          "rating_pre_match": 1502.31
+        },
+        "diff_home_minus_away": -65.79,
+        "expected_score_away": 0.544191,
+        "expected_score_home": 0.455809,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 20,
+          "rating_pre_match": 1436.52
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Atletico Madrid",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Elche CF",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_ELCHECF_ATLETICOMADRID",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1531.04,
+          "opp_strength_l5_contextualized_gap_avg": 4.47,
+          "schedule_difficulty_vs_active_mean": 4.47,
+          "schedule_difficulty_vs_nominal_anchor": 31.04
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.39,
+          "opp_strength_l5_contextualized_gap_avg": 1.83,
+          "schedule_difficulty_vs_active_mean": 1.82,
+          "schedule_difficulty_vs_nominal_anchor": 28.39
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 3,
+          "rating_pre_match": 1637.32
+        },
+        "diff_home_minus_away": -167.9,
+        "expected_score_away": 0.682441,
+        "expected_score_home": 0.317559,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 51,
+          "matches_observed_season": 13,
+          "matches_observed_total": 51,
+          "rank_in_league": 18,
+          "rating_pre_match": 1469.42
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Deportivo Alaves",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Real Madrid",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_REALMADRID_DEPORTIVOALAVES",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1538.42,
+          "opp_strength_l5_contextualized_gap_avg": 11.85,
+          "schedule_difficulty_vs_active_mean": 11.85,
+          "schedule_difficulty_vs_nominal_anchor": 38.42
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.16,
+          "opp_strength_l5_contextualized_gap_avg": 17.59,
+          "schedule_difficulty_vs_active_mean": 17.59,
+          "schedule_difficulty_vs_nominal_anchor": 44.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 14,
+          "rating_pre_match": 1484.81
+        },
+        "diff_home_minus_away": 223.42,
+        "expected_score_away": 0.184282,
+        "expected_score_home": 0.815718,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 2,
+          "rating_pre_match": 1708.24
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "CA Osasuna",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Valencia CF",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_VALENCIACF_CAOSASUNA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.04,
+          "opp_strength_l5_contextualized_gap_avg": -39.54,
+          "schedule_difficulty_vs_active_mean": -39.53,
+          "schedule_difficulty_vs_nominal_anchor": -12.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.22,
+          "opp_strength_l5_contextualized_gap_avg": 25.65,
+          "schedule_difficulty_vs_active_mean": 25.65,
+          "schedule_difficulty_vs_nominal_anchor": 52.22
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 19,
+          "rating_pre_match": 1464.71
+        },
+        "diff_home_minus_away": 29.25,
+        "expected_score_away": 0.408571,
+        "expected_score_home": 0.591429,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 11,
+          "rating_pre_match": 1493.97
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Barcelona",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Deportivo La Coruña",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_DEPORTIVOLACORUÑA_FCBARCELONA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1592.68,
+          "opp_strength_l5_contextualized_gap_avg": 66.11,
+          "schedule_difficulty_vs_active_mean": 66.11,
+          "schedule_difficulty_vs_nominal_anchor": 92.68
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.3,
+          "opp_strength_l5_contextualized_gap_avg": -25.27,
+          "schedule_difficulty_vs_active_mean": -25.27,
+          "schedule_difficulty_vs_nominal_anchor": 1.3
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 1,
+          "rating_pre_match": 1744.46
+        },
+        "diff_home_minus_away": -251.7,
+        "expected_score_away": 0.776856,
+        "expected_score_home": 0.223144,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 12,
+          "rating_pre_match": 1492.75
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Villarreal CF",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Celta Vigo",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_CELTAVIGO_VILLARREALCF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1525.14,
+          "opp_strength_l5_contextualized_gap_avg": -1.44,
+          "schedule_difficulty_vs_active_mean": -1.43,
+          "schedule_difficulty_vs_nominal_anchor": 25.14
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.44,
+          "opp_strength_l5_contextualized_gap_avg": 27.87,
+          "schedule_difficulty_vs_active_mean": 27.87,
+          "schedule_difficulty_vs_nominal_anchor": 54.44
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 5,
+          "rating_pre_match": 1559.01
+        },
+        "diff_home_minus_away": -53.7,
+        "expected_score_away": 0.526888,
+        "expected_score_home": 0.473112,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 7,
+          "rating_pre_match": 1505.31
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sevilla FC",
+      "date": "2026-11-29",
+      "decision_effect": "NONE",
+      "home_team": "Real Sociedad",
+      "match_context": {
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261129_REALSOCIEDAD_SEVILLAFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1541.01,
+          "opp_strength_l5_contextualized_gap_avg": 14.44,
+          "schedule_difficulty_vs_active_mean": 14.44,
+          "schedule_difficulty_vs_nominal_anchor": 41.01
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.33,
+          "opp_strength_l5_contextualized_gap_avg": -31.24,
+          "schedule_difficulty_vs_active_mean": -31.24,
+          "schedule_difficulty_vs_nominal_anchor": -4.67
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 13,
+          "rating_pre_match": 1491.35
+        },
+        "diff_home_minus_away": 25.27,
+        "expected_score_away": 0.414129,
+        "expected_score_home": 0.585871,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 6,
+          "rating_pre_match": 1516.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.57,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Getafe CF",
+      "date": "2026-11-30",
+      "decision_effect": "NONE",
+      "home_team": "RCD Espanyol",
+      "match_context": {
+        "as_of": "2026-11-30",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": []
+      },
+      "match_id": "20261130_RCDESPANYOL_GETAFECF",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1540.66,
+          "opp_strength_l5_contextualized_gap_avg": 14.09,
+          "schedule_difficulty_vs_active_mean": 14.09,
+          "schedule_difficulty_vs_nominal_anchor": 40.66
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1537.32,
+          "opp_strength_l5_contextualized_gap_avg": 10.75,
+          "schedule_difficulty_vs_active_mean": 10.75,
+          "schedule_difficulty_vs_nominal_anchor": 37.32
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_laliga.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 127,
+          "matches_observed_season": 13,
+          "matches_observed_total": 127,
+          "rank_in_league": 16,
+          "rating_pre_match": 1471.55
+        },
+        "diff_home_minus_away": -0.02,
+        "expected_score_away": 0.449829,
+        "expected_score_home": 0.550171,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 89,
+          "matches_observed_season": 13,
+          "matches_observed_total": 89,
+          "rank_in_league": 17,
+          "rating_pre_match": 1471.53
         }
       }
     }
