@@ -36,8 +36,9 @@ import {
   sanitizeLegFilters,
   MARKET_SUBDISCIPLINES
 } from '../../utils/ticketFilters';
+import { buildProfileCatalog, classifyProfileMarket, getLegDate } from '../../utils/ticketFilters';
 import { TicketFilterDrawer } from '../filters/TicketFilterDrawer';
-import { getLeagueFlag } from '../../utils/titaniumLoader';
+import { getLeagueFlag, loadProfileTickets } from '../../utils/titaniumLoader';
 import { isMatchLive } from '../MatchList';
 import { Badge } from '../ui/Badge';
 import {
@@ -398,7 +399,11 @@ const TicketCard = ({
   const scopeValue = ticket.scope_value || 'ALL';
 
   return (
-    <div className={`flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border ${familyMeta.cardBorderClass} ${familyMeta.cardGlowClass} shadow-sm hover:shadow-md transition-all relative`}>
+    <div
+      data-ticket-id={ticket.ticket_id}
+      data-human-id={ticket.human_id}
+      className={`flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border ${familyMeta.cardBorderClass} ${familyMeta.cardGlowClass} shadow-sm hover:shadow-md transition-all relative`}
+    >
       {auditMode && (
         <div className="absolute inset-0 z-50 bg-slate-900/95 backdrop-blur-md p-4 overflow-y-auto">
           <pre className="text-[11px] font-mono text-emerald-400 whitespace-pre-wrap break-all">
@@ -423,6 +428,11 @@ const TicketCard = ({
               <Box size={11} className="text-emerald-500" />
               {legCount} {legCount > 1 ? 'jambes' : 'jambe'}
             </span>
+            {ticket.nom && (
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[220px]" title={ticket.nom}>
+                {ticket.nom}
+              </span>
+            )}
             {isTicketLive(ticket, nowMs) && (
               <span
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono shadow-2xs shrink-0"
@@ -730,19 +740,312 @@ const CompactStickyToolbar = ({
   );
 };
 
+function ActiveTicketFilters({ ticketFilters, setTicketFilters, ticketActiveCriteriaCount, favoriteTicketsCount, onResetTicketFilters, extraChips = null }) {
+  return ticketActiveCriteriaCount > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-tight mr-1">
+                  Actifs :
+                </span>
+                {ticketFilters.favoritesOnly && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                    <Bookmark size={12} className="fill-amber-400 text-amber-500" />
+                    <span>Favoris ({favoriteTicketsCount})</span>
+                    <button
+                      type="button"
+                      onClick={() => setTicketFilters(prev => ({ ...prev, favoritesOnly: false }))}
+                      className="hover:text-rose-500 ml-0.5"
+                      aria-label="Désactiver le filtre Favoris"
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                )}
+                {ticketFilters.liveEstimatedOnly && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                    <Radio size={12} className="animate-pulse text-emerald-500" />
+                    <span>LIVE estimé</span>
+                    <button
+                      type="button"
+                      onClick={() => setTicketFilters(prev => ({ ...prev, liveEstimatedOnly: false }))}
+                      className="hover:text-rose-500 ml-0.5"
+                      aria-label="Désactiver le filtre LIVE estimé"
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                )}
+                {ticketFilters.timeSlot && ticketFilters.timeSlot !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                    Horaire : {SUB_TIME_SLOTS[ticketFilters.timeSlot]?.label || TIME_SLOTS[ticketFilters.timeSlot]?.label || ticketFilters.timeSlot}
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, timeSlot: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.structure !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                    Structure: {ticketFilters.structure}
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, structure: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.productCode !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                    Famille: {PRODUCT_FAMILIES.find(f => f.code === ticketFilters.productCode)?.label || ticketFilters.productCode}
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, productCode: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.scopeType !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20" title={`Valeur canonique : ${ticketFilters.scopeType}`}>
+                    Périmètre: {getScopeTypeLabel(ticketFilters.scopeType)}
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, scopeType: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.leagueGroup !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                    Groupe: {LEAGUE_GROUPS[ticketFilters.leagueGroup]?.label || ticketFilters.leagueGroup}
+                    <button type="button" onClick={() => setTicketFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))} className="hover:text-rose-500" title="Réinitialiser le groupe"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.selectedLeagues?.map(l => (
+                  <span key={l} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    <span>{getLeagueFlag(l)}</span>
+                    <span>{getLeagueDisplayName(l)}</span>
+                    <button type="button" onClick={() => setTicketFilters(prev => transitionSetSelectedLeagues(prev, prev.selectedLeagues.filter(x => x !== l)))} className="hover:text-rose-500" title={`Retirer ${getLeagueDisplayName(l)}`}><X size={12} /></button>
+                  </span>
+                ))}
+                {ticketFilters.selectedMarketFamilies?.map(f => (
+                  <span key={f} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+                    {f}
+                    <button
+                      type="button"
+                      onClick={() => setTicketFilters(prev => {
+                        const nextFams = (prev.selectedMarketFamilies || []).filter(x => x !== f);
+                        const RAW_TO_FAM = {
+                          'Prop Totaux': 'PROP_TOTAUX',
+                          'Prop H2H': 'PROP_H2H',
+                          'Classique Buts': 'CLASSIQUE_BUTS',
+                          'Team Goals': 'TEAM_GOALS',
+                          'Classique 1X2': 'CLASSIQUE_1X2',
+                          'Contrarien': 'CONTRARIEN'
+                        };
+                        const activeFamIds = new Set(nextFams.map(fam => RAW_TO_FAM[fam] || fam));
+                        const nextSubs = (prev.selectedSubMarkets || []).filter(subId => {
+                          const meta = MARKET_SUBDISCIPLINES[subId];
+                          return meta && activeFamIds.has(meta.familyId);
+                        });
+                        return {
+                          ...prev,
+                          selectedMarketFamilies: nextFams,
+                          selectedSubMarkets: nextSubs
+                        };
+                      })}
+                      className="hover:text-rose-500"
+                      title={`Retirer ${f}`}
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                ))}
+                {ticketFilters.selectedSubMarkets?.map(smId => {
+                  const meta = MARKET_SUBDISCIPLINES[smId];
+                  const label = meta ? meta.label : smId;
+                  return (
+                    <span key={smId} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                      <span>Sous-marché: {label}</span>
+                      <button
+                        type="button"
+                        onClick={() => setTicketFilters(prev => ({
+                          ...prev,
+                          selectedSubMarkets: (prev.selectedSubMarkets || []).filter(x => x !== smId)
+                        }))}
+                        className="hover:text-rose-500"
+                        title={`Retirer ${label}`}
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  );
+                })}
+                {ticketFilters.selectedDate !== 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                    Date: {formatDateDisplay(ticketFilters.selectedDate)}
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, selectedDate: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {ticketFilters.minProbThreshold > 0 && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                    Prob. Min ≥ {(ticketFilters.minProbThreshold * 100).toFixed(0)}%
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, minProbThreshold: 0 }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'ALL' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20" title="Mode de correspondance stricte : toutes les jambes doivent satisfaire le critère">
+                    Mode ALL (Toutes jambes)
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'AT_LEAST_2' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                    Correspondance : ≥ 2 jambes
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'AT_LEAST_3' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                    Correspondance : ≥ 3 jambes
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'CUSTOM' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                    Correspondance : ≥ {ticketFilters.minLegsMatching || 1} jambes
+                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
+                  </span>
+                )}
+
+                {extraChips}
+                <button
+                  type="button"
+                  onClick={onResetTicketFilters}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline ml-auto"
+                >
+                  <RotateCcw size={12} />
+                  <span>Tout réinitialiser</span>
+                </button>
+              </div>
+  ) : null;
+}
+
+function ProfileTickets({ assembled, classicTickets, onNavigateToMatch, auditMode, nowMs, isTicketFavorite, favoriteTicketIds, onToggleFavorite }) {
+  const [state, setState] = useState({ status: 'loading', data: null });
+  const [profile, setProfile] = useState('ALL');
+  const [market, setMarket] = useState('ALL');
+  const [filters, setFilters] = useState(() => ({ ...INITIAL_TICKET_FILTERS, maxLegs: null }));
+  const [visible, setVisible] = useState(INITIAL_VISIBLE_TICKETS);
+  const [drawer, setDrawer] = useState(false);
+  const meta = assembled?.metadata;
+  const sessionKey = JSON.stringify([meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
+  useEffect(() => {
+    let current = true;
+    setState({ status: 'loading', data: null, sessionKey });
+    setProfile('ALL'); setMarket('ALL');
+    setFilters({ ...INITIAL_TICKET_FILTERS, maxLegs: null });
+    loadProfileTickets({ runId: meta?.run_id, sourceMatrix: meta?.source_matrix, attemptId: meta?.attempt_id })
+      .then(data => { if (current) setState({ status: data ? 'ready' : 'missing', data, sessionKey }); })
+      .catch(error => { if (current) setState({ status: 'error', error: error.message, sessionKey }); });
+    return () => { current = false; };
+  }, [meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
+  const tickets = useMemo(() => buildProfileCatalog(state.data, classicTickets), [state.data, classicTickets]);
+  const profiles = useMemo(() => {
+    const options = new Map();
+    tickets.forEach(t => t.profileMemberships.forEach(p => options.set(p.code, p.name)));
+    return [...options].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [tickets]);
+  const markets = useMemo(() => [...new Set(tickets.flatMap(t => (t.legs || []).map(classifyProfileMarket)))].sort(), [tickets]);
+  const dates = useMemo(() => [...new Set(tickets.flatMap(t => (t.legs || []).map(getLegDate)).filter(Boolean))].sort(), [tickets]);
+  const pool = useMemo(() => tickets.filter(t => (profile === 'ALL' || t.profileMemberships.some(p => p.code === profile)) &&
+    (market === 'ALL' || (t.legs || []).some(leg => classifyProfileMarket(leg) === market))), [tickets, profile, market]);
+  const effectiveFilters = useMemo(() => ({ ...filters, favoriteTicketIds }), [filters, favoriteTicketIds]);
+  const selected = useMemo(() => {
+    const filtered = filterTickets(pool, effectiveFilters);
+    return filters.liveEstimatedOnly ? filtered.filter(t => isTicketLive(t, nowMs)) : filtered;
+  }, [pool, effectiveFilters, filters.liveEstimatedOnly, nowMs]);
+  const resetFilters = () => {
+    setFilters({ ...INITIAL_TICKET_FILTERS, maxLegs: null });
+    setProfile('ALL');
+    setMarket('ALL');
+  };
+  const setProfileFilters = (updater) => setFilters(prev => sanitizeLegFilters(
+    typeof updater === 'function' ? updater(prev) : updater
+  ));
+  const favoriteCount = tickets.filter(t => favoriteTicketIds.has(t.ticket_id)).length;
+  const activeCount = [
+    profile !== 'ALL', market !== 'ALL', Boolean(filters.searchQuery?.trim()),
+    filters.favoritesOnly, filters.liveEstimatedOnly, filters.structure !== 'ALL',
+    filters.productCode !== 'ALL', filters.scopeType !== 'ALL', filters.leagueGroup !== 'ALL',
+    filters.selectedLeagues?.length, filters.selectedMarketFamilies?.length,
+    filters.selectedSubMarkets?.length, filters.selectedDate !== 'ALL',
+    filters.timeSlot !== 'ALL', filters.minProbThreshold > 0,
+    hasActiveLegCriteria(filters) && filters.legMatchMode !== 'ANY'
+  ].filter(Boolean).length;
+  useEffect(() => { setVisible(INITIAL_VISIBLE_TICKETS); }, [profile, market, filters]);
+  if (state.status === 'loading' || state.sessionKey !== sessionKey) return <p>Chargement des tickets Profil…</p>;
+  if (state.status === 'missing') return <p>Tickets Profil indisponibles pour cette session.</p>;
+  if (state.status === 'error') return <p role="alert">Tickets Profil : {state.error}</p>;
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap gap-2">
+          <input aria-label="Rechercher un ticket Profil" placeholder="Rechercher" value={filters.searchQuery} onChange={e => setProfileFilters(f => ({ ...f, searchQuery: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <button type="button" onClick={() => setDrawer(true)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"><Filter size={14} /> Filtres{activeCount > 0 && ` (${activeCount})`}</button>
+        </div>
+        {[
+          { label: 'Profils', options: profiles, selected: profile, select: setProfile },
+          { label: 'Marchés', options: markets.map(value => [value, value]), selected: market, select: setMarket }
+        ].map(group => (
+          <div key={group.label} className="flex items-center gap-2 min-w-0">
+            <span className="w-14 shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-400">{group.label}</span>
+            <div role="group" aria-label={group.label} className="flex min-w-0 gap-1 overflow-x-auto overscroll-x-contain pb-1">
+              {[['ALL', 'Tous'], ...group.options].map(([value, label]) => (
+                <button key={value} type="button" onClick={() => group.select(value)} aria-pressed={group.selected === value}
+                  title={value === 'ALL' ? label : `${value} — ${label}`}
+                  className={`shrink-0 px-2.5 py-1 rounded-md border text-[11px] font-semibold whitespace-nowrap transition-colors ${group.selected === value
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <ActiveTicketFilters ticketFilters={filters} setTicketFilters={setProfileFilters} ticketActiveCriteriaCount={activeCount} favoriteTicketsCount={favoriteCount} onResetTicketFilters={resetFilters} extraChips={<>
+          {profile !== 'ALL' && <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Profil : {profiles.find(([code]) => code === profile)?.[1] || profile} ({profile}) <button type="button" aria-label="Retirer le filtre Profil" onClick={() => setProfile('ALL')} className="hover:text-rose-500"><X size={12} /></button></span>}
+          {market !== 'ALL' && <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Marché : {market} <button type="button" aria-label="Retirer le filtre Marché Profil" onClick={() => setMarket('ALL')} className="hover:text-rose-500"><X size={12} /></button></span>}
+          {filters.searchQuery?.trim() && <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Recherche : {filters.searchQuery} <button type="button" aria-label="Effacer la recherche Profil" onClick={() => setProfileFilters(f => ({ ...f, searchQuery: '' }))} className="hover:text-rose-500"><X size={12} /></button></span>}
+        </>} />
+      </div>
+      <p className="text-sm text-slate-500">{Math.min(visible, selected.length)} / {selected.length} tickets Profil ({tickets.length} au total)</p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {selected.slice(0, visible).map(ticket => <div key={ticket.ticket_id}>
+          <p className="text-xs text-slate-500 mb-1">{ticket.profileMemberships.map(p => p.name + ' (' + p.code + ')').join(' · ')}</p>
+          {ticket.matched_scopes.length > 0 && <details className="text-xs text-slate-500 mb-1"><summary>Appartenances ({ticket.matched_scopes.length})</summary><ul>{ticket.matched_scopes.map(scope => <li key={scope}>{scope}</li>)}</ul></details>}
+          <TicketCard ticket={ticket} auditMode={auditMode} onNavigateToMatch={onNavigateToMatch} nowMs={nowMs} isFavorite={isTicketFavorite(ticket.ticket_id)} onToggleFavorite={onToggleFavorite} />
+        </div>)}
+      </div>
+      {visible < selected.length && <button type="button" onClick={() => setVisible(v => v + VISIBLE_TICKETS_STEP)} className="p-3 rounded-lg bg-emerald-600 text-white">Afficher plus</button>}
+      {drawer && <TicketFilterDrawer isOpen={drawer} onClose={() => setDrawer(false)} tab="strategies" tickets={pool}
+        ticketFilters={effectiveFilters} setTicketFilters={setProfileFilters} picksFilters={INITIAL_PICKS_FILTERS} isTicketLive={isTicketLive} nowMs={nowMs} availableDates={dates}
+        profileOptions={profiles}
+        onResetTicketFilters={resetFilters}
+        totalTicketsCount={pool.length} filteredTicketsCount={selected.length} />}
+    </div>
+  );
+}
+
 export default function TicketsView({ assembled, finals, loading, onNavigateToMatch, initialView = 'summary' }) {
   const [activeView, setActiveView] = useState(initialView);
+  const [profileOpened, setProfileOpened] = useState(false);
   const [auditMode, setAuditMode] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const { isTicketFavorite, toggleTicketFavorite, store } = useFavorites();
   const personalTickets = usePersonalTickets();
 
-  const originSession = useMemo(() => ({
-    sessionId: assembled?.metadata?.run_id || 'UNKNOWN_SESSION',
-    runId: assembled?.metadata?.run_id || '',
-    sourceMatrix: assembled?.metadata?.source_matrix || ''
-  }), [assembled]);
+  const originSession = useMemo(() => {
+    let runId = assembled?.metadata?.run_id || '';
+    let sourceMatrix = assembled?.metadata?.source_matrix || '';
+    if (!runId && assembled && typeof assembled === 'object') {
+      const firstEntry = Object.values(assembled)[0];
+      const firstLeg = firstEntry?.legs?.[0] || firstEntry?.variantes?.[0]?.legs?.[0];
+      if (firstLeg) {
+        runId = firstLeg.session_id || firstLeg.run_id || '';
+        sourceMatrix = firstLeg.source_matrix || '';
+      }
+    }
+    return {
+      sessionId: runId || 'UNKNOWN_SESSION',
+      runId,
+      sourceMatrix
+    };
+  }, [assembled]);
 
   const handleToggleTicketFavorite = useCallback((ticket) => {
     if (!ticket || !ticket.ticket_id) return;
@@ -1265,13 +1568,14 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
           {[
             { id: 'summary', label: 'Synthèse', shortLabel: 'Synthèse', icon: <BarChart3 size={14} /> },
             { id: 'strategies', label: `Tickets (${ticketsList.length})`, shortLabel: `Tickets (${ticketsList.length})`, icon: <PieChart size={14} /> },
+            { id: 'profiles', label: 'Tickets Profil', shortLabel: 'Profil', icon: <PieChart size={14} /> },
             { id: 'picks', label: `Choix Finaux (${totalSelections})`, shortLabel: `Choix (${totalSelections})`, icon: <Layers size={14} /> },
             { id: 'personal', label: `Mes tickets (${personalTickets.legs.length})`, shortLabel: `Mes tickets (${personalTickets.legs.length})`, icon: <Bookmark size={14} /> },
           ].map(tab => (
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveView(tab.id)}
+              onClick={() => { if (tab.id === 'profiles') setProfileOpened(true); setActiveView(tab.id); }}
               className={`
                 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-tight transition-all shrink-0
                 ${activeView === tab.id
@@ -1953,176 +2257,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
             </div>
 
             {/* Row 3: Active Filter Chips */}
-            {ticketActiveCriteriaCount > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-tight mr-1">
-                  Actifs :
-                </span>
-                {ticketFilters.favoritesOnly && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-                    <Bookmark size={12} className="fill-amber-400 text-amber-500" />
-                    <span>Favoris ({favoriteTicketsCount})</span>
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, favoritesOnly: false }))}
-                      className="hover:text-rose-500 ml-0.5"
-                      aria-label="Désactiver le filtre Favoris"
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                )}
-                {ticketFilters.liveEstimatedOnly && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                    <Radio size={12} className="animate-pulse text-emerald-500" />
-                    <span>LIVE estimé</span>
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, liveEstimatedOnly: false }))}
-                      className="hover:text-rose-500 ml-0.5"
-                      aria-label="Désactiver le filtre LIVE estimé"
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                )}
-                {ticketFilters.timeSlot && ticketFilters.timeSlot !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
-                    Horaire : {SUB_TIME_SLOTS[ticketFilters.timeSlot]?.label || TIME_SLOTS[ticketFilters.timeSlot]?.label || ticketFilters.timeSlot}
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, timeSlot: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.structure !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                    Structure: {ticketFilters.structure}
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, structure: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.productCode !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
-                    Famille: {PRODUCT_FAMILIES.find(f => f.code === ticketFilters.productCode)?.label || ticketFilters.productCode}
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, productCode: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.scopeType !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20" title={`Valeur canonique : ${ticketFilters.scopeType}`}>
-                    Périmètre: {getScopeTypeLabel(ticketFilters.scopeType)}
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, scopeType: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.leagueGroup !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
-                    Groupe: {LEAGUE_GROUPS[ticketFilters.leagueGroup]?.label || ticketFilters.leagueGroup}
-                    <button type="button" onClick={() => setTicketFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))} className="hover:text-rose-500" title="Réinitialiser le groupe"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.selectedLeagues?.map(l => (
-                  <span key={l} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                    <span>{getLeagueFlag(l)}</span>
-                    <span>{getLeagueDisplayName(l)}</span>
-                    <button type="button" onClick={() => setTicketFilters(prev => transitionSetSelectedLeagues(prev, prev.selectedLeagues.filter(x => x !== l)))} className="hover:text-rose-500" title={`Retirer ${getLeagueDisplayName(l)}`}><X size={12} /></button>
-                  </span>
-                ))}
-                {ticketFilters.selectedMarketFamilies?.map(f => (
-                  <span key={f} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
-                    {f}
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => {
-                        const nextFams = (prev.selectedMarketFamilies || []).filter(x => x !== f);
-                        const RAW_TO_FAM = {
-                          'Prop Totaux': 'PROP_TOTAUX',
-                          'Prop H2H': 'PROP_H2H',
-                          'Classique Buts': 'CLASSIQUE_BUTS',
-                          'Team Goals': 'TEAM_GOALS',
-                          'Classique 1X2': 'CLASSIQUE_1X2',
-                          'Contrarien': 'CONTRARIEN'
-                        };
-                        const activeFamIds = new Set(nextFams.map(fam => RAW_TO_FAM[fam] || fam));
-                        const nextSubs = (prev.selectedSubMarkets || []).filter(subId => {
-                          const meta = MARKET_SUBDISCIPLINES[subId];
-                          return meta && activeFamIds.has(meta.familyId);
-                        });
-                        return {
-                          ...prev,
-                          selectedMarketFamilies: nextFams,
-                          selectedSubMarkets: nextSubs
-                        };
-                      })}
-                      className="hover:text-rose-500"
-                      title={`Retirer ${f}`}
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
-                ))}
-                {ticketFilters.selectedSubMarkets?.map(smId => {
-                  const meta = MARKET_SUBDISCIPLINES[smId];
-                  const label = meta ? meta.label : smId;
-                  return (
-                    <span key={smId} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
-                      <span>Sous-marché: {label}</span>
-                      <button
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({
-                          ...prev,
-                          selectedSubMarkets: (prev.selectedSubMarkets || []).filter(x => x !== smId)
-                        }))}
-                        className="hover:text-rose-500"
-                        title={`Retirer ${label}`}
-                      >
-                        <X size={12} />
-                      </button>
-                    </span>
-                  );
-                })}
-                {ticketFilters.selectedDate !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
-                    Date: {formatDateDisplay(ticketFilters.selectedDate)}
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, selectedDate: 'ALL' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {ticketFilters.minProbThreshold > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                    Prob. Min ≥ {(ticketFilters.minProbThreshold * 100).toFixed(0)}%
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, minProbThreshold: 0 }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'ALL' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20" title="Mode de correspondance stricte : toutes les jambes doivent satisfaire le critère">
-                    Mode ALL (Toutes jambes)
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'AT_LEAST_2' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-                    Correspondance : ≥ 2 jambes
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'AT_LEAST_3' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-                    Correspondance : ≥ 3 jambes
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-                {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'CUSTOM' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
-                    Correspondance : ≥ {ticketFilters.minLegsMatching || 1} jambes
-                    <button type="button" onClick={() => setTicketFilters(prev => ({ ...prev, legMatchMode: 'ANY' }))} className="hover:text-rose-500"><X size={12} /></button>
-                  </span>
-                )}
-
-                <button
-                  type="button"
-                  onClick={onResetTicketFilters}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline ml-auto"
-                >
-                  <RotateCcw size={12} />
-                  <span>Tout réinitialiser</span>
-                </button>
-              </div>
-            )}
+            <ActiveTicketFilters ticketFilters={ticketFilters} setTicketFilters={setTicketFilters} ticketActiveCriteriaCount={ticketActiveCriteriaCount} favoriteTicketsCount={favoriteTicketsCount} onResetTicketFilters={onResetTicketFilters} />
 
             {/* Row 4: Sort Selector */}
             <div className="flex items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
@@ -2369,6 +2504,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
         </div>
       )}
 
+      {profileOpened && <div hidden={activeView !== 'profiles'}><ProfileTickets assembled={assembled} classicTickets={ticketsList} onNavigateToMatch={onNavigateToMatch} auditMode={auditMode} nowMs={nowMs} isTicketFavorite={isTicketFavorite} favoriteTicketIds={favoriteTicketIds} onToggleFavorite={handleToggleTicketFavorite} /></div>}
       {activeView === 'personal' && <PersonalTicketsView model={personalTickets} />}
 
       {/* VIEW 3: FINAL SELECTIONS (CHOIX_FINAUX) */}
@@ -2678,6 +2814,10 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                 const evMeta = formatScoreEvMetric(sel.Score_EV, 3);
                 const baseEvMeta = formatScoreEvMetric(sel.Score_EV_Original, 3);
                 const kickoffMeta = formatKickoffExplicit(sel);
+                const kickoffMs = Date.parse(sel.kickoff_utc);
+                const predictionMs = Date.parse(sel.prediction_generated_at || sel.live_eligibility_evaluated_at);
+                const isRetrospective = Number.isFinite(kickoffMs) && predictionMs >= kickoffMs;
+                const canExecutePrematch = sel.live_eligible === true && kickoffMs > nowMs && !isRetrospective;
 
                 return (
                   <div key={sel.Bet_ID || idx} className="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:shadow-md relative overflow-hidden transition-all hover:border-emerald-500/40">
@@ -2746,6 +2886,8 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                           <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 font-mono inline-flex items-center gap-1" title={kickoffMeta.title || undefined}>
                             <LeagueLogo league={sel.League} size="xs" />
                             <span>{getLeagueDisplayName(sel.League)} • {kickoffMeta.display}</span>
+                            {!canExecutePrematch && <span>Non exécutable en pré-match</span>}
+                            {isRetrospective && <span>Analyse rétrospective · PIT non vérifié</span>}
                           </span>
                         </div>
 
@@ -2774,7 +2916,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                           (originSession?.sessionId && String(originSession.sessionId).trim() && originSession.sessionId !== 'UNKNOWN_SESSION')
                         );
                         const isAdded = personalTickets.legs.some(leg => leg.Bet_ID === sel.Bet_ID);
-                        const isDisabled = !sel.Bet_ID || !sel.Match_ID || !hasSessionProvenance || !(sel.Marche || sel.market) || isAdded;
+                        const isDisabled = !sel.Bet_ID || !sel.Match_ID || !hasSessionProvenance || !(sel.Marche || sel.market) || isAdded || !canExecutePrematch;
 
                         return (
                           <button
@@ -2794,6 +2936,8 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                                 ? 'Déjà présent dans le brouillon'
                                 : !hasSessionProvenance
                                 ? 'Provenance de session manquante'
+                                : !canExecutePrematch
+                                ? 'Non exécutable en pré-match'
                                 : 'Ajouter ce choix final à votre brouillon personnel'
                             }
                           >
