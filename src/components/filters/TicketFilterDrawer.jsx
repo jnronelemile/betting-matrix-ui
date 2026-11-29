@@ -62,6 +62,8 @@ export function TicketFilterDrawer({
   availablePicksProfiles = [],
   availablePicksTypes = [],
   availableDates = [],
+  profileOptions,
+  ticketTitle,
   isTicketLive,
   nowMs = Date.now()
 }) {
@@ -359,7 +361,7 @@ export function TicketFilterDrawer({
           <div className="flex items-center gap-2">
             <Sliders size={18} className="text-emerald-500" />
             <h3 className="font-black text-sm uppercase tracking-wider text-slate-900 dark:text-white">
-              {isTickets ? 'Filtres Tickets Assemblés' : 'Filtres Choix Finaux'}
+              {isTickets ? (ticketTitle || (profileOptions ? 'Filtres Tickets Profil' : 'Filtres Tickets Assemblés')) : 'Filtres Choix Finaux'}
             </h3>
           </div>
           <button

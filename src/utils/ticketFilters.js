@@ -13,7 +13,7 @@
  * Zéro recalcul client de probabilités, cotes, edges ou décisions de risque.
  */
 
-import { isValidNumericMetric } from './ticketIdentifier.js';
+import { isValidNumericMetric, specializedHumanTicketId } from './ticketIdentifier.js';
 import { getTeamDisplayName } from './teamDisplayNames.js';
 import { isMatchLive } from './matchSchedule.js';
 
@@ -913,6 +913,74 @@ export function ticketMatchesLegCriteria(ticket, criteria) {
 /**
  * État de filtres par défaut pour les tickets assemblés.
  */
+// Private marker keeps profile-only filtering separate from classic tickets.
+const PROFILE_TICKET = Symbol('profile ticket');
+
+// Profile membership is independent of the ticket's primary scope.
+export function buildProfileCatalog(data, classicTickets = []) {
+  const classicById = new Map(classicTickets.map(ticket => [ticket.ticket_id, ticket]));
+  const members = new Map();
+  for (const result of data?.profile_results || []) {
+    if (!result.ticket_id) continue;
+    if (!members.has(result.ticket_id)) members.set(result.ticket_id, new Map());
+    const code = result.profile || result.scope?.profile;
+    if (code) members.get(result.ticket_id).set(code, result.profile_name || code);
+  }
+  const unique = new Map();
+  for (const ticket of data?.tickets || []) {
+    if (!ticket?.ticket_id) throw new Error('Ticket Profil sans identifiant');
+    const existing = unique.get(ticket.ticket_id);
+    if (existing) {
+      existing.matched_scopes = [...new Set([...existing.matched_scopes, ...(ticket.matched_scopes || [])])];
+      for (const scope of ticket.matched_scopes || []) {
+        const match = /^PROFILE_SCOPED:([^|]+)/.exec(scope);
+        if (match && !existing.profileMemberships.some(p => p.code === match[1])) {
+          existing.profileMemberships.push({ code: match[1], name: match[1] });
+        }
+      }
+      continue;
+    }
+    const profiles = new Map(members.get(ticket.ticket_id) || []);
+    for (const scope of ticket.matched_scopes || []) {
+      const match = /^PROFILE_SCOPED:([^|]+)/.exec(scope);
+      if (match && !profiles.has(match[1])) profiles.set(match[1], match[1]);
+    }
+    const classic = classicById.get(ticket.ticket_id);
+    const humanId = classic?.human_id || specializedHumanTicketId(ticket.ticket_id);
+    unique.set(ticket.ticket_id, { ...ticket, [PROFILE_TICKET]: true, human_id: humanId, matched_scopes: [...(ticket.matched_scopes || [])], profileMemberships: [...profiles].map(([code, name]) => ({ code, name })) });
+  }
+  return [...unique.values()];
+}
+
+// A result may refer to the same ticket in several time windows.
+export function buildHourlyCatalog(data, classicTickets = []) {
+  const classicById = new Map(classicTickets.map(ticket => [ticket.ticket_id, ticket]));
+  const unique = new Map();
+  for (const result of data?.results || []) {
+    if (result.status !== 'PROPOSED') continue;
+    const ticket = result.ticket;
+    if (!ticket || typeof ticket.ticket_id !== 'string' || !ticket.ticket_id.trim()) throw new Error('Ticket Horaire sans identifiant');
+    const scope = result.scope;
+    if (!scope || typeof scope.code !== 'string' || typeof scope.scope_value !== 'string') throw new Error('Périmètre horaire invalide');
+    let entry = unique.get(ticket.ticket_id);
+    if (!entry) {
+      entry = { ...ticket, [PROFILE_TICKET]: true,
+        human_id: classicById.get(ticket.ticket_id)?.human_id || specializedHumanTicketId(ticket.ticket_id),
+        hourlyMemberships: [] };
+      unique.set(ticket.ticket_id, entry);
+    }
+    if (!entry.hourlyMemberships.some(item => item.scope_value === scope.scope_value)) {
+      entry.hourlyMemberships.push({ code: scope.code, local_date: scope.local_date, scope_value: scope.scope_value });
+    }
+  }
+  return [...unique.values()];
+}
+
+export function classifyProfileMarket(leg) {
+  if (leg?.family_code === 'TSTAT' || leg?.Type === 'TEAM_STAT' || leg?.family_name === 'Team Statistics') return 'TEAM_STAT';
+  return classifyMarketLeg(leg).familyId;
+}
+
 export const INITIAL_TICKET_FILTERS = {
   searchQuery: '',
   structure: 'ALL', // 'ALL' | 'SINGLES' | 'COMBOS'
@@ -942,7 +1010,7 @@ export const INITIAL_TICKET_FILTERS = {
  * @param {Object} filters
  * @returns {boolean}
  */
-export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
+function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
   if (!ticket || typeof ticket !== 'object') return false;
 
   // 0. Filtre Favoris uniquement (WEB-FAVORITES-001 - Phase 4)
@@ -1052,6 +1120,13 @@ export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
   }
 
   return true;
+}
+
+export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
+  if (ticket?.[PROFILE_TICKET] && isValidNumericMetric(filters?.minProbThreshold) &&
+      filters.minProbThreshold > 0 &&
+      !isValidNumericMetric(ticket.metrics?.min_leg_model_probability)) return false;
+  return classicTicketPassesFilters(ticket, filters);
 }
 
 /**

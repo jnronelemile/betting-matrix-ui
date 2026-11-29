@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   TrendingUp,
+  TrendingDown,
   Users,
   ShieldAlert,
   Goal,
@@ -14,9 +15,39 @@ import {
   ChevronUp,
   Target,
   Shield,
-  Info
+  Info,
+  RotateCcw
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
+
+const TREND_FAMILY_CONFIG = {
+  CORNERS: {
+    label: 'Corners',
+    color: 'text-amber-500',
+    badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30'
+  },
+  SHOTS: {
+    label: 'Tirs totaux',
+    color: 'text-blue-500',
+    badge: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30'
+  },
+  SOT: {
+    label: 'Tirs cadrés',
+    color: 'text-emerald-500',
+    badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+  },
+  THROWS: {
+    label: 'Touches',
+    color: 'text-purple-500',
+    badge: 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30'
+  }
+};
+
+const TREND_SCOPE_LABELS = {
+  TEAM: 'Équipe',
+  OPPONENT: 'Adversaire',
+  MATCH: 'Match complet'
+};
 
 const INITIAL_VISIBLE_COUNT = 8;
 
@@ -32,6 +63,12 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   // Accordion state for complementary sections
   const [isLateGameOpen, setIsLateGameOpen] = useState(false);
   const [isGameStateOpen, setIsGameStateOpen] = useState(false);
+
+  // Descriptive trends state (TKT-001 - Lot B)
+  const [trendContext, setTrendContext] = useState('overall'); // 'overall', 'venue', 'h2h'
+  const [trendFamily, setTrendFamily] = useState('ALL'); // 'ALL', 'CORNERS', 'SHOTS', 'SOT', 'THROWS'
+  const [trendScope, setTrendScope] = useState('ALL'); // 'ALL', 'TEAM', 'OPPONENT', 'MATCH'
+  const [trendOnlyAvailable, setTrendOnlyAvailable] = useState(true);
 
   if (loading) {
     return (
@@ -51,9 +88,27 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
     );
   }
 
-  const { streaks, goal_distribution, metadata, fatigue_profile, live_indices, game_state_distribution } = stats;
+  const { streaks, goal_distribution, metadata, fatigue_profile, live_indices, game_state_distribution, descriptive_trends } = stats;
   const homeTeam = match?.displayHome || match?.shortHome || match?.Matchup?.split(' vs ')[0] || 'Home';
   const awayTeam = match?.displayAway || match?.shortAway || match?.Matchup?.split(' vs ')[1] || 'Away';
+
+  // Descriptive Trends calculations (TKT-001 - Lot B)
+  const trendContexts = descriptive_trends?.contexts || {};
+  const currentContextTrends = Array.isArray(trendContexts[trendContext]) ? trendContexts[trendContext] : [];
+
+  const availableCountsByContext = {
+    overall: (trendContexts.overall || []).filter(t => t.status === 'AVAILABLE').length,
+    venue: (trendContexts.venue || []).filter(t => t.status === 'AVAILABLE').length,
+    h2h: (trendContexts.h2h || []).filter(t => t.status === 'AVAILABLE').length
+  };
+
+  const filteredDescriptiveTrends = currentContextTrends.filter(item => {
+    if (!item || typeof item !== 'object') return false;
+    if (trendOnlyAvailable && item.status !== 'AVAILABLE') return false;
+    if (trendFamily !== 'ALL' && item.family !== trendFamily) return false;
+    if (trendScope !== 'ALL' && item.stat_scope !== trendScope) return false;
+    return true;
+  });
 
   const timeSlots = ["0-15'", "15-30'", "30-45'", "45-60'", "60-75'", "75-90'"];
 
@@ -853,6 +908,264 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                   </div>
                 )}
               </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. Tendances Statistiques Descriptives (TKT-001 - Lot B) */}
+      {descriptive_trends && descriptive_trends.classification === 'DESCRIPTIVE_ONLY' && (
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <div className="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <TrendingUp size={16} />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-xs sm:text-sm">
+                    Tendances Statistiques Descriptives
+                  </h3>
+                  <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    DESCRIPTIVE_ONLY — Historique observé, non prédictif
+                  </span>
+                </div>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Séries et régularités récentes observées sur les marchés annexes
+                </span>
+              </div>
+            </div>
+            <span className="sm:hidden px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 w-fit">
+              DESCRIPTIVE_ONLY — Non prédictif
+            </span>
+          </div>
+
+          {/* Context Selector Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200/60 dark:border-slate-800/60">
+            {[
+              { id: 'overall', label: 'Global (Saison)', count: availableCountsByContext.overall },
+              { id: 'venue', label: 'Lieu (Dom./Ext.)', count: availableCountsByContext.venue },
+              { id: 'h2h', label: 'Face-à-face (H2H)', count: availableCountsByContext.h2h }
+            ].map(ctx => {
+              const isSelected = trendContext === ctx.id;
+              return (
+                <button
+                  key={ctx.id}
+                  type="button"
+                  onClick={() => setTrendContext(ctx.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
+                  }`}
+                >
+                  <span>{ctx.label}</span>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${
+                    isSelected
+                      ? 'bg-indigo-700 text-white'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  }`}>
+                    {ctx.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Sub-Filters: Family, Scope & Availability Toggle */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+            {/* Family Filters */}
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
+                Famille :
+              </span>
+              <button
+                type="button"
+                onClick={() => setTrendFamily('ALL')}
+                className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${
+                  trendFamily === 'ALL'
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                Toutes
+              </button>
+              {Object.entries(TREND_FAMILY_CONFIG).map(([famKey, famMeta]) => (
+                <button
+                  key={famKey}
+                  type="button"
+                  onClick={() => setTrendFamily(famKey)}
+                  className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${
+                    trendFamily === famKey
+                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {famMeta.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Scope Filters & Toggle */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
+                  Périmètre :
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTrendScope('ALL')}
+                  className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${
+                    trendScope === 'ALL'
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  Tous
+                </button>
+                {Object.entries(TREND_SCOPE_LABELS).map(([scopeKey, scopeLabel]) => (
+                  <button
+                    key={scopeKey}
+                    type="button"
+                    onClick={() => setTrendScope(scopeKey)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all ${
+                      trendScope === scopeKey
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {scopeLabel}
+                  </button>
+                ))}
+              </div>
+
+              {/* Only Available Toggle */}
+              <button
+                type="button"
+                onClick={() => setTrendOnlyAvailable(!trendOnlyAvailable)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border transition-all ${
+                  trendOnlyAvailable
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                }`}
+                title="Basculer entre les tendances qualifiées uniquement et l'intégralité des signaux évalués"
+              >
+                <CheckCircle2 size={12} className={trendOnlyAvailable ? 'text-emerald-500' : 'text-slate-400'} />
+                <span>{trendOnlyAvailable ? 'Qualifiées (AVAILABLE)' : 'Toutes (inclus non qualifiées)'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Cards Grid or Empty State */}
+          {filteredDescriptiveTrends.length === 0 ? (
+            <div className="p-6 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
+              <TrendingUp className="w-8 h-8 text-slate-400 mx-auto mb-2 opacity-40" />
+              <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                Aucune tendance descriptive qualifiée pour ces filtres
+              </p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                {trendOnlyAvailable
+                  ? "Aucun seuil de régularité n'a été atteint sur ce contexte. Vous pouvez désactiver le filtre « Qualifiées » pour examiner les volumes évalués."
+                  : "Aucun indicateur calculé ne correspond aux critères choisis."}
+              </p>
+              {(trendFamily !== 'ALL' || trendScope !== 'ALL') && (
+                <button
+                  type="button"
+                  onClick={() => { setTrendFamily('ALL'); setTrendScope('ALL'); }}
+                  className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-colors"
+                >
+                  <RotateCcw size={12} />
+                  Réinitialiser les filtres
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {filteredDescriptiveTrends.map((trend, idx) => {
+                const famConfig = TREND_FAMILY_CONFIG[trend.family] || { label: trend.family, color: 'text-slate-500', badge: 'bg-slate-100 text-slate-600' };
+                const isAvailable = trend.status === 'AVAILABLE';
+                const isOver = trend.direction === 'OVER';
+
+                return (
+                  <div
+                    key={`${trend.subject_team}_${trend.family}_${trend.stat_scope}_${trend.line}_${idx}`}
+                    className={`p-3 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
+                      isAvailable
+                        ? 'bg-slate-50/80 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-400 dark:hover:border-indigo-600'
+                        : 'opacity-60 bg-slate-100/40 dark:bg-slate-950/20 border-dashed border-slate-300 dark:border-slate-800'
+                    }`}
+                  >
+                    {/* Top Row: Team, Side & Family */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold font-mono uppercase shrink-0 ${
+                          trend.fixture_side === 'HOME'
+                            ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                            : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
+                        }`}>
+                          {trend.fixture_side === 'HOME' ? 'DOM' : 'EXT'}
+                        </span>
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={trend.subject_team}>
+                          {trend.subject_team}
+                        </span>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 ${famConfig.badge}`}>
+                        {famConfig.label}
+                      </span>
+                    </div>
+
+                    {/* Middle Row: Direction, Line & Scope */}
+                    <div className="flex items-baseline justify-between gap-2 my-0.5">
+                      <div className="flex items-center gap-1.5">
+                        {isAvailable && trend.direction ? (
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-xs font-black border ${
+                            isOver
+                              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                              : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                          }`}>
+                            {isOver ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
+                            {trend.direction} {trend.line}
+                          </span>
+                        ) : (
+                          <span className="text-xs font-mono text-slate-400 font-bold">
+                            Ligne {trend.line}
+                          </span>
+                        )}
+                        <span className="text-[10px] text-slate-500 font-medium">
+                          ({TREND_SCOPE_LABELS[trend.stat_scope] || trend.stat_scope})
+                        </span>
+                      </div>
+
+                      {/* Success Ratio & Canonical Status */}
+                      {isAvailable ? (
+                        <div className="flex flex-col items-end gap-0.5 shrink-0 font-mono">
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-[10px] text-slate-400 font-sans">Succès / Fenêtre :</span>
+                            <span className="text-sm font-black text-slate-900 dark:text-slate-100">
+                              {trend.successes}/{trend.window}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
+                            <span title="Échantillon récent utilisable">Récent : {trend.usable_recent_count ?? trend.window}</span>
+                            <span>·</span>
+                            <span title="Historique total disponible">Total : {trend.history_count ?? 'N/D'}</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/60 text-slate-500 border border-slate-300 dark:border-slate-700 shrink-0">
+                          {trend.status}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Description label */}
+                    <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                      {trend.label || `${trend.subject_team} vs ${trend.opponent_team} (${trend.status})`}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

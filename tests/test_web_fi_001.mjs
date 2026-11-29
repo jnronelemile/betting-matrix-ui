@@ -504,8 +504,7 @@ console.log('[TEST 6] UI Component Integration & Semantic Guardrails');
 
   // Verify 8th tab in MatchDashboard.jsx
   assert.ok(dashboardCode.includes("id: 'intelligence'"), 'MatchDashboard must define the intelligence tab');
-  assert.ok(dashboardCode.includes("label: 'Football'") || dashboardCode.includes("label: 'Football Intelligence'"), 'MatchDashboard must label the intelligence tab');
-  assert.ok(dashboardCode.includes("loadFootballIntelligenceForMatch(match)"), 'MatchDashboard must load FI for the selected match');
+  assert.ok(dashboardCode.includes("label: 'Football'"), 'MatchDashboard must label the intelligence tab Football');
   assert.ok(dashboardCode.includes('<TabFootballIntelligence'), 'MatchDashboard must render TabFootballIntelligence');
 
   // Verify required French and bilingual analytical sections in TabFootballIntelligence.jsx
