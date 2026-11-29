@@ -9,7 +9,6 @@ import {
   Fingerprint,
   Trophy,
   Activity,
-  Clock,
   TrendingUp,
   AlertTriangle,
   ArrowRight,
@@ -48,11 +47,7 @@ export default function TabDeepDive({ match, leagueReport: propsLeagueReport, on
     ...(seriesAlignment.warning_streaks || [])
   ]));
 
-  const liveSignals = serieIntel.LIVE_SIGNALS || [];
-  const lateGameMetrics = lateGame.metrics || {};
-
-  const homeTeam = match.shortHome || match.Matchup?.split(' vs ')[0] || 'Home';
-  const awayTeam = match.shortAway || match.Matchup?.split(' vs ')[1] || 'Away';
+  const liveSignals = Array.isArray(serieIntel.LIVE_SIGNALS) ? serieIntel.LIVE_SIGNALS : [];
 
   const hasAnyData = match.isFinalPick ||
                      confirmedStreaks.length > 0 ||
@@ -368,96 +363,6 @@ export default function TabDeepDive({ match, leagueReport: propsLeagueReport, on
               </div>
             ))}
 
-          </div>
-        </div>
-      )}
-
-      {/* 6. Late-Game & Historical Scenarios (Pre-match Analysis) */}
-      {(liveSignals.length > 0 || lateGame.data_available) && (
-        <div className="bg-white dark:bg-slate-900 rounded-[1.5rem] p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 bg-indigo-500/10 rounded-xl border border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                <Clock size={16} />
-              </div>
-              <div className="flex flex-col">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                  Late-Game & Historical Scenarios (Pre-match Analysis)
-                </h3>
-                <span className="text-[9px] text-slate-400 italic">
-                  Information analytique pré-calculée en amont du match — ne constitue pas une observation temps réel.
-                </span>
-              </div>
-            </div>
-            {lateGame.data_available && (
-              <Badge variant="info" className="text-[8px] font-mono self-start sm:self-auto">DATA AVAILABLE</Badge>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Live Signals & Anticipated Scenarios */}
-            <div className="flex flex-col gap-3">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Signaux In-Play Anticipés</span>
-              {liveSignals.length > 0 ? (
-                liveSignals.map((signal, idx) => (
-                  <div key={idx} className="bg-indigo-500/10 border border-indigo-500/30 p-3.5 rounded-xl flex items-center gap-3">
-                    <Zap className="text-indigo-600 dark:text-indigo-400 shrink-0" size={18} />
-                    <div className="flex flex-col">
-                      <span className="text-xs font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
-                        {signal.replace(/_/g, ' ')}
-                      </span>
-                      <span className="text-[9px] text-indigo-600/80 dark:text-indigo-400/80 italic">
-                        Scénario de forte intensité détecté dans les profils historiques de fin de match.
-                      </span>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-slate-400 text-xs italic">
-                  Aucun signal in-play spécifique anticipé.
-                </div>
-              )}
-            </div>
-
-            {/* Clutch & Collapse Metrics (Dès 75') */}
-            <div className="flex flex-col gap-3">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Profils de Fin de Match (Dès 75')</span>
-              <div className="grid grid-cols-2 gap-3">
-                {/* Home Metrics */}
-                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
-                  <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{homeTeam}</span>
-                  <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-[9px] text-slate-500 uppercase">Clutch 75':</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {lateGameMetrics.home_clutch_index != null ? `${(lateGameMetrics.home_clutch_index * 100).toFixed(0)}%` : 'N/A'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-[9px] text-slate-500 uppercase">Collapse 75':</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {lateGameMetrics.home_collapse_index != null ? `${(lateGameMetrics.home_collapse_index * 100).toFixed(0)}%` : 'N/A'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Away Metrics */}
-                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
-                  <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">{awayTeam}</span>
-                  <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-[9px] text-slate-500 uppercase">Clutch 75':</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {lateGameMetrics.away_clutch_index != null ? `${(lateGameMetrics.away_clutch_index * 100).toFixed(0)}%` : 'N/A'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-[9px] text-slate-500 uppercase">Collapse 75':</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {lateGameMetrics.away_collapse_index != null ? `${(lateGameMetrics.away_collapse_index * 100).toFixed(0)}%` : 'N/A'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       )}

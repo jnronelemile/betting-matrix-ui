@@ -30,6 +30,7 @@ import TabCalibration from './dashboard/TabCalibration';
 import TabRiskContext from './dashboard/TabRiskContext';
 import TabSeries from './dashboard/TabSeries';
 import TabDeepDive from './dashboard/TabDeepDive';
+import LateGameIntelligence from './dashboard/LateGameIntelligence';
 import TabFootballIntelligence from './dashboard/TabFootballIntelligence';
 import TabSeriesV9Diagnostic from './dashboard/TabSeriesV9Diagnostic';
 import { TeamLogo, LeagueLogo, getLeagueDisplayName, getLeagueCountryLabel } from '../utils/teamLogos';
@@ -109,6 +110,7 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
     { id: 'tactical', label: 'Props', mobileLabel: 'Props', icon: <Crosshair size={14} /> },
     { id: 'core', label: 'Core', mobileLabel: 'Core', icon: <BarChart3 size={14} /> },
     { id: 'deepdive', label: 'Signaux', mobileLabel: 'Signaux', icon: <Fingerprint size={14} /> },
+    { id: 'late_game', label: 'Late Game', mobileLabel: 'Late Game', icon: <TrendingUp size={14} /> },
     { id: 'risk', label: 'Risque', mobileLabel: 'Risque', icon: <Activity size={14} /> },
     { id: 'series', label: 'Séries', mobileLabel: 'Séries', icon: <TrendingUp size={14} /> },
     { id: 'narrative', label: 'Narratif', mobileLabel: 'Narratif', icon: <Brain size={14} /> },
@@ -869,7 +871,9 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
       case 'core':
         return <TabCoreMarket match={match} onNavigateTab={navigateToTab} />;
       case 'deepdive':
-        return <TabDeepDive match={match} leagueReport={leagueReport} onNavigateTab={navigateToTab} />;
+        return <TabDeepDive match={match} leagueReport={leagueReport} onNavigateTab={navigateToTab} />
+      case 'late_game':
+        return <LateGameIntelligence key={match.Match_ID || match.Matchup} match={match} stats={activeSeriesFetchRef.current === (match.Match_ID || match.Matchup) ? serieStats : null} loading={loadingStats || activeSeriesFetchRef.current !== (match.Match_ID || match.Matchup)} error={seriesError} />;
       case 'risk':
         return <TabRiskContext match={match} onNavigateTab={navigateToTab} />;
       case 'series':
