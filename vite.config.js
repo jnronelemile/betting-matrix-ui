@@ -13,6 +13,8 @@ function scanTitaniumV2() {
     footballIntelligence: [],
     tickets: {
       assembled: null,
+      profiles: null,
+      hourly: null,
       finals: null,
       leagues: []
     }
@@ -46,6 +48,12 @@ function scanTitaniumV2() {
   const ticketsDir = path.join(baseDir, 'tickets');
   if (fs.existsSync(ticketsDir)) {
     const tFiles = fs.readdirSync(ticketsDir).filter(f => f.endsWith('.json'));
+    if (tFiles.includes('TICKETS_HORAIRES_V2.json')) {
+      manifest.tickets.hourly = '/data/titanium_v2/tickets/TICKETS_HORAIRES_V2.json';
+    }
+    if (tFiles.includes('TICKETS_PROFILS_V2.json')) {
+      manifest.tickets.profiles = '/data/titanium_v2/tickets/TICKETS_PROFILS_V2.json';
+    }
     if (tFiles.includes('TICKETS_ASSEMBLES.json')) {
       manifest.tickets.assembled = '/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json';
     }

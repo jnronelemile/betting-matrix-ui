@@ -19,7 +19,8 @@ import {
   Star,
   FolderPlus,
   Compass,
-  Flame
+  Flame,
+  GitCompare
 } from 'lucide-react';
 
 import TabCoreMarket from './dashboard/TabCoreMarket';
@@ -30,8 +31,10 @@ import TabRiskContext from './dashboard/TabRiskContext';
 import TabSeries from './dashboard/TabSeries';
 import TabDeepDive from './dashboard/TabDeepDive';
 import TabFootballIntelligence from './dashboard/TabFootballIntelligence';
+import TabSeriesV9Diagnostic from './dashboard/TabSeriesV9Diagnostic';
 import { TeamLogo, LeagueLogo, getLeagueDisplayName, getLeagueCountryLabel } from '../utils/teamLogos';
 import { getSeriesStatsUrl, validateSeriesMetadata } from '../utils/titaniumLoader';
+import { loadSeriesV9DiagnosticForMatch } from '../utils/seriesV9DiagnosticLoader';
 import {
   loadFootballIntelligenceForMatch,
   resolveFiLeagueConfig,
@@ -72,6 +75,7 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
   const [seriesError, setSeriesError] = useState(null);
   const [loadingStats, setLoadingStats] = useState(false);
   const [fiState, setFiState] = useState(null);
+  const [seriesDiagState, setSeriesDiagState] = useState(null);
   const dashboardRef = useRef(null);
   const headerRef = useRef(null);
   const tabsContainerRef = useRef(null);
@@ -102,15 +106,59 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
   });
 
   const TABS = [
-    { id: 'tactical', label: 'Props & Statistical Markets', mobileLabel: 'PROPS', icon: <Crosshair size={14} /> },
-    { id: 'core', label: 'Core Market', mobileLabel: 'CORE', icon: <BarChart3 size={14} /> },
-    { id: 'deepdive', label: 'Signals & Bet Review', mobileLabel: 'BET REVIEW', icon: <Fingerprint size={14} /> },
-    { id: 'risk', label: 'Risk & Restrictions', mobileLabel: 'RISK', icon: <Activity size={14} /> },
-    { id: 'series', label: 'Series & Form', mobileLabel: 'SERIES', icon: <TrendingUp size={14} /> },
-    { id: 'narrative', label: 'Narrative & Justice', mobileLabel: 'NARRATIVE', icon: <Brain size={14} /> },
-    { id: 'calibration', label: 'Model Diagnostics', mobileLabel: 'DIAGNOSTICS', icon: <Calculator size={14} /> },
-    { id: 'intelligence', label: 'Football Intelligence', mobileLabel: 'INTEL', icon: <Compass size={14} /> },
+    { id: 'tactical', label: 'Props', mobileLabel: 'Props', icon: <Crosshair size={14} /> },
+    { id: 'core', label: 'Core', mobileLabel: 'Core', icon: <BarChart3 size={14} /> },
+    { id: 'deepdive', label: 'Signaux', mobileLabel: 'Signaux', icon: <Fingerprint size={14} /> },
+    { id: 'risk', label: 'Risque', mobileLabel: 'Risque', icon: <Activity size={14} /> },
+    { id: 'series', label: 'Séries', mobileLabel: 'Séries', icon: <TrendingUp size={14} /> },
+    { id: 'narrative', label: 'Narratif', mobileLabel: 'Narratif', icon: <Brain size={14} /> },
+    { id: 'calibration', label: 'Diag. Modèle', mobileLabel: 'Diag. Modèle', icon: <Calculator size={14} /> },
+    { id: 'intelligence', label: 'Football', mobileLabel: 'Football', icon: <Compass size={14} /> },
+    { id: 'series_diagnostic', label: 'Diag. Série', mobileLabel: 'Diag. Série', icon: <GitCompare size={14} /> },
   ];
+
+  const currentMatchDiagKey = match
+    ? `${sessionId || match.session_id || match.run_id || ''}::${match.League || match.league || ''}::${match.Match_ID || match.Matchup || ''}::${match.Match_Date || match.date || ''}`
+    : '';
+  const currentMatchSeriesDiag =
+    seriesDiagState && seriesDiagState.matchKey === currentMatchDiagKey ? seriesDiagState : null;
+  const seriesDiagLoading = Boolean(match && currentMatchSeriesDiag === null);
+
+  useEffect(() => {
+    if (!match || !currentMatchDiagKey) return;
+    if (currentMatchSeriesDiag !== null) return;
+
+    let cancelled = false;
+
+    loadSeriesV9DiagnosticForMatch(match, {
+      sessionId: sessionId || match.session_id || '',
+      runId: match.run_id || ''
+    })
+      .then((res) => {
+        if (!cancelled) {
+          setSeriesDiagState({ matchKey: currentMatchDiagKey, ...res });
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setSeriesDiagState({
+            matchKey: currentMatchDiagKey,
+            available: false,
+            matched: false,
+            status: 'LOAD_ERROR',
+            reason: err?.message || 'Erreur inattendue lors du chargement du diagnostic Série ↔ V9.',
+            indexMeta: null,
+            leagueMeta: null,
+            matchDiagnostic: null,
+            refusal: null
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [match, sessionId, currentMatchDiagKey, currentMatchSeriesDiag]);
 
   const isFiLeague = useMemo(
     () => Boolean(match && resolveFiLeagueConfig(match.League || match.league)),
@@ -861,6 +909,15 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
         return <TabCalibration match={match} onNavigateTab={navigateToTab} />;
       case 'intelligence':
         return <TabFootballIntelligence match={match} fiState={currentMatchFi} loading={fiLoading} />;
+      case 'series_diagnostic':
+        return (
+          <TabSeriesV9Diagnostic
+            match={match}
+            diagnosticState={currentMatchSeriesDiag}
+            loading={seriesDiagLoading}
+            isActiveTab={activeTab === 'series_diagnostic'}
+          />
+        );
       default:
         return null;
     }
@@ -1519,6 +1576,13 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
           id="tactical-sticky-dock"
           data-testid="tactical-sticky-dock"
           className={`lg:hidden empty:hidden ${activeTab === 'tactical' ? '' : 'hidden'}`}
+        />
+
+        {/* Emplacement d'accueil pour le dock sticky Diag. Série (Desktop & Mobile) */}
+        <div
+          id="series-diagnostic-sticky-dock"
+          data-testid="series-diagnostic-sticky-dock"
+          className={`empty:hidden ${activeTab === 'series_diagnostic' ? '' : 'hidden'}`}
         />
       </div>
 

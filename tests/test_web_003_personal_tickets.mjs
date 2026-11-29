@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import path from 'node:path';
 import {
   PERSONAL_TICKETS_STORAGE_KEY,
   PERSONAL_TICKETS_SCHEMA_VERSION,
@@ -263,46 +262,45 @@ test('[TEST 9] Multi-tab conflict fails closed without dirty overwriting', () =>
   assert.equal(Object.keys(loadPersonalTickets(s).store.tickets).length, 1);
 });
 
-test('[TEST 10] Real operational CHOIX_FINAUX.json contract verification (25/25 selections compliant)', () => {
-  const finalsPath = path.resolve(process.cwd(), 'public/data/titanium_v2/tickets/auxiliary/CHOIX_FINAUX.json');
-  assert.equal(fs.existsSync(finalsPath), true, 'CHOIX_FINAUX.json doit exister dans public/data/titanium_v2/tickets/auxiliary/');
+test('[TEST 10] CHOIX_FINAUX supports variable catalogue sizes and original metrics', () => {
+  const exported = process.env.TITANIUM_FINAL_PICKS_FIXTURE;
+  const catalogues = exported
+    ? [JSON.parse(fs.readFileSync(exported, 'utf-8'))]
+    : [0, 24, 25, 26, 1000].map(count => ({
+      Total_Selectionnes: count,
+      Selections: Array.from({ length: count }, (_, index) => ({
+        Bet_ID: `B${index}`,
+        Match_ID: `M${Math.floor(index / 4)}`,
+        Marche: index === 0 ? 'Home Over 3.5 TEAM_CORNERS' : 'Over 8.5 CORNERS',
+        Type: index === 0 ? 'TEAM_STAT' : 'PROP_BET',
+        Prob: 0.71,
+        Cote_Ref: index === 0 ? null : 1.41,
+        Score_EV: index === 0 ? null : 0.8,
+        run_id: 'R',
+        source_matrix: 'matrix.json',
+      })),
+    }));
 
-  const raw = fs.readFileSync(finalsPath, 'utf-8');
-  const parsed = JSON.parse(raw);
-  assert.equal(Array.isArray(parsed.Selections), true);
-  assert.equal(parsed.Selections.length, 25);
+  for (const { Selections: selections, Total_Selectionnes: count } of catalogues) {
+    assert.ok(Array.isArray(selections));
+    assert.equal(selections.length, count);
+    assert.equal(new Set(selections.map(sel => sel.Bet_ID)).size, count);
+    for (const sel of selections) {
+      const leg = selectionFromTitanium(sel);
+      assert.equal(leg.Bet_ID, sel.Bet_ID);
+      assert.equal(leg.Match_ID, sel.Match_ID);
+      assert.equal(leg.Prob, sel.Prob);
+      assert.equal(leg.Cote_Ref, sel.Cote_Ref);
+      assert.equal(leg.Score_EV, sel.Score_EV);
+      assert.equal(leg.origin_run_id, sel.run_id);
+      assert.equal(leg.origin_source_matrix, sel.source_matrix);
+    }
 
-  let legs = [];
-  parsed.Selections.forEach(sel => {
-    assert.equal(typeof sel.Bet_ID, 'string', 'Bet_ID doit être présent');
-    assert.equal(typeof sel.Match_ID, 'string', 'Match_ID doit être présent');
-    assert.equal(typeof sel.Marche, 'string', 'Marche doit être présent');
-    assert.equal(typeof sel.Prob, 'number', 'Prob doit être un nombre');
-    assert.equal(typeof sel.Cote_Ref, 'number', 'Cote_Ref doit être un nombre');
-    assert.equal(typeof sel.run_id, 'string', 'run_id doit être présent sur chaque sélection');
-
-    // Normalisation pour ticket personnel
-    const leg = selectionFromTitanium(sel);
-    assert.equal(leg.Bet_ID, sel.Bet_ID);
-    assert.equal(leg.Match_ID, sel.Match_ID);
-    assert.equal(leg.Prob, sel.Prob);
-    assert.equal(leg.Cote_Ref, sel.Cote_Ref);
-    assert.equal(leg.origin_run_id, sel.run_id);
-    assert.equal(leg.origin_source_matrix, sel.source_matrix);
-  });
-
-  // Verify creating a composite ticket of first 3 real selections
-  legs = [
-    selectionFromTitanium(parsed.Selections[0]),
-    selectionFromTitanium(parsed.Selections[1]),
-    selectionFromTitanium(parsed.Selections[2])
-  ];
-  assertConsistentLegs(legs);
-  const realTicket = createPersonalTicket({
-    id: 'PERSONAL_real_test_01',
-    name: 'Ticket Opérationnel V2',
-    legs
-  });
-  assert.equal(realTicket.legs.length, 3);
-  assert.equal(realTicket.status, PERSONAL_DRAFT_STATUS);
+    if (count === 0) continue;
+    const picks = [selections[0], ...selections.slice(Math.max(1, count - 2))];
+    const legs = picks.reduce((draft, sel) => addPersonalLeg(draft, sel), []);
+    const ticket = createPersonalTicket({ id: 'PERSONAL_catalogue_test', name: 'Ticket personnel', legs });
+    assert.equal(ticket.legs.length, picks.length);
+    assert.equal(ticket.status, PERSONAL_DRAFT_STATUS);
+  }
 });

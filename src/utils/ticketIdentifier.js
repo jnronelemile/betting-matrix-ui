@@ -275,6 +275,13 @@ export function formatHumanTicketId(prefix, sequenceNumber) {
   return `${safePrefix}-${seqStr}`;
 }
 
+// Separate namespace from Classic's sanitized alphanumeric prefixes and numeric suffixes.
+// The complete canonical ID makes this mapping injective without a shared catalog.
+export function specializedHumanTicketId(ticketId) {
+  if (typeof ticketId !== 'string' || !ticketId.trim()) throw new Error('Ticket spécialisé sans identifiant');
+  return `SPECIAL~${ticketId}`;
+}
+
 /**
  * Attribue de manière pure, déterministe et non destructive les identifiants humains
  * à l'ensemble des tickets d'une session TITANIUM.

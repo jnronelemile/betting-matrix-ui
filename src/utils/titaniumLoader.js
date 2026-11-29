@@ -648,8 +648,324 @@ export function getLeagueReportUrl(leagueName) {
 }
 
 /**
+ * Valide la provenance et la cohérence des tickets assemblés (TICKETS_ASSEMBLES.json).
+ *
+ * Invariants contractuels :
+ * 1. Conserver le contrôle des métadonnées racine pour les fichiers V2 structurés.
+ * 2. Pour le format legacy par catégories, parcourir les jambes de tous les tickets (y compris variantes).
+ * 3. Vérifier strictement run_id, session_id, source_matrix et leur correspondance avec la session active.
+ * 4. Refuser explicitement toute provenance absente, contradictoire, ambiguë ou pluri-session.
+ * 5. Respect strict de areSessionsCompatible() et normalizeSourceMatrix().
+ * 6. Aucune mutation des entrées (immutabilité).
+ */
+export function validateAssembledTickets(parsedTickets, predSessionId, predRunId, predFileName) {
+  if (!parsedTickets || typeof parsedTickets !== 'object' || Array.isArray(parsedTickets)) {
+    return {
+      valid: false,
+      reason: 'Payload JSON des tickets assemblés invalide ou non-objet'
+    };
+  }
+
+  // 1. Contrôle des métadonnées racine si format V2 structuré présent
+  if (parsedTickets.metadata && typeof parsedTickets.metadata === 'object' && !Array.isArray(parsedTickets.metadata)) {
+    const ticketRun = String(parsedTickets.metadata.run_id || '').trim();
+    const ticketMatrix = String(parsedTickets.metadata.source_matrix || '').trim();
+
+    const isRunOk = areSessionsCompatible(ticketRun, predSessionId, predRunId);
+    const isMatrixOk = !ticketMatrix || !predFileName || (normalizeSourceMatrix(ticketMatrix) === normalizeSourceMatrix(predFileName));
+
+    if (!isRunOk || !isMatrixOk) {
+      const reasons = [];
+      if (!isRunOk) reasons.push(`run_id incompatible ("${ticketRun}" vs "${predSessionId}")`);
+      if (!isMatrixOk) reasons.push(`source_matrix incompatible ("${ticketMatrix}" vs "${predFileName}")`);
+      return {
+        valid: false,
+        reason: reasons.join(' et ')
+      };
+    }
+
+    return {
+      valid: true,
+      format: 'v2_structured'
+    };
+  }
+
+  // Si parsedTickets.tickets est présent mais sans metadata valide, c'est une structure V2 corrompue
+  if (Array.isArray(parsedTickets.tickets)) {
+    return {
+      valid: false,
+      reason: 'Format V2 structuré sans métadonnées racine valides'
+    };
+  }
+
+  // 2. Format legacy par catégories : parcours exhaustif des jambes (y compris variantes)
+  const categoryEntries = Object.entries(parsedTickets);
+  if (categoryEntries.length === 0) {
+    return {
+      valid: false,
+      reason: 'Aucune catégorie de tickets trouvée dans TICKETS_ASSEMBLES'
+    };
+  }
+
+  let categoriesCount = 0;
+  let totalLegsCount = 0;
+  let referenceCanonicalSession = null;
+  let referenceNormalizedMatrix = null;
+  let referenceRawRun = null;
+  let referenceRawMatrix = null;
+
+  for (const [catKey, catValue] of categoryEntries) {
+    if (!catValue || typeof catValue !== 'object' || Array.isArray(catValue)) {
+      return {
+        valid: false,
+        reason: `Catégorie "${catKey}" invalide ou non-objet`
+      };
+    }
+
+    // Récupération des jambes directes ou issues des variantes
+    const legGroups = [];
+
+    if (Array.isArray(catValue.legs)) {
+      if (catValue.legs.length === 0) {
+        return {
+          valid: false,
+          reason: `Catégorie "${catKey}" avec liste de jambes vide`
+        };
+      }
+      legGroups.push({ source: 'direct', legs: catValue.legs });
+    }
+
+    if (Array.isArray(catValue.variantes)) {
+      if (catValue.variantes.length === 0) {
+        return {
+          valid: false,
+          reason: `Catégorie "${catKey}" avec liste de variantes vide`
+        };
+      }
+      catValue.variantes.forEach((variant, vIdx) => {
+        if (!variant || typeof variant !== 'object' || Array.isArray(variant)) {
+          legGroups.push({ source: `variante_${vIdx}`, invalidVariant: true, legs: [] });
+          return;
+        }
+        if (!Array.isArray(variant.legs) || variant.legs.length === 0) {
+          legGroups.push({ source: `variante_${vIdx}`, emptyLegs: true, legs: [] });
+          return;
+        }
+        legGroups.push({ source: `variante_${vIdx}`, legs: variant.legs });
+      });
+    }
+
+    if (legGroups.length === 0) {
+      return {
+        valid: false,
+        reason: `Catégorie "${catKey}" sans jambes ni variantes`
+      };
+    }
+
+    categoriesCount++;
+
+    for (const group of legGroups) {
+      if (group.invalidVariant) {
+        return {
+          valid: false,
+          reason: `Variante invalide dans la catégorie "${catKey}"`
+        };
+      }
+      if (group.emptyLegs) {
+        return {
+          valid: false,
+          reason: `Variante avec liste de jambes vide dans la catégorie "${catKey}"`
+        };
+      }
+
+      for (let legIdx = 0; legIdx < group.legs.length; legIdx++) {
+        const leg = group.legs[legIdx];
+        totalLegsCount++;
+
+        if (!leg || typeof leg !== 'object' || Array.isArray(leg)) {
+          return {
+            valid: false,
+            reason: `Jambe invalide à l'index ${legIdx} (${group.source}) dans la catégorie "${catKey}"`
+          };
+        }
+
+        const legRun = leg.run_id !== undefined && leg.run_id !== null ? String(leg.run_id).trim() : '';
+        const legSession = leg.session_id !== undefined && leg.session_id !== null ? String(leg.session_id).trim() : '';
+        const legMatrix = leg.source_matrix !== undefined && leg.source_matrix !== null ? String(leg.source_matrix).trim() : '';
+
+        // Provenance absente
+        if (!legRun && !legSession) {
+          return {
+            valid: false,
+            reason: `Provenance de session absente sur jambe ${legIdx} (${group.source}) dans la catégorie "${catKey}"`
+          };
+        }
+        if (!legMatrix) {
+          return {
+            valid: false,
+            reason: `source_matrix absente sur jambe ${legIdx} (${group.source}) dans la catégorie "${catKey}"`
+          };
+        }
+
+        // Provenance interne contradictoire sur la même jambe
+        if (legRun && legSession && canonicalSessionId(legRun) !== canonicalSessionId(legSession)) {
+          return {
+            valid: false,
+            reason: `Provenance contradictoire sur une même jambe : run_id ("${legRun}") vs session_id ("${legSession}") (catégorie "${catKey}")`
+          };
+        }
+
+        // Correspondance avec la session active (contrôle strict areSessionsCompatible)
+        if (legRun && !areSessionsCompatible(legRun, predSessionId, predRunId)) {
+          return {
+            valid: false,
+            reason: `run_id incompatible sur jambe ("${legRun}" vs "${predSessionId}") (catégorie "${catKey}")`
+          };
+        }
+        if (legSession && !areSessionsCompatible(legSession, predSessionId, predRunId)) {
+          return {
+            valid: false,
+            reason: `session_id incompatible sur jambe ("${legSession}" vs "${predSessionId}") (catégorie "${catKey}")`
+          };
+        }
+
+        // Correspondance avec la matrice active
+        if (predFileName && normalizeSourceMatrix(legMatrix) !== normalizeSourceMatrix(predFileName)) {
+          return {
+            valid: false,
+            reason: `source_matrix incompatible sur jambe ("${legMatrix}" vs "${predFileName}") (catégorie "${catKey}")`
+          };
+        }
+
+        // Cohérence stricte inter-jambes (mono-session, mono-matrice)
+        const currentCanonicalSession = canonicalSessionId(legRun || legSession);
+        const currentNormalizedMatrix = normalizeSourceMatrix(legMatrix);
+
+        if (referenceCanonicalSession === null) {
+          referenceCanonicalSession = currentCanonicalSession;
+          referenceNormalizedMatrix = currentNormalizedMatrix;
+          referenceRawRun = legRun || legSession;
+          referenceRawMatrix = legMatrix;
+        } else {
+          if (currentCanonicalSession !== referenceCanonicalSession) {
+            return {
+              valid: false,
+              reason: `Provenance appartenant à plusieurs sessions ou contradictoire entre les jambes ("${currentCanonicalSession}" vs "${referenceCanonicalSession}")`
+            };
+          }
+          if (currentNormalizedMatrix !== referenceNormalizedMatrix) {
+            return {
+              valid: false,
+              reason: `source_matrix contradictoire entre les jambes ("${currentNormalizedMatrix}" vs "${referenceNormalizedMatrix}")`
+            };
+          }
+        }
+      }
+    }
+  }
+
+  if (totalLegsCount === 0) {
+    return {
+      valid: false,
+      reason: 'Aucune jambe valide trouvée dans les tickets assemblés'
+    };
+  }
+
+  return {
+    valid: true,
+    format: 'legacy_categories',
+    categoriesCount,
+    legsCount: totalLegsCount,
+    runId: referenceRawRun,
+    sourceMatrix: referenceRawMatrix
+  };
+}
+
+/**
  * Loads TITANIUM V2 session datasets and performs strict, read-only correlation.
  */
+const profileSessionCache = new Map();
+
+// The optional export is fetched only when the profile tab is opened.
+export async function loadProfileTickets({ runId, sourceMatrix, attemptId, path, fetchFn = globalThis.fetch } = {}) {
+  if (path === undefined) {
+    const manifest = (await import('virtual:titanium-manifest')).default;
+    path = manifest.tickets?.profiles || null;
+  }
+  if (!path) return null;
+  const key = JSON.stringify([path, runId, attemptId, sourceMatrix]);
+  const hasExpectedProvenance = typeof runId === 'string' && runId.trim() &&
+    typeof sourceMatrix === 'string' && sourceMatrix.trim() &&
+    typeof attemptId === 'string' && attemptId.trim();
+  if (hasExpectedProvenance && profileSessionCache.has(key)) return profileSessionCache.get(key);
+  const request = (async () => {
+    const response = await fetchFn(path);
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Chargement Profil impossible (${response.status})`);
+    const data = await response.json();
+    if (!hasExpectedProvenance || typeof data.run_id !== 'string' || !data.run_id.trim() ||
+        typeof data.source_matrix !== 'string' || !data.source_matrix.trim() ||
+        typeof data.attempt_id !== 'string' || !data.attempt_id.trim()) {
+      const error = new Error('Provenance Profil indéterminée');
+      error.code = 'PROFILE_PROVENANCE_INDETERMINATE';
+      throw error;
+    }
+    if (data.run_id !== runId || data.source_matrix !== sourceMatrix || data.attempt_id !== attemptId) {
+      const error = new Error('Provenance Profil incompatible');
+      error.code = 'PROFILE_PROVENANCE_MISMATCH';
+      throw error;
+    }
+    if (!Array.isArray(data.tickets) || !Array.isArray(data.profile_results)) throw new Error('Export Profil invalide');
+    return data;
+  })();
+  if (hasExpectedProvenance) profileSessionCache.set(key, request);
+  try { return await request; } catch (error) {
+    if (hasExpectedProvenance) profileSessionCache.delete(key);
+    throw error;
+  }
+}
+
+const hourlySessionCache = new Map();
+
+// The optional export is fetched only when the hourly tab is opened.
+export async function loadHourlyTickets({ runId, sourceMatrix, attemptId, path, fetchFn = globalThis.fetch } = {}) {
+  if (path === undefined) {
+    const manifest = (await import('virtual:titanium-manifest')).default;
+    path = manifest.tickets?.hourly || null;
+  }
+  if (!path) return null;
+  const key = JSON.stringify([path, runId, attemptId, sourceMatrix]);
+  const hasExpectedProvenance = typeof runId === 'string' && runId.trim() &&
+    typeof sourceMatrix === 'string' && sourceMatrix.trim() &&
+    typeof attemptId === 'string' && attemptId.trim();
+  if (hasExpectedProvenance && hourlySessionCache.has(key)) return hourlySessionCache.get(key);
+  const request = (async () => {
+    const response = await fetchFn(path);
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Chargement Horaire impossible (${response.status})`);
+    const data = await response.json();
+    if (!hasExpectedProvenance || typeof data.run_id !== 'string' || !data.run_id.trim() ||
+        typeof data.source_matrix !== 'string' || !data.source_matrix.trim() ||
+        typeof data.attempt_id !== 'string' || !data.attempt_id.trim()) {
+      const error = new Error('Provenance Horaire indéterminée');
+      error.code = 'HOURLY_PROVENANCE_INDETERMINATE';
+      throw error;
+    }
+    if (data.run_id !== runId || data.source_matrix !== sourceMatrix || data.attempt_id !== attemptId) {
+      const error = new Error('Provenance Horaire incompatible');
+      error.code = 'HOURLY_PROVENANCE_MISMATCH';
+      throw error;
+    }
+    if (!Array.isArray(data.results)) throw new Error('Export Horaire invalide');
+    return data;
+  })();
+  if (hasExpectedProvenance) hourlySessionCache.set(key, request);
+  try { return await request; } catch (error) {
+    if (hasExpectedProvenance) hourlySessionCache.delete(key);
+    throw error;
+  }
+}
+
 export async function loadTitaniumV2Session(options = {}) {
   const fetchFn = options.fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
   if (!fetchFn) {
@@ -773,21 +1089,22 @@ export async function loadTitaniumV2Session(options = {}) {
     ]);
 
     if (tRes && tRes.ok) {
-      const parsedTickets = await tRes.json();
-      const ticketRun = parsedTickets.metadata?.run_id || '';
-      const ticketMatrix = parsedTickets.metadata?.source_matrix || '';
-
-      const isRunOk = areSessionsCompatible(ticketRun, predSessionId, predRunId);
-      const isMatrixOk = !ticketMatrix || (normalizeSourceMatrix(ticketMatrix) === normalizeSourceMatrix(predFileName));
-
-      if (isRunOk && isMatrixOk) {
-        ticketsAssembled = parsedTickets;
-      } else {
-        const reasons = [];
-        if (!isRunOk) reasons.push(`run_id incompatible ("${ticketRun}" vs "${predSessionId}")`);
-        if (!isMatrixOk) reasons.push(`source_matrix incompatible ("${ticketMatrix}" vs "${predFileName}")`);
-        warnings.push(`Tickets assemblés EXCLUS : ${reasons.join(' et ')}.`);
+      let parsedTickets = null;
+      try {
+        parsedTickets = await tRes.json();
+      } catch (jsonErr) {
+        warnings.push(`Tickets assemblés corrompus (erreur de parsing JSON : ${jsonErr.message}).`);
         ticketsAssembled = null;
+      }
+
+      if (parsedTickets) {
+        const validation = validateAssembledTickets(parsedTickets, predSessionId, predRunId, predFileName);
+        if (validation.valid) {
+          ticketsAssembled = parsedTickets;
+        } else {
+          warnings.push(`Tickets assemblés EXCLUS : ${validation.reason || 'provenance incompatible'}.`);
+          ticketsAssembled = null;
+        }
       }
     } else {
       missingSources.push('TICKETS_ASSEMBLES');
@@ -857,6 +1174,19 @@ export async function loadTitaniumV2Session(options = {}) {
   if (ticketsAssembled?.tickets && Array.isArray(ticketsAssembled.tickets)) {
     ticketsAssembled.tickets.forEach(ticket => {
       (ticket.match_ids || []).forEach(id => ticketMatchIds.add(id));
+    });
+  } else if (ticketsAssembled && typeof ticketsAssembled === 'object') {
+    Object.values(ticketsAssembled).forEach(cat => {
+      if (cat && Array.isArray(cat.legs)) {
+        cat.legs.forEach(leg => { if (leg?.Match_ID) ticketMatchIds.add(leg.Match_ID); });
+      }
+      if (cat && Array.isArray(cat.variantes)) {
+        cat.variantes.forEach(variant => {
+          if (variant && Array.isArray(variant.legs)) {
+            variant.legs.forEach(leg => { if (leg?.Match_ID) ticketMatchIds.add(leg.Match_ID); });
+          }
+        });
+      }
     });
   }
 
