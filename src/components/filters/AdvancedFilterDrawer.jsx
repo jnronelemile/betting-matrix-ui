@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import {
   SUPER_SIGNAL_KEYS,
+  LATE_GAME_TYPES,
   computeWhatIfCount,
   getActiveFilterChips
 } from '../../utils/filterPredicates';
@@ -53,6 +54,7 @@ export function AdvancedFilterDrawer({
     if (safeFilters.inTicketsOnly) count++;
     if (safeFilters.superSignalsAny) count++;
     if (Array.isArray(safeFilters.superSignalsSpecific)) count += safeFilters.superSignalsSpecific.length;
+    if (Array.isArray(safeFilters.lateGameTypes)) count += safeFilters.lateGameTypes.length;
     if (safeFilters.streakConfirmedOnly) count++;
     if (safeFilters.undervaluedTeamOnly) count++;
     if (safeFilters.fireMomentumOnly) count++;
@@ -290,6 +292,27 @@ export function AdvancedFilterDrawer({
                 onToggle: () => onToggleFilter('superSignalsAny'),
                 whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'superSignalsAny'),
               })}
+
+              {renderFilterRow({
+                id: 'lateGameTypes', label: 'Buts tardifs • pré-match',
+                desc: 'Scénarios historiques anticipés, sans observation en direct',
+                icon: <Activity size={12} className="text-indigo-500" />,
+                isActive: (safeFilters.lateGameTypes || []).length > 0,
+                onToggle: () => onToggleFilter('lateGameTypes'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes'),
+              })}
+              <div className="ml-2 pl-2.5 border-l-2 border-indigo-500/25 space-y-1.5 py-0.5">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Types de signal (OU)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {LATE_GAME_TYPES.map(type => renderFilterRow({
+                    id: type.id, label: type.label, desc: type.id,
+                    isActive: (safeFilters.lateGameTypes || []).includes(type.id),
+                    onToggle: () => onToggleFilter('lateGameTypes', type.id),
+                    whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes', type.id),
+                    compact: true,
+                  }))}
+                </div>
+              </div>
 
               {/* Sous-groupe OR pour les 4 Super Signals Spécifiques */}
               <div className="ml-2 pl-2.5 border-l-2 border-emerald-500/25 space-y-1.5 py-0.5">

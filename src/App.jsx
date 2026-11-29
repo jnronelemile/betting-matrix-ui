@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star } from 'lucide-react';
+import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock } from 'lucide-react';
 import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
 import TicketsView from './components/dashboard/TicketsView';
@@ -440,6 +440,8 @@ export default function App() {
   const masterWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'masterPicksOnly'), [baseMatches, filtersState]);
   const ticketsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'inTicketsOnly'), [baseMatches, filtersState]);
   const superWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'superSignalsAny'), [baseMatches, filtersState]);
+  const lateWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'lateGameTypes'), [baseMatches, filtersState]);
+  const lateActive = filtersState.lateGameTypes?.length > 0;
   const killSwitchWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'killSwitchActiveOnly'), [baseMatches, filtersState]);
   const activeFiltersCount = useMemo(() => countActiveFilters(filtersState), [filtersState]);
   const activeFilterChips = useMemo(() => getActiveFilterChips(filtersState), [filtersState]);
@@ -451,7 +453,7 @@ export default function App() {
     return false;
   }, [sidebarOpen, matchListOpen, windowWidth]);
 
-  // Définition unique et partagée des 4 filtres rapides analytiques (Classes 100% statiques)
+  // Définition partagée des filtres rapides analytiques (classes statiques)
   const quickSignalFilters = useMemo(() => [
     {
       id: 'master',
@@ -496,6 +498,15 @@ export default function App() {
       activeDropdownClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30'
     },
     {
+      id: 'late', key: 'lateGameTypes', label: 'Buts tardifs', longLabel: 'Buts tardifs • pré-match',
+      count: lateActive ? filteredMatches.length : lateWhatIf,
+      icon: <Clock size={12} />, dropdownIcon: <Clock size={14} className="text-indigo-500" />,
+      active: lateActive, disabled: !lateActive && lateWhatIf === 0,
+      toggle: () => handleToggleFilter('lateGameTypes'),
+      activeDirectClass: 'bg-indigo-600 border-indigo-500 text-white shadow-xs',
+      activeDropdownClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-500/30'
+    },
+    {
       id: 'kill',
       key: 'killSwitchActiveOnly',
       label: 'KILL-SWITCH',
@@ -509,7 +520,7 @@ export default function App() {
       activeDirectClass: 'bg-rose-600 border-rose-500 text-white shadow-xs',
       activeDropdownClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/30'
     }
-  ], [filtersState, filteredMatches.length, masterWhatIf, ticketsWhatIf, superWhatIf, killSwitchWhatIf]);
+  ], [filtersState, filteredMatches.length, masterWhatIf, ticketsWhatIf, superWhatIf, killSwitchWhatIf, lateActive, lateWhatIf]);
 
   const activeSignalsCount = useMemo(() => quickSignalFilters.filter(f => f.active).length, [quickSignalFilters]);
 
@@ -1322,6 +1333,13 @@ export default function App() {
                   disabled: !filtersState.superSignalsAny && superWhatIf === 0,
                   toggle: () => handleToggleFilter('superSignalsAny'),
                   activeClass: 'bg-amber-600 border-amber-500 text-white shadow-sm'
+                },
+                {
+                  id: 'late', label: `Buts tardifs (${lateActive ? filteredMatches.length : lateWhatIf})`,
+                  icon: <Clock size={12} />, active: lateActive,
+                  disabled: !lateActive && lateWhatIf === 0,
+                  toggle: () => handleToggleFilter('lateGameTypes'),
+                  activeClass: 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
                 },
                 {
                   id: 'kill',

@@ -17,6 +17,7 @@ export const INITIAL_FILTERS_STATE = {
   // Family 3: Analytical Signals
   superSignalsAny: false,
   superSignalsSpecific: [], // OR group of specific Super Signals
+  lateGameTypes: [],
   streakConfirmedOnly: false,
   streakWarningOnly: false,
   undervaluedTeamOnly: false,
@@ -27,6 +28,21 @@ export const INITIAL_FILTERS_STATE = {
   hasBlockedMarketsOnly: false,
   falseFavoriteAlertOnly: false,
 };
+
+export const LATE_GAME_TYPES = [
+  { id: 'HOME_LATE_SURGE_EXPECTED', label: 'Domicile' },
+  { id: 'AWAY_LATE_SURGE_EXPECTED', label: 'Extérieur' },
+  { id: 'CRAZY_LATE_GAME_EXPECTED', label: 'Scénario ouvert' },
+];
+
+// null means unavailable; [] is an available, explicitly empty signal list.
+export function getLateGameSignals(match) {
+  const serie = match?.Serie_Intelligence;
+  const hasPrimary = serie != null && typeof serie === 'object' && Object.prototype.hasOwnProperty.call(serie, 'LIVE_SIGNALS');
+  const value = hasPrimary ? serie.LIVE_SIGNALS : match?.Analytical_Signals?.historical_late_game_scenarios?.scenarios;
+  if (!Array.isArray(value) || !value.every(v => typeof v === 'string')) return null;
+  return value.filter(v => LATE_GAME_TYPES.some(type => type.id === v));
+}
 
 export const SUPER_SIGNAL_KEYS = [
   { id: 'U25_STERILE_DOMINATION', label: 'Sterile Domination (U2.5)', desc: 'Possession stérile anticipée' },
@@ -88,6 +104,10 @@ export function matchPassesAnalyticalFilters(match, filtersState) {
   }
 
   // Family 3: Analytical Signals
+  if (Array.isArray(filtersState.lateGameTypes) && filtersState.lateGameTypes.length > 0) {
+    const signals = getLateGameSignals(match);
+    if (!signals || !filtersState.lateGameTypes.some(key => signals.includes(key))) return false;
+  }
   if (filtersState.superSignalsAny) {
     const hasSuper = match.Super_Signals && Object.values(match.Super_Signals).some(v => v === true);
     if (!hasSuper) return false;
@@ -148,6 +168,15 @@ export function filterMatches(matches, filtersState) {
 export function getNextFiltersState(currentState, toggleKey, subKey = null) {
   const next = { ...currentState };
 
+  if (toggleKey === 'lateGameTypes') {
+    const list = Array.isArray(next.lateGameTypes) ? next.lateGameTypes : [];
+    if (!subKey) next.lateGameTypes = list.length ? [] : LATE_GAME_TYPES.map(type => type.id);
+    else if (LATE_GAME_TYPES.some(type => type.id === subKey)) {
+      next.lateGameTypes = list.includes(subKey) ? list.filter(key => key !== subKey) : [...list, subKey];
+    }
+    return next;
+  }
+
   if (toggleKey === 'superSignalsSpecific' && subKey) {
     const list = next.superSignalsSpecific || [];
     if (list.includes(subKey)) {
@@ -187,7 +216,7 @@ export function countActiveFilters(filtersState) {
   if (!filtersState) return 0;
   let count = 0;
   Object.entries(filtersState).forEach(([k, v]) => {
-    if (k === 'superSignalsSpecific') {
+    if (k === 'superSignalsSpecific' || k === 'lateGameTypes') {
       count += (Array.isArray(v) ? v.length : 0);
     } else if (v === true) {
       count += 1;
@@ -202,6 +231,11 @@ export function countActiveFilters(filtersState) {
 export function getActiveFilterChips(filtersState) {
   if (!filtersState) return [];
   const chips = [];
+
+  (filtersState.lateGameTypes || []).forEach(subKey => {
+    const def = LATE_GAME_TYPES.find(type => type.id === subKey);
+    if (def) chips.push({ key: 'lateGameTypes', subKey, label: `Buts tardifs : ${def.label}` });
+  });
 
   if (filtersState.masterPicksOnly) {
     chips.push({ key: 'masterPicksOnly', label: 'Master Picks' });

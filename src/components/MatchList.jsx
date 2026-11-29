@@ -26,6 +26,7 @@ import {
 import { TeamLogo, LeagueLogo, getLeagueDisplayName, getLeagueCountryLabel } from '../utils/teamLogos';
 import { useFavorites } from '../context/FavoritesContext.jsx';
 import { GroupManagerModal } from './favorites/GroupManagerModal.jsx';
+import { getLateGameSignals } from '../utils/filterPredicates';
 
 // Libellés compacts et conviviaux pour la navigation progressive par sous-créneaux (WEB-FILTERS-001)
 const MACRO_ALL_LABELS = {
@@ -109,10 +110,11 @@ function MatchCard({ match, isSelected, onSelectMatch, isMultiDate = false, curr
   const awayDisplay = match.displayAway || match.shortAway || parts[1] || 'Extérieur';
   const schedule = getMatchScheduleDetails(match, currentTime);
   const country = getLeagueCountryLabel(match.League || match.league);
+  const lateSignals = getLateGameSignals(match) || [];
 
   // Signaux décisionnels critiques (Standard est exclu conformément aux arbitrages validés)
   const hasSignals = match.isFinalPick || isKillSwitch || investSignals.IS_ULTRA_SAFE ||
-    investSignals.IS_SAFE_GOALS || isFalseFav || tension > 5;
+    investSignals.IS_SAFE_GOALS || isFalseFav || tension > 5 || lateSignals.length > 0;
 
   return (
     <div
@@ -218,6 +220,11 @@ function MatchCard({ match, isSelected, onSelectMatch, isMultiDate = false, curr
       {(hasSignals || isFav) && (
         <div className="flex items-center justify-between gap-1.5 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/60">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            {lateSignals.map(signal => (
+              <span key={signal} className="text-[9px] font-mono break-all rounded border border-indigo-500/30 bg-indigo-500/10 px-1.5 py-0.5 text-indigo-700 dark:text-indigo-300">
+                Pré-match · {signal}
+              </span>
+            ))}
             {match.isFinalPick && (
               <Badge variant="success" className="bg-emerald-600 text-white border-emerald-500 shadow-xs flex items-center gap-1 font-mono text-[9px] px-1.5 py-0.5">
                 <Trophy size={10} /> MASTER PICK
