@@ -1,0 +1,3607 @@
+{
+  "metadata": {
+    "competition": "Brazilian Serie A",
+    "fixture": "Palmeiras vs Coritiba",
+    "date": "2026-12-02",
+    "generated_at": "2026-12-01T18:13:41.879878",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-01-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [],
+    "team_streaks": {
+      "home": [
+        "No wins: 3",
+        "No Clean Sheet: 4",
+        "Under 1.5 Team Goals: 4/5",
+        "Over 9.5 Corners: 7/10",
+        "Over 8.5 SOT: 9/10",
+        "Over 3.5 SOT (Team): 8/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 8/10",
+        "Over 22.5 Fouls: 7/10",
+        "Over 11.5 Fouls (Team): 4/5",
+        "Under 38.5 Throws: 7/10",
+        "Over 18.5 Throws (Team): 4/5",
+        "Under 3.5 Offsides: 9/10",
+        "Under 1.5 Offsides (Team): 7/10",
+        "Over 5.5 Keeper Saves: 10/10",
+        "Over 2.5 Keeper Saves (Team): 7/10",
+        "Opponent Under 18.5 Throws: 5/7",
+        "Opponent Over 2.5 Keeper Saves: 8/10",
+        "Opponent Over 1.5 Yellow Cards: 6/8",
+        "Opponent Over 4.5 Corners: 5/7",
+        "Opponent Over 3.5 SOT: 7/10"
+      ],
+      "away": [
+        "Over 8.5 SOT: 7/10",
+        "Over 3.5 SOT (Team): 5/7",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 7/10",
+        "Over 22.5 Fouls: 8/10",
+        "Over 11.5 Fouls (Team): 6/8",
+        "Under 3.5 Offsides: 8/10",
+        "Over 5.5 Keeper Saves: 10/10",
+        "Over 2.5 Keeper Saves (Team): 9/10",
+        "Under 4.5 Yellow Cards: 8/10",
+        "Over 1.5 Yellow Cards (Team): 4/5",
+        "Opponent Under 1.5 Offsides: 7/10",
+        "Opponent Over 2.5 Keeper Saves: 7/10",
+        "Opponent Under 1.5 Yellow Cards: 8/10",
+        "Opponent Over 4.5 Corners: 8/10",
+        "Opponent Over 3.5 SOT: 9/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Palmeiras",
+      "away": "Coritiba"
+    },
+    "cutoff_date_exclusive": "2026-12-02",
+    "season_start": "2026-01-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Opponent Over 16.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Opponent Over 6.5 Corners: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Under 12.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Palmeiras",
+          "opponent_team": "Coritiba",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Coritiba",
+          "opponent_team": "Palmeiras",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.4,
+          "variance": 12.044444444444444,
+          "standard_deviation": 3.470510689285432,
+          "dispersion_index": 2.230452674897119,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 6.0,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.9,
+          "variance": 21.655555555555555,
+          "standard_deviation": 4.653553003411002,
+          "dispersion_index": 3.670433145009416,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 9.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.8,
+          "variance": 7.511111111111111,
+          "standard_deviation": 2.7406406388125952,
+          "dispersion_index": 1.1045751633986929,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 6.5,
+            "q80": 9.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 4.711111111111111,
+          "standard_deviation": 2.1705094128132942,
+          "dispersion_index": 1.0241545893719808,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 5.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.9,
+          "variance": 69.65555555555555,
+          "standard_deviation": 8.345990387938123,
+          "dispersion_index": 3.6854791299235745,
+          "quantiles": {
+            "q20": 12.0,
+            "q50": 20.5,
+            "q80": 26.0
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.4,
+          "variance": 24.044444444444444,
+          "standard_deviation": 4.9035134795822115,
+          "dispersion_index": 1.7943615257048093,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 11.5,
+            "q80": 16.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.3,
+          "variance": 26.233333333333334,
+          "standard_deviation": 5.121848624601603,
+          "dispersion_index": 1.4335154826958105,
+          "quantiles": {
+            "q20": 13.4,
+            "q50": 19.5,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.0,
+          "variance": 45.55555555555556,
+          "standard_deviation": 6.749485577105529,
+          "dispersion_index": 2.6797385620915035,
+          "quantiles": {
+            "q20": 12.0,
+            "q50": 16.5,
+            "q80": 21.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.7,
+          "variance": 7.122222222222222,
+          "standard_deviation": 2.6687491868330793,
+          "dispersion_index": 1.5153664302600471,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 5.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.8,
+          "variance": 15.733333333333333,
+          "standard_deviation": 3.966526608171604,
+          "dispersion_index": 2.017094017094017,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 7.5,
+            "q80": 10.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 5.833333333333333,
+          "standard_deviation": 2.41522945769824,
+          "dispersion_index": 1.6666666666666665,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.5,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.6,
+          "variance": 9.377777777777778,
+          "standard_deviation": 3.062315754094894,
+          "dispersion_index": 1.420875420875421,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 6.0,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.7,
+          "variance": 22.455555555555556,
+          "standard_deviation": 4.738729318662921,
+          "dispersion_index": 1.9192782526115861,
+          "quantiles": {
+            "q20": 7.6,
+            "q50": 12.5,
+            "q80": 14.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.6,
+          "variance": 44.48888888888889,
+          "standard_deviation": 6.669999167083073,
+          "dispersion_index": 2.3918757467144562,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 18.5,
+            "q80": 22.2
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.5,
+          "variance": 86.27777777777777,
+          "standard_deviation": 9.288583195395182,
+          "dispersion_index": 4.663663663663663,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 16.5,
+            "q80": 27.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.9,
+          "variance": 42.32222222222222,
+          "standard_deviation": 6.505553183413554,
+          "dispersion_index": 2.126744835287549,
+          "quantiles": {
+            "q20": 14.0,
+            "q50": 18.5,
+            "q80": 27.4
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.2,
+          "variance": 7.066666666666666,
+          "standard_deviation": 2.6583202716502514,
+          "dispersion_index": 1.139784946236559,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 6.0,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 8.266666666666667,
+          "standard_deviation": 2.8751811537130436,
+          "dispersion_index": 1.7971014492753625,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.0,
+            "q80": 6.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.6,
+          "variance": 5.6,
+          "standard_deviation": 2.3664319132398464,
+          "dispersion_index": 0.8484848484848485,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 6.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.3,
+          "variance": 3.1222222222222222,
+          "standard_deviation": 1.766981104093143,
+          "dispersion_index": 0.9461279461279462,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.2,
+          "variance": 22.622222222222224,
+          "standard_deviation": 4.756282395129858,
+          "dispersion_index": 1.178240740740741,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 20.0,
+            "q80": 22.4
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.4,
+          "variance": 7.822222222222222,
+          "standard_deviation": 2.796823595120404,
+          "dispersion_index": 0.6861598440545809,
+          "quantiles": {
+            "q20": 9.0,
+            "q50": 11.0,
+            "q80": 12.600000000000001
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.7,
+          "variance": 27.122222222222224,
+          "standard_deviation": 5.207899981971834,
+          "dispersion_index": 1.4503862150920976,
+          "quantiles": {
+            "q20": 13.4,
+            "q50": 21.0,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "Palmeiras",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.6,
+          "variance": 13.822222222222223,
+          "standard_deviation": 3.7178249316263163,
+          "dispersion_index": 0.8326639892904952,
+          "quantiles": {
+            "q20": 13.6,
+            "q50": 16.5,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.5,
+          "variance": 5.166666666666667,
+          "standard_deviation": 2.273030282830976,
+          "dispersion_index": 1.4761904761904763,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 3.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.0,
+          "variance": 14.222222222222221,
+          "standard_deviation": 3.7712361663282534,
+          "dispersion_index": 1.7777777777777777,
+          "quantiles": {
+            "q20": 5.4,
+            "q50": 8.0,
+            "q80": 10.4
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.6,
+          "variance": 3.6,
+          "standard_deviation": 1.8973665961010275,
+          "dispersion_index": 1.3846153846153846,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 2.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.9,
+          "variance": 8.988888888888889,
+          "standard_deviation": 2.998147576235848,
+          "dispersion_index": 1.3027375201288245,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 6.5,
+            "q80": 10.0
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.5,
+          "variance": 8.277777777777779,
+          "standard_deviation": 2.8771127502720115,
+          "dispersion_index": 0.9738562091503269,
+          "quantiles": {
+            "q20": 5.8,
+            "q50": 8.5,
+            "q80": 11.0
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.7,
+          "variance": 45.78888888888889,
+          "standard_deviation": 6.766748767974831,
+          "dispersion_index": 2.110087045570917,
+          "quantiles": {
+            "q20": 18.0,
+            "q50": 20.5,
+            "q80": 24.8
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.3,
+          "variance": 97.34444444444445,
+          "standard_deviation": 9.866328823044793,
+          "dispersion_index": 5.319368548876746,
+          "quantiles": {
+            "q20": 9.0,
+            "q50": 15.0,
+            "q80": 29.0
+          }
+        },
+        {
+          "subject_team": "Coritiba",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.9,
+          "variance": 51.21111111111111,
+          "standard_deviation": 7.156193898373011,
+          "dispersion_index": 2.3384069000507357,
+          "quantiles": {
+            "q20": 15.6,
+            "q50": 20.5,
+            "q80": 27.4
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
+    "league": "Brazilian Serie A",
+    "fixture": "Palmeiras vs Coritiba",
+    "date": "2026-12-02",
+    "kickoff_utc": "2026-12-03T00:30:00+00:00",
+    "captured_at_utc": "2026-12-01T23:13:41.879916+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261124_CHAPECOENSE_PALMEIRAS",
+          "reason": null,
+          "date": "2026-11-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              10
+            ],
+            "SOT": [
+              8,
+              6
+            ],
+            "SHOTS": [
+              10,
+              26
+            ],
+            "THROWS": [
+              6,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_PALMEIRAS_FLAMENGO",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              10
+            ],
+            "SOT": [
+              6,
+              7
+            ],
+            "SHOTS": [
+              13,
+              17
+            ],
+            "THROWS": [
+              21,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261118_CRUZEIRO_PALMEIRAS",
+          "reason": null,
+          "date": "2026-11-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              1
+            ],
+            "SOT": [
+              5,
+              3
+            ],
+            "SHOTS": [
+              16,
+              8
+            ],
+            "THROWS": [
+              21,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261105_PALMEIRAS_REMO",
+          "reason": null,
+          "date": "2026-11-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              9,
+              5
+            ],
+            "SHOTS": [
+              19,
+              11
+            ],
+            "THROWS": [
+              23,
+              12
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_SANTOSFC_PALMEIRAS",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              3
+            ],
+            "SOT": [
+              5,
+              5
+            ],
+            "SHOTS": [
+              16,
+              14
+            ],
+            "THROWS": [
+              12,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_PALMEIRAS_BRAGANTINO",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              9
+            ],
+            "SOT": [
+              7,
+              2
+            ],
+            "SHOTS": [
+              24,
+              11
+            ],
+            "THROWS": [
+              10,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_ATHLETICOPR_PALMEIRAS",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              16,
+              1
+            ],
+            "SOT": [
+              6,
+              3
+            ],
+            "SHOTS": [
+              24,
+              6
+            ],
+            "THROWS": [
+              30,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_PALMEIRAS_CORINTHIANS",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              3
+            ],
+            "SOT": [
+              8,
+              3
+            ],
+            "SHOTS": [
+              22,
+              12
+            ],
+            "THROWS": [
+              18,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261009_PALMEIRAS_BAHIA",
+          "reason": null,
+          "date": "2026-10-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              3
+            ],
+            "SOT": [
+              11,
+              1
+            ],
+            "SHOTS": [
+              26,
+              10
+            ],
+            "THROWS": [
+              11,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_GRÊMIO_PALMEIRAS",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              9
+            ],
+            "SOT": [
+              4,
+              10
+            ],
+            "SHOTS": [
+              7,
+              31
+            ],
+            "THROWS": [
+              15,
+              21
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261129_CORITIBA_FLAMENGO",
+          "reason": null,
+          "date": "2026-11-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              5
+            ],
+            "SOT": [
+              7,
+              7
+            ],
+            "SHOTS": [
+              16,
+              20
+            ],
+            "THROWS": [
+              10,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_BAHIA_CORITIBA",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              9
+            ],
+            "SOT": [
+              4,
+              5
+            ],
+            "SHOTS": [
+              14,
+              11
+            ],
+            "THROWS": [
+              14,
+              9
+            ]
+          }
+        },
+        {
+          "match_id": "20261118_CORITIBA_SANTOSFC",
+          "reason": null,
+          "date": "2026-11-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              4,
+              6
+            ],
+            "SHOTS": [
+              14,
+              13
+            ],
+            "THROWS": [
+              25,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20261104_INTERNACIONAL_CORITIBA",
+          "reason": null,
+          "date": "2026-11-04",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              15,
+              2
+            ],
+            "SOT": [
+              6,
+              1
+            ],
+            "SHOTS": [
+              19,
+              6
+            ],
+            "THROWS": [
+              27,
+              29
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_CORITIBA_ECVITÓRIA",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              7,
+              1
+            ],
+            "SHOTS": [
+              20,
+              7
+            ],
+            "THROWS": [
+              27,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261026_CORITIBA_GRÊMIO",
+          "reason": null,
+          "date": "2026-10-26",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              10
+            ],
+            "SOT": [
+              4,
+              6
+            ],
+            "SHOTS": [
+              12,
+              18
+            ],
+            "THROWS": [
+              18,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_ATLÉTICOMINEIRO_CORITIBA",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              10,
+              5
+            ],
+            "SOT": [
+              10,
+              3
+            ],
+            "SHOTS": [
+              23,
+              13
+            ],
+            "THROWS": [
+              18,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20261012_CORITIBA_BOTAFOGO",
+          "reason": null,
+          "date": "2026-10-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              7
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              13,
+              18
+            ],
+            "THROWS": [
+              15,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20261009_FLUMINENSE_CORITIBA",
+          "reason": null,
+          "date": "2026-10-09",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              2
+            ],
+            "SOT": null,
+            "SHOTS": [
+              22,
+              8
+            ],
+            "THROWS": [
+              13,
+              8
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_VASCODAGAMA_CORITIBA",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              12,
+              2
+            ],
+            "SOT": [
+              11,
+              1
+            ],
+            "SHOTS": [
+              32,
+              4
+            ],
+            "THROWS": [
+              29,
+              33
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.0,
+      "label": "Reposé",
+      "days_rest": 8
+    },
+    "away": {
+      "index_score": 0.57,
+      "label": "Fatigué",
+      "days_rest": 3
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 16,
+          "success_matches": 3,
+          "index": 0.19
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 12,
+          "failed_matches": 1,
+          "index": 0.08
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 9,
+          "failed_matches": 1,
+          "index": 0.11
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 24,
+          "success_matches": 5,
+          "index": 0.21
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 7,
+          "failed_matches": 3,
+          "index": 0.43
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 12,
+          "success_matches": 2,
+          "index": 0.17
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 1,
+          "index": 0.25
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 28,
+          "tied": 30,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 16,
+          "tied": 11,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 19,
+          "tied": 15,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 8,
+          "tied": 4,
+          "losing": 0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 9,
+          "tied": 22,
+          "losing": 12
+        },
+        "conceded": {
+          "winning": 14,
+          "tied": 23,
+          "losing": 17
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 4,
+          "tied": 10,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 5,
+          "tied": 12,
+          "losing": 13
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        8,
+        6,
+        6,
+        8,
+        5,
+        4
+      ],
+      "home_conceded": [
+        1,
+        1,
+        2,
+        4,
+        0,
+        4
+      ],
+      "away_scored": [
+        1,
+        1,
+        6,
+        6,
+        2,
+        3
+      ],
+      "away_conceded": [
+        2,
+        5,
+        4,
+        6,
+        8,
+        5
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        8,
+        6,
+        6,
+        8,
+        5,
+        4
+      ],
+      "home_conceded": [
+        1,
+        1,
+        2,
+        4,
+        0,
+        4
+      ],
+      "away_scored": [
+        1,
+        1,
+        6,
+        6,
+        2,
+        3
+      ],
+      "away_conceded": [
+        2,
+        5,
+        4,
+        6,
+        8,
+        5
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        4,
+        2,
+        3,
+        3,
+        0,
+        2
+      ],
+      "home_conceded": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "away_scored": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "away_conceded": [
+        0,
+        2,
+        1,
+        2,
+        3,
+        3
+      ]
+    }
+  }
+}

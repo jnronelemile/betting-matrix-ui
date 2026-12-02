@@ -1,0 +1,3613 @@
+{
+  "metadata": {
+    "competition": "Scottish Premiership",
+    "fixture": "Falkirk FC vs Motherwell FC",
+    "date": "2026-12-02",
+    "generated_at": "2026-12-01T18:13:34.985081",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "No losses: 5",
+      "Under 9.5 Corners: 4/5",
+      "Under 10.5 Corners: 5/5",
+      "Under 4.5 Corners (Team): 4/5",
+      "Over 22.5 Fouls: 5/5",
+      "Over 11.5 Fouls (Team): 5/5",
+      "Over 38.5 Throws: 4/5",
+      "Under 1.5 Offsides (Team): 4/5",
+      "Over 1.5 Yellow Cards (Team): 5/5",
+      "Opponent Over 11.5 Fouls: 5/5",
+      "Opponent Over 18.5 Throws: 5/5"
+    ],
+    "team_streaks": {
+      "home": [
+        "Scoring: 13",
+        "No Clean Sheet: 3",
+        "Over 2.5 Goals: 7/10",
+        "Over 0.5 Team Goals: 10/10",
+        "BTTS Yes: 7/10",
+        "Under 4.5 Corners (Team): 7/10",
+        "Over 8.5 SOT: 7/10",
+        "Over 22.5 Shots: 8/10",
+        "Over 22.5 Fouls: 10/10",
+        "Over 11.5 Fouls (Team): 8/10",
+        "Over 38.5 Throws: 9/10",
+        "Over 18.5 Throws (Team): 7/10",
+        "Under 3.5 Offsides: 7/10",
+        "Under 1.5 Offsides (Team): 7/10",
+        "Over 5.5 Keeper Saves: 8/10",
+        "Over 2.5 Keeper Saves (Team): 8/10",
+        "Opponent Over 18.5 Throws: 9/10",
+        "Opponent Over 1.5 Offsides: 5/7",
+        "Opponent Over 1.5 Yellow Cards: 7/10",
+        "Opponent Over 4.5 Corners: 7/10",
+        "Opponent Over 3.5 SOT: 8/10",
+        "First to score: 10/10",
+        "First half winner: 7/10"
+      ],
+      "away": [
+        "Scoring: 5",
+        "Over 0.5 Team Goals: 7/10",
+        "Over 4.5 Corners (Team): 7/10",
+        "Over 3.5 SOT (Team): 8/10",
+        "Over 38.5 Throws: 8/10",
+        "Over 18.5 Throws (Team): 9/10",
+        "Under 3.5 Offsides: 8/10",
+        "Under 1.5 Offsides (Team): 8/10",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Opponent Under 11.5 Fouls: 8/10",
+        "Opponent Over 18.5 Throws: 8/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Falkirk FC",
+      "away": "Motherwell FC"
+    },
+    "cutoff_date_exclusive": "2026-12-02",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 4/5",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Under 14.5 Shots (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Over 20.5 Throws (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 4/5",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "OVER",
+          "label": "Opponent Over 20.5 Throws: 4/5",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "OVER",
+          "label": "Opponent Over 22.5 Throws: 4/5",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 Corners: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Opponent Over 6.5 Corners: 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Opponent Over 4.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Opponent Over 5.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 5/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Opponent Over 14.5 Shots: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 6/7",
+          "history_count": 7,
+          "usable_recent_count": 7,
+          "window": 7,
+          "successes": 6,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "opponent_team": "Motherwell FC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "opponent_team": "Falkirk FC",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.9,
+          "variance": 7.877777777777778,
+          "standard_deviation": 2.8067379246694513,
+          "dispersion_index": 2.01994301994302,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 3.0,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.2,
+          "variance": 14.844444444444445,
+          "standard_deviation": 3.852848873813304,
+          "dispersion_index": 2.0617283950617282,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 6.0,
+            "q80": 10.600000000000001
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.6,
+          "variance": 3.6,
+          "standard_deviation": 1.8973665961010275,
+          "dispersion_index": 0.782608695652174,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 4.5,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.8,
+          "variance": 12.622222222222222,
+          "standard_deviation": 3.552776691859794,
+          "dispersion_index": 2.1762452107279695,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.0,
+            "q80": 9.4
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.8,
+          "variance": 19.511111111111113,
+          "standard_deviation": 4.417138339593985,
+          "dispersion_index": 1.6534839924670435,
+          "quantiles": {
+            "q20": 9.2,
+            "q50": 13.0,
+            "q80": 14.2
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.1,
+          "variance": 78.76666666666667,
+          "standard_deviation": 8.875058685251984,
+          "dispersion_index": 4.606237816764132,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 15.5,
+            "q80": 23.2
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 22.6,
+          "variance": 42.266666666666666,
+          "standard_deviation": 6.501281924871945,
+          "dispersion_index": 1.8702064896755162,
+          "quantiles": {
+            "q20": 17.8,
+            "q50": 21.5,
+            "q80": 25.6
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 27.2,
+          "variance": 28.622222222222224,
+          "standard_deviation": 5.3499740393970345,
+          "dispersion_index": 1.0522875816993464,
+          "quantiles": {
+            "q20": 25.4,
+            "q50": 27.5,
+            "q80": 32.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 4.722222222222222,
+          "standard_deviation": 2.173067468400883,
+          "dispersion_index": 0.8585858585858586,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.5,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.3,
+          "variance": 19.344444444444445,
+          "standard_deviation": 4.3982319680121975,
+          "dispersion_index": 3.070546737213404,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 5.0,
+            "q80": 9.8
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.8,
+          "variance": 4.622222222222222,
+          "standard_deviation": 2.1499353995462798,
+          "dispersion_index": 0.9629629629629629,
+          "quantiles": {
+            "q20": 3.6,
+            "q50": 4.5,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.8,
+          "variance": 16.844444444444445,
+          "standard_deviation": 4.1041983924323695,
+          "dispersion_index": 2.9042145593869733,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 5.5,
+            "q80": 6.800000000000001
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.0,
+          "variance": 18.666666666666668,
+          "standard_deviation": 4.320493798938574,
+          "dispersion_index": 1.435897435897436,
+          "quantiles": {
+            "q20": 9.6,
+            "q50": 14.5,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.0,
+          "variance": 58.888888888888886,
+          "standard_deviation": 7.6739096221475585,
+          "dispersion_index": 3.6805555555555554,
+          "quantiles": {
+            "q20": 10.6,
+            "q50": 14.5,
+            "q80": 24.2
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 21.5,
+          "variance": 5.388888888888889,
+          "standard_deviation": 2.3213980461973533,
+          "dispersion_index": 0.25064599483204136,
+          "quantiles": {
+            "q20": 19.8,
+            "q50": 21.0,
+            "q80": 23.4
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.5,
+          "variance": 32.27777777777778,
+          "standard_deviation": 5.681353516353104,
+          "dispersion_index": 1.5745257452574526,
+          "quantiles": {
+            "q20": 18.8,
+            "q50": 21.5,
+            "q80": 24.2
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.285714285714286,
+          "variance": 8.904761904761905,
+          "standard_deviation": 2.984084768360628,
+          "dispersion_index": 2.077777777777778,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.0,
+            "q80": 6.600000000000001
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.714285714285714,
+          "variance": 10.904761904761905,
+          "standard_deviation": 3.3022358947782493,
+          "dispersion_index": 1.4135802469135803,
+          "quantiles": {
+            "q20": 6.0,
+            "q50": 7.0,
+            "q80": 9.400000000000002
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.285714285714286,
+          "variance": 5.238095238095238,
+          "standard_deviation": 2.2886885410853175,
+          "dispersion_index": 1.2222222222222223,
+          "quantiles": {
+            "q20": 2.4000000000000004,
+            "q50": 5.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.571428571428571,
+          "variance": 12.952380952380953,
+          "standard_deviation": 3.5989416433697494,
+          "dispersion_index": 2.324786324786325,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 5.0,
+            "q80": 8.400000000000002
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.285714285714286,
+          "variance": 14.238095238095237,
+          "standard_deviation": 3.773340063934768,
+          "dispersion_index": 1.1589147286821704,
+          "quantiles": {
+            "q20": 10.4,
+            "q50": 12.0,
+            "q80": 14.600000000000001
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.571428571428571,
+          "variance": 35.61904761904762,
+          "standard_deviation": 5.968169536721256,
+          "dispersion_index": 2.287461773700306,
+          "quantiles": {
+            "q20": 10.4,
+            "q50": 15.0,
+            "q80": 21.600000000000005
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 24.0,
+          "variance": 47.333333333333336,
+          "standard_deviation": 6.879922480183431,
+          "dispersion_index": 1.9722222222222223,
+          "quantiles": {
+            "q20": 18.6,
+            "q50": 22.0,
+            "q80": 27.400000000000002
+          }
+        },
+        {
+          "subject_team": "Falkirk FC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 23.428571428571427,
+          "variance": 42.285714285714285,
+          "standard_deviation": 6.502746672423452,
+          "dispersion_index": 1.8048780487804879,
+          "quantiles": {
+            "q20": 17.6,
+            "q50": 23.0,
+            "q80": 29.400000000000002
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.857142857142857,
+          "variance": 6.809523809523809,
+          "standard_deviation": 2.6095064302514777,
+          "dispersion_index": 1.1626016260162602,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 7.0,
+            "q80": 7.800000000000001
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 7.428571428571429,
+          "variance": 11.952380952380953,
+          "standard_deviation": 3.4572215654165053,
+          "dispersion_index": 1.608974358974359,
+          "quantiles": {
+            "q20": 5.4,
+            "q50": 7.0,
+            "q80": 9.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.857142857142857,
+          "variance": 4.142857142857143,
+          "standard_deviation": 2.0354009783964297,
+          "dispersion_index": 0.7073170731707318,
+          "quantiles": {
+            "q20": 4.2,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.0,
+          "variance": 3.0,
+          "standard_deviation": 1.7320508075688772,
+          "dispersion_index": 0.5,
+          "quantiles": {
+            "q20": 6.0,
+            "q50": 6.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.0,
+          "variance": 24.0,
+          "standard_deviation": 4.898979485566356,
+          "dispersion_index": 1.6,
+          "quantiles": {
+            "q20": 10.400000000000002,
+            "q50": 16.0,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.142857142857142,
+          "variance": 29.80952380952381,
+          "standard_deviation": 5.459809869356607,
+          "dispersion_index": 1.5572139303482588,
+          "quantiles": {
+            "q20": 15.2,
+            "q50": 19.0,
+            "q80": 23.8
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.714285714285715,
+          "variance": 13.904761904761905,
+          "standard_deviation": 3.728908942943218,
+          "dispersion_index": 0.7849462365591398,
+          "quantiles": {
+            "q20": 15.2,
+            "q50": 18.0,
+            "q80": 20.6
+          }
+        },
+        {
+          "subject_team": "Motherwell FC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 7,
+          "recent_count": 7,
+          "valid_count": 7,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.714285714285715,
+          "variance": 40.23809523809524,
+          "standard_deviation": 6.343350474165466,
+          "dispersion_index": 2.271505376344086,
+          "quantiles": {
+            "q20": 13.400000000000002,
+            "q50": 20.0,
+            "q80": 22.0
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
+    "league": "Scottish Premiership",
+    "fixture": "Falkirk FC vs Motherwell FC",
+    "date": "2026-12-02",
+    "kickoff_utc": "2026-12-02T19:45:00+00:00",
+    "captured_at_utc": "2026-12-01T23:13:34.985117+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261128_RANGERSFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-11-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              1
+            ],
+            "SOT": [
+              11,
+              2
+            ],
+            "SHOTS": [
+              37,
+              3
+            ],
+            "THROWS": [
+              28,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_FALKIRKFC_STJOHNSTONEFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              6
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              12,
+              12
+            ],
+            "THROWS": [
+              21,
+              30
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_HEARTOFMIDLOTHIANFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              6,
+              7
+            ],
+            "SHOTS": [
+              16,
+              14
+            ],
+            "THROWS": [
+              33,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_FALKIRKFC_CELTICFC",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": null,
+            "SOT": [
+              2,
+              9
+            ],
+            "SHOTS": [
+              6,
+              24
+            ],
+            "THROWS": [
+              17,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_ABERDEENFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              4
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              15,
+              13
+            ],
+            "THROWS": [
+              26,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20261024_FALKIRKFC_KILMARNOCKFC",
+          "reason": null,
+          "date": "2026-10-24",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              7
+            ],
+            "SOT": null,
+            "SHOTS": [
+              18,
+              10
+            ],
+            "THROWS": [
+              37,
+              27
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_HIBERNIANFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              3
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              17,
+              10
+            ],
+            "THROWS": [
+              32,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_FALKIRKFC_DUNDEEFC",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              10
+            ],
+            "SOT": [
+              5,
+              11
+            ],
+            "SHOTS": [
+              15,
+              23
+            ],
+            "THROWS": [
+              22,
+              15
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_STJOHNSTONEFC_FALKIRKFC",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              8
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              8,
+              14
+            ],
+            "THROWS": [
+              26,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20260915_FALKIRKFC_HEARTOFMIDLOTHIANFC",
+          "reason": null,
+          "date": "2026-09-15",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              4
+            ],
+            "SOT": [
+              4,
+              4
+            ],
+            "SHOTS": [
+              13,
+              9
+            ],
+            "THROWS": [
+              18,
+              32
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261128_MOTHERWELLFC_HIBERNIANFC",
+          "reason": null,
+          "date": "2026-11-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              10,
+              9
+            ],
+            "THROWS": [
+              21,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_MOTHERWELLFC_RANGERSFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              13
+            ],
+            "SOT": [
+              4,
+              10
+            ],
+            "SHOTS": [
+              5,
+              29
+            ],
+            "THROWS": [
+              21,
+              25
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_DUNDEEUNITEDFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              7
+            ],
+            "SOT": [
+              6,
+              6
+            ],
+            "SHOTS": [
+              24,
+              17
+            ],
+            "THROWS": [
+              6,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_MOTHERWELLFC_STMIRRENFC",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              3
+            ],
+            "SOT": [
+              2,
+              1
+            ],
+            "SHOTS": [
+              11,
+              5
+            ],
+            "THROWS": [
+              25,
+              26
+            ]
+          }
+        },
+        {
+          "match_id": "20261028_STJOHNSTONEFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-10-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              8
+            ],
+            "SOT": [
+              3,
+              9
+            ],
+            "SHOTS": [
+              15,
+              17
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_MOTHERWELLFC_HEARTOFMIDLOTHIANFC",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              5
+            ],
+            "SOT": [
+              5,
+              5
+            ],
+            "SHOTS": [
+              17,
+              14
+            ],
+            "THROWS": [
+              20,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_KILMARNOCKFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": [
+              6,
+              7
+            ],
+            "SHOTS": [
+              16,
+              16
+            ],
+            "THROWS": [
+              23,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_MOTHERWELLFC_CELTICFC",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              9
+            ],
+            "SOT": [
+              2,
+              15
+            ],
+            "SHOTS": [
+              8,
+              25
+            ],
+            "THROWS": [
+              25,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20260919_DUNDEEFC_MOTHERWELLFC",
+          "reason": null,
+          "date": "2026-09-19",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              9
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              11,
+              16
+            ],
+            "THROWS": [
+              22,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20260915_MOTHERWELLFC_ABERDEENFC",
+          "reason": null,
+          "date": "2026-09-15",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              2
+            ],
+            "SOT": [
+              5,
+              4
+            ],
+            "SHOTS": [
+              13,
+              12
+            ],
+            "THROWS": [
+              22,
+              18
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 5,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 6,
+          "failed_matches": 3,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 3,
+          "success_matches": 0,
+          "index": 0.0
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 12,
+          "success_matches": 3,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 2,
+          "index": 0.33
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 9,
+          "tied": 12,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 9,
+          "tied": 6,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 4,
+          "tied": 6,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 3,
+          "tied": 4,
+          "losing": 1
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 5,
+          "tied": 9,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 11,
+          "losing": 6
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 1,
+          "tied": 6,
+          "losing": 4
+        },
+        "conceded": {
+          "winning": 6,
+          "tied": 6,
+          "losing": 1
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        3,
+        1,
+        4,
+        1,
+        2,
+        0
+      ],
+      "home_conceded": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        4
+      ],
+      "away_scored": [
+        2,
+        2,
+        3,
+        2,
+        0,
+        2
+      ],
+      "away_conceded": [
+        2,
+        2,
+        5,
+        2,
+        1,
+        1
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        3,
+        1,
+        4,
+        1,
+        2,
+        0
+      ],
+      "home_conceded": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        4
+      ],
+      "away_scored": [
+        2,
+        2,
+        3,
+        2,
+        0,
+        2
+      ],
+      "away_conceded": [
+        2,
+        2,
+        5,
+        2,
+        1,
+        1
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        3,
+        1,
+        3,
+        1,
+        2,
+        0
+      ],
+      "home_conceded": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2
+      ],
+      "away_scored": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "away_conceded": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

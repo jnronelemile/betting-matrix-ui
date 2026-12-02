@@ -6,7 +6,7 @@
     "league_id": 47,
     "league_name": "Premier League",
     "method_version": "0.3.0",
-    "session_folder": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+    "session_folder": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
     "run_id": null,
     "decision_effect": "NONE",
     "temporal_certification": "PRE_MATCH_OPERATIONAL_EVALUATION",
@@ -18,15 +18,15 @@
       "initial_rating": 1500.0
     },
     "cutoff_contract": "strictly_before_cutoff",
-    "target_cutoff": "2026-11-27",
+    "target_cutoff": "2026-12-01",
     "components_evaluated": [
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized",
       "derby_and_rivalry_intelligence"
     ],
     "batch_provenance": {
-      "batch_file": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-05-Novembre-2026.json",
-      "batch_sha256": "06c10da63cdabacdbea6b9f5ec6ba9bae7cce57fbb690c7c99adeed110b2fbd3",
+      "batch_file": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-01-A_Decembre-2026.json",
+      "batch_sha256": "b8abaf1b4dbc2d92d6c4d79d38eeaff4238fde67b3298e34fd80aba7150241e7",
       "target_fixtures_count": 10
     },
     "sqlite_provenance": {
@@ -34,14 +34,14 @@
       "access_mode": "READ_ONLY_URI_QUERY_ONLY",
       "is_sealed_snapshot": false,
       "isolation_status": "LIVE_SHARED_DB_READ_ONLY_CONNECTION",
-      "historical_matches_replayed": 1250,
-      "historical_dataset_sha256": "2029f19b305e97ace99ee7c5675b24c5bd46f6fb130f42c3cd7aa58b885b5663"
+      "historical_matches_replayed": 1260,
+      "historical_dataset_sha256": "3b8d1aa7e5871b87de86fc187e70eb0035cedc60d7c2e64276231edea9892e72"
     },
     "rivalry_registry_summary": {
       "registry_file": "rivalry_registry_pl.json",
       "total_registered_rivalries": 33,
-      "target_matches_with_rivalry": 1,
-      "target_matches_without_rivalry": 9
+      "target_matches_with_rivalry": 3,
+      "target_matches_without_rivalry": 7
     },
     "interpretation_notice": "Statistiques purement descriptives et contextuelles d'avant-match. L'espérance de score Elo ne constitue pas une probabilité 1X2 calibrée. temporal_certification = PRE_MATCH_OPERATIONAL_EVALUATION. decision_effect = NONE. Aucune influence sur le moteur V9."
   },
@@ -96705,323 +96705,15 @@
         "decision_effect": "NONE"
       },
       "decision_effect": "NONE"
-    }
-  ],
-  "current_season_active_standings": [
-    {
-      "rank": 1,
-      "team_name": "Arsenal",
-      "rating": 1701.06,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
     },
-    {
-      "rank": 2,
-      "team_name": "Manchester City",
-      "rating": 1642.73,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 3,
-      "team_name": "Liverpool",
-      "rating": 1603.31,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 4,
-      "team_name": "AFC Bournemouth",
-      "rating": 1579.71,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 5,
-      "team_name": "Brighton & Hove Albion",
-      "rating": 1573.42,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 6,
-      "team_name": "Aston Villa",
-      "rating": 1566.55,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 7,
-      "team_name": "Brentford",
-      "rating": 1544.25,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 8,
-      "team_name": "Leeds United",
-      "rating": 1540.52,
-      "matches_observed_season": 11,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 9,
-      "team_name": "Manchester United",
-      "rating": 1539.45,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 10,
-      "team_name": "Chelsea",
-      "rating": 1524.0,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 11,
-      "team_name": "Everton",
-      "rating": 1519.37,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 12,
-      "team_name": "Hull City",
-      "rating": 1509.74,
-      "matches_observed_season": 11,
-      "matches_observed_total": 11
-    },
-    {
-      "rank": 13,
-      "team_name": "Newcastle United",
-      "rating": 1509.61,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 14,
-      "team_name": "Fulham",
-      "rating": 1506.96,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 15,
-      "team_name": "Sunderland AFC",
-      "rating": 1499.26,
-      "matches_observed_season": 11,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 16,
-      "team_name": "Nottingham Forest",
-      "rating": 1485.52,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 17,
-      "team_name": "Coventry City",
-      "rating": 1481.99,
-      "matches_observed_season": 11,
-      "matches_observed_total": 11
-    },
-    {
-      "rank": 18,
-      "team_name": "Ipswich Town",
-      "rating": 1480.94,
-      "matches_observed_season": 11,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 19,
-      "team_name": "Tottenham Hotspur",
-      "rating": 1477.16,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 20,
-      "team_name": "Crystal Palace",
-      "rating": 1451.24,
-      "matches_observed_season": 11,
-      "matches_observed_total": 125
-    }
-  ],
-  "all_time_tracked_standings": [
-    {
-      "rank": 1,
-      "team_name": "Arsenal",
-      "rating": 1701.06,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 2,
-      "team_name": "Manchester City",
-      "rating": 1642.73,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 3,
-      "team_name": "Liverpool",
-      "rating": 1603.31,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 4,
-      "team_name": "AFC Bournemouth",
-      "rating": 1579.71,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 5,
-      "team_name": "Brighton & Hove Albion",
-      "rating": 1573.42,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 6,
-      "team_name": "Aston Villa",
-      "rating": 1566.55,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 7,
-      "team_name": "Brentford",
-      "rating": 1544.25,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 8,
-      "team_name": "Leeds United",
-      "rating": 1540.52,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 9,
-      "team_name": "Manchester United",
-      "rating": 1539.45,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 10,
-      "team_name": "Chelsea",
-      "rating": 1524.0,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 11,
-      "team_name": "Everton",
-      "rating": 1519.37,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 12,
-      "team_name": "Hull City",
-      "rating": 1509.74,
-      "matches_observed_total": 11
-    },
-    {
-      "rank": 13,
-      "team_name": "Newcastle United",
-      "rating": 1509.61,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 14,
-      "team_name": "Fulham",
-      "rating": 1506.96,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 15,
-      "team_name": "Sunderland AFC",
-      "rating": 1499.26,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 16,
-      "team_name": "Nottingham Forest",
-      "rating": 1485.52,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 17,
-      "team_name": "Coventry City",
-      "rating": 1481.99,
-      "matches_observed_total": 11
-    },
-    {
-      "rank": 18,
-      "team_name": "Ipswich Town",
-      "rating": 1480.94,
-      "matches_observed_total": 49
-    },
-    {
-      "rank": 19,
-      "team_name": "Tottenham Hotspur",
-      "rating": 1477.16,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 20,
-      "team_name": "West Ham United",
-      "rating": 1470.09,
-      "matches_observed_total": 114
-    },
-    {
-      "rank": 21,
-      "team_name": "Crystal Palace",
-      "rating": 1451.24,
-      "matches_observed_total": 125
-    },
-    {
-      "rank": 22,
-      "team_name": "Wolverhampton Wanderers",
-      "rating": 1391.19,
-      "matches_observed_total": 114
-    },
-    {
-      "rank": 23,
-      "team_name": "Burnley",
-      "rating": 1391.12,
-      "matches_observed_total": 76
-    },
-    {
-      "rank": 24,
-      "team_name": "Leicester City",
-      "rating": 1387.66,
-      "matches_observed_total": 38
-    },
-    {
-      "rank": 25,
-      "team_name": "Luton Town",
-      "rating": 1384.36,
-      "matches_observed_total": 38
-    },
-    {
-      "rank": 26,
-      "team_name": "Sheffield United",
-      "rating": 1340.89,
-      "matches_observed_total": 38
-    },
-    {
-      "rank": 27,
-      "team_name": "Southampton FC",
-      "rating": 1336.72,
-      "matches_observed_total": 38
-    }
-  ],
-  "target_fixtures": [
     {
       "match_id": "20261127_NOTTINGHAMFOREST_CHELSEA",
       "date": "2026-11-27",
       "season_key": "2026-2027",
       "home_team": "Nottingham Forest",
       "away_team": "Chelsea",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 3,
+      "score_away": 2,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97091,13 +96783,89 @@
       "decision_effect": "NONE"
     },
     {
+      "match_id": "20261128_IPSWICHTOWN_ASTONVILLA",
+      "date": "2026-11-28",
+      "season_key": "2026-2027",
+      "home_team": "Ipswich Town",
+      "away_team": "Aston Villa",
+      "score_home": 2,
+      "score_away": 2,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1480.94,
+          "rank_in_league": 18,
+          "matches_observed_season": 11,
+          "matches_observed_total": 49,
+          "matches_observed": 49,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1566.55,
+          "rank_in_league": 6,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "matches_observed": 125,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": -85.61,
+        "expected_score_home": 0.427679,
+        "expected_score_away": 0.572321
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1540.57,
+          "schedule_difficulty_vs_active_mean": 3.73,
+          "schedule_difficulty_vs_nominal_anchor": 40.57,
+          "opp_strength_l5_contextualized_gap_avg": 3.73,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1549.39,
+          "schedule_difficulty_vs_active_mean": 12.55,
+          "schedule_difficulty_vs_nominal_anchor": 49.39,
+          "opp_strength_l5_contextualized_gap_avg": 12.55,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
       "match_id": "20261128_LEEDSUNITED_COVENTRYCITY",
       "date": "2026-11-28",
       "season_key": "2026-2027",
       "home_team": "Leeds United",
       "away_team": "Coventry City",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 3,
+      "score_away": 0,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97172,8 +96940,8 @@
       "season_key": "2026-2027",
       "home_team": "Manchester United",
       "away_team": "Brentford",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 0,
+      "score_away": 4,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97243,53 +97011,53 @@
       "decision_effect": "NONE"
     },
     {
-      "match_id": "20261128_IPSWICHTOWN_ASTONVILLA",
-      "date": "2026-11-28",
+      "match_id": "20261129_ARSENAL_MANCHESTERCITY",
+      "date": "2026-11-29",
       "season_key": "2026-2027",
-      "home_team": "Ipswich Town",
-      "away_team": "Aston Villa",
-      "score_home": null,
-      "score_away": null,
+      "home_team": "Arsenal",
+      "away_team": "Manchester City",
+      "score_home": 2,
+      "score_away": 2,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
         "home": {
-          "rating_pre_match": 1480.94,
-          "rank_in_league": 18,
-          "matches_observed_season": 11,
-          "matches_observed_total": 49,
-          "matches_observed": 49,
-          "is_new_entrant": false,
-          "is_returning_after_absence": false
-        },
-        "away": {
-          "rating_pre_match": 1566.55,
-          "rank_in_league": 6,
+          "rating_pre_match": 1701.06,
+          "rank_in_league": 1,
           "matches_observed_season": 11,
           "matches_observed_total": 125,
           "matches_observed": 125,
           "is_new_entrant": false,
           "is_returning_after_absence": false
         },
-        "diff_home_minus_away": -85.61,
-        "expected_score_home": 0.427679,
-        "expected_score_away": 0.572321
+        "away": {
+          "rating_pre_match": 1642.73,
+          "rank_in_league": 2,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "matches_observed": 125,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 58.33,
+        "expected_score_home": 0.631169,
+        "expected_score_away": 0.368831
       },
       "opponent_quality": {
         "home": {
-          "opp_strength_l5_avg": 1540.57,
-          "schedule_difficulty_vs_active_mean": 3.73,
-          "schedule_difficulty_vs_nominal_anchor": 40.57,
-          "opp_strength_l5_contextualized_gap_avg": 3.73,
+          "opp_strength_l5_avg": 1521.55,
+          "schedule_difficulty_vs_active_mean": -15.29,
+          "schedule_difficulty_vs_nominal_anchor": 21.55,
+          "opp_strength_l5_contextualized_gap_avg": -15.29,
           "n_opponents_observed": 5,
           "n_contextualized_gaps_observed": 5,
           "flags": []
         },
         "away": {
-          "opp_strength_l5_avg": 1549.39,
-          "schedule_difficulty_vs_active_mean": 12.55,
-          "schedule_difficulty_vs_nominal_anchor": 49.39,
-          "opp_strength_l5_contextualized_gap_avg": 12.55,
+          "opp_strength_l5_avg": 1521.49,
+          "schedule_difficulty_vs_active_mean": -15.35,
+          "schedule_difficulty_vs_nominal_anchor": 21.49,
+          "opp_strength_l5_contextualized_gap_avg": -15.35,
           "n_opponents_observed": 5,
           "n_contextualized_gaps_observed": 5,
           "flags": []
@@ -97313,86 +97081,6 @@
         "dynamic_tags": [],
         "rivalry_level": "NONE",
         "source": "rivalry_registry_pl.json",
-        "as_of": "2026-11-28",
-        "decision_effect": "NONE"
-      },
-      "decision_effect": "NONE"
-    },
-    {
-      "match_id": "20261129_EVERTON_LIVERPOOL",
-      "date": "2026-11-29",
-      "season_key": "2026-2027",
-      "home_team": "Everton",
-      "away_team": "Liverpool",
-      "score_home": null,
-      "score_away": null,
-      "active_league_mean": 1536.84,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "team_strength": {
-        "home": {
-          "rating_pre_match": 1519.37,
-          "rank_in_league": 11,
-          "matches_observed_season": 11,
-          "matches_observed_total": 125,
-          "matches_observed": 125,
-          "is_new_entrant": false,
-          "is_returning_after_absence": false
-        },
-        "away": {
-          "rating_pre_match": 1603.31,
-          "rank_in_league": 3,
-          "matches_observed_season": 11,
-          "matches_observed_total": 125,
-          "matches_observed": 125,
-          "is_new_entrant": false,
-          "is_returning_after_absence": false
-        },
-        "diff_home_minus_away": -83.94,
-        "expected_score_home": 0.430025,
-        "expected_score_away": 0.569975
-      },
-      "opponent_quality": {
-        "home": {
-          "opp_strength_l5_avg": 1552.01,
-          "schedule_difficulty_vs_active_mean": 15.17,
-          "schedule_difficulty_vs_nominal_anchor": 52.01,
-          "opp_strength_l5_contextualized_gap_avg": 15.17,
-          "n_opponents_observed": 5,
-          "n_contextualized_gaps_observed": 5,
-          "flags": []
-        },
-        "away": {
-          "opp_strength_l5_avg": 1564.99,
-          "schedule_difficulty_vs_active_mean": 28.15,
-          "schedule_difficulty_vs_nominal_anchor": 64.99,
-          "opp_strength_l5_contextualized_gap_avg": 28.15,
-          "n_opponents_observed": 5,
-          "n_contextualized_gaps_observed": 5,
-          "flags": []
-        }
-      },
-      "rivalry_intelligence": {
-        "is_rivalry": true,
-        "rivalry_id": "PL_MERSEYSIDE_DERBY",
-        "rivalry_name": "Merseyside Derby",
-        "category": "LOCAL_DERBY",
-        "static_tags": [
-          "DERBY"
-        ],
-        "geographic_scope": "Merseyside (Liverpool)",
-        "established_since": 1892,
-        "provenance_count": 2,
-        "source": "rivalry_registry_pl.json",
-        "status": "RECORDED_IN_PILOT_REGISTRY",
-        "decision_effect": "NONE"
-      },
-      "match_context": {
-        "static_tags": [
-          "DERBY"
-        ],
-        "dynamic_tags": [],
-        "rivalry_level": "LOCAL_DERBY",
-        "source": "rivalry_registry_pl.json",
         "as_of": "2026-11-29",
         "decision_effect": "NONE"
       },
@@ -97404,8 +97092,8 @@
       "season_key": "2026-2027",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Newcastle United",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 0,
+      "score_away": 1,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97480,8 +97168,8 @@
       "season_key": "2026-2027",
       "home_team": "Crystal Palace",
       "away_team": "Hull City",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 2,
+      "score_away": 3,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97551,13 +97239,93 @@
       "decision_effect": "NONE"
     },
     {
+      "match_id": "20261129_EVERTON_LIVERPOOL",
+      "date": "2026-11-29",
+      "season_key": "2026-2027",
+      "home_team": "Everton",
+      "away_team": "Liverpool",
+      "score_home": 1,
+      "score_away": 1,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1519.37,
+          "rank_in_league": 10,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "matches_observed": 125,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1603.31,
+          "rank_in_league": 3,
+          "matches_observed_season": 11,
+          "matches_observed_total": 125,
+          "matches_observed": 125,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": -83.94,
+        "expected_score_home": 0.430025,
+        "expected_score_away": 0.569975
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1552.01,
+          "schedule_difficulty_vs_active_mean": 15.17,
+          "schedule_difficulty_vs_nominal_anchor": 52.01,
+          "opp_strength_l5_contextualized_gap_avg": 15.17,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1564.99,
+          "schedule_difficulty_vs_active_mean": 28.15,
+          "schedule_difficulty_vs_nominal_anchor": 64.99,
+          "opp_strength_l5_contextualized_gap_avg": 28.15,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": true,
+        "rivalry_id": "PL_MERSEYSIDE_DERBY",
+        "rivalry_name": "Merseyside Derby",
+        "category": "LOCAL_DERBY",
+        "static_tags": [
+          "DERBY"
+        ],
+        "geographic_scope": "Merseyside (Liverpool)",
+        "established_since": 1892,
+        "provenance_count": 2,
+        "source": "rivalry_registry_pl.json",
+        "status": "RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [
+          "DERBY"
+        ],
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-11-29",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
       "match_id": "20261129_FULHAM_AFCBOURNEMOUTH",
       "date": "2026-11-29",
       "season_key": "2026-2027",
       "home_team": "Fulham",
       "away_team": "AFC Bournemouth",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 1,
+      "score_away": 2,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97632,8 +97400,8 @@
       "season_key": "2026-2027",
       "home_team": "Sunderland AFC",
       "away_team": "Tottenham Hotspur",
-      "score_home": null,
-      "score_away": null,
+      "score_home": 0,
+      "score_away": 2,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
@@ -97648,7 +97416,7 @@
         },
         "away": {
           "rating_pre_match": 1477.16,
-          "rank_in_league": 19,
+          "rank_in_league": 18,
           "matches_observed_season": 11,
           "matches_observed_total": 125,
           "matches_observed": 125,
@@ -97701,55 +97469,363 @@
         "decision_effect": "NONE"
       },
       "decision_effect": "NONE"
+    }
+  ],
+  "current_season_active_standings": [
+    {
+      "rank": 1,
+      "team_name": "Arsenal",
+      "rating": 1698.43,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
     },
     {
-      "match_id": "20261129_ARSENAL_MANCHESTERCITY",
-      "date": "2026-11-29",
+      "rank": 2,
+      "team_name": "Manchester City",
+      "rating": 1645.35,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 3,
+      "team_name": "Liverpool",
+      "rating": 1601.91,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 4,
+      "team_name": "AFC Bournemouth",
+      "rating": 1588.62,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 5,
+      "team_name": "Aston Villa",
+      "rating": 1565.11,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 6,
+      "team_name": "Brighton & Hove Albion",
+      "rating": 1560.65,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 7,
+      "team_name": "Brentford",
+      "rating": 1555.12,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 8,
+      "team_name": "Leeds United",
+      "rating": 1547.89,
+      "matches_observed_season": 12,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 9,
+      "team_name": "Manchester United",
+      "rating": 1528.59,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 10,
+      "team_name": "Newcastle United",
+      "rating": 1522.38,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 11,
+      "team_name": "Everton",
+      "rating": 1520.77,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 12,
+      "team_name": "Hull City",
+      "rating": 1519.07,
+      "matches_observed_season": 12,
+      "matches_observed_total": 12
+    },
+    {
+      "rank": 13,
+      "team_name": "Chelsea",
+      "rating": 1513.9,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 14,
+      "team_name": "Fulham",
+      "rating": 1498.05,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 15,
+      "team_name": "Nottingham Forest",
+      "rating": 1495.62,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 16,
+      "team_name": "Tottenham Hotspur",
+      "rating": 1488.79,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 17,
+      "team_name": "Sunderland AFC",
+      "rating": 1487.63,
+      "matches_observed_season": 12,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 18,
+      "team_name": "Ipswich Town",
+      "rating": 1482.39,
+      "matches_observed_season": 12,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 19,
+      "team_name": "Coventry City",
+      "rating": 1474.62,
+      "matches_observed_season": 12,
+      "matches_observed_total": 12
+    },
+    {
+      "rank": 20,
+      "team_name": "Crystal Palace",
+      "rating": 1441.92,
+      "matches_observed_season": 12,
+      "matches_observed_total": 126
+    }
+  ],
+  "all_time_tracked_standings": [
+    {
+      "rank": 1,
+      "team_name": "Arsenal",
+      "rating": 1698.43,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 2,
+      "team_name": "Manchester City",
+      "rating": 1645.35,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 3,
+      "team_name": "Liverpool",
+      "rating": 1601.91,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 4,
+      "team_name": "AFC Bournemouth",
+      "rating": 1588.62,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 5,
+      "team_name": "Aston Villa",
+      "rating": 1565.11,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 6,
+      "team_name": "Brighton & Hove Albion",
+      "rating": 1560.65,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 7,
+      "team_name": "Brentford",
+      "rating": 1555.12,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 8,
+      "team_name": "Leeds United",
+      "rating": 1547.89,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 9,
+      "team_name": "Manchester United",
+      "rating": 1528.59,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 10,
+      "team_name": "Newcastle United",
+      "rating": 1522.38,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 11,
+      "team_name": "Everton",
+      "rating": 1520.77,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 12,
+      "team_name": "Hull City",
+      "rating": 1519.07,
+      "matches_observed_total": 12
+    },
+    {
+      "rank": 13,
+      "team_name": "Chelsea",
+      "rating": 1513.9,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 14,
+      "team_name": "Fulham",
+      "rating": 1498.05,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 15,
+      "team_name": "Nottingham Forest",
+      "rating": 1495.62,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 16,
+      "team_name": "Tottenham Hotspur",
+      "rating": 1488.79,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 17,
+      "team_name": "Sunderland AFC",
+      "rating": 1487.63,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 18,
+      "team_name": "Ipswich Town",
+      "rating": 1482.39,
+      "matches_observed_total": 50
+    },
+    {
+      "rank": 19,
+      "team_name": "Coventry City",
+      "rating": 1474.62,
+      "matches_observed_total": 12
+    },
+    {
+      "rank": 20,
+      "team_name": "West Ham United",
+      "rating": 1470.09,
+      "matches_observed_total": 114
+    },
+    {
+      "rank": 21,
+      "team_name": "Crystal Palace",
+      "rating": 1441.92,
+      "matches_observed_total": 126
+    },
+    {
+      "rank": 22,
+      "team_name": "Wolverhampton Wanderers",
+      "rating": 1391.19,
+      "matches_observed_total": 114
+    },
+    {
+      "rank": 23,
+      "team_name": "Burnley",
+      "rating": 1391.12,
+      "matches_observed_total": 76
+    },
+    {
+      "rank": 24,
+      "team_name": "Leicester City",
+      "rating": 1387.66,
+      "matches_observed_total": 38
+    },
+    {
+      "rank": 25,
+      "team_name": "Luton Town",
+      "rating": 1384.36,
+      "matches_observed_total": 38
+    },
+    {
+      "rank": 26,
+      "team_name": "Sheffield United",
+      "rating": 1340.89,
+      "matches_observed_total": 38
+    },
+    {
+      "rank": 27,
+      "team_name": "Southampton FC",
+      "rating": 1336.72,
+      "matches_observed_total": 38
+    }
+  ],
+  "target_fixtures": [
+    {
+      "match_id": "20261201_COVENTRYCITY_IPSWICHTOWN",
+      "date": "2026-12-01",
       "season_key": "2026-2027",
-      "home_team": "Arsenal",
-      "away_team": "Manchester City",
+      "home_team": "Coventry City",
+      "away_team": "Ipswich Town",
       "score_home": null,
       "score_away": null,
       "active_league_mean": 1536.84,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
       "team_strength": {
         "home": {
-          "rating_pre_match": 1701.06,
-          "rank_in_league": 1,
-          "matches_observed_season": 11,
-          "matches_observed_total": 125,
-          "matches_observed": 125,
+          "rating_pre_match": 1474.62,
+          "rank_in_league": 19,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "matches_observed": 12,
           "is_new_entrant": false,
           "is_returning_after_absence": false
         },
         "away": {
-          "rating_pre_match": 1642.73,
-          "rank_in_league": 2,
-          "matches_observed_season": 11,
-          "matches_observed_total": 125,
-          "matches_observed": 125,
+          "rating_pre_match": 1482.39,
+          "rank_in_league": 18,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "matches_observed": 50,
           "is_new_entrant": false,
           "is_returning_after_absence": false
         },
-        "diff_home_minus_away": 58.33,
-        "expected_score_home": 0.631169,
-        "expected_score_away": 0.368831
+        "diff_home_minus_away": -7.77,
+        "expected_score_home": 0.539101,
+        "expected_score_away": 0.460899
       },
       "opponent_quality": {
         "home": {
-          "opp_strength_l5_avg": 1521.55,
-          "schedule_difficulty_vs_active_mean": -15.29,
-          "schedule_difficulty_vs_nominal_anchor": 21.55,
-          "opp_strength_l5_contextualized_gap_avg": -15.29,
+          "opp_strength_l5_avg": 1501.04,
+          "schedule_difficulty_vs_active_mean": -35.8,
+          "schedule_difficulty_vs_nominal_anchor": 1.04,
+          "opp_strength_l5_contextualized_gap_avg": -35.8,
           "n_opponents_observed": 5,
           "n_contextualized_gaps_observed": 5,
           "flags": []
         },
         "away": {
-          "opp_strength_l5_avg": 1521.49,
-          "schedule_difficulty_vs_active_mean": -15.35,
-          "schedule_difficulty_vs_nominal_anchor": 21.49,
-          "opp_strength_l5_contextualized_gap_avg": -15.35,
+          "opp_strength_l5_avg": 1517.15,
+          "schedule_difficulty_vs_active_mean": -19.69,
+          "schedule_difficulty_vs_nominal_anchor": 17.15,
+          "opp_strength_l5_contextualized_gap_avg": -19.69,
           "n_opponents_observed": 5,
           "n_contextualized_gaps_observed": 5,
           "flags": []
@@ -97773,7 +97849,703 @@
         "dynamic_tags": [],
         "rivalry_level": "NONE",
         "source": "rivalry_registry_pl.json",
-        "as_of": "2026-11-29",
+        "as_of": "2026-12-01",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_CHELSEA_CRYSTALPALACE",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Chelsea",
+      "away_team": "Crystal Palace",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1513.9,
+          "rank_in_league": 13,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1441.92,
+          "rank_in_league": 20,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 71.99,
+        "expected_score_home": 0.649277,
+        "expected_score_away": 0.350723
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1501.94,
+          "schedule_difficulty_vs_active_mean": -34.9,
+          "schedule_difficulty_vs_nominal_anchor": 1.94,
+          "opp_strength_l5_contextualized_gap_avg": -34.9,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1508.4,
+          "schedule_difficulty_vs_active_mean": -28.44,
+          "schedule_difficulty_vs_nominal_anchor": 8.4,
+          "opp_strength_l5_contextualized_gap_avg": -28.44,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": true,
+        "rivalry_id": "PL_LONDON_DERBY_CFC_CRY",
+        "rivalry_name": "London Derby (Chelsea vs Crystal Palace)",
+        "category": "LOCAL_DERBY",
+        "static_tags": [
+          "DERBY"
+        ],
+        "geographic_scope": "London (West vs South)",
+        "established_since": null,
+        "provenance_count": 1,
+        "source": "rivalry_registry_pl.json",
+        "status": "RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [
+          "DERBY"
+        ],
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_HULLCITY_NOTTINGHAMFOREST",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Hull City",
+      "away_team": "Nottingham Forest",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1519.07,
+          "rank_in_league": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "matches_observed": 12,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1495.62,
+          "rank_in_league": 15,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 23.45,
+        "expected_score_home": 0.583333,
+        "expected_score_away": 0.416667
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1554.39,
+          "schedule_difficulty_vs_active_mean": 17.55,
+          "schedule_difficulty_vs_nominal_anchor": 54.39,
+          "opp_strength_l5_contextualized_gap_avg": 17.56,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1558.89,
+          "schedule_difficulty_vs_active_mean": 22.05,
+          "schedule_difficulty_vs_nominal_anchor": 58.89,
+          "opp_strength_l5_contextualized_gap_avg": 22.05,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_LIVERPOOL_SUNDERLANDAFC",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Liverpool",
+      "away_team": "Sunderland AFC",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1601.91,
+          "rank_in_league": 3,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1487.63,
+          "rank_in_league": 17,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "matches_observed": 50,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 114.29,
+        "expected_score_home": 0.702528,
+        "expected_score_away": 0.297472
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1559.67,
+          "schedule_difficulty_vs_active_mean": 22.83,
+          "schedule_difficulty_vs_nominal_anchor": 59.67,
+          "opp_strength_l5_contextualized_gap_avg": 22.84,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1518.83,
+          "schedule_difficulty_vs_active_mean": -18.01,
+          "schedule_difficulty_vs_nominal_anchor": 18.83,
+          "opp_strength_l5_contextualized_gap_avg": -18.01,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_MANCHESTERCITY_LEEDSUNITED",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Manchester City",
+      "away_team": "Leeds United",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1645.35,
+          "rank_in_league": 2,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1547.89,
+          "rank_in_league": 8,
+          "matches_observed_season": 12,
+          "matches_observed_total": 50,
+          "matches_observed": 50,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 97.46,
+        "expected_score_home": 0.681894,
+        "expected_score_away": 0.318106
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1560.78,
+          "schedule_difficulty_vs_active_mean": 23.94,
+          "schedule_difficulty_vs_nominal_anchor": 60.78,
+          "opp_strength_l5_contextualized_gap_avg": 23.94,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1508.6,
+          "schedule_difficulty_vs_active_mean": -28.24,
+          "schedule_difficulty_vs_nominal_anchor": 8.6,
+          "opp_strength_l5_contextualized_gap_avg": -28.24,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_AFCBOURNEMOUTH_BRIGHTONHOVEALBION",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brighton & Hove Albion",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1588.62,
+          "rank_in_league": 4,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1560.65,
+          "rank_in_league": 6,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 27.97,
+        "expected_score_home": 0.589642,
+        "expected_score_away": 0.410358
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1519.55,
+          "schedule_difficulty_vs_active_mean": -17.29,
+          "schedule_difficulty_vs_nominal_anchor": 19.55,
+          "opp_strength_l5_contextualized_gap_avg": -17.29,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1562.95,
+          "schedule_difficulty_vs_active_mean": 26.11,
+          "schedule_difficulty_vs_nominal_anchor": 62.95,
+          "opp_strength_l5_contextualized_gap_avg": 26.11,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_ASTONVILLA_EVERTON",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Aston Villa",
+      "away_team": "Everton",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1565.11,
+          "rank_in_league": 5,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1520.77,
+          "rank_in_league": 11,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": 44.34,
+        "expected_score_home": 0.612231,
+        "expected_score_away": 0.387769
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1542.6,
+          "schedule_difficulty_vs_active_mean": 5.76,
+          "schedule_difficulty_vs_nominal_anchor": 42.6,
+          "opp_strength_l5_contextualized_gap_avg": 5.76,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1564.79,
+          "schedule_difficulty_vs_active_mean": 27.95,
+          "schedule_difficulty_vs_nominal_anchor": 64.79,
+          "opp_strength_l5_contextualized_gap_avg": 27.95,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_BRENTFORD_ARSENAL",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Brentford",
+      "away_team": "Arsenal",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1555.12,
+          "rank_in_league": 7,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1698.43,
+          "rank_in_league": 1,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": -143.31,
+        "expected_score_home": 0.348987,
+        "expected_score_away": 0.651013
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1526.79,
+          "schedule_difficulty_vs_active_mean": -10.05,
+          "schedule_difficulty_vs_nominal_anchor": 26.79,
+          "opp_strength_l5_contextualized_gap_avg": -10.05,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1552.06,
+          "schedule_difficulty_vs_active_mean": 15.22,
+          "schedule_difficulty_vs_nominal_anchor": 52.06,
+          "opp_strength_l5_contextualized_gap_avg": 15.22,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": true,
+        "rivalry_id": "PL_LONDON_DERBY_ARS_BFC",
+        "rivalry_name": "London Derby (Arsenal vs Brentford)",
+        "category": "LOCAL_DERBY",
+        "static_tags": [
+          "DERBY"
+        ],
+        "geographic_scope": "London (North vs West)",
+        "established_since": null,
+        "provenance_count": 1,
+        "source": "rivalry_registry_pl.json",
+        "status": "RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [
+          "DERBY"
+        ],
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261202_NEWCASTLEUNITED_MANCHESTERUNITED",
+      "date": "2026-12-02",
+      "season_key": "2026-2027",
+      "home_team": "Newcastle United",
+      "away_team": "Manchester United",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1522.38,
+          "rank_in_league": 10,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1528.59,
+          "rank_in_league": 9,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": -6.21,
+        "expected_score_home": 0.541338,
+        "expected_score_away": 0.458662
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1555.68,
+          "schedule_difficulty_vs_active_mean": 18.84,
+          "schedule_difficulty_vs_nominal_anchor": 55.68,
+          "opp_strength_l5_contextualized_gap_avg": 18.84,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1557.84,
+          "schedule_difficulty_vs_active_mean": 21.0,
+          "schedule_difficulty_vs_nominal_anchor": 57.84,
+          "opp_strength_l5_contextualized_gap_avg": 21.0,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": false,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "category": "NONE",
+        "static_tags": [],
+        "geographic_scope": null,
+        "established_since": null,
+        "provenance_count": 0,
+        "source": "rivalry_registry_pl.json",
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [],
+        "dynamic_tags": [],
+        "rivalry_level": "NONE",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE"
+      },
+      "decision_effect": "NONE"
+    },
+    {
+      "match_id": "20261203_TOTTENHAMHOTSPUR_FULHAM",
+      "date": "2026-12-03",
+      "season_key": "2026-2027",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Fulham",
+      "score_home": null,
+      "score_away": null,
+      "active_league_mean": 1536.84,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "team_strength": {
+        "home": {
+          "rating_pre_match": 1488.79,
+          "rank_in_league": 16,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "away": {
+          "rating_pre_match": 1498.05,
+          "rank_in_league": 14,
+          "matches_observed_season": 12,
+          "matches_observed_total": 126,
+          "matches_observed": 126,
+          "is_new_entrant": false,
+          "is_returning_after_absence": false
+        },
+        "diff_home_minus_away": -9.26,
+        "expected_score_home": 0.536976,
+        "expected_score_away": 0.463024
+      },
+      "opponent_quality": {
+        "home": {
+          "opp_strength_l5_avg": 1507.64,
+          "schedule_difficulty_vs_active_mean": -29.2,
+          "schedule_difficulty_vs_nominal_anchor": 7.64,
+          "opp_strength_l5_contextualized_gap_avg": -29.2,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        },
+        "away": {
+          "opp_strength_l5_avg": 1557.2,
+          "schedule_difficulty_vs_active_mean": 20.36,
+          "schedule_difficulty_vs_nominal_anchor": 57.2,
+          "opp_strength_l5_contextualized_gap_avg": 20.36,
+          "n_opponents_observed": 5,
+          "n_contextualized_gaps_observed": 5,
+          "flags": []
+        }
+      },
+      "rivalry_intelligence": {
+        "is_rivalry": true,
+        "rivalry_id": "PL_LONDON_DERBY_FFC_TOT",
+        "rivalry_name": "London Derby (Fulham vs Tottenham Hotspur)",
+        "category": "LOCAL_DERBY",
+        "static_tags": [
+          "DERBY"
+        ],
+        "geographic_scope": "London (West vs North)",
+        "established_since": null,
+        "provenance_count": 1,
+        "source": "rivalry_registry_pl.json",
+        "status": "RECORDED_IN_PILOT_REGISTRY",
+        "decision_effect": "NONE"
+      },
+      "match_context": {
+        "static_tags": [
+          "DERBY"
+        ],
+        "dynamic_tags": [],
+        "rivalry_level": "LOCAL_DERBY",
+        "source": "rivalry_registry_pl.json",
+        "as_of": "2026-12-03",
         "decision_effect": "NONE"
       },
       "decision_effect": "NONE"

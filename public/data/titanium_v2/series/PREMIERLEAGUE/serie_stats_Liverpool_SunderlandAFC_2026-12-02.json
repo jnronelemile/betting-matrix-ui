@@ -1,0 +1,3604 @@
+{
+  "metadata": {
+    "competition": "Premier League",
+    "fixture": "Liverpool vs Sunderland AFC",
+    "date": "2026-12-02",
+    "generated_at": "2026-12-01T18:13:27.940255",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [],
+    "team_streaks": {
+      "home": [
+        "No losses: 4",
+        "Scoring: 5",
+        "Over 0.5 Team Goals: 9/10",
+        "Over 9.5 Corners: 8/10",
+        "Over 10.5 Corners: 8/10",
+        "Over 4.5 Corners (Team): 8/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 10/10",
+        "Under 22.5 Fouls: 7/10",
+        "Under 38.5 Throws: 8/10",
+        "Over 3.5 Offsides: 7/10",
+        "Over 1.5 Offsides (Team): 8/10",
+        "Over 2.5 Keeper Saves (Team): 5/7",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Under 1.5 Yellow Cards (Team): 7/10",
+        "Opponent Under 18.5 Throws: 8/10",
+        "Opponent Over 1.5 Offsides: 9/10",
+        "Opponent Over 3.5 SOT: 4/5",
+        "First to score: 4/5"
+      ],
+      "away": [
+        "No wins: 3",
+        "Under 2.5 Goals: 8/10",
+        "Under 1.5 Team Goals: 9/10",
+        "BTTS No: 5/7",
+        "Under 9.5 Corners: 8/10",
+        "Under 10.5 Corners: 8/10",
+        "Under 4.5 Corners (Team): 5/7",
+        "Under 8.5 SOT: 7/10",
+        "Over 22.5 Fouls: 9/10",
+        "Under 38.5 Throws: 7/10",
+        "Under 3.5 Offsides: 9/10",
+        "Under 4.5 Yellow Cards: 7/10",
+        "Over 1.5 Yellow Cards (Team): 4/5",
+        "Opponent Over 11.5 Fouls: 7/10",
+        "Opponent Under 18.5 Throws: 7/10",
+        "Opponent Over 1.5 Yellow Cards: 8/10",
+        "Opponent Over 3.5 SOT: 9/10",
+        "First to concede: 7/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Liverpool",
+      "away": "Sunderland AFC"
+    },
+    "cutoff_date_exclusive": "2026-12-02",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Over 6.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Opponent Over 12.5 Shots: 6/8",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Under 4.5 SOT (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Under 16.5 Shots (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 5/7",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 Corners (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Under 5.5 SOT (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 SOT (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 7/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 6/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 6,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 8/8",
+          "history_count": 8,
+          "usable_recent_count": 8,
+          "window": 8,
+          "successes": 8,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Liverpool",
+          "opponent_team": "Sunderland AFC",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "opponent_team": "Liverpool",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 0,
+          "usable_recent_count": 0,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.5,
+          "variance": 12.055555555555555,
+          "standard_deviation": 3.4721111093332766,
+          "dispersion_index": 1.4183006535947713,
+          "quantiles": {
+            "q20": 6.4,
+            "q50": 8.0,
+            "q80": 11.2
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 3.111111111111111,
+          "standard_deviation": 1.7638342073763937,
+          "dispersion_index": 0.7777777777777778,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.7,
+          "variance": 10.233333333333333,
+          "standard_deviation": 3.1989581637360205,
+          "dispersion_index": 1.7953216374269003,
+          "quantiles": {
+            "q20": 3.8,
+            "q50": 5.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 3.3333333333333335,
+          "standard_deviation": 1.8257418583505538,
+          "dispersion_index": 0.8333333333333334,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 5.2
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.3,
+          "variance": 24.011111111111113,
+          "standard_deviation": 4.900113377373131,
+          "dispersion_index": 1.1828133552271485,
+          "quantiles": {
+            "q20": 16.2,
+            "q50": 21.0,
+            "q80": 22.8
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.0,
+          "variance": 11.555555555555555,
+          "standard_deviation": 3.39934634239519,
+          "dispersion_index": 0.8253968253968254,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 14.0,
+            "q80": 17.0
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.3,
+          "variance": 22.011111111111113,
+          "standard_deviation": 4.691600058733813,
+          "dispersion_index": 1.2027929568913176,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 17.0,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.1,
+          "variance": 17.433333333333334,
+          "standard_deviation": 4.175324338699131,
+          "dispersion_index": 1.154525386313466,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 14.0,
+            "q80": 18.6
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.4,
+          "variance": 6.933333333333334,
+          "standard_deviation": 2.6331223544175333,
+          "dispersion_index": 1.5757575757575757,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 4.0,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.9,
+          "variance": 2.5444444444444443,
+          "standard_deviation": 1.5951314818673865,
+          "dispersion_index": 0.6524216524216524,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 3.5,
+            "q80": 5.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 12.222222222222221,
+          "standard_deviation": 3.496029493900505,
+          "dispersion_index": 3.0555555555555554,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 3.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.5,
+          "variance": 2.7222222222222223,
+          "standard_deviation": 1.6499158227686108,
+          "dispersion_index": 0.6049382716049383,
+          "quantiles": {
+            "q20": 4.0,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.8,
+          "variance": 50.17777777777778,
+          "standard_deviation": 7.083627444874397,
+          "dispersion_index": 3.6360708534621575,
+          "quantiles": {
+            "q20": 7.0,
+            "q50": 15.5,
+            "q80": 18.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 13.1,
+          "variance": 48.98888888888889,
+          "standard_deviation": 6.9992063042097055,
+          "dispersion_index": 3.73960983884648,
+          "quantiles": {
+            "q20": 9.8,
+            "q50": 11.5,
+            "q80": 16.6
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.1,
+          "variance": 32.544444444444444,
+          "standard_deviation": 5.70477382938574,
+          "dispersion_index": 1.7038976148923792,
+          "quantiles": {
+            "q20": 15.8,
+            "q50": 19.0,
+            "q80": 23.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.9,
+          "variance": 19.433333333333334,
+          "standard_deviation": 4.408325456829762,
+          "dispersion_index": 1.1499013806706115,
+          "quantiles": {
+            "q20": 13.8,
+            "q50": 16.0,
+            "q80": 20.2
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.625,
+          "variance": 13.696428571428571,
+          "standard_deviation": 3.7008686239082538,
+          "dispersion_index": 2.0673854447439353,
+          "quantiles": {
+            "q20": 4.4,
+            "q50": 6.0,
+            "q80": 7.0
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.625,
+          "variance": 3.982142857142857,
+          "standard_deviation": 1.9955307206712847,
+          "dispersion_index": 0.8610038610038611,
+          "quantiles": {
+            "q20": 2.8000000000000003,
+            "q50": 5.0,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.0,
+          "variance": 10.285714285714286,
+          "standard_deviation": 3.2071349029490928,
+          "dispersion_index": 2.0571428571428574,
+          "quantiles": {
+            "q20": 3.4000000000000004,
+            "q50": 4.5,
+            "q80": 6.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.375,
+          "variance": 1.4107142857142858,
+          "standard_deviation": 1.1877349391654208,
+          "dispersion_index": 0.417989417989418,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.5,
+            "q80": 4.0
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.75,
+          "variance": 30.214285714285715,
+          "standard_deviation": 5.496752287877426,
+          "dispersion_index": 1.8038379530916846,
+          "quantiles": {
+            "q20": 13.0,
+            "q50": 14.0,
+            "q80": 20.000000000000004
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.125,
+          "variance": 8.410714285714286,
+          "standard_deviation": 2.9001231500945415,
+          "dispersion_index": 0.6936671575846834,
+          "quantiles": {
+            "q20": 10.0,
+            "q50": 11.0,
+            "q80": 14.600000000000001
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.75,
+          "variance": 23.928571428571427,
+          "standard_deviation": 4.891683905218266,
+          "dispersion_index": 1.276190476190476,
+          "quantiles": {
+            "q20": 15.0,
+            "q50": 19.0,
+            "q80": 23.200000000000003
+          }
+        },
+        {
+          "subject_team": "Liverpool",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 20.25,
+          "variance": 27.928571428571427,
+          "standard_deviation": 5.284748946598261,
+          "dispersion_index": 1.379188712522046,
+          "quantiles": {
+            "q20": 15.600000000000001,
+            "q50": 20.0,
+            "q80": 24.6
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.625,
+          "variance": 4.839285714285714,
+          "standard_deviation": 2.1998376563477846,
+          "dispersion_index": 1.0463320463320465,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.5,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.25,
+          "variance": 2.7857142857142856,
+          "standard_deviation": 1.6690459207925603,
+          "dispersion_index": 0.6554621848739496,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 5.6000000000000005
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.625,
+          "variance": 14.553571428571429,
+          "standard_deviation": 3.814914340921881,
+          "dispersion_index": 3.146718146718147,
+          "quantiles": {
+            "q20": 1.4000000000000001,
+            "q50": 4.5,
+            "q80": 7.400000000000002
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.375,
+          "variance": 4.839285714285714,
+          "standard_deviation": 2.1998376563477846,
+          "dispersion_index": 1.1061224489795918,
+          "quantiles": {
+            "q20": 2.4000000000000004,
+            "q50": 5.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.5,
+          "variance": 54.285714285714285,
+          "standard_deviation": 7.367883976130073,
+          "dispersion_index": 3.7438423645320196,
+          "quantiles": {
+            "q20": 8.600000000000001,
+            "q50": 15.5,
+            "q80": 20.000000000000004
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.625,
+          "variance": 57.125,
+          "standard_deviation": 7.558108228915487,
+          "dispersion_index": 3.905982905982906,
+          "quantiles": {
+            "q20": 10.8,
+            "q50": 14.0,
+            "q80": 17.8
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.875,
+          "variance": 41.267857142857146,
+          "standard_deviation": 6.424006315599102,
+          "dispersion_index": 2.445502645502646,
+          "quantiles": {
+            "q20": 11.8,
+            "q50": 16.5,
+            "q80": 21.200000000000003
+          }
+        },
+        {
+          "subject_team": "Sunderland AFC",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 8,
+          "recent_count": 8,
+          "valid_count": 8,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.75,
+          "variance": 14.785714285714286,
+          "standard_deviation": 3.8452196667699345,
+          "dispersion_index": 0.8827292110874201,
+          "quantiles": {
+            "q20": 14.4,
+            "q50": 15.5,
+            "q80": 20.6
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
+    "league": "Premier League",
+    "fixture": "Liverpool vs Sunderland AFC",
+    "date": "2026-12-02",
+    "kickoff_utc": "2026-12-02T19:30:00+00:00",
+    "captured_at_utc": "2026-12-01T23:13:27.940292+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261129_EVERTON_LIVERPOOL",
+          "reason": null,
+          "date": "2026-11-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              9
+            ],
+            "SOT": [
+              4,
+              3
+            ],
+            "SHOTS": [
+              14,
+              21
+            ],
+            "THROWS": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261122_LIVERPOOL_MANCHESTERUNITED",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              15,
+              5
+            ],
+            "SOT": [
+              11,
+              3
+            ],
+            "SHOTS": [
+              28,
+              10
+            ],
+            "THROWS": [
+              15,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_CRYSTALPALACE_LIVERPOOL",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              7
+            ],
+            "SOT": [
+              7,
+              8
+            ],
+            "SHOTS": [
+              19,
+              20
+            ],
+            "THROWS": [
+              21,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_LIVERPOOL_ARSENAL",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              4
+            ],
+            "SOT": null,
+            "SHOTS": [
+              17,
+              10
+            ],
+            "THROWS": [
+              25,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_LIVERPOOL_BRIGHTONHOVEALBION",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              2
+            ],
+            "SOT": [
+              4,
+              1
+            ],
+            "SHOTS": [
+              13,
+              17
+            ],
+            "THROWS": [
+              24,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261017_BRENTFORD_LIVERPOOL",
+          "reason": null,
+          "date": "2026-10-17",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              9
+            ],
+            "SOT": [
+              2,
+              5
+            ],
+            "SHOTS": [
+              10,
+              21
+            ],
+            "THROWS": [
+              13,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_LIVERPOOL_MANCHESTERCITY",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              6
+            ],
+            "SOT": [
+              6,
+              4
+            ],
+            "SHOTS": [
+              13,
+              15
+            ],
+            "THROWS": [
+              11,
+              24
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_AFCBOURNEMOUTH_LIVERPOOL",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              3
+            ],
+            "SOT": [
+              2,
+              3
+            ],
+            "SHOTS": [
+              9,
+              12
+            ],
+            "THROWS": [
+              27,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_LIVERPOOL_FULHAM",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              8
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              14,
+              10
+            ],
+            "THROWS": [
+              22,
+              28
+            ]
+          }
+        },
+        {
+          "match_id": "20260904_IPSWICHTOWN_LIVERPOOL",
+          "reason": null,
+          "date": "2026-09-04",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              3
+            ],
+            "SOT": [
+              5,
+              7
+            ],
+            "SHOTS": [
+              14,
+              10
+            ],
+            "THROWS": [
+              21,
+              10
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261129_SUNDERLANDAFC_TOTTENHAMHOTSPUR",
+          "reason": null,
+          "date": "2026-11-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              5
+            ],
+            "SOT": [
+              1,
+              4
+            ],
+            "SHOTS": [
+              7,
+              10
+            ],
+            "THROWS": [
+              15,
+              13
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_ASTONVILLA_SUNDERLANDAFC",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              2
+            ],
+            "SOT": [
+              7,
+              1
+            ],
+            "SHOTS": [
+              19,
+              7
+            ],
+            "THROWS": [
+              11,
+              8
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_SUNDERLANDAFC_CHELSEA",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              2
+            ],
+            "SOT": [
+              2,
+              4
+            ],
+            "SHOTS": [
+              9,
+              10
+            ],
+            "THROWS": [
+              18,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261031_COVENTRYCITY_SUNDERLANDAFC",
+          "reason": null,
+          "date": "2026-10-31",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              4
+            ],
+            "SOT": [
+              4,
+              2
+            ],
+            "SHOTS": [
+              12,
+              17
+            ],
+            "THROWS": [
+              21,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_SUNDERLANDAFC_LEEDSUNITED",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              4,
+              4
+            ],
+            "SHOTS": [
+              15,
+              11
+            ],
+            "THROWS": [
+              27,
+              26
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_AFCBOURNEMOUTH_SUNDERLANDAFC",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              3
+            ],
+            "SOT": null,
+            "SHOTS": [
+              29,
+              3
+            ],
+            "THROWS": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_SUNDERLANDAFC_BRIGHTONHOVEALBION",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              12,
+              13
+            ],
+            "THROWS": [
+              31,
+              23
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_MANCHESTERCITY_SUNDERLANDAFC",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              5
+            ],
+            "SOT": [
+              6,
+              9
+            ],
+            "SHOTS": [
+              16,
+              17
+            ],
+            "THROWS": [
+              20,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_SUNDERLANDAFC_ARSENAL",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              2
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              12,
+              11
+            ],
+            "THROWS": [
+              22,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20260905_BRENTFORD_SUNDERLANDAFC",
+          "reason": null,
+          "date": "2026-09-05",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              3
+            ],
+            "SOT": [
+              2,
+              5
+            ],
+            "SHOTS": [
+              12,
+              14
+            ],
+            "THROWS": [
+              22,
+              13
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.57,
+      "label": "Fatigué",
+      "days_rest": 3
+    },
+    "away": {
+      "index_score": 0.57,
+      "label": "Fatigué",
+      "days_rest": 3
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 2,
+          "index": 0.33
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 1,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 10,
+          "success_matches": 1,
+          "index": 0.1
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 1,
+          "index": 0.17
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 0,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 7,
+          "tied": 7,
+          "losing": 5
+        },
+        "conceded": {
+          "winning": 2,
+          "tied": 7,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 4,
+          "tied": 2,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 0,
+          "tied": 4,
+          "losing": 2
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 0,
+          "tied": 2,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 0,
+          "tied": 11,
+          "losing": 8
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 0,
+          "tied": 0,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 0,
+          "tied": 8,
+          "losing": 5
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        2,
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "home_conceded": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        1
+      ],
+      "away_scored": [
+        1,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        3,
+        2,
+        4,
+        0,
+        2
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        2,
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "home_conceded": [
+        0,
+        2,
+        0,
+        0,
+        3,
+        1
+      ],
+      "away_scored": [
+        1,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        3,
+        2,
+        4,
+        0,
+        2
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "home_conceded": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "away_scored": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "away_conceded": [
+        2,
+        2,
+        2,
+        4,
+        0,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,3634 @@
+{
+  "metadata": {
+    "competition": "La Liga",
+    "fixture": "Real Sociedad vs Real Madrid",
+    "date": "2026-12-02",
+    "generated_at": "2026-12-01T18:13:32.870663",
+    "source": "football_master.db (100% Native)",
+    "target_season_start": "2026-07-01",
+    "season_source": "season_resolver",
+    "version": "10.0",
+    "features_legend": {
+      "fatigue_profile": "Score de 0.0 (Reposé) à 1.0 (Exténué) incluant les trêves hivernales (0.4 Rouillé) et le stress géographique asymétrique (affectant surtout l'équipe Extérieure).",
+      "live_indices": "Probabilités conditionnelles pures extraites au Snapshot de la 75ème minute. Clutch = Capacité à marquer quand on est mené/à égalité. Collapse = Risque d'encaisser quand on mène d'1 but.",
+      "game_state_distribution": "Chronologie absolue des buts selon l'état du score (winning, tied, losing) à la seconde précédant le but."
+    }
+  },
+  "streaks": {
+    "h2h_streaks": [
+      "Losses: 7",
+      "No wins: 7",
+      "Scoring: 3",
+      "No Clean Sheet: 7",
+      "Under 1.5 Team Goals: 7/7",
+      "Over 9.5 Corners: 6/7",
+      "Over 10.5 Corners: 5/7",
+      "Over 4.5 Corners (Team): 5/7",
+      "Under 3.5 SOT (Team): 5/7",
+      "Over 22.5 Shots: 6/7",
+      "Under 22.5 Fouls: 4/5",
+      "Under 38.5 Throws: 6/7",
+      "Under 1.5 Offsides (Team): 4/5",
+      "Over 5.5 Keeper Saves: 5/7",
+      "Over 2.5 Keeper Saves (Team): 5/7",
+      "Over 1.5 Yellow Cards (Team): 5/7",
+      "Opponent Under 11.5 Fouls: 7/7",
+      "Opponent Under 18.5 Throws: 5/7",
+      "Opponent Under 2.5 Keeper Saves: 4/5",
+      "Opponent Under 4.5 Corners: 5/7",
+      "Opponent Over 3.5 SOT: 6/7"
+    ],
+    "team_streaks": {
+      "home": [
+        "Losses: 3",
+        "No wins: 3",
+        "Scoring: 13",
+        "No Clean Sheet: 3",
+        "Over 2.5 Goals: 7/10",
+        "Over 0.5 Team Goals: 10/10",
+        "BTTS Yes: 8/10",
+        "Over 3.5 SOT (Team): 7/10",
+        "Over 22.5 Shots: 9/10",
+        "Over 10.5 Shots (Team): 9/10",
+        "Under 22.5 Fouls: 4/5",
+        "Under 11.5 Fouls (Team): 4/5",
+        "Under 38.5 Throws: 7/10",
+        "Under 3.5 Offsides: 7/10",
+        "Over 5.5 Keeper Saves: 4/5",
+        "Over 2.5 Keeper Saves (Team): 4/5",
+        "Opponent Under 18.5 Throws: 7/10",
+        "Opponent Over 2.5 Keeper Saves: 5/7",
+        "Opponent Over 1.5 Yellow Cards: 8/10",
+        "Opponent Over 3.5 SOT: 4/5"
+      ],
+      "away": [
+        "Scoring: 15",
+        "No Clean Sheet: 3",
+        "Over 2.5 Goals: 10/10",
+        "Over 0.5 Team Goals: 10/10",
+        "BTTS Yes: 8/10",
+        "Over 4.5 Corners (Team): 8/10",
+        "Over 8.5 SOT: 9/10",
+        "Over 3.5 SOT (Team): 10/10",
+        "Over 22.5 Shots: 10/10",
+        "Over 10.5 Shots (Team): 9/10",
+        "Under 11.5 Fouls (Team): 8/10",
+        "Under 38.5 Throws: 9/10",
+        "Over 3.5 Offsides: 6/8",
+        "Over 1.5 Offsides (Team): 8/10",
+        "Over 5.5 Keeper Saves: 9/10",
+        "Opponent Under 18.5 Throws: 4/5",
+        "Opponent Over 2.5 Keeper Saves: 10/10",
+        "Opponent Over 1.5 Yellow Cards: 7/10",
+        "Opponent Under 4.5 Corners: 8/10"
+      ]
+    }
+  },
+  "descriptive_trends": {
+    "schema_version": "1.0",
+    "classification": "DESCRIPTIVE_ONLY",
+    "fixture": {
+      "home": "Real Sociedad",
+      "away": "Real Madrid"
+    },
+    "cutoff_date_exclusive": "2026-12-02",
+    "season_start": "2026-07-01",
+    "contexts": {
+      "overall": [
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 Corners (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Over 6.5 SOT (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 4.5 SOT: 5/7",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 SOT: 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "OVER",
+          "label": "Over 16.5 Shots (Team): 7/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 8/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 9/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 10/10",
+          "history_count": 15,
+          "usable_recent_count": 10,
+          "window": 10,
+          "successes": 10,
+          "status": "AVAILABLE"
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 12.5 Shots: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 8/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 8,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 4/5",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Under 6.5 Corners (Team): 5/7",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 7,
+          "successes": 5,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 5.5 Corners: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 Corners: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": "OVER",
+          "label": "Over 4.5 SOT (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": "OVER",
+          "label": "Over 5.5 SOT (Team): 4/5",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "OVER",
+          "label": "Over 6.5 SOT (Team): 4/5",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 5,
+          "successes": 4,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 6.5 SOT: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": "OVER",
+          "label": "Over 12.5 Shots (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "OVER",
+          "label": "Over 14.5 Shots (Team): 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": null,
+          "successes": null,
+          "status": "NO_QUALIFYING_TREND"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 14.5 Shots: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 16.5 Shots: 7/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 7,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Under 20.5 Throws (Team): 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Under 22.5 Throws (Team): 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 20.5 Throws: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": "UNDER",
+          "label": "Opponent Under 22.5 Throws: 9/9",
+          "history_count": 9,
+          "usable_recent_count": 9,
+          "window": 9,
+          "successes": 9,
+          "status": "AVAILABLE"
+        }
+      ],
+      "h2h": [
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "opponent_team": "Real Madrid",
+          "fixture_side": "HOME",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 4.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 5.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "line": 6.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 12.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 14.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "line": 16.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 20.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": "Real Madrid",
+          "opponent_team": "Real Sociedad",
+          "fixture_side": "AWAY",
+          "history_scope": "H2H",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 9.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "CORNERS",
+          "line": 10.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SOT",
+          "line": 8.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "SHOTS",
+          "line": 22.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        },
+        {
+          "subject_team": null,
+          "opponent_team": null,
+          "fixture_side": null,
+          "history_scope": "H2H",
+          "stat_scope": "MATCH",
+          "family": "THROWS",
+          "line": 38.5,
+          "direction": null,
+          "label": null,
+          "history_count": 1,
+          "usable_recent_count": 1,
+          "window": null,
+          "successes": null,
+          "status": "INSUFFICIENT_HISTORY"
+        }
+      ]
+    },
+    "distribution_profiles": {
+      "schema_version": "1.0",
+      "variance_ddof": 1,
+      "quantile_method": "LINEAR_N_MINUS_1",
+      "overall": [
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.5,
+          "variance": 14.055555555555555,
+          "standard_deviation": 3.7490739597339973,
+          "dispersion_index": 2.5555555555555554,
+          "quantiles": {
+            "q20": 2.0,
+            "q50": 5.0,
+            "q80": 7.2
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.3,
+          "variance": 2.6777777777777776,
+          "standard_deviation": 1.636391694484477,
+          "dispersion_index": 0.6227390180878553,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.6,
+          "variance": 7.822222222222222,
+          "standard_deviation": 2.796823595120404,
+          "dispersion_index": 1.396825396825397,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 6.0,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.4,
+          "variance": 4.266666666666667,
+          "standard_deviation": 2.065591117977289,
+          "dispersion_index": 0.9696969696969696,
+          "quantiles": {
+            "q20": 2.8,
+            "q50": 4.0,
+            "q80": 6.2
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.2,
+          "variance": 43.51111111111111,
+          "standard_deviation": 6.596295256514153,
+          "dispersion_index": 2.529715762273902,
+          "quantiles": {
+            "q20": 13.4,
+            "q50": 17.0,
+            "q80": 20.2
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 12.6,
+          "variance": 11.6,
+          "standard_deviation": 3.40587727318528,
+          "dispersion_index": 0.9206349206349206,
+          "quantiles": {
+            "q20": 10.6,
+            "q50": 12.5,
+            "q80": 16.0
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.4,
+          "variance": 10.044444444444444,
+          "standard_deviation": 3.1692971530679235,
+          "dispersion_index": 0.5177548682703322,
+          "quantiles": {
+            "q20": 17.0,
+            "q50": 20.5,
+            "q80": 21.2
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.6,
+          "variance": 13.155555555555555,
+          "standard_deviation": 3.6270588023294517,
+          "dispersion_index": 0.792503346720214,
+          "quantiles": {
+            "q20": 14.8,
+            "q50": 16.0,
+            "q80": 19.6
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.6,
+          "variance": 10.044444444444444,
+          "standard_deviation": 3.1692971530679235,
+          "dispersion_index": 1.5218855218855218,
+          "quantiles": {
+            "q20": 4.8,
+            "q50": 6.5,
+            "q80": 8.2
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 1,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 2.5,
+          "variance": 3.8333333333333335,
+          "standard_deviation": 1.9578900207451218,
+          "dispersion_index": 1.5333333333333334,
+          "quantiles": {
+            "q20": 1.0,
+            "q50": 2.0,
+            "q80": 4.2
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 8.1,
+          "variance": 3.433333333333333,
+          "standard_deviation": 1.8529256146249728,
+          "dispersion_index": 0.42386831275720166,
+          "quantiles": {
+            "q20": 7.0,
+            "q50": 8.0,
+            "q80": 9.4
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.9,
+          "variance": 4.988888888888889,
+          "standard_deviation": 2.2335820757001272,
+          "dispersion_index": 1.2792022792022792,
+          "quantiles": {
+            "q20": 1.8,
+            "q50": 4.5,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 19.6,
+          "variance": 23.6,
+          "standard_deviation": 4.857983120596447,
+          "dispersion_index": 1.2040816326530612,
+          "quantiles": {
+            "q20": 15.8,
+            "q50": 20.5,
+            "q80": 24.0
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 10.3,
+          "variance": 14.011111111111111,
+          "standard_deviation": 3.743141876967945,
+          "dispersion_index": 1.3603020496224378,
+          "quantiles": {
+            "q20": 8.0,
+            "q50": 10.0,
+            "q80": 11.600000000000001
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.8,
+          "variance": 18.4,
+          "standard_deviation": 4.2895221179054435,
+          "dispersion_index": 1.1645569620253162,
+          "quantiles": {
+            "q20": 11.0,
+            "q50": 16.5,
+            "q80": 19.2
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "OVERALL",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 15,
+          "recent_count": 10,
+          "valid_count": 10,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 16.8,
+          "variance": 8.844444444444445,
+          "standard_deviation": 2.973961069759395,
+          "dispersion_index": 0.5264550264550265,
+          "quantiles": {
+            "q20": 15.2,
+            "q50": 17.0,
+            "q80": 19.2
+          }
+        }
+      ],
+      "venue": [
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.666666666666667,
+          "variance": 10.25,
+          "standard_deviation": 3.2015621187164243,
+          "dispersion_index": 1.5374999999999999,
+          "quantiles": {
+            "q20": 3.8000000000000003,
+            "q50": 7.0,
+            "q80": 9.4
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.444444444444445,
+          "variance": 6.027777777777778,
+          "standard_deviation": 2.455153310442706,
+          "dispersion_index": 1.35625,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 3.0,
+            "q80": 6.0
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 5.111111111111111,
+          "variance": 6.861111111111111,
+          "standard_deviation": 2.619372274250285,
+          "dispersion_index": 1.3423913043478262,
+          "quantiles": {
+            "q20": 3.0,
+            "q50": 4.0,
+            "q80": 6.600000000000001
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.0,
+          "variance": 3.75,
+          "standard_deviation": 1.9364916731037085,
+          "dispersion_index": 0.9375,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 3.0,
+            "q80": 5.800000000000001
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.0,
+          "variance": 14.75,
+          "standard_deviation": 3.840572873934304,
+          "dispersion_index": 0.9833333333333333,
+          "quantiles": {
+            "q20": 11.6,
+            "q50": 16.0,
+            "q80": 17.4
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.222222222222221,
+          "variance": 18.694444444444443,
+          "standard_deviation": 4.3237072570242825,
+          "dispersion_index": 1.6658415841584158,
+          "quantiles": {
+            "q20": 8.2,
+            "q50": 11.0,
+            "q80": 12.4
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.11111111111111,
+          "variance": 13.86111111111111,
+          "standard_deviation": 3.723051317281446,
+          "dispersion_index": 0.810064935064935,
+          "quantiles": {
+            "q20": 14.0,
+            "q50": 17.0,
+            "q80": 20.0
+          }
+        },
+        {
+          "subject_team": "Real Sociedad",
+          "fixture_side": "HOME",
+          "history_scope": "VENUE_HOME",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 18.444444444444443,
+          "variance": 19.02777777777778,
+          "standard_deviation": 4.362084109434134,
+          "dispersion_index": 1.0316265060240966,
+          "quantiles": {
+            "q20": 15.6,
+            "q50": 16.0,
+            "q80": 22.8
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.333333333333333,
+          "variance": 7.0,
+          "standard_deviation": 2.6457513110645907,
+          "dispersion_index": 1.105263157894737,
+          "quantiles": {
+            "q20": 5.0,
+            "q50": 6.0,
+            "q80": 8.4
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "CORNERS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 2,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 3.111111111111111,
+          "variance": 5.361111111111111,
+          "standard_deviation": 2.3154073315749675,
+          "dispersion_index": 1.7232142857142856,
+          "quantiles": {
+            "q20": 1.2000000000000002,
+            "q50": 3.0,
+            "q80": 5.4
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 6.888888888888889,
+          "variance": 6.111111111111111,
+          "standard_deviation": 2.4720661623652207,
+          "dispersion_index": 0.8870967741935483,
+          "quantiles": {
+            "q20": 4.6,
+            "q50": 8.0,
+            "q80": 8.0
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SOT",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 4.555555555555555,
+          "variance": 6.527777777777778,
+          "standard_deviation": 2.5549516194593154,
+          "dispersion_index": 1.4329268292682926,
+          "quantiles": {
+            "q20": 2.6,
+            "q50": 5.0,
+            "q80": 6.4
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 17.77777777777778,
+          "variance": 29.694444444444443,
+          "standard_deviation": 5.449260908090605,
+          "dispersion_index": 1.6703124999999999,
+          "quantiles": {
+            "q20": 13.600000000000001,
+            "q50": 20.0,
+            "q80": 21.4
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "SHOTS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 11.333333333333334,
+          "variance": 21.25,
+          "standard_deviation": 4.6097722286464435,
+          "dispersion_index": 1.875,
+          "quantiles": {
+            "q20": 8.6,
+            "q50": 10.0,
+            "q80": 15.600000000000001
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "TEAM",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 14.777777777777779,
+          "variance": 16.944444444444443,
+          "standard_deviation": 4.1163630117428225,
+          "dispersion_index": 1.1466165413533833,
+          "quantiles": {
+            "q20": 10.6,
+            "q50": 15.0,
+            "q80": 19.0
+          }
+        },
+        {
+          "subject_team": "Real Madrid",
+          "fixture_side": "AWAY",
+          "history_scope": "VENUE_AWAY",
+          "stat_scope": "OPPONENT",
+          "family": "THROWS",
+          "history_count": 9,
+          "recent_count": 9,
+          "valid_count": 9,
+          "missing_count": 0,
+          "invalid_count": 0,
+          "zero_count": 0,
+          "zero_provenance": "UNVERIFIED",
+          "status": "AVAILABLE",
+          "reason": null,
+          "mean": 15.88888888888889,
+          "variance": 14.61111111111111,
+          "standard_deviation": 3.8224483137265715,
+          "dispersion_index": 0.9195804195804196,
+          "quantiles": {
+            "q20": 11.6,
+            "q50": 16.0,
+            "q80": 19.4
+          }
+        }
+      ]
+    }
+  },
+  "match_series_history": {
+    "schema_version": "match_series_history/operational/1.0",
+    "run_id": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
+    "league": "La Liga",
+    "fixture": "Real Sociedad vs Real Madrid",
+    "date": "2026-12-02",
+    "kickoff_utc": "2026-12-02T18:00:00+00:00",
+    "captured_at_utc": "2026-12-01T23:13:32.870698+00:00",
+    "reason": null,
+    "sample": {
+      "home": [
+        {
+          "match_id": "20261129_REALSOCIEDAD_SEVILLAFC",
+          "reason": null,
+          "date": "2026-11-29",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              3
+            ],
+            "SOT": [
+              9,
+              7
+            ],
+            "SHOTS": [
+              20,
+              9
+            ],
+            "THROWS": [
+              17,
+              14
+            ]
+          }
+        },
+        {
+          "match_id": "20261122_RACINGSANTANDER_REALSOCIEDAD",
+          "reason": null,
+          "date": "2026-11-22",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              14
+            ],
+            "SOT": [
+              8,
+              7
+            ],
+            "SHOTS": [
+              12,
+              31
+            ],
+            "THROWS": [
+              22,
+              17
+            ]
+          }
+        },
+        {
+          "match_id": "20261108_REALSOCIEDAD_RAYOVALLECANO",
+          "reason": null,
+          "date": "2026-11-08",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              6
+            ],
+            "SOT": [
+              3,
+              3
+            ],
+            "SHOTS": [
+              17,
+              11
+            ],
+            "THROWS": [
+              24,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_ATHLETICCLUB_REALSOCIEDAD",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              5,
+              8
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              13,
+              14
+            ],
+            "THROWS": [
+              16,
+              21
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_REALSOCIEDAD_LEVANTEUD",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              3
+            ],
+            "SOT": [
+              3,
+              2
+            ],
+            "SHOTS": [
+              17,
+              6
+            ],
+            "THROWS": [
+              20,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_MÁLAGACF_REALSOCIEDAD",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              5
+            ],
+            "SOT": [
+              6,
+              9
+            ],
+            "SHOTS": [
+              17,
+              21
+            ],
+            "THROWS": [
+              19,
+              22
+            ]
+          }
+        },
+        {
+          "match_id": "20261011_REALSOCIEDAD_DEPORTIVOLACORUÑA",
+          "reason": null,
+          "date": "2026-10-11",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              10
+            ],
+            "SOT": [
+              4,
+              7
+            ],
+            "SHOTS": [
+              12,
+              21
+            ],
+            "THROWS": [
+              13,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_VALENCIACF_REALSOCIEDAD",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              7,
+              5
+            ],
+            "SOT": [
+              5,
+              6
+            ],
+            "SHOTS": [
+              22,
+              21
+            ],
+            "THROWS": [
+              21,
+              18
+            ]
+          }
+        },
+        {
+          "match_id": "20260913_REALSOCIEDAD_ATLETICOMADRID",
+          "reason": null,
+          "date": "2026-09-13",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              3
+            ],
+            "SOT": [
+              3,
+              5
+            ],
+            "SHOTS": [
+              8,
+              13
+            ],
+            "THROWS": [
+              14,
+              26
+            ]
+          }
+        },
+        {
+          "match_id": "20260907_ELCHECF_REALSOCIEDAD",
+          "reason": null,
+          "date": "2026-09-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              7
+            ],
+            "SOT": [
+              10,
+              6
+            ],
+            "SHOTS": [
+              20,
+              13
+            ],
+            "THROWS": [
+              20,
+              14
+            ]
+          }
+        }
+      ],
+      "away": [
+        {
+          "match_id": "20261128_REALMADRID_DEPORTIVOALAVES",
+          "reason": null,
+          "date": "2026-11-28",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              13,
+              1
+            ],
+            "SOT": [
+              7,
+              2
+            ],
+            "SHOTS": [
+              24,
+              8
+            ],
+            "THROWS": [
+              20,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261121_REALMADRID_CELTAVIGO",
+          "reason": null,
+          "date": "2026-11-21",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              8,
+              3
+            ],
+            "SOT": [
+              7,
+              4
+            ],
+            "SHOTS": [
+              24,
+              8
+            ],
+            "THROWS": [
+              22,
+              20
+            ]
+          }
+        },
+        {
+          "match_id": "20261107_VALENCIACF_REALMADRID",
+          "reason": null,
+          "date": "2026-11-07",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              5
+            ],
+            "SOT": [
+              2,
+              11
+            ],
+            "SHOTS": [
+              4,
+              19
+            ],
+            "THROWS": [
+              12,
+              11
+            ]
+          }
+        },
+        {
+          "match_id": "20261101_RACINGSANTANDER_REALMADRID",
+          "reason": null,
+          "date": "2026-11-01",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              4,
+              6
+            ],
+            "SOT": [
+              1,
+              7
+            ],
+            "SHOTS": [
+              10,
+              22
+            ],
+            "THROWS": [
+              19,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20261025_FCBARCELONA_REALMADRID",
+          "reason": null,
+          "date": "2026-10-25",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              6,
+              6
+            ],
+            "SOT": [
+              6,
+              5
+            ],
+            "SHOTS": [
+              18,
+              10
+            ],
+            "THROWS": [
+              19,
+              9
+            ]
+          }
+        },
+        {
+          "match_id": "20261018_REALMADRID_SEVILLAFC",
+          "reason": null,
+          "date": "2026-10-18",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              1,
+              2
+            ],
+            "SOT": [
+              8,
+              5
+            ],
+            "SHOTS": [
+              15,
+              11
+            ],
+            "THROWS": [
+              17,
+              16
+            ]
+          }
+        },
+        {
+          "match_id": "20261010_REALMADRID_VILLARREALCF",
+          "reason": null,
+          "date": "2026-10-10",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              9,
+              3
+            ],
+            "SOT": [
+              4,
+              4
+            ],
+            "SHOTS": [
+              11,
+              15
+            ],
+            "THROWS": [
+              21,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260920_ATLETICOMADRID_REALMADRID",
+          "reason": null,
+          "date": "2026-09-20",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              3,
+              1
+            ],
+            "SOT": [
+              9,
+              3
+            ],
+            "SHOTS": [
+              18,
+              8
+            ],
+            "THROWS": [
+              15,
+              19
+            ]
+          }
+        },
+        {
+          "match_id": "20260915_ELCHECF_REALMADRID",
+          "reason": null,
+          "date": "2026-09-15",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              2,
+              5
+            ],
+            "SOT": [
+              3,
+              4
+            ],
+            "SHOTS": [
+              11,
+              20
+            ],
+            "THROWS": [
+              11,
+              10
+            ]
+          }
+        },
+        {
+          "match_id": "20260912_REALMADRID_RAYOVALLECANO",
+          "reason": null,
+          "date": "2026-09-12",
+          "source": "fotmob",
+          "counts": {
+            "CORNERS": [
+              11,
+              5
+            ],
+            "SOT": [
+              11,
+              7
+            ],
+            "SHOTS": [
+              24,
+              18
+            ],
+            "THROWS": [
+              18,
+              15
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fatigue_profile": {
+    "home": {
+      "index_score": 0.57,
+      "label": "Fatigué",
+      "days_rest": 3
+    },
+    "away": {
+      "index_score": 0.43,
+      "label": "Fatigué",
+      "days_rest": 4
+    }
+  },
+  "live_indices": {
+    "home": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 8,
+          "success_matches": 2,
+          "index": 0.25
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 5,
+          "failed_matches": 1,
+          "index": 0.2
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 3,
+          "success_matches": 1,
+          "index": 0.33
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 4,
+          "failed_matches": 0,
+          "index": 0.0
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "clutch": {
+          "opportunities_at_75m": 6,
+          "success_matches": 4,
+          "index": 0.67
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 2,
+          "failed_matches": 1,
+          "index": 0.5
+        }
+      },
+      "venue": {
+        "clutch": {
+          "opportunities_at_75m": 4,
+          "success_matches": 3,
+          "index": 0.75
+        },
+        "collapse": {
+          "opportunities_leading_by_one_at_75m": 1,
+          "failed_matches": 1,
+          "index": 1.0
+        }
+      }
+    }
+  },
+  "game_state_distribution": {
+    "home": {
+      "season": {
+        "scored": {
+          "winning": 7,
+          "tied": 12,
+          "losing": 6
+        },
+        "conceded": {
+          "winning": 10,
+          "tied": 9,
+          "losing": 8
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 2,
+          "tied": 6,
+          "losing": 2
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 2,
+          "losing": 5
+        }
+      }
+    },
+    "away": {
+      "season": {
+        "scored": {
+          "winning": 16,
+          "tied": 15,
+          "losing": 3
+        },
+        "conceded": {
+          "winning": 7,
+          "tied": 4,
+          "losing": 2
+        }
+      },
+      "venue": {
+        "scored": {
+          "winning": 5,
+          "tied": 8,
+          "losing": 1
+        },
+        "conceded": {
+          "winning": 4,
+          "tied": 2,
+          "losing": 1
+        }
+      }
+    }
+  },
+  "goal_distribution": {
+    "season": {
+      "home_scored": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        2,
+        0,
+        2,
+        5
+      ],
+      "away_scored": [
+        2,
+        3,
+        4,
+        0,
+        1,
+        4
+      ],
+      "away_conceded": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    "venue": {
+      "home_scored": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        2,
+        0,
+        2,
+        5
+      ],
+      "away_scored": [
+        2,
+        3,
+        4,
+        0,
+        1,
+        4
+      ],
+      "away_conceded": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    "recent_form": {
+      "home_scored": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "home_conceded": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        5
+      ],
+      "away_scored": [
+        1,
+        3,
+        4,
+        0,
+        1,
+        3
+      ],
+      "away_conceded": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        1
+      ]
+    }
+  }
+}

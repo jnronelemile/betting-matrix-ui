@@ -5,16 +5,16 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-11-28",
+    "cutoff": "2026-12-02",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "efb97523590ee81e59dadf9349aaecd16cadc356018512a4d1ad5a7a4a0ea319",
-    "historical_matches_replayed": 767,
+    "historical_dataset_sha256": "1f2d8d369f66b06561f2f240fa5a2dd208e6f517a7a1689f6944cf9b68579ef2",
+    "historical_matches_replayed": 773,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_policy": "SOURCE_BOUND_OBSERVATIONS_STRICTLY_BEFORE_CUTOFF",
     "history_provenance": {
-      "count": 767,
-      "history_sha256": "efb97523590ee81e59dadf9349aaecd16cadc356018512a4d1ad5a7a4a0ea319",
+      "count": 773,
+      "history_sha256": "1f2d8d369f66b06561f2f240fa5a2dd208e6f517a7a1689f6944cf9b68579ef2",
       "league_id": 201,
       "phase_policy": [
         "Premiership Championship Group",
@@ -41,67 +41,67 @@
     "standings_schema_version": "1.0.0",
     "target_admission_evidence": [
       {
-        "away": "Dundee FC",
-        "home": "Aberdeen FC",
+        "away": "Celtic FC",
+        "home": "Dundee FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793982",
+        "provider_match_id": "5793988",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SCO_PR_24_27",
         "season": "2026-2027"
       },
       {
-        "away": "St Johnstone FC",
-        "home": "Dundee United FC",
+        "away": "Motherwell FC",
+        "home": "Falkirk FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793983",
+        "provider_match_id": "5793989",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SCO_PR_24_27",
         "season": "2026-2027"
       },
       {
-        "away": "Falkirk FC",
-        "home": "Rangers FC",
+        "away": "Aberdeen FC",
+        "home": "Heart of Midlothian FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793986",
-        "provider_pit_status": "PIT_UNVERIFIED",
-        "regime": "SCO_PR_24_27",
-        "season": "2026-2027"
-      },
-      {
-        "away": "Kilmarnock FC",
-        "home": "St Mirren FC",
-        "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
-        "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793987",
+        "provider_match_id": "5793990",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SCO_PR_24_27",
         "season": "2026-2027"
       },
       {
         "away": "Hibernian FC",
-        "home": "Motherwell FC",
+        "home": "Kilmarnock FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793985",
+        "provider_match_id": "5793991",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SCO_PR_24_27",
         "season": "2026-2027"
       },
       {
-        "away": "Celtic FC",
-        "home": "Heart of Midlothian FC",
+        "away": "Dundee United FC",
+        "home": "Rangers FC",
         "identity_basis": "SOURCE_BOUND_HISTORY",
-        "observed_at": "2026-11-28T03:47:16.383334+00:00",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
         "phase": "REGULAR_SEASON",
-        "provider_match_id": "5793984",
+        "provider_match_id": "5793992",
+        "provider_pit_status": "PIT_UNVERIFIED",
+        "regime": "SCO_PR_24_27",
+        "season": "2026-2027"
+      },
+      {
+        "away": "St Mirren FC",
+        "home": "St Johnstone FC",
+        "identity_basis": "SOURCE_BOUND_HISTORY",
+        "observed_at": "2026-12-01T23:13:46.683864+00:00",
+        "phase": "REGULAR_SEASON",
+        "provider_match_id": "5793993",
         "provider_pit_status": "PIT_UNVERIFIED",
         "regime": "SCO_PR_24_27",
         "season": "2026-2027"
@@ -113,76 +113,76 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 1,
-      "rating": 1692.35,
+      "rating": 1681.01,
       "team_name": "Celtic FC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 2,
-      "rating": 1665.9,
+      "rating": 1671.65,
       "team_name": "Rangers FC"
     },
     {
-      "matches_observed_total": 127,
+      "matches_observed_total": 128,
       "rank": 3,
-      "rating": 1610.51,
+      "rating": 1621.85,
       "team_name": "Heart of Midlothian FC"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 53,
       "rank": 4,
-      "rating": 1543.37,
+      "rating": 1537.61,
       "team_name": "Falkirk FC"
     },
     {
-      "matches_observed_total": 89,
+      "matches_observed_total": 129,
       "rank": 5,
-      "rating": 1520.82,
-      "team_name": "Dundee United FC"
-    },
-    {
-      "matches_observed_total": 128,
-      "rank": 6,
-      "rating": 1503.74,
-      "team_name": "Hibernian FC"
-    },
-    {
-      "matches_observed_total": 128,
-      "rank": 7,
-      "rating": 1503.14,
+      "rating": 1512.16,
       "team_name": "Motherwell FC"
     },
     {
-      "matches_observed_total": 90,
-      "rank": 8,
-      "rating": 1498.28,
+      "matches_observed_total": 91,
+      "rank": 6,
+      "rating": 1509.92,
       "team_name": "St Johnstone FC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 90,
+      "rank": 7,
+      "rating": 1509.18,
+      "team_name": "Dundee United FC"
+    },
+    {
+      "matches_observed_total": 129,
+      "rank": 8,
+      "rating": 1494.73,
+      "team_name": "Hibernian FC"
+    },
+    {
+      "matches_observed_total": 129,
       "rank": 9,
-      "rating": 1465.97,
+      "rating": 1456.26,
       "team_name": "Dundee FC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 10,
-      "rating": 1440.96,
+      "rating": 1450.68,
       "team_name": "Aberdeen FC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 11,
-      "rating": 1434.4,
-      "team_name": "St Mirren FC"
+      "rating": 1444.21,
+      "team_name": "Kilmarnock FC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 12,
-      "rating": 1433.17,
-      "team_name": "Kilmarnock FC"
+      "rating": 1423.36,
+      "team_name": "St Mirren FC"
     },
     {
       "matches_observed_total": 76,
@@ -199,88 +199,88 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 1,
-      "rating": 1692.35,
+      "rating": 1681.01,
       "team_name": "Celtic FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 2,
-      "rating": 1665.9,
+      "rating": 1671.65,
       "team_name": "Rangers FC"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 127,
+      "matches_observed_season": 14,
+      "matches_observed_total": 128,
       "rank": 3,
-      "rating": 1610.51,
+      "rating": 1621.85,
       "team_name": "Heart of Midlothian FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
       "rank": 4,
-      "rating": 1543.37,
+      "rating": 1537.61,
       "team_name": "Falkirk FC"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 89,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 5,
-      "rating": 1520.82,
-      "team_name": "Dundee United FC"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
-      "rank": 6,
-      "rating": 1503.74,
-      "team_name": "Hibernian FC"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
-      "rank": 7,
-      "rating": 1503.14,
+      "rating": 1512.16,
       "team_name": "Motherwell FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
-      "rank": 8,
-      "rating": 1498.28,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 6,
+      "rating": 1509.92,
       "team_name": "St Johnstone FC"
     },
     {
       "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_total": 90,
+      "rank": 7,
+      "rating": 1509.18,
+      "team_name": "Dundee United FC"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
+      "rank": 8,
+      "rating": 1494.73,
+      "team_name": "Hibernian FC"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 9,
-      "rating": 1465.97,
+      "rating": 1456.26,
       "team_name": "Dundee FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 10,
-      "rating": 1440.96,
+      "rating": 1450.68,
       "team_name": "Aberdeen FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 11,
-      "rating": 1434.4,
-      "team_name": "St Mirren FC"
+      "rating": 1444.21,
+      "team_name": "Kilmarnock FC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 12,
-      "rating": 1433.17,
-      "team_name": "Kilmarnock FC"
+      "rating": 1423.36,
+      "team_name": "St Mirren FC"
     }
   ],
   "historical_matches": [
@@ -59131,9 +59131,7 @@
           "rating_pre_match": 1662.1
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1526.05,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -59183,8 +59181,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -59259,8 +59257,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 7,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -59283,6 +59281,82 @@
           "matches_observed_total": 89,
           "rank_in_league": 5,
           "rating_pre_match": 1520.82
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hibernian FC",
+      "date": "2026-11-28",
+      "decision_effect": "NONE",
+      "home_team": "Motherwell FC",
+      "match_context": {
+        "as_of": "2026-11-28",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261128_MOTHERWELLFC_HIBERNIANFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.54,
+          "opp_strength_l5_contextualized_gap_avg": -10.51,
+          "schedule_difficulty_vs_active_mean": -10.51,
+          "schedule_difficulty_vs_nominal_anchor": 15.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.85,
+          "opp_strength_l5_contextualized_gap_avg": 18.8,
+          "schedule_difficulty_vs_active_mean": 18.8,
+          "schedule_difficulty_vs_nominal_anchor": 44.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 0,
+      "score_home": 3,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 6,
+          "rating_pre_match": 1503.74
+        },
+        "diff_home_minus_away": -0.6,
+        "expected_score_away": 0.450653,
+        "expected_score_home": 0.549347,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 7,
+          "rating_pre_match": 1503.14
         }
       }
     },
@@ -59335,8 +59409,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -59411,8 +59485,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 4,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -59435,82 +59509,6 @@
           "matches_observed_total": 128,
           "rank_in_league": 11,
           "rating_pre_match": 1434.4
-        }
-      }
-    },
-    {
-      "active_league_mean": 1526.05,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Hibernian FC",
-      "date": "2026-11-28",
-      "decision_effect": "NONE",
-      "home_team": "Motherwell FC",
-      "match_context": {
-        "as_of": "2026-11-28",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_premiership.json",
-        "static_tags": []
-      },
-      "match_id": "20261128_MOTHERWELLFC_HIBERNIANFC",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1515.54,
-          "opp_strength_l5_contextualized_gap_avg": -10.51,
-          "schedule_difficulty_vs_active_mean": -10.51,
-          "schedule_difficulty_vs_nominal_anchor": 15.54
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1544.85,
-          "opp_strength_l5_contextualized_gap_avg": 18.8,
-          "schedule_difficulty_vs_active_mean": 18.8,
-          "schedule_difficulty_vs_nominal_anchor": 44.85
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_premiership.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 128,
-          "matches_observed_season": 14,
-          "matches_observed_total": 128,
-          "rank_in_league": 6,
-          "rating_pre_match": 1503.74
-        },
-        "diff_home_minus_away": -0.6,
-        "expected_score_away": 0.450653,
-        "expected_score_home": 0.549347,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 128,
-          "matches_observed_season": 14,
-          "matches_observed_total": 128,
-          "rank_in_league": 7,
-          "rating_pre_match": 1503.14
         }
       }
     },
@@ -59563,8 +59561,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -59587,6 +59585,464 @@
           "matches_observed_total": 127,
           "rank_in_league": 3,
           "rating_pre_match": 1610.51
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Celtic FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "Dundee FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_DUNDEEFC_CELTICFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.7,
+          "opp_strength_l5_contextualized_gap_avg": -24.35,
+          "schedule_difficulty_vs_active_mean": -24.35,
+          "schedule_difficulty_vs_nominal_anchor": 1.7
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.53,
+          "opp_strength_l5_contextualized_gap_avg": -27.52,
+          "schedule_difficulty_vs_active_mean": -27.52,
+          "schedule_difficulty_vs_nominal_anchor": -1.47
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 1,
+          "rating_pre_match": 1681.01
+        },
+        "diff_home_minus_away": -224.75,
+        "expected_score_away": 0.748812,
+        "expected_score_home": 0.251188,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 9,
+          "rating_pre_match": 1456.26
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Motherwell FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "Falkirk FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_FALKIRKFC_MOTHERWELLFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.92,
+          "opp_strength_l5_contextualized_gap_avg": -2.13,
+          "schedule_difficulty_vs_active_mean": -2.13,
+          "schedule_difficulty_vs_nominal_anchor": 23.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1588.28,
+          "opp_strength_l5_contextualized_gap_avg": 62.23,
+          "schedule_difficulty_vs_active_mean": 62.23,
+          "schedule_difficulty_vs_nominal_anchor": 88.28
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 5,
+          "rating_pre_match": 1512.16
+        },
+        "diff_home_minus_away": 25.46,
+        "expected_score_away": 0.413865,
+        "expected_score_home": 0.586135,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 4,
+          "rating_pre_match": 1537.61
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Aberdeen FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "Heart of Midlothian FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_HEARTOFMIDLOTHIANFC_ABERDEENFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1513.4,
+          "opp_strength_l5_contextualized_gap_avg": -12.65,
+          "schedule_difficulty_vs_active_mean": -12.65,
+          "schedule_difficulty_vs_nominal_anchor": 13.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1570.85,
+          "opp_strength_l5_contextualized_gap_avg": 44.8,
+          "schedule_difficulty_vs_active_mean": 44.8,
+          "schedule_difficulty_vs_nominal_anchor": 70.85
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 10,
+          "rating_pre_match": 1450.68
+        },
+        "diff_home_minus_away": 171.17,
+        "expected_score_away": 0.233825,
+        "expected_score_home": 0.766175,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 3,
+          "rating_pre_match": 1621.85
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Hibernian FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "Kilmarnock FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_KILMARNOCKFC_HIBERNIANFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1476.12,
+          "opp_strength_l5_contextualized_gap_avg": -49.92,
+          "schedule_difficulty_vs_active_mean": -49.93,
+          "schedule_difficulty_vs_nominal_anchor": -23.88
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1506.83,
+          "opp_strength_l5_contextualized_gap_avg": -19.22,
+          "schedule_difficulty_vs_active_mean": -19.22,
+          "schedule_difficulty_vs_nominal_anchor": 6.83
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 8,
+          "rating_pre_match": 1494.73
+        },
+        "diff_home_minus_away": -50.52,
+        "expected_score_away": 0.522323,
+        "expected_score_home": 0.477677,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 11,
+          "rating_pre_match": 1444.21
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Dundee United FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "Rangers FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_RANGERSFC_DUNDEEUNITEDFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.99,
+          "opp_strength_l5_contextualized_gap_avg": 9.94,
+          "schedule_difficulty_vs_active_mean": 9.94,
+          "schedule_difficulty_vs_nominal_anchor": 35.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.56,
+          "opp_strength_l5_contextualized_gap_avg": -14.48,
+          "schedule_difficulty_vs_active_mean": -14.49,
+          "schedule_difficulty_vs_nominal_anchor": 11.56
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 7,
+          "rating_pre_match": 1509.18
+        },
+        "diff_home_minus_away": 162.47,
+        "expected_score_away": 0.242919,
+        "expected_score_home": 0.757081,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 2,
+          "rating_pre_match": 1671.65
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.05,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "St Mirren FC",
+      "date": "2026-12-02",
+      "decision_effect": "NONE",
+      "home_team": "St Johnstone FC",
+      "match_context": {
+        "as_of": "2026-12-02",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": []
+      },
+      "match_id": "20261202_STJOHNSTONEFC_STMIRRENFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.12,
+          "opp_strength_l5_contextualized_gap_avg": 28.07,
+          "schedule_difficulty_vs_active_mean": 28.07,
+          "schedule_difficulty_vs_nominal_anchor": 54.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.94,
+          "opp_strength_l5_contextualized_gap_avg": -27.11,
+          "schedule_difficulty_vs_active_mean": -27.11,
+          "schedule_difficulty_vs_nominal_anchor": -1.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_premiership.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 12,
+          "rating_pre_match": 1423.36
+        },
+        "diff_home_minus_away": 86.56,
+        "expected_score_away": 0.331866,
+        "expected_score_home": 0.668134,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 6,
+          "rating_pre_match": 1509.92
         }
       }
     }

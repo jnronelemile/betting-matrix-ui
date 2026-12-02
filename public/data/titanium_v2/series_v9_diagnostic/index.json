@@ -1,859 +1,147 @@
 {
   "schema_version": "1.0",
-  "diagnostic_id": "78129957e660049ce8a68b7ed65e9f428b94a4e45b8d915a2682421e8c77e992",
-  "session": "Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s",
+  "diagnostic_id": "c0a45e83e5fd5a9e1135008a4763f053f4ed823bfb7c45f107aca7db48d7b598",
+  "session": "Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s",
   "classification": "EXPERIMENTAL_DESCRIPTIVE_ONLY",
   "decision_authority": "NONE",
   "summary": {
-    "matrix_match_count": 209,
-    "identity_matched_count": 209,
+    "matrix_match_count": 31,
+    "identity_matched_count": 31,
     "refusal_count": 0,
-    "comparison_count": 4180,
-    "unavailable_count": 35588
+    "comparison_count": 620,
+    "unavailable_count": 5210
   },
   "refusals": [],
   "sources": {
     "matrix": {
-      "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/processed_matrices/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s_VALUE_BETTING_MATRIX_2026-11-27_22h50m38s.json",
-      "sha256": "9bc9cd43370395c0fb354f3cfcc0bc34622060a83a6e056e5ec7f7a095565e16"
+      "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/processed_matrices/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s_VALUE_BETTING_MATRIX_2026-12-01_18h15m52s.json",
+      "sha256": "8e4aa47843d10ff09a3d2874ad35553b3c2d51dc242168284c46647d3760d90a"
     },
     "series_root": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series",
     "series": [
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_1.FCHeidenheim_Nürnberg_2026-11-27.json",
-        "sha256": "e96afaf57189c195281a0a10674f6b70c3d70eddb47f5b27283b864c604af9af"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Athletico-PR_SãoPaulo_2026-12-02.json",
+        "sha256": "b5476d5bae72e52bbd6c6201dc9d5b938b9d51cac42332e0f0b3bd82b02eee28"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_DynamoDresden_FCSt.Pauli_2026-11-28.json",
-        "sha256": "8aab5591d69b4c808a142bef46d78328d9f0c44079bd7004b1a89b1af03605f3"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Bahia_AtléticoMineiro_2026-12-02.json",
+        "sha256": "ba4833aa2e79c47dffd0c1113222b0b4fb70212c7b85d1262ce7488c48584257"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_EintrachtBraunschweig_VfLWolfsburg_2026-11-29.json",
-        "sha256": "cb1a864fb10388cf690c85e5f9590a9be28f07d5e5c67a3fa857cc970463bfbf"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Bragantino_Fluminense_2026-12-02.json",
+        "sha256": "672dc55846fdc7eefd73e800589a39806bb2fddf23a89c9b14d79e09ecbd3255"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_FCMagdeburg_EnergieCottbus_2026-11-29.json",
-        "sha256": "737cfe36d91bea36d55dc994ccdba410b0b39029dc01b17efa4b5db909cc6c30"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Cruzeiro_Internacional_2026-12-02.json",
+        "sha256": "a9825ebda152ed1a654de629ad8ea49c8495b4464b6a6eeb75f1998a99b1d7b1"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_GreutherFürth_ArminiaBielefeld_2026-11-29.json",
-        "sha256": "35b031037807858316c0512ee551f6f59245e249f75f71bb130100dc24116228"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Flamengo_Chapecoense_2026-12-02.json",
+        "sha256": "caf15bdd93e51816ec7a2a0ba1b75cbccff522f4dc2064a0a580a9a7f26ab1d5"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_HerthaBSC_KarlsruherSC_2026-11-28.json",
-        "sha256": "0c9ad0e1886df6bd62269b0e9c66ac7285f3858653c9dc004856fb2dbb838d91"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Grêmio_Mirassol_2026-12-02.json",
+        "sha256": "28cf3b694fbd67a0ebde142c6f172798cb38cfa2359b98d37c0ae3dcd335fd21"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_HolsteinKiel_Kaiserslautern_2026-11-28.json",
-        "sha256": "8bc1dc18241173d2b488adae1012cbec6fdd23c8595fe64418440fa0e70db481"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Palmeiras_Coritiba_2026-12-02.json",
+        "sha256": "259a02033363807a71e34996e9088515285ef6cdf2cdc01729cd7db3e672d870"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_VfLBochum_SVDarmstadt98_2026-11-27.json",
-        "sha256": "5577cdfc34d021a98c1ef30d3e51e4ab24b6a5c6b8dd21402616ecd1764052e4"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_Remo_Corinthians_2026-12-02.json",
+        "sha256": "0fb8f6cf817de7c998150f3f4a3a386e52b5d901f0046135b2dc405e1459defe"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/2.BUNDESLIGA/serie_stats_VfLOsnabrück_Hannover96_2026-11-28.json",
-        "sha256": "109913df89fd942238b7ea57d3e5f1307c3521d141ace0742b6afff92fe089ba"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_SantosFC_Botafogo_2026-12-02.json",
+        "sha256": "e146ec573504d52f328a9da99b3cf717674e5c1f2d720db2b200e21d2714892d"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_DegerforsIF_Örgryte_2026-11-29.json",
-        "sha256": "bf883396420efcfc596be8dc743480245cf4f08f3afbb020dd1625e9f0d716a5"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/BRAZILIANSERIEA/serie_stats_VascodaGama_ECVitória_2026-12-02.json",
+        "sha256": "ff5f379ed88a499baabed69d5d6df01e122c75bb05270b4b64e3599fdae32254"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_Djurgården_Häcken_2026-11-29.json",
-        "sha256": "e00040c9eb5fb8c750f6930bd62c1696cb04806c719704c458b8e41edb3855a3"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/LALIGA/serie_stats_FCBarcelona_AtleticoMadrid_2026-12-02.json",
+        "sha256": "20f52f0459f44ba4c1ba008a8eb7a97fd742ff91504b26f5a7c38b5c03999ffd"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_Elfsborg_GAIS_2026-11-29.json",
-        "sha256": "4aebbebc5776dcb332f71c570b72d6d8604772eb4d82132e8ea771e8256a3939"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/LALIGA/serie_stats_RealSociedad_RealMadrid_2026-12-02.json",
+        "sha256": "596e199099cf7b2af173deb6733a1af202aa08b68226bd98566681f883bb1031"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_Halmstad_Mjällby_2026-11-29.json",
-        "sha256": "4ba1c14fb6c2f4843b71381a8ec2e342c0d4a744d948d8f1c43d85d13cd682f9"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_AFCBournemouth_Brighton&HoveAlbion_2026-12-02.json",
+        "sha256": "775b5b04b9e7e6f9bc97db4c634e87e614365dbf93072abf4f5cca0d7f2bd33a"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_IFKGöteborg_Sirius_2026-11-29.json",
-        "sha256": "17c2ed1a4f7863b2e75f0f7194222b2b68a3ae13e964635753dbfed4946bb63e"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_AstonVilla_Everton_2026-12-02.json",
+        "sha256": "ab63725fc3b6664ad52080b6701e91b800bc30a77d1bf215f8e3db75d59aeb05"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_Kalmar_AIKSolna_2026-11-29.json",
-        "sha256": "3a09b3012e634420ed84dd1c81cf0cfc26664ea68b66daf75220a251962ea80a"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_Brentford_Arsenal_2026-12-02.json",
+        "sha256": "5d3ea31d866633d6b353ea42af88122b7c68a5ddcc95110eb2a66d16a54b403c"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_MalmöFF_IFBrommapojkarna_2026-11-29.json",
-        "sha256": "d0af13fd6d399fc1e7409f0491a5ef1d4a076ecf4048e18a327e7a41690c1919"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_Chelsea_CrystalPalace_2026-12-02.json",
+        "sha256": "274820a7ceaa2e1a56cbdd307b8e62143f7465466634e35719befbc89849b49d"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ALLSVENSKAN/serie_stats_Västerås_Hammarby_2026-11-29.json",
-        "sha256": "b7e6f19d7ecb2e184032f00395919370ccd2e003a684856288e4665d82a63649"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_CoventryCity_IpswichTown_2026-12-01.json",
+        "sha256": "d0aa51e716b06c04ca750d213f15bd6cd77b04168fc8db7db378d52988ba1213"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_AustriaLustenau_RapidWien_2026-11-28.json",
-        "sha256": "92e4eb4dd64ba8f828e53ef54844ae95b0c373a9507c562236a821d04c2b6bd1"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_HullCity_NottinghamForest_2026-12-02.json",
+        "sha256": "20a90e582048f55f238ae976a6dedb2ac3c7154fa48007e7aab4f5786ce1308a"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_AustriaWien_WolfsbergerAC_2026-11-28.json",
-        "sha256": "8ee28fd8609fa10030bedc89e9c4eb016c481d8b8ccb2f143012f63f673e1ca0"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_Liverpool_SunderlandAFC_2026-12-02.json",
+        "sha256": "328ab0c4405f0d308c5676f586fc0177a5be1c9a68f380bd9d6c313fba845f77"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_GrazerAK_Altach_2026-11-27.json",
-        "sha256": "734a2f3b32a6487abd90360dcf332536b66eab58679f113505111760b77c48cc"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_ManchesterCity_LeedsUnited_2026-12-02.json",
+        "sha256": "3d55999eb7103e5dfbba9a6e19ddb76490c23710b372acb67b99590dfe04068b"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_SVRied_Hartberg_2026-11-29.json",
-        "sha256": "54d4eb33ffa53bfd14f7cf17287e9d59c83175d07d27e70c477c0be35afbf2ae"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_NewcastleUnited_ManchesterUnited_2026-12-02.json",
+        "sha256": "92e08c4913ab394c6047e9e300b69f514d332690eb2e0253d3b4f01df2eb9900"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_Salzburg_LASKLinz_2026-11-29.json",
-        "sha256": "a9895ca58323493532e13141162a541aecb6ba62e8c97ec75a7348d9d6b1ad21"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/PREMIERLEAGUE/serie_stats_TottenhamHotspur_Fulham_2026-12-03.json",
+        "sha256": "66dec3aa3992cc280cdeb49fb8724be67fe0d4e7dec2d786e5c03f3d5e6f069a"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/AUSTRIANBUNDESLIGA/serie_stats_SturmGraz_WSGTirol_2026-11-29.json",
-        "sha256": "610f39bb013f952dcda07704d6b5acb9fdadf12ae7f1ccdd72ca8fc636f62393"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SAUDIPROLEAGUE/serie_stats_Al-Taawoun_Abha_2026-12-03.json",
+        "sha256": "59fd0624ce6c94f88aebc8cd4adb7f4556e25c93146ce5c5aa3a579c0cdd2d84"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_Antwerp_Anderlecht_2026-11-29.json",
-        "sha256": "bf1ddadcd3fddcf17560d5b759a0d9ad9abd192f7da243ec99a6ab8b3f58b527"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SAUDIPROLEAGUE/serie_stats_AlHilal_AlDiriyah_2026-12-03.json",
+        "sha256": "d34e4b98714332bc967c3dc0b3a008bcc1caf9a3a20c01da53c10fb5816f0535"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_CercleBrugge_Mechelen_2026-11-28.json",
-        "sha256": "a01a1312b6e9a2170ab39d312b35638026f07ac54e52c1aebcad1f9d0cb1fec7"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SAUDIPROLEAGUE/serie_stats_AlShabab_Al-Ettifaq_2026-12-03.json",
+        "sha256": "a9a9e03b5fa1d3d2a52838e868044eea4e946923b8a1770172b815dcb4b2f80a"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_Charleroi_SKBeveren_2026-11-28.json",
-        "sha256": "8a77b0f1a0a8e9d9b2083c00f7d8b71c7cd622e43d35201e9f6cb9b57c212fc1"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_DundeeFC_CelticFC_2026-12-02.json",
+        "sha256": "9dac05b930ee660f5abf6ac6c5a14e5d117a1bf0c1cd46834083b81028cdc76b"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_Lommel_ZulteWaregem_2026-11-28.json",
-        "sha256": "70ac15bad42e4687baf7343e959910d107763f68a8a9b247d44607e052a95032"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_FalkirkFC_MotherwellFC_2026-12-02.json",
+        "sha256": "d5e4aba08d742f7fcb6d52aaa48f21a5c3c66014dbd5252f8ff0a054785b7770"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_OHLeuven_Kortrijk_2026-11-27.json",
-        "sha256": "0411796c1b96d85ebf0b3e58b4ab11727ddc7d5b652b05b926a62e7c5bcf77bd"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_HeartofMidlothianFC_AberdeenFC_2026-12-02.json",
+        "sha256": "e7fa64860d592af3642d3c7e2e8475a7d6a1bd98cb6c73fbc2fdd7617777b3c9"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_STVV_Genk_2026-11-29.json",
-        "sha256": "8650a2cf48db175a6762284557eca33a83ea0c646a20a2df8210548530b8ccba"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_KilmarnockFC_HibernianFC_2026-12-02.json",
+        "sha256": "ff763c4f93bf6b63386cc819e4b4470e6737ae18458a5308f45f9684fac50aed"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_StandardLiege_ClubBrugge_2026-11-29.json",
-        "sha256": "16771834c9a320db451cf9f0ec9a3d5fa50e6a75c24c27e57bf3c09e9991f1d2"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_RangersFC_DundeeUnitedFC_2026-12-02.json",
+        "sha256": "eb6b700e5aa27c5289301ea6ca5ff0bdabe224f0db6d5d1278ef0b832ac5c266"
       },
       {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_UnionSaint-Gilloise_Gent_2026-11-29.json",
-        "sha256": "b7262dc1675bb51b5dfcaca5994cbd6b3d2ef5aa0cf4ddf9376c05f38da16387"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BELGIANPROLEAGUE/serie_stats_Westerlo_RAALLaLouvière_2026-11-28.json",
-        "sha256": "35c8625cac7046e7f5edcccaaebfd33f6b1b48d2814ca9d488852eb97cf0b95d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_1.FCKöln_SVElversberg_2026-11-28.json",
-        "sha256": "e92189e06cd6f8dd7958fa31f750c9e75a8e707658083db6267ad6422b8dc314"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_BorussiaDortmund_BayerLeverkusen_2026-11-29.json",
-        "sha256": "ff63f485d9b43f42ed5def1770c69b58e7c3459e9997bce1637b2a4cf2079c8c"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_FSVMainz05_1.FCUnionBerlin_2026-11-28.json",
-        "sha256": "5a6c9c036a71772f8f42b14c1d47a25bc325f301d5c7e4dc95d206d1fdd2d956"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_HamburgerSV_BayernMunich_2026-11-28.json",
-        "sha256": "6fabda139a39b2378149b9acfa139455b54f9e7549b215ca5461805d06549c3a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_SCFreiburg_RBLeipzig_2026-11-29.json",
-        "sha256": "3f4e2f4a3747b28cd69324ac0e4247383220c2ad99a5c3d1f6650eff55a1e2bf"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_SCPaderborn07_Schalke04_2026-11-28.json",
-        "sha256": "f8e5f9d3f90607c06da18486b99bcd16515b6a14d697b46ec68c5877ce9ac548"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_TSGHoffenheim_FCAugsburg_2026-11-29.json",
-        "sha256": "57f58e51c349bb92dd6156910c824513ba5581d4b269457f70f8038543179881"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_VfBStuttgart_EintrachtFrankfurt_2026-11-28.json",
-        "sha256": "c1298dff82693b3ab8cfe389a51c1df60aa94e6f58c8123e2a030d143c1277d8"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/BUNDESLIGA/serie_stats_WerderBremen_BorussiaMonchengladbach_2026-11-27.json",
-        "sha256": "48dc5de1964f5f98623b0cc02949c082ca0b28345762c6fb250c117c3003b2d5"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_BirminghamCity_BoltonWanderers_2026-11-28.json",
-        "sha256": "8d55a9e798607558baf4322a2dc498deb3db00c54a7e928fd98752f72642664b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_BlackburnRovers_CharltonAthletic_2026-11-28.json",
-        "sha256": "2c493b8286ef72b95f8aaf621e56ec40af200aa5f15fd0f5304eaf47280cd466"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_DerbyCounty_WatfordFC_2026-11-28.json",
-        "sha256": "42002e1f5e08dcd96d42da2a9aa80c674ad670a1046c099df9774aba46b6845a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_LincolnCity_WolverhamptonWanderers_2026-11-28.json",
-        "sha256": "074fb6aced9491be443284d0912f1e2007b8b33bb846b1f4292c7dea106ffd81"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_MillwallFC_Burnley_2026-11-28.json",
-        "sha256": "14a1978eba684dd4673281209cc8ea5ddfd22a519b5ea329ff830f308e10ee2d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_PrestonNorthEnd_NorwichCity_2026-11-28.json",
-        "sha256": "65ac66f252264280607d4a7fa0691d8d7b6b07dd43ee7e488d0a149ced8406c9"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_QueensParkRangers_SheffieldUnited_2026-11-28.json",
-        "sha256": "2e06b48423c82f0fb30843e159f5960c4cc2b5df3d3026323c74c365c6a686e4"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_SouthamptonFC_Middlesbrough_2026-11-27.json",
-        "sha256": "724fc8bcc3ff3acf2f9cdd5a855cf9e449607e778ae042e1af63e013de31a0f2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_SwanseaCity_CardiffCity_2026-11-29.json",
-        "sha256": "d293f56cab4283ba2351c8a38d4a149e055859cba56fefdb5649d056ad6be21e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_WestBromwichAlbion_BristolCity_2026-11-28.json",
-        "sha256": "a880c7fbad47177a848d266748ac54544ad515872257f2b7aad4739538ae48ae"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_WestHamUnited_StokeCity_2026-11-28.json",
-        "sha256": "ed50daa06de0c11e238eda324a56e019f5cba5ff0ede7c2b08092c682585c848"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/CHAMPIONSHIP/serie_stats_Wrexham_PortsmouthFC_2026-11-28.json",
-        "sha256": "cc7011264b4bac53757aa0b14441238bc96b5bbd3e76d3ba0b25058722c733d1"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_GórnikZabrze_WisłaPłock_2026-11-27.json",
-        "sha256": "fd552224dd9119958a2baa79ef96818d177dc38d2825f58109520f89acb0fa4b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_JagielloniaBiałystok_RadomiakRadom_2026-11-29.json",
-        "sha256": "d716427772bbe7bc09cf24fb48d05df50c38155268b0ad0ba1889bd9ec745f37"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_KoronaKielce_Cracovia_2026-11-30.json",
-        "sha256": "491be17d58d1d451e95311dafe7d1305dc80a7b82f7bbf3d7dad1126415590e2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_LechPoznań_PogońSzczecin_2026-11-29.json",
-        "sha256": "515d25f0c34dc6a34e6c50c9264a9e0b558d80f91f23424f85eca2d3a1dc35e2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_LegiaWarszawa_WieczystaKraków_2026-11-29.json",
-        "sha256": "d5b020e634e924d0127bff14d53bad0bc4427c6761d7ecee6d45a57105bd163e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_RakówCzęstochowa_PiastGliwice_2026-11-27.json",
-        "sha256": "14737cfdcb1ebd9be46503d5cac3fc5a27a05c6cd84703403b5647ff57476c75"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_WidzewŁódź_ZagłębieLubin_2026-11-28.json",
-        "sha256": "eee1d42ab41759ee5aca3e51445bd3e9be7d4009a5dd4052efa7b73fe9f5c6a1"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_WisłaKraków_MotorLublin_2026-11-28.json",
-        "sha256": "12d6a16dd0a9a39de42fef144cd659c94c35fdf3ffa708d431081dd3b7a5cfa2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EKSTRAKLASA/serie_stats_ŚląskWrocław_GKSKatowice_2026-11-28.json",
-        "sha256": "bbd929f00175542bf4810787c59310efbf04c1393782e7f98d7f893ec5bd7093"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Bodø_Glimt_KFUM_2026-11-28.json",
-        "sha256": "36b2c62fee53fc921eaf80fcd82a5c29e927a8095d72065d52080828045df09a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Brann_Kristiansund_2026-11-29.json",
-        "sha256": "a9ab0ca66a2fda4088e88ebb48ad7c5fec609ca434d51a484ed7f9ec4bec6fdd"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Fredrikstad_Aalesund_2026-11-29.json",
-        "sha256": "338691ec3d7fd113a404562874477f503fafa03038c5ae1aa33bb5bec8360b7e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Lillestrøm_HamKam_2026-11-30.json",
-        "sha256": "19e53e69df8fcf83b300a31eda27f1155f2a989581891418c9cf099df25f572c"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Rosenborg_Molde_2026-11-28.json",
-        "sha256": "78c6baab6b4d6104e8da31ef53f4cf8b31e2265266fee330f040ae339b4c1096"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Sandefjord_Tromsø_2026-11-29.json",
-        "sha256": "bfaf870855f735d2156818e77aed9b76949ca72da91d77aa8d9fdd9cbede9076"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Start_Sarpsborg_2026-11-29.json",
-        "sha256": "ef2be3b1e175645e6604e01ae22683a39d9f3531c8571904b4da67fdd2667a80"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/ELITESERIEN/serie_stats_Viking_Vålerenga_2026-11-29.json",
-        "sha256": "25cfe0b585ed2a24bc4564d9d5b7b72d6c50ebc307926405c4aeec0c6602b359"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_ADODenHaag_FCUtrecht_2026-11-29.json",
-        "sha256": "153b7038ac956b079907d7147e070d50d130b6868df4ae04acf5bbfe3712a2bc"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_Cambuur_SpartaRotterdam_2026-11-28.json",
-        "sha256": "7082c4a77d1fb8fd67d6c91da52392426e99c106b998487bf71b98b7430e48c5"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_ExcelsiorRotterdam_SCTelstar_2026-11-28.json",
-        "sha256": "0396467048ef6908a5b3f084e1877e2a26bf2525ce5905f26669a189faf925bb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_FCGroningen_WillemII_2026-11-27.json",
-        "sha256": "294ac3f5432419d4fb3b2234a5f922093466bd947ae4f43a3fedd0ce6eb697bb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_FeyenoordRotterdam_AFCAjax_2026-11-29.json",
-        "sha256": "77a92a686199aa5103836bb679fecf4dc2f8ae96837407b1080f7110256d4cbb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_FortunaSittard_SCHeerenveen_2026-11-29.json",
-        "sha256": "fdfa0acf530e0f2dd54ef2c2baf36826810eeaa3c3d3c66649673607abc9dafe"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_NECNijmegen_FCTwente_2026-11-29.json",
-        "sha256": "1521fd2b0319db3dabd31faf961b4f3687aaeb43a2bc64cfaeea0ac67b057057"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_PECZwolle_AZAlkmaar_2026-11-29.json",
-        "sha256": "d166ddd57be59dc5a915a988454b0a9eb245c8e9e9636300e018f31614a6d85f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/EREDIVISIE/serie_stats_PSVEindhoven_GoAheadEagles_2026-11-28.json",
-        "sha256": "d38390a9f07636c0dc8340ea5e448cef64893286530079c2abfd83f6892f06d1"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_KashimaAntlers_FagianoOkayamaFC_2026-11-28.json",
-        "sha256": "4f5e9fcfc4038afc8929ef3f5d971b9af8a5831e0877db514e8b84637f0b20eb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_KashiwaReysol_SanfrecceHiroshima_2026-11-28.json",
-        "sha256": "b07fd6efcc97fe59a9b6e8f5bd5b2fca73f8ae08adf81846f8b7416b0afee948"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_KawasakiFrontale_GambaOsaka_2026-11-29.json",
-        "sha256": "cb3956f4b97a049c29a3c7b97dc222a611ab83a3a550fb667f7eca0dbfc78b16"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_KyotoSangaFC_CerezoOsaka_2026-11-28.json",
-        "sha256": "665cf0c32b6cf027daab024ba30fd25b4cf321e618da804b468c74e099799bb0"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_MachidaZelvia_TokyoVerdy_2026-11-29.json",
-        "sha256": "66c876b35c14006ed60e163cf90afa2612456039d6463388f05f72d2d40ba58e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_MitoHollyhock_V-VarenNagasaki_2026-11-29.json",
-        "sha256": "3f463a5946434ec7d2f311607fa3fe8415d9b15f4f549bf9a3fc1c812799078e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_NagoyaGrampus_AvispaFukuoka_2026-11-29.json",
-        "sha256": "04b6fb9a834ceb0fab5a12f606d5f4a7821a49d7c6374e5684d29c3932b8d82c"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_ShimizuS-Pulse_UrawaReds_2026-11-28.json",
-        "sha256": "bdea6d81657942a9b3b1cf47bec51160a5e5cc951c06905a874db560f0f170ab"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_VisselKobe_JEFUnitedChiba_2026-11-28.json",
-        "sha256": "0089e4b9301cbe25a303d24a0cef3cc6c53076cd4dbda9463b72a906ee85e061"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/J1LEAGUE/serie_stats_YokohamaF.Marinos_FCTokyo_2026-11-29.json",
-        "sha256": "8c2c7f2e75ed501d7e433a2a21fc2f90db795d5779db492cdcfec957e53960c8"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_CeltaVigo_VillarrealCF_2026-11-29.json",
-        "sha256": "b288ffe8485ec59cf131a0f69e1cc13cf598301633f80cef5837694fc6289a5d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_DeportivoLaCoruña_FCBarcelona_2026-11-29.json",
-        "sha256": "a7e26bc73b5c523a3cdf8c03da7018428e8d3203fb5d51424a04014bc29cbee3"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_ElcheCF_AtleticoMadrid_2026-11-28.json",
-        "sha256": "bdaa8ad75e21d94263858cbee31838f8024de4a19ab662b89a001f90b3cae2e7"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_LevanteUD_RacingSantander_2026-11-27.json",
-        "sha256": "4bf6c6e48525cf000bbce75de46c6f2aaf6be87f636df6874708ba6269861a4b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_MálagaCF_AthleticClub_2026-11-28.json",
-        "sha256": "e99d24a383ad8a92255615a2483ea92e6553354722164b5915f2571143546f5d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_RCDEspanyol_GetafeCF_2026-11-30.json",
-        "sha256": "f1370e20fef8d315d508b87cc6b30eab7af89e162bbb5302191b902e4c9df7bf"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_RealBetis_RayoVallecano_2026-11-28.json",
-        "sha256": "a24b0870bc9eda01a0b7352d958c90be76307c04f558c6714830caa4031c93c9"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_RealMadrid_DeportivoAlaves_2026-11-28.json",
-        "sha256": "7eea9861a4235070c3e33888995ee7f16220851f4fd672f4f6ad34bdb9481c42"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_RealSociedad_SevillaFC_2026-11-29.json",
-        "sha256": "9377736d672a694f7189ed4d9680ab62040eea92388e544ebcf9bb65a445dfcb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA/serie_stats_ValenciaCF_CAOsasuna_2026-11-29.json",
-        "sha256": "1eef98996cb9cb1d8316d9d73027c95ed86a31e7daea1727c495b4165967a504"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_Albacete_CDTenerife_2026-11-28.json",
-        "sha256": "df9bee244cab8c87bc7ae2ebca26d89271037f7ccac6730f2428941013ccc147"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_CDLeganes_Sabadell_2026-11-27.json",
-        "sha256": "bc5da5f661635ce8d455d8723167e86e78af08527de08994a0b28a379e9c8349"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_Cádiz_CórdobaCF_2026-11-29.json",
-        "sha256": "3de78bc91d49d16086797d4e5b1568d5b15ba865fe0385d8ad4743ab32b7bd1f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_Eibar_BurgosCF_2026-11-28.json",
-        "sha256": "eff8b8fa0b0529a8a617bc35dcc0f19d3a7df659db183b9ae3d1307f458ec02a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_Eldense_GironaFC_2026-11-28.json",
-        "sha256": "94978b2b6791128f79506ddf99ac384bf4b96d1fee023f78ef89dfafe6508779"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_GranadaCF_ADCeutaFC_2026-11-29.json",
-        "sha256": "50ceb1bcc35ad562d0e5098a46e5d0fcab921787985e7f83db0372dce8685618"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_RCDMallorca_CDCastellón_2026-11-29.json",
-        "sha256": "e8f6f14c748edc0e63149b0a3e8dd1d6a785acf08efa6f490bbc1defcbdbb1a2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_RealOviedo_CeltaFortuna_2026-11-30.json",
-        "sha256": "07bce857f2ea061e4421b34596dcbeae7df814dc97500ce1c433861235e3a04a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_RealValladolid_RealSociedadB_2026-11-28.json",
-        "sha256": "d5d62f0953b248055c7a56589e12c48a9ea7df465d4457f54cbab2850f7fae7a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_UDAlmería_SportingGijón_2026-11-29.json",
-        "sha256": "d40a734d0442cb89a3d16a6e4a75013ee3604a45223488955363c53a09f72e8a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LALIGA2/serie_stats_UDLasPalmas_FCAndorra_2026-11-28.json",
-        "sha256": "790d5423c43b1605709b476304250d774fac4bc38a0cf7d75a3f4931ed934a8b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_AcadémicoViseu_FCAlverca_2026-11-28.json",
-        "sha256": "f29fedb3511a741fd9749272015d10126ce60aa60aab1dd94dcb5f1ba958a3c0"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_CasaPiaAC_SCBraga_2026-11-30.json",
-        "sha256": "8e97e5ccfc4ce33bbfd58f6158c8132326d298eb10cde32d49f55f81429524d9"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_FCArouca_RioAveFC_2026-11-28.json",
-        "sha256": "930a21846cb1cf8950ca982340ceef3be39c51333aaa93cdc8bd3d6613edceda"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_FCPorto_SportingCP_2026-11-29.json",
-        "sha256": "76fb28a37261e25098b46448d1e85ecb70fd94612d573d179c172755733ade15"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_GilVicenteFC_EstorilPraia_2026-11-29.json",
-        "sha256": "6e84aa8eeb8b460ba50f1914e4d4c8c582a2c31153c8972a7df1bb5380dff2f2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_Marítimo_CDNacional_2026-11-27.json",
-        "sha256": "e725c3b5e3fa1e840e738c641ef1a030fed4f7cacafcfb983762ee99ecfb4e99"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_MoreirenseFC_CDSantaClara_2026-11-28.json",
-        "sha256": "28ef589789fb5de7e5c875a55ca8d99737d6bd55d5d69aff6f37aa981d299150"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_SLBenfica_FCFamalicão_2026-11-30.json",
-        "sha256": "19a10ce54a662b2ec69b8a120ae7e8fbaa7929832a5eb27370eae9821b763059"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGAPORTUGAL/serie_stats_VitóriadeGuimarães_EstreladaAmadora_2026-11-28.json",
-        "sha256": "bde181d4bc7507c39072e9a481e22675d99e81f293d7a88a0f8b1c696c51afe8"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_AJAuxerre_OlympiquedeMarseille_2026-11-29.json",
-        "sha256": "ad24a5f73ccb5572035e9d369a650bed5dce89c7b9ca34a963ad6e93d74e4a1d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_AngersSCO_RCLens_2026-11-28.json",
-        "sha256": "d10691ab78c3a1921f47ddd4e05a50a2cb5dc36af0dfbaf4e76535bc8dfd218d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_LeHavreAC_RCStrasbourg_2026-11-28.json",
-        "sha256": "36546d9ae43b83600a8f7088ba61b675554c5445069e19a0d02dad3f2508f09e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_LeMansFC_LilleOSC_2026-11-28.json",
-        "sha256": "40afccf093ae69d6ee0f53007cf9358d2506a1f18c895e4ae02cdfe74b0668d3"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_OGCNice_ESTACTroyes_2026-11-28.json",
-        "sha256": "30710272d751a9a17af14c67844ecbadc348ecba2395149bee370c10e008e4f1"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_OlympiqueLyonnais_ASMonaco_2026-11-29.json",
-        "sha256": "82a35c56f2ff339db527da7468639350f0d2ed520083175f5989570e3bb5b804"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_ParisSaint-Germain_FCLorient_2026-11-28.json",
-        "sha256": "7dfbc09057b67464bfa17160d7d6b2e78962ceb8ea9be4acb5aabe772fcb026a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_StadeBrestois29_ParisFC_2026-11-27.json",
-        "sha256": "6aa4e2f407cc4c65e7d83347fe9eb713e486cbc5640c98d54a2f8632f51c0ff8"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE1/serie_stats_ToulouseFC_StadeRennais_2026-11-29.json",
-        "sha256": "5bf025f5adcb465e4d9d780cf445ea36d47a1a4740b4478909ecdf489c07e6d7"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_ASSaint-Etienne_ASNancyLorraine_2026-12-05.json",
-        "sha256": "bc315ee95ce2973f1209e65914ca639678bb4311e4f0962f734e6cd592421810"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_AnnecyFC_StadeLavallois_2026-12-04.json",
-        "sha256": "5e4dd8618e8fd7d01f32bb55910749f921cc77d3495ca7bcfcb96a5eaf8cb129"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_Boulogne_PauFC_2026-12-04.json",
-        "sha256": "1bd176960c77ec02919c5419744d6764ffd5c682f0979e90e1dceb30e7bc3284"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_ClermontFoot_FCMetz_2026-12-04.json",
-        "sha256": "d3a721723c59065f06d525fa4d22b30200dfbcf67113f2c57f31cd642ba8adcc"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_DijonFCO_Sochaux_2026-12-04.json",
-        "sha256": "1e30c3a1ec6ea149aee3fdeb9a77957b44a2b07a93de50e3c0f4f8daf7890977"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_GrenobleFoot38_EAGuingamp_2026-12-04.json",
-        "sha256": "2be2cbb1370d45bfc687d08279511f2739de5d1212f558c1309428658664b298"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_MontpellierHSC_FCNantes_2026-12-05.json",
-        "sha256": "5fcc46248407f42ce181e2cd81a6e13b4d75751d2441db42bd226766839e5300"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_RodezAF_StadedeReims_2026-12-07.json",
-        "sha256": "445bf4f09d47a76b534bf0b5d84c6347efc6212bbc109434132fa5fafa8216ab"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/LIGUE2/serie_stats_USDunkerque_RedStarFC_2026-12-05.json",
-        "sha256": "35aa44927bce2a7de6d3eae6893ccd9e9cb338bfede7593cdfb557fbfc354b69"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_Arsenal_ManchesterCity_2026-11-29.json",
-        "sha256": "358240d185673ce752f4b8f57f03a6714c798d313db7cda69533ec7372e7723e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_Brighton&HoveAlbion_NewcastleUnited_2026-11-29.json",
-        "sha256": "979c917dd5891663ea7a75c1c652d30686a82728b450be6a8e86aca43949df12"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_CrystalPalace_HullCity_2026-11-29.json",
-        "sha256": "8094ea145f31130df2972cb8960b072fb18558458a9f95adbd904adb60b1ec14"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_Everton_Liverpool_2026-11-29.json",
-        "sha256": "b1b7af4a24c2857f0d97666d3702d3e7841fb3693a002267c0de051be2b81dc3"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_Fulham_AFCBournemouth_2026-11-29.json",
-        "sha256": "f79b8d773b80b31886cf6dfacacf107e6dfeb6768dfff205c1dfa1fed457f20b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_IpswichTown_AstonVilla_2026-11-28.json",
-        "sha256": "4c6d4ba51df0107524d3a0d661bd3204ed2d686e98bfbdfc0317c89cb2f207bc"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_LeedsUnited_CoventryCity_2026-11-28.json",
-        "sha256": "f1a787c9cc49c1f1f13ab0846e4ca82ac51f00b12caa65511808dda066743377"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_ManchesterUnited_Brentford_2026-11-28.json",
-        "sha256": "7c9ede2523947b483e845882667dcc2223fe479779d84169771cb844207a5c0a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_NottinghamForest_Chelsea_2026-11-27.json",
-        "sha256": "eba9f3d6cbf7d67ab16d78cff0a8837b57d319bb31f4186088bbd3b2a19c10ae"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/PREMIERLEAGUE/serie_stats_SunderlandAFC_TottenhamHotspur_2026-11-29.json",
-        "sha256": "3a5b7bc0d684669c386f559495b73a9746bdf67753c535b0a4632ee2bc160ef1"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_BaltikaKaliningrad_AkhmatGrozny_2026-11-28.json",
-        "sha256": "90d9381f2dfeb46a86b70f574979265a6a19b2e4681233da2a05e6aa28ca6ad9"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_CSKAMoscow_ZenitSt.Petersburg_2026-11-28.json",
-        "sha256": "001a9ea0f8905708f2bc074a4e14f8bbd0c1f6ba9df1c85b43ab1491dd1fd53f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_FakelVoronezh_SpartakMoscow_2026-11-30.json",
-        "sha256": "f1d49b63c71ef4bd1698c5192b364057472fa98d49931a041cf48d8e30511544"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_KrylyaSovetov_DynamoMoscow_2026-11-29.json",
-        "sha256": "4f66dfe14c8af164f02d756c2190f9cd30478a33e184ec189379a591db878c84"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_LokomotivMoscow_DynamoMakhachkala_2026-11-29.json",
-        "sha256": "c6eb892510afe88d563acecbd9fcabfbc68cd227c0e7e95ac7de3cf71b7688c2"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_Orenburg_Rodina_2026-11-29.json",
-        "sha256": "324328c3f9703b1d8e51d390229a3da0709037a620d6185fbb3c37dadf60ce8b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_Rostov_Krasnodar_2026-11-29.json",
-        "sha256": "cc6b1dd7036435c106c0b41e1cfa469a70d16e3f078582b51ee87b2f9dfde40a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/RUSSIANPREMIERLEAGUE/serie_stats_RubinKazan_AkronTogliatti_2026-11-28.json",
-        "sha256": "f244299d853d36bb67c598843e19aa197fd4dfdb7d0e5accecf1609c3d98a398"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_AberdeenFC_DundeeFC_2026-11-28.json",
-        "sha256": "4f07fc45443114ffe07377fc2675a3cd86301ddbb25dc6280a6578868676fd3e"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_DundeeUnitedFC_StJohnstoneFC_2026-11-28.json",
-        "sha256": "54b3cccc9ac9607bf4eed9a5b498d728a4e194823f2a89e0354752706c76deff"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_HeartofMidlothianFC_CelticFC_2026-11-29.json",
-        "sha256": "ff506d7497c81fb8dd0103d91ca955a397872249502b6ff25a64b59058d2c5fb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_MotherwellFC_HibernianFC_2026-11-28.json",
-        "sha256": "2819ebbf2c9912ad62fbbda6716d6e544479567c19ff022f45673a05a8d3ff0d"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_RangersFC_FalkirkFC_2026-11-28.json",
-        "sha256": "fc9544ad96a4aad14e5d4a31200a4de7a8685add9f54180bde4554105c5b79ce"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SCOTTISHPREMIERSHIP/serie_stats_StMirrenFC_KilmarnockFC_2026-11-28.json",
-        "sha256": "249ef4601bb0e692afb4d003ed19d7a84f0049efc45c76abe89e89681e06788f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_ASRoma_ACMonza_2026-11-29.json",
-        "sha256": "4406e4b5bb384e6eb5f58bd7c6404c7555f8037e84587c3a8b084146d7f8563f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_CagliariCalcio_ACMilan_2026-11-30.json",
-        "sha256": "95b212a25b83cf162f82efa92ee328cad7f0955d9703c2455866ced18db03d9f"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_Como1907_Juventus_2026-11-29.json",
-        "sha256": "a898227cbe8f6b6aab2deab80c0c1f66556d151a4fef8184069b9df1bda75ac7"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_FrosinoneCalcio_ParmaCalcio1913_2026-11-28.json",
-        "sha256": "0bd2ad2e56a25b80f51ad655f52fee1576f57d47bf62579d4894582695436a15"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_InterMilan_GenoaCFC_2026-11-28.json",
-        "sha256": "758e9d4b912964f493a563c82dca432771cca176cfcd4be62f5f1ee1ce17d822"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_Sassuolo_SSCNapoli_2026-11-29.json",
-        "sha256": "ac2aec13cbd9175420038d17aa1ff529ffac62254754f2a9c56e0b9d7a346b75"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_TorinoFC_SSLazio_2026-11-28.json",
-        "sha256": "c39ac284ccf006d45492ff345d6aec9975bcf6ec530b154103c67b450f49a567"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_USLecce_AtalantaBC_2026-11-30.json",
-        "sha256": "ad62733a3c2c77f60e00505c0bfb3fec24c5c4ce6b8649366af702ecdba40873"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_UdineseCalcio_ACFiorentina_2026-11-29.json",
-        "sha256": "3d442aa41ea29d27a5f1dd0f1a1e335b2f08979781354c90227a292f690a2da7"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEA/serie_stats_VeneziaFC_BolognaFC_2026-11-27.json",
-        "sha256": "7ee18011ef154bfec97ceef437974249e34a00b08675048bb514b4e945a8741a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Arezzo_PisaSC_2026-11-29.json",
-        "sha256": "11e439ca5adfa701dfd7c201951f6b0ad364b2c891dabe487ca6ab02f42ae8fb"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Ascoli_VirtusEntella_2026-11-28.json",
-        "sha256": "3de1892a0c59e0ab673abf45666e7abde3f95bc7764ce6d8d78ca1e368dcc393"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Carrarese_JuveStabia_2026-11-28.json",
-        "sha256": "b083f12b63aeff3999c6df1ba8cb7ec5286c7fea8cbd38b112cd63a38ce80b7a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Catanzaro_Avellino_2026-11-30.json",
-        "sha256": "b61a4e977072c1a9e1c2670364ce8ad210d1e713aee6bbd391d837602c20530b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_EmpoliFC_HellasVerona_2026-11-28.json",
-        "sha256": "f213cb72985b6e644dc84ef85dd3c1b8564d98447e086558519b81b5a5106c51"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_FCSüdtirol_Mantova_2026-11-29.json",
-        "sha256": "2f55c9afa2a5e358dca6158f16e448f3e28f4f2469e73dbbb4763286cc58c1a4"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_LRVicenza_Cesena_2026-11-28.json",
-        "sha256": "a34c11b018966b281b931e2970e0b727a82b441a168d6b5cae143b50a14ccb82"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Modena_Padova_2026-11-29.json",
-        "sha256": "7c787178de2f6dc30ec35a3bbee42d2a21d2e70d95054cf81e110bc83b196a57"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Palermo_Benevento_2026-11-28.json",
-        "sha256": "2f3f5c8297c82c4c6c3cd18f8ec44c3e395164e0e1464bca7c8a080bad1f37d5"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SERIEB/serie_stats_Sampdoria_USCremonese_2026-11-29.json",
-        "sha256": "23eada7a7d5fa3acd9bb501043c143ce49b282438173f9c5f02993fa1c17f638"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_AEKAthens_PAOKThessaloniki_2026-11-29.json",
-        "sha256": "9dec524e10ff8ab9649cc994d2861a5372adede7e09cb24aa442281b12eef165"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_ArisThessaloniki_Olympiacos_2026-11-29.json",
-        "sha256": "10c48b1fe51e847115246a8b58f54adb0c110227818fd1a043b5abc47c57b1be"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_Atromitos_Panathinaikos_2026-11-29.json",
-        "sha256": "66df47693248ee6ed3d43536d10b50f79cce49ef4d4c6399acbf7cc24c2f9e5b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_Iraklis_Panetolikos_2026-11-28.json",
-        "sha256": "7437cdc000ffa6221cc668044266c6fc1a7c9d1100a5c22978af57837e0d5c52"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_KifisiaFC_Kalamata_2026-11-28.json",
-        "sha256": "07dba3ff69ed23e04259a48ac930458b37703ecda263ec31e0e336500cab98ee"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_OFICrete_Levadiakos_2026-11-29.json",
-        "sha256": "0cdcea0ae2e2c9631a6480ca2ff285a6a769956243f7802ab2d248ac9d72fe5b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLEAGUEGREECE/serie_stats_VolosNFC_AsterasTripolis_2026-11-28.json",
-        "sha256": "734fff0e1e187575934c618e269da612758d7c142367d6e580ce50aae0022eae"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_FCCopenhagen_FCMidtjylland_2026-11-29.json",
-        "sha256": "d6e16ceb9c7f009df490e0ae070e79f3dc59516017aac5cba20d0871e5561118"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_Lyngby_Viborg_2026-11-29.json",
-        "sha256": "2325903a5aa4c079505f93992cd657a550c2b14bd4280cedf9f6f314d20fce34"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_OdenseBoldklub_FCNordsjælland_2026-11-30.json",
-        "sha256": "a3478c584d8c645069e92fbc27744e812f0ffd33787e21b3caf448900074eeae"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_Randers_ACHorsens_2026-11-29.json",
-        "sha256": "5fcc4b4e0ab39dcc068dd756a514d64da8c39d6483ffde95d0c2d4b9072ff09b"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_Silkeborg_AGF_2026-11-29.json",
-        "sha256": "6f15a89ba466cbf606b81acf69eb25d8afeb6012ee25adc4822b44323c79a0f8"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SUPERLIGAEN/serie_stats_Sønderjyske_BrøndbyIF_2026-11-27.json",
-        "sha256": "852d90d35e8780bd3080ff6d9dd2621f7c7df1ddede5f401e19c900db606c9bc"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_FCLuzern_FCLugano_2026-11-29.json",
-        "sha256": "a1c2ff435f5c98e64dc488e1940722e341a4d3f14e2dd3945706c26b3ff05eba"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_FCSion_YoungBoys_2026-11-29.json",
-        "sha256": "f80d58a0d1bf478b86eb0917fc8cf9e1ff5786dd35b2d8ae8a1d659bd708e599"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_FCThun_FCSt.Gallen_2026-11-29.json",
-        "sha256": "a0a3b1ab0992b9807a9cb42b43ebe21d36bb2847dcaa9c975849916b53182b4a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_FCVaduz_FCZurich_2026-11-28.json",
-        "sha256": "22c6919e8e8654ddf7dc5ed4fc0c99c7aef7339da4d08922c9010fb953ac2563"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_Grasshoppers_FCBasel_2026-11-28.json",
-        "sha256": "85cad31e20e595c3e351e0d2e5cb267ff87c01ff384bd9da08abec6e34854012"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SWISSSUPERLEAGUE/serie_stats_ServetteFC_Lausanne-Sport_2026-11-28.json",
-        "sha256": "4a4bc503f8c353030c79f5b247d6d3c1be57ab5eea7ba25a88675c64c27a7307"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Alanyaspor_Konyaspor_2026-11-27.json",
-        "sha256": "83939358da574e1ea830bcbaf16916683158f19d6972265c6c231dae521e6abd"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Besiktas_Galatasaray_2026-11-30.json",
-        "sha256": "656871f205bfad1295762de14179061fac53026b9c3ad03d99b634e283c1e2c5"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Eyupspor_İstanbulBaşakşehir_2026-11-29.json",
-        "sha256": "2e44d176b1b2432af98d43521fa2ebf5d44eee835d6bcc73ce855242aef06c8a"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Fenerbahce_ErzurumsporFK_2026-11-29.json",
-        "sha256": "3c38fe9348cb68f6eae70001b655c1407c3b70b5badeb5968ec63466117314b6"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_GaziantepFK_AmedSportif_2026-11-28.json",
-        "sha256": "37b76a402943848c804b12533ee5796550c294cb4f0be9042106c081aa49c831"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Goztepe_Trabzonspor_2026-11-30.json",
-        "sha256": "e1dd8391fc4f514eeff758572eff4dbdda3b35405ccb6840c2ca5176eb0513b7"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Rizespor_Kasimpasa_2026-11-27.json",
-        "sha256": "52712bc4c25cd922391fd7e2325bebbdd2e17d78191171bd56be2c4841dbcbba"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_Samsunspor_Gençlerbirliği_2026-11-28.json",
-        "sha256": "4929c94dae62b05cc8f7c72ae9f442b115f2e2e1f38d3fba1fd60b4edd26ea50"
-      },
-      {
-        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-05_Novembre-2026___2026-11-27_22h23m09s/SÜPERLIG/serie_stats_ÇorumFK_Kocaelispor_2026-11-29.json",
-        "sha256": "12b11ff2bc6151b41a9cb2939f60e39d0e10c28ee24c2d2f3382baf8ba029567"
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/series/Run_matches-to-predict_Week-01_A_Decembre-2026___2026-12-01_18h08m46s/SCOTTISHPREMIERSHIP/serie_stats_StJohnstoneFC_StMirrenFC_2026-12-02.json",
+        "sha256": "335cc8cf3d97053c3f6a53dad8143055424854e8d09805aa66298e4e23bc67bc"
       }
     ],
     "league_maps": [
@@ -869,7 +157,7 @@
   },
   "canonical": {
     "path": "diagnostic.json",
-    "sha256": "8e26500b0f9909d37da871e76290ab54aa2cd0ba250da9e8d455cab554763bfa"
+    "sha256": "71bf3e46aab657c174fa9d714a5ae51e65ab5699611a6d330d4d48f7ff536043"
   },
   "match_order": [
     "/0",
@@ -902,402 +190,53 @@
     "/27",
     "/28",
     "/29",
-    "/30",
-    "/31",
-    "/32",
-    "/33",
-    "/34",
-    "/35",
-    "/36",
-    "/37",
-    "/38",
-    "/39",
-    "/40",
-    "/41",
-    "/42",
-    "/43",
-    "/44",
-    "/45",
-    "/46",
-    "/47",
-    "/48",
-    "/49",
-    "/50",
-    "/51",
-    "/52",
-    "/53",
-    "/54",
-    "/55",
-    "/56",
-    "/57",
-    "/58",
-    "/59",
-    "/60",
-    "/61",
-    "/62",
-    "/63",
-    "/64",
-    "/65",
-    "/66",
-    "/67",
-    "/68",
-    "/69",
-    "/70",
-    "/71",
-    "/72",
-    "/73",
-    "/74",
-    "/75",
-    "/76",
-    "/77",
-    "/78",
-    "/79",
-    "/80",
-    "/81",
-    "/82",
-    "/83",
-    "/84",
-    "/85",
-    "/86",
-    "/87",
-    "/88",
-    "/89",
-    "/90",
-    "/91",
-    "/92",
-    "/93",
-    "/94",
-    "/95",
-    "/96",
-    "/97",
-    "/98",
-    "/99",
-    "/100",
-    "/101",
-    "/102",
-    "/103",
-    "/104",
-    "/105",
-    "/106",
-    "/107",
-    "/108",
-    "/109",
-    "/110",
-    "/111",
-    "/112",
-    "/113",
-    "/114",
-    "/115",
-    "/116",
-    "/117",
-    "/118",
-    "/119",
-    "/120",
-    "/121",
-    "/122",
-    "/123",
-    "/124",
-    "/125",
-    "/126",
-    "/127",
-    "/128",
-    "/129",
-    "/130",
-    "/131",
-    "/132",
-    "/133",
-    "/134",
-    "/135",
-    "/136",
-    "/137",
-    "/138",
-    "/139",
-    "/140",
-    "/141",
-    "/142",
-    "/143",
-    "/144",
-    "/145",
-    "/146",
-    "/147",
-    "/148",
-    "/149",
-    "/150",
-    "/151",
-    "/152",
-    "/153",
-    "/154",
-    "/155",
-    "/156",
-    "/157",
-    "/158",
-    "/159",
-    "/160",
-    "/161",
-    "/162",
-    "/163",
-    "/164",
-    "/165",
-    "/166",
-    "/167",
-    "/168",
-    "/169",
-    "/170",
-    "/171",
-    "/172",
-    "/173",
-    "/174",
-    "/175",
-    "/176",
-    "/177",
-    "/178",
-    "/179",
-    "/180",
-    "/181",
-    "/182",
-    "/183",
-    "/184",
-    "/185",
-    "/186",
-    "/187",
-    "/188",
-    "/189",
-    "/190",
-    "/191",
-    "/192",
-    "/193",
-    "/194",
-    "/195",
-    "/196",
-    "/197",
-    "/198",
-    "/199",
-    "/200",
-    "/201",
-    "/202",
-    "/203",
-    "/204",
-    "/205",
-    "/206",
-    "/207",
-    "/208"
+    "/30"
   ],
   "leagues": [
     {
-      "league": "2. Bundesliga",
-      "slug": "2_bundesliga",
-      "path": "leagues/2_bundesliga.json",
-      "sha256": "cb99cafa030ce3a3d6b8046c2105cfe8d62122b03e569a602966e551118d347e",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1568
-    },
-    {
-      "league": "Allsvenskan",
-      "slug": "allsvenskan",
-      "path": "leagues/allsvenskan.json",
-      "sha256": "d60538ff2e83a4ab35cf6f3b6459ab868100105e75945cb14affbd02ada87b53",
-      "match_count": 8,
-      "comparison_count": 160,
-      "unavailable_count": 1356
-    },
-    {
-      "league": "Austrian Bundesliga",
-      "slug": "austrian_bundesliga",
-      "path": "leagues/austrian_bundesliga.json",
-      "sha256": "2242a0574e327ac58e82a4729c8e6ea13c860ab1ad68cdff641250bfa06c89de",
-      "match_count": 6,
-      "comparison_count": 120,
-      "unavailable_count": 1045
-    },
-    {
-      "league": "Belgian Pro League",
-      "slug": "belgian_pro_league",
-      "path": "leagues/belgian_pro_league.json",
-      "sha256": "4af57560a106da7e931e23787d3415283a9be2aa598d7d77fb60120aa173402e",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1563
-    },
-    {
-      "league": "Bundesliga",
-      "slug": "bundesliga",
-      "path": "leagues/bundesliga.json",
-      "sha256": "368f35f9a72abcdcd3a078c62b38e5b15078055e7341204a41dcc3cff95bbaaf",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1584
-    },
-    {
-      "league": "Championship",
-      "slug": "championship",
-      "path": "leagues/championship.json",
-      "sha256": "70d1308f32f5f50d32d0b0b9d5bcec07b354490d69d036a0439aac4f97397cce",
-      "match_count": 12,
-      "comparison_count": 240,
-      "unavailable_count": 2040
-    },
-    {
-      "league": "Ekstraklasa",
-      "slug": "ekstraklasa",
-      "path": "leagues/ekstraklasa.json",
-      "sha256": "3d18abdc9bae515b2e046e16bc9e41b3242a6ce06556ad3131348c0d02ccc477",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1515
-    },
-    {
-      "league": "Eliteserien",
-      "slug": "eliteserien",
-      "path": "leagues/eliteserien.json",
-      "sha256": "1f0871588a2cb4a5ef26e91d2acf8fec4a6178cd4c08915ede8e9abe08af1e77",
-      "match_count": 8,
-      "comparison_count": 160,
-      "unavailable_count": 1328
-    },
-    {
-      "league": "Eredivisie",
-      "slug": "eredivisie",
-      "path": "leagues/eredivisie.json",
-      "sha256": "4c561831a610910c0fceb057d10542a4f9d5feecb41cd3059fbcaf6a5637dec9",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1579
-    },
-    {
-      "league": "J1 League",
-      "slug": "j1_league",
-      "path": "leagues/j1_league.json",
-      "sha256": "12486b22ab56cc28dbe2bd4678d96aed1bc248d97ea8e874477cc42269bc5736",
+      "league": "Brazilian Serie A",
+      "slug": "brazilian_serie_a",
+      "path": "leagues/brazilian_serie_a.json",
+      "sha256": "3e731f516a5729537c5493f3d816945383bf5cd83075cbc65e6781d5bdf86fcb",
       "match_count": 10,
       "comparison_count": 200,
-      "unavailable_count": 1668
+      "unavailable_count": 1703
     },
     {
       "league": "La Liga",
       "slug": "la_liga",
       "path": "leagues/la_liga.json",
-      "sha256": "26cadaf09e206bb248a3bc09453c92ba2ce93913481d1bc74398ff3ad32d96da",
-      "match_count": 10,
-      "comparison_count": 200,
-      "unavailable_count": 1687
-    },
-    {
-      "league": "LaLiga2",
-      "slug": "laliga2",
-      "path": "leagues/laliga2.json",
-      "sha256": "6b4385c5c81dea6d08a23d37cfc803edc7a45caa35500f20eba449e2447f9e07",
-      "match_count": 11,
-      "comparison_count": 220,
-      "unavailable_count": 1838
-    },
-    {
-      "league": "Liga Portugal",
-      "slug": "liga_portugal",
-      "path": "leagues/liga_portugal.json",
-      "sha256": "b1f5afb1dade4e2b62cfbbc72da2dae63d1ef03530638aa321e8d9a32f691e18",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1489
-    },
-    {
-      "league": "Ligue 1",
-      "slug": "ligue_1",
-      "path": "leagues/ligue_1.json",
-      "sha256": "9993871eed491d66b52a0034a6866a48c9e71671cc36b99becc8461196abd5d3",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1501
-    },
-    {
-      "league": "Ligue 2",
-      "slug": "ligue_2",
-      "path": "leagues/ligue_2.json",
-      "sha256": "43e21f99cba39ef3682f4b8d77cb45c77b64f3ed505ec3a54e989cd04a87952d",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1562
+      "sha256": "747f4ae04201be256aa9c81841084fcf2d5e014870285d79734764f8e071c173",
+      "match_count": 2,
+      "comparison_count": 40,
+      "unavailable_count": 317
     },
     {
       "league": "Premier League",
       "slug": "premier_league",
       "path": "leagues/premier_league.json",
-      "sha256": "1cf9328f02752846f5ead1fd1e6543fecd85de37cef47442a0281cbd58e053c3",
+      "sha256": "6a10adf6149a23bbdf9bde5ccb89a4570957f75e9f0162b00bd551d99cfa08d5",
       "match_count": 10,
       "comparison_count": 200,
-      "unavailable_count": 1686
+      "unavailable_count": 1658
     },
     {
-      "league": "Russian Premier League",
-      "slug": "russian_premier_league",
-      "path": "leagues/russian_premier_league.json",
-      "sha256": "f1027666c1ca0e028e10f961ff516e42d552b1b7a87edc7aced4e41009bbd3d0",
-      "match_count": 8,
-      "comparison_count": 160,
-      "unavailable_count": 1355
+      "league": "Saudi Pro League",
+      "slug": "saudi_pro_league",
+      "path": "leagues/saudi_pro_league.json",
+      "sha256": "9ca3f45f852a380f305c599c9acca9805cda2435e771272e84e91d2edde86576",
+      "match_count": 3,
+      "comparison_count": 60,
+      "unavailable_count": 499
     },
     {
       "league": "Scottish Premiership",
       "slug": "scottish_premiership",
       "path": "leagues/scottish_premiership.json",
-      "sha256": "0ab022de458741b6c08ae30333c8cb3c22f23b8fef8f1a8cb5042f6f22060f4e",
+      "sha256": "4b799253753b623b03f60fecd363131d9279e37d1a5856eb9782bbfbe9c67847",
       "match_count": 6,
       "comparison_count": 120,
       "unavailable_count": 1033
-    },
-    {
-      "league": "Serie A",
-      "slug": "serie_a",
-      "path": "leagues/serie_a.json",
-      "sha256": "b1ad523167d2c387caa224ce86c458717cf58febd2eea83650c54fa9139e836f",
-      "match_count": 10,
-      "comparison_count": 200,
-      "unavailable_count": 1711
-    },
-    {
-      "league": "Serie B",
-      "slug": "serie_b",
-      "path": "leagues/serie_b.json",
-      "sha256": "d288d6b5985371c53b0610c9e14c19e2ad586577bfc3ec04c1f73d490601e8ad",
-      "match_count": 10,
-      "comparison_count": 200,
-      "unavailable_count": 1734
-    },
-    {
-      "league": "Super League Greece",
-      "slug": "super_league_greece",
-      "path": "leagues/super_league_greece.json",
-      "sha256": "1227aaab0486e79d8247c070afba3b349d240790fda8face6c5cf44f991311d2",
-      "match_count": 7,
-      "comparison_count": 140,
-      "unavailable_count": 1185
-    },
-    {
-      "league": "Süper Lig",
-      "slug": "super_lig",
-      "path": "leagues/super_lig.json",
-      "sha256": "2e80a5ec34115e62e3ac03602b894cb2694d3c4d53dd5142fbaa32a177fea418",
-      "match_count": 9,
-      "comparison_count": 180,
-      "unavailable_count": 1516
-    },
-    {
-      "league": "Superligaen",
-      "slug": "superligaen",
-      "path": "leagues/superligaen.json",
-      "sha256": "534ba230969eaaca67b796afcd3f6b33431c26c7c71688a702aec80b742008ff",
-      "match_count": 6,
-      "comparison_count": 120,
-      "unavailable_count": 992
-    },
-    {
-      "league": "Swiss Super League",
-      "slug": "swiss_super_league",
-      "path": "leagues/swiss_super_league.json",
-      "sha256": "2989d0498fc4222378d3e0a7600531e92677345898d5957804bf51b08f7a1061",
-      "match_count": 6,
-      "comparison_count": 120,
-      "unavailable_count": 1053
     }
   ]
 }
