@@ -102,6 +102,16 @@ function resolveLegMatchDisplay(matchStr, leagueContext) {
 }
 
 /**
+ * Normalizes a selection's Profile field (which may be an array, a string, or undefined)
+ * into an array of non-empty profile strings.
+ */
+function normalizeProfiles(profile) {
+  if (Array.isArray(profile)) return profile.filter(Boolean);
+  if (typeof profile === 'string' && profile.trim()) return [profile.trim()];
+  return [];
+}
+
+/**
  * Détection déterministe de la fenêtre de match LIVE estimé pour une jambe.
  * Réutilise fidèlement isMatchLive de MatchList.jsx [0 à 115 minutes, priorité kickoff_utc].
  */
@@ -1428,11 +1438,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
     if (!finals?.Selections) return [];
     const profs = new Set();
     finals.Selections.forEach(s => {
-      if (Array.isArray(s.Profile)) {
-        s.Profile.forEach(p => profs.add(p));
-      } else if (s.Profile) {
-        profs.add(s.Profile);
-      }
+      normalizeProfiles(s.Profile).forEach(p => profs.add(p));
     });
     return Array.from(profs).sort();
   }, [finals]);
@@ -1650,7 +1656,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
   const profileStats = useMemo(() => {
     const stats = {};
     finals?.Selections?.forEach(s => {
-      s.Profile?.forEach(p => { stats[p] = (stats[p] || 0) + 1; });
+      normalizeProfiles(s.Profile).forEach(p => { stats[p] = (stats[p] || 0) + 1; });
     });
     return Object.entries(stats).sort((a, b) => b[1] - a[1]);
   }, [finals]);
@@ -3084,13 +3090,15 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                     </div>
 
                     {/* Collapsible Secondary Info */}
-                    {isExpanded && (
+                    {isExpanded && (() => {
+                      const selProfiles = normalizeProfiles(sel.Profile);
+                      return (
                       <div className="p-4 pt-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex flex-col gap-3">
-                        {sel.Profile?.length > 0 && (
+                        {selProfiles.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
-                            {sel.Profile.map(p => (
+                            {selProfiles.map(p => (
                               <span key={p} className={`text-[11px] font-mono px-2 py-0.5 rounded border ${getProfileColor(p)}`}>
-                                {p.replace(/_/g, ' ')}
+                                {String(p).replace(/_/g, ' ')}
                               </span>
                             ))}
                           </div>
@@ -3159,7 +3167,8 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                           </button>
                         </div>
                       </div>
-                    )}
+                      );
+                    })()}
                   </div>
                 );
               })
