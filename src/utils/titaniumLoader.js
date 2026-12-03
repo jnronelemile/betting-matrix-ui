@@ -1243,6 +1243,7 @@ export async function loadTitaniumV2Session(options = {}) {
       round: matchedFixture?.round || null,
       kickoff_utc: matchedFixture?.kickoff_utc || pred.kickoff_utc || null,
       fotmob_match_id: matchedFixture?.fotmob_match_id || null,
+      team_player_batch_file: matchesFileName || null,
       isFinalPick: !!finalPick,
       finalPick: finalPick || null,
       masterReason: finalPick?.Streak_Reason || null,

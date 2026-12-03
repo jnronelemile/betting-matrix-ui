@@ -32,6 +32,7 @@ import TabSeries from './dashboard/TabSeries';
 import TabDeepDive from './dashboard/TabDeepDive';
 import LateGameIntelligence from './dashboard/LateGameIntelligence';
 import TabFootballIntelligence from './dashboard/TabFootballIntelligence';
+import TeamPlayerIntelligence from './dashboard/TeamPlayerIntelligence';
 import TabSeriesV9Diagnostic from './dashboard/TabSeriesV9Diagnostic';
 import { TeamLogo, LeagueLogo, getLeagueDisplayName, getLeagueCountryLabel } from '../utils/teamLogos';
 import { getSeriesStatsUrl, validateSeriesMetadata } from '../utils/titaniumLoader';
@@ -116,6 +117,7 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
     { id: 'narrative', label: 'Narratif', mobileLabel: 'Narratif', icon: <Brain size={14} /> },
     { id: 'calibration', label: 'Diag. Modèle', mobileLabel: 'Diag. Modèle', icon: <Calculator size={14} /> },
     { id: 'intelligence', label: 'Football', mobileLabel: 'Football', icon: <Compass size={14} /> },
+    { id: 'team_player_intelligence', label: 'Teams', mobileLabel: 'Teams', icon: <Compass size={14} /> },
     { id: 'series_diagnostic', label: 'Diag. Série', mobileLabel: 'Diag. Série', icon: <GitCompare size={14} /> },
   ];
 
@@ -913,6 +915,8 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
         return <TabCalibration match={match} onNavigateTab={navigateToTab} />;
       case 'intelligence':
         return <TabFootballIntelligence match={match} fiState={currentMatchFi} loading={fiLoading} />;
+      case 'team_player_intelligence':
+        return <TeamPlayerIntelligence match={match} />;
       case 'series_diagnostic':
         return (
           <TabSeriesV9Diagnostic

@@ -11,6 +11,7 @@ function scanTitaniumV2() {
     seriesRuns: [],
     seriesFlatLeagues: [],
     footballIntelligence: [],
+    teamPlayerIntelligence: [],
     tickets: {
       assembled: null,
       profiles: null,
@@ -93,6 +94,12 @@ function scanTitaniumV2() {
     manifest.footballIntelligence.sort();
   }
 
+  const tpiDir = path.join(baseDir, 'team_player_intelligence');
+  if (fs.existsSync(tpiDir)) {
+    manifest.teamPlayerIntelligence = fs.readdirSync(tpiDir)
+      .filter(f => /^team_player_intelligence_[a-z0-9_]+\.json$/.test(f))
+      .sort().map(f => `/data/titanium_v2/team_player_intelligence/${f}`);
+  }
   return manifest;
 }
 
