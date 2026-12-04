@@ -68,3 +68,22 @@ export function enrichFinalSelections(finals, assembled) {
  return (finals.Selections||[]).map(p=>({...p,selectionMetadata:{rank:eligible.has(p.Bet_ID) && ranks.get(p.Bet_ID)?.size===1?[...ranks.get(p.Bet_ID)][0]:null,
   series:eligible.has(p.Bet_ID)?{match_series_proof:p.match_series_proof,team_statistics_series:p.team_statistics_series}:null}}));
 }
+
+// Reuse a published ticket quote only across verified, identical selections.
+export function publishedTicketOdds(tickets, data, classicTickets, assembled) {
+ const quotes=new Map();
+ if(ticketIdentityStatus(data?.metadata||data,assembled?.metadata)!=='VERIFIED')return quotes;
+ const index=new Map(classicTickets.map(t=>[t.ticket_id,t]));
+ const signature=t=>JSON.stringify((t.legs||[]).map(l=>[l.Bet_ID,l.Match_ID,l.run_id,l.source_matrix,l.Prob,l.Cote_Ref]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
+ for(const ticket of tickets){
+  const source=index.get(ticket.ticket_id),value=source?.metrics?.reference_odds_floor_product;
+  if(source&&source.product_code===ticket.product_code&&typeof value==='number'&&Number.isFinite(value)&&value>1&&ticket.legs?.length&&signature(source)===signature(ticket))quotes.set(ticket.ticket_id,value);
+ }
+ return quotes;
+}
+
+export function ticketReferenceOdds(ticket, publishedOdds) {
+ const legs=Array.isArray(ticket?.legs)?ticket.legs:[];
+ const values=[ticket?.metrics?.reference_odds_floor_product,ticket?.metrics?.cote_totale,publishedOdds,...(legs.length===1?[legs[0].Cote_Ref]:[])];
+ return values.find(v=>typeof v==='number'&&Number.isFinite(v)&&v>1)??null;
+}

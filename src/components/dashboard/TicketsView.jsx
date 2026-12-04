@@ -1,5 +1,5 @@
 import { extraCriteriaCount, synchronizeFilterState } from '../../utils/ticketFilters.js';
-import { profileRegistry, decisionSummary, enrichTicketCatalog, enrichFinalSelections, REASON_LABELS } from '../../utils/ticketMetadata.js';
+import { ticketReferenceOdds, publishedTicketOdds, profileRegistry, decisionSummary, enrichTicketCatalog, enrichFinalSelections, REASON_LABELS } from '../../utils/ticketMetadata.js';
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useFavorites } from '../../context/FavoritesContext';
 import { PersonalTicketsView, usePersonalTickets } from '../tickets/PersonalTicketsView';
@@ -137,7 +137,7 @@ export const isTicketLive = (ticket, currentNowMs) => {
   return ticket.legs.some(leg => isLegLive(leg, currentNowMs));
 };
 
-const TicketLeg = ({ leg, legIndex, onNavigate, nowMs }) => {
+const TicketLeg = ({ leg, legIndex, onNavigate, nowMs, single = false }) => {
   const [expanded, setExpanded] = useState(false);
   const leagueCode = leg.League || 'ALL';
   const { homeRaw, awayRaw, displayHome, displayAway } = resolveLegMatchDisplay(leg.Match, leg.League);
@@ -150,7 +150,7 @@ const TicketLeg = ({ leg, legIndex, onNavigate, nowMs }) => {
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-300/80 dark:border-slate-800 flex flex-col hover:border-slate-400 dark:hover:border-slate-700 transition-all shadow-xs overflow-hidden">
-      <div className="p-3 sm:p-3.5 flex flex-col gap-2.5">
+      <div className="p-3 flex flex-col gap-2">
         {/* Row 1: Leg index badge, Matchup & Direct Navigation CTA */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-start gap-2 min-w-0 flex-1">
@@ -215,24 +215,24 @@ const TicketLeg = ({ leg, legIndex, onNavigate, nowMs }) => {
             <span className={`text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-2xs shrink-0 ${marketMeta.badgeClass}`}>
               {marketMeta.label}
             </span>
-            <span className={`text-xs font-black truncate ${marketMeta.labelClass}`}>
+            <span className={`text-xs font-black whitespace-normal break-words ${marketMeta.labelClass}`}>
               {leg.Marche || 'Non spécifié'}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700">
+            {!single && <div className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Prob.</span>
               <span className="text-xs font-bold font-mono text-slate-900 dark:text-slate-100">
                 {probMeta.display}
               </span>
-            </div>
-            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700">
+            </div>}
+            {!single && <div className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Cote Réf.</span>
               <span className="text-xs font-bold font-mono text-slate-900 dark:text-slate-100">
                 {oddsMeta.display}
               </span>
-            </div>
+            </div>}
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
@@ -336,7 +336,7 @@ function TicketBookmarkButton({
         aria-disabled="true"
         aria-label="Enregistrement indisponible : identifiant technique ticket_id manquant"
         title="Enregistrement indisponible : identifiant technique ticket_id manquant"
-        className={`w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl opacity-40 cursor-not-allowed text-slate-400 dark:text-slate-600 shrink-0 ${className}`}
+        className={`w-11 h-11 min-w-[44px] min-h-[44px] sm:w-7 sm:h-7 sm:min-w-[28px] sm:min-h-[28px] flex items-center justify-center rounded-xl opacity-40 cursor-not-allowed text-slate-400 dark:text-slate-600 shrink-0 ${className}`}
       >
         <Bookmark size={18} />
       </button>
@@ -358,7 +358,7 @@ function TicketBookmarkButton({
       aria-pressed={isFavorite}
       aria-label={label}
       title={label}
-      className={`w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl transition-all shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${
+      className={`w-11 h-11 min-w-[44px] min-h-[44px] sm:w-7 sm:h-7 sm:min-w-[28px] sm:min-h-[28px] flex items-center justify-center rounded-xl transition-all shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${
         isFavorite
           ? 'bg-amber-500/15 border border-amber-500/40 text-amber-500 shadow-xs hover:bg-amber-500/25'
           : 'bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
@@ -378,7 +378,8 @@ const TicketCard = ({
   onNavigateToMatch,
   nowMs,
   isFavorite = false,
-  onToggleFavorite
+  onToggleFavorite,
+  referenceOdds
 }) => {
   const [showAllLegs, setShowAllLegs] = useState(false);
   const [showTechDetails, setShowTechDetails] = useState(false);
@@ -389,7 +390,7 @@ const TicketCard = ({
     ? ticket.metrics.leg_count
     : legs.length;
 
-  const rawOdds = ticket.metrics?.reference_odds_floor_product ?? ticket.metrics?.cote_totale;
+  const rawOdds = ticketReferenceOdds(ticket, referenceOdds);
   const oddsMeta = formatOddsMetric(rawOdds, 2);
 
   const rawMeanProb = ticket.metrics?.mean_leg_model_probability != null
@@ -409,7 +410,6 @@ const TicketCard = ({
   const hiddenLegsCount = Math.max(0, legs.length - INITIAL_VISIBLE_LEGS);
 
   const scopeType = ticket.scope_type || 'FULL_POOL';
-  const scopeValue = ticket.scope_value || 'ALL';
 
   return (
     <div
@@ -432,14 +432,10 @@ const TicketCard = ({
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
             <span className={`inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg font-mono text-xs sm:text-sm font-black tracking-tight border shadow-xs ${ticket.human_id?.startsWith('SPECIAL~') ? 'min-w-0 max-w-full' : 'shrink-0'} ${familyMeta.humanIdBadgeClass}`}>
               <Hash size={12} className="sm:w-[13px] sm:h-[13px] shrink-0" />
-              <span className={ticket.human_id?.startsWith('SPECIAL~') ? 'break-all' : undefined}>{ticket.human_id}</span>
+              <span className={ticket.human_id?.startsWith('SPECIAL~') ? 'break-all' : undefined}>{ticket.human_id?.startsWith('SPECIAL~') ? 'Ticket' : ticket.human_id}</span>
             </span>
             <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold border shadow-xs shrink-0 ${familyMeta.badgeClass}`}>
               {familyMeta.label}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
-              <Box size={11} className="text-emerald-500" />
-              {legCount} {legCount > 1 ? 'jambes' : 'jambe'}
             </span>
             {ticket.nom && (
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[220px]" title={ticket.nom}>
@@ -463,11 +459,11 @@ const TicketCard = ({
 
           {/* Reference Floor Odds Product Compact & Bookmark */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center gap-1.5 shrink-0 bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-2.5 py-1 rounded-xl" title="Cote Référence Plancher">
+            <div className="flex items-center gap-1.5 shrink-0 bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-lg" title="Cote de référence publiée">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tight hidden sm:inline">
                 Cote Réf.
               </span>
-              <span className="text-sm sm:text-base font-black font-mono text-emerald-600 dark:text-emerald-400 tracking-tight">
+              <span className="text-xs sm:text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 tracking-tight">
                 {oddsMeta.display}
               </span>
             </div>
@@ -481,45 +477,12 @@ const TicketCard = ({
           </div>
         </div>
 
-        {/* Ligne 2 : Bandeau compact de 3 métriques (grid-cols-2 sm:grid-cols-3) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-          <div className="bg-white/80 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 flex items-center justify-between min-w-0">
-            <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mr-1">
-              Prob. Moy. Jambes
-            </span>
-            <span className="text-xs sm:text-sm font-black font-mono text-slate-900 dark:text-white shrink-0">
-              {meanProbMeta.display}
-            </span>
-          </div>
-
-          <div className="bg-white/80 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 flex items-center justify-between min-w-0">
-            <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mr-1">
-              Prob. Min. Jambe
-            </span>
-            <span className="text-xs sm:text-sm font-black font-mono text-slate-900 dark:text-white shrink-0">
-              {minProbMeta.display}
-            </span>
-          </div>
-
-          <div className="col-span-2 sm:col-span-1 bg-white/80 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 flex items-center justify-between min-w-0">
-            <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mr-1">
-              Prob. Jointe Ticket
-            </span>
-            <span
-              className={`text-xs sm:text-sm font-mono shrink-0 ${
-                jointProbMeta.available
-                  ? 'text-emerald-600 dark:text-emerald-400 font-bold'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-              title={
-                jointProbMeta.available
-                  ? 'Probabilité jointe calculée par le moteur TITANIUM'
-                  : 'Probabilité jointe non disponible dans la sortie du moteur (joint_ticket_probability = NOT_AVAILABLE)'
-              }
-            >
-              {jointProbMeta.display}
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          {legCount === 1 ? <span>Prob. <strong className="font-mono text-slate-900 dark:text-slate-100">{formatProbabilityMetric(legs[0]?.Prob ?? rawMeanProb, 1).display}</strong></span> : <>
+            <span>Prob. moy. <strong className="font-mono text-slate-900 dark:text-slate-100">{meanProbMeta.display}</strong></span>
+            <span>Prob. min. <strong className="font-mono text-slate-900 dark:text-slate-100">{minProbMeta.display}</strong></span>
+            <span title="Probabilité jointe publiée par TITANIUM">Prob. jointe : {jointProbMeta.available ? jointProbMeta.display : 'N/D'}</span>
+          </>}
         </div>
       </div>
 
@@ -527,7 +490,7 @@ const TicketCard = ({
       <div className="p-3 sm:p-4 bg-slate-100/70 dark:bg-slate-950/80 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col gap-2.5 flex-1">
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Composition du ticket ({legs.length} {legs.length > 1 ? 'jambes' : 'jambe'})
+            {legCount === 1 ? 'Sélection' : `Composition · ${legs.length} jambes`}
           </span>
           {hasExtraLegs && (
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -543,6 +506,7 @@ const TicketCard = ({
             legIndex={lidx}
             onNavigate={onNavigateToMatch}
             nowMs={nowMs}
+            single={legCount === 1}
           />
         ))}
 
@@ -981,6 +945,7 @@ function ProfileTickets({ assembled, finals, classicTickets, onNavigateToMatch, 
     return () => { current = false; };
   }, [meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
   const tickets = useMemo(() => enrichTicketCatalog(buildProfileCatalog(state.data, classicTickets), {...state.data, profile_results:state.data?.profile_results || assembled?.profile_results}, finals), [state.data, classicTickets, assembled, finals]);
+  const publishedOdds = useMemo(() => publishedTicketOdds(tickets,state.data,classicTickets,assembled),[tickets,state.data,classicTickets,assembled]);
   const profiles = useMemo(() => profileRegistry(assembled).map(p=>[p.code,p.name]), [assembled]);
   const dates = useMemo(() => [...new Set(tickets.flatMap(t => (t.legs || []).map(getLegDate)).filter(Boolean))].sort(), [tickets]);
   const pool = tickets;
@@ -1024,7 +989,7 @@ function ProfileTickets({ assembled, finals, classicTickets, onNavigateToMatch, 
       <p className="text-sm text-slate-500">{Math.min(visible, selected.length)} / {selected.length} tickets Profil ({tickets.length} au total)</p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {selected.slice(0, visible).map(ticket => <div key={ticket.ticket_id}>
-          <TicketCard ticket={ticket} auditMode={auditMode} onNavigateToMatch={onNavigateToMatch} nowMs={nowMs} isFavorite={isTicketFavorite(ticket.ticket_id)} onToggleFavorite={onToggleFavorite} />
+          <TicketCard ticket={ticket} referenceOdds={publishedOdds.get(ticket.ticket_id)} auditMode={auditMode} onNavigateToMatch={onNavigateToMatch} nowMs={nowMs} isFavorite={isTicketFavorite(ticket.ticket_id)} onToggleFavorite={onToggleFavorite} />
         </div>)}
       </div>
       {visible < selected.length && <button type="button" onClick={() => setVisible(v => v + VISIBLE_TICKETS_STEP)} className="p-3 rounded-lg bg-emerald-600 text-white">Afficher plus</button>}
@@ -1054,6 +1019,7 @@ function HourlyTickets({ assembled, finals, classicTickets, onNavigateToMatch, a
     return () => { current = false; };
   }, [meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
   const tickets = useMemo(() => enrichTicketCatalog(buildHourlyCatalog(state.data, classicTickets), {...state.data, profile_results:state.data?.profile_results || assembled?.profile_results}, finals), [state.data, classicTickets, assembled, finals]);
+  const publishedOdds = useMemo(() => publishedTicketOdds(tickets,state.data,classicTickets,assembled),[tickets,state.data,classicTickets,assembled]);
   const profiles = useMemo(() => profileRegistry(assembled).map(p=>[p.code,p.name]), [assembled]);
   const dates = useMemo(() => [...new Set(tickets.flatMap(t => (t.legs || []).map(getLegDate)).filter(Boolean))].sort(), [tickets]);
   const pool = tickets;
@@ -1098,7 +1064,7 @@ function HourlyTickets({ assembled, finals, classicTickets, onNavigateToMatch, a
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {selected.slice(0, visible).map(ticket => <div key={ticket.ticket_id}>
           <p className="text-xs text-slate-500 mb-1">{ticket.hourlyMemberships.map(p => p.local_date + ' · ' + p.code.replace(/_/g, ' ')).join(' · ')}</p>
-          <TicketCard ticket={ticket} auditMode={auditMode} onNavigateToMatch={onNavigateToMatch} nowMs={nowMs} isFavorite={isTicketFavorite(ticket.ticket_id)} onToggleFavorite={onToggleFavorite} />
+          <TicketCard ticket={ticket} referenceOdds={publishedOdds.get(ticket.ticket_id)} auditMode={auditMode} onNavigateToMatch={onNavigateToMatch} nowMs={nowMs} isFavorite={isTicketFavorite(ticket.ticket_id)} onToggleFavorite={onToggleFavorite} />
         </div>)}
       </div>
       {visible < selected.length && <button type="button" onClick={() => setVisible(v => v + VISIBLE_TICKETS_STEP)} className="p-3 rounded-lg bg-emerald-600 text-white">Afficher plus</button>}
