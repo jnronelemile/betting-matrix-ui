@@ -791,15 +791,19 @@ export function toggleStatMarket(state, scope, discipline) {
 export const EXTENDED_LEG_FIELDS = ['selectedStatMarkets','statScopes','statDisciplines','teamDirections','teamSides','teamLines','confidenceCategories','selectionRanks'];
 export function legMatchesMetadata(leg, filters = {}) {
   if(!leg || typeof leg !== 'object') return false;
-  const stat = STAT_MARKETS[classifyMarketLeg(leg).subMarketId];
-  const values = {selectedStatMarkets:stat ? classifyMarketLeg(leg).subMarketId : null,statScopes:stat?.scope,statDisciplines:stat?.discipline,teamDirections:leg.team_stat?.direction,teamSides:leg.team_stat?.team_side,
+  if (!EXTENDED_LEG_FIELDS.some(key => filters[key]?.length)) return true;
+  const classification = classifyMarketLeg(leg);
+  const stat = STAT_MARKETS[classification.subMarketId];
+  const values = {selectedStatMarkets:stat ? classification.subMarketId : null,statScopes:stat?.scope,statDisciplines:stat?.discipline,teamDirections:leg.team_stat?.direction,teamSides:leg.team_stat?.team_side,
     teamLines:leg.team_stat?.line,confidenceCategories:leg.confidence_category,selectionRanks:leg.selectionMetadata?.rank};
   return EXTENDED_LEG_FIELDS.every(key => !(filters[key]?.length) ||
     (values[key] != null && filters[key].some(v => String(v) === String(values[key]))));
 }
 export function ticketMatchesComposition(ticket, filters = {}) {
   if(!ticket || typeof ticket !== 'object') return false;
-  const ids = new Set((ticket.legs || []).map(l => classifyMarketLeg(l).subMarketId));
+  // No classification is needed for an inactive composition criterion.
+  const needsComposition = (filters.composition && filters.composition !== 'ALL') || filters.requiredSubMarkets?.length;
+  const ids = needsComposition ? new Set((ticket.legs || []).map(l => classifyMarketLeg(l).subMarketId)) : new Set();
   if(filters.composition && filters.composition !== 'ALL' && [...ids].some(id=>id.startsWith('AUTRE'))) return false;
   if(filters.composition === 'MONO' && ids.size !== 1) return false;
   if(filters.composition === 'MIXED' && ids.size < 2) return false;
@@ -1107,7 +1111,29 @@ export const INITIAL_TICKET_FILTERS = {
  * @param {Object} filters
  * @returns {boolean}
  */
-function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
+function ticketLegCriteria(filters) {
+  return {
+    ...Object.fromEntries(EXTENDED_LEG_FIELDS.map(k=>[k,filters[k]])),
+    leagueGroup: filters.leagueGroup,
+    selectedLeagues: filters.selectedLeagues,
+    selectedMarketFamilies: filters.selectedMarketFamilies,
+    selectedSubMarkets: filters.selectedSubMarkets,
+    selectedDate: filters.selectedDate,
+    selectedTimeSlot: filters.timeSlot || filters.selectedTimeSlot,
+    timeSlot: filters.timeSlot,
+    displayTimeZone: filters.displayTimeZone,
+    legMatchMode: filters.legMatchMode,
+    minLegsMatching: filters.minLegsMatching
+  };
+}
+
+// Prepare criteria once for a batch while retaining the canonical predicate.
+export function createTicketFilterPredicate(filters = INITIAL_TICKET_FILTERS) {
+  const legCriteria = ticketLegCriteria(filters);
+  return ticket => ticketPassesFilters(ticket, filters, legCriteria);
+}
+
+function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS, legCriteria) {
   if (!ticket || typeof ticket !== 'object') return false;
 
   // 0. Filtre Favoris uniquement (WEB-FAVORITES-001 - Phase 4)
@@ -1162,19 +1188,7 @@ function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
   }
 
   // 6. Prédicat unifié sur les dimensions relatives aux jambes (ANY / AT_LEAST_N / ALL sur la même jambe)
-  const legCriteriaMatch = ticketMatchesLegCriteria(ticket, {
-    ...Object.fromEntries(EXTENDED_LEG_FIELDS.map(k=>[k,filters[k]])),
-    leagueGroup: filters.leagueGroup,
-    selectedLeagues: filters.selectedLeagues,
-    selectedMarketFamilies: filters.selectedMarketFamilies,
-    selectedSubMarkets: filters.selectedSubMarkets,
-    selectedDate: filters.selectedDate,
-    selectedTimeSlot: filters.timeSlot || filters.selectedTimeSlot,
-    timeSlot: filters.timeSlot,
-    displayTimeZone: filters.displayTimeZone,
-    legMatchMode: filters.legMatchMode,
-    minLegsMatching: filters.minLegsMatching
-  });
+  const legCriteriaMatch = ticketMatchesLegCriteria(ticket, legCriteria || ticketLegCriteria(filters));
   if (!legCriteriaMatch) return false;
 
   // 7. Recherche textuelle globale
@@ -1220,12 +1234,12 @@ function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
   return true;
 }
 
-export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
+export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS, legCriteria) {
   if (!ticketMatchesComposition(ticket, filters)) return false;
   if (ticket?.[PROFILE_TICKET] && isValidNumericMetric(filters?.minProbThreshold) &&
       filters.minProbThreshold > 0 &&
       !isValidNumericMetric(ticket.metrics?.min_leg_model_probability)) return false;
-  return classicTicketPassesFilters(ticket, filters);
+  return classicTicketPassesFilters(ticket, filters, legCriteria);
 }
 
 /**
@@ -1238,7 +1252,7 @@ export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
 export function filterTickets(tickets = [], filters = INITIAL_TICKET_FILTERS) {
   if (!Array.isArray(tickets)) return [];
 
-  return tickets.filter(t => ticketPassesFilters(t, filters)).sort((a, b) => {
+  return tickets.filter(createTicketFilterPredicate(filters)).sort((a, b) => {
     if (filters.sortBy === 'canonical') {
       return (a.canonical_index ?? 0) - (b.canonical_index ?? 0);
     }

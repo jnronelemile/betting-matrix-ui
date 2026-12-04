@@ -40,7 +40,7 @@ import {
   canonicalMarketFamily
 } from '../../utils/ticketFilters';
 import { buildProfileCatalog, buildHourlyCatalog, classifyProfileMarket, getLegDate } from '../../utils/ticketFilters';
-import { TicketFilterDrawer, TicketDimensionControls } from '../filters/TicketFilterDrawer';
+import { ManagedTicketFilterDrawer, TicketDimensionControls } from '../filters/TicketFilterDrawer';
 import { getLeagueFlag, loadProfileTickets, loadHourlyTickets } from '../../utils/titaniumLoader';
 import { isMatchLive } from '../MatchList';
 import { Badge } from '../ui/Badge';
@@ -968,7 +968,7 @@ function ProfileTickets({ assembled, finals, classicTickets, onNavigateToMatch, 
   const [state, setState] = useState({ status: 'loading', data: null });
   const [filters, setFilters] = useState(() => ({ ...INITIAL_TICKET_FILTERS, maxLegs: null }));
   const [visible, setVisible] = useState(INITIAL_VISIBLE_TICKETS);
-  const [drawer, setDrawer] = useState(false);
+  const drawerRef = useRef(null);
   const meta = assembled?.metadata;
   const sessionKey = JSON.stringify([meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
   useEffect(() => {
@@ -1016,7 +1016,7 @@ function ProfileTickets({ assembled, finals, classicTickets, onNavigateToMatch, 
       <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap gap-2">
           <input aria-label="Rechercher un ticket Profil" placeholder="Rechercher" value={filters.searchQuery} onChange={e => setProfileFilters(f => ({ ...f, searchQuery: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-          <button type="button" onClick={() => setDrawer(true)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"><Filter size={14} /> Filtres{activeCount > 0 && ` (${activeCount})`}</button>
+          <button type="button" onClick={() => drawerRef.current?.open()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"><Filter size={14} /> Filtres{activeCount > 0 && ` (${activeCount})`}</button>
         </div>
         <TicketDimensionControls quickLive={<SpecializedLivePill active={Boolean(filters.liveEstimatedOnly)} count={liveTicketsCount} onToggle={() => setProfileFilters(prev => ({ ...prev, liveEstimatedOnly: !prev.liveEstimatedOnly }))} />} onReset={resetFilters} tickets={tickets} filters={effectiveFilters} setFilters={setProfileFilters} profiles={profiles} isTicketLive={isTicketLive} nowMs={nowMs} />
         {auditMode && <DecisionPanel data={state.data} />}
@@ -1028,11 +1028,11 @@ function ProfileTickets({ assembled, finals, classicTickets, onNavigateToMatch, 
         </div>)}
       </div>
       {visible < selected.length && <button type="button" onClick={() => setVisible(v => v + VISIBLE_TICKETS_STEP)} className="p-3 rounded-lg bg-emerald-600 text-white">Afficher plus</button>}
-      {drawer && <TicketFilterDrawer isOpen={drawer} onClose={() => setDrawer(false)} tab="strategies" tickets={pool}
+      <ManagedTicketFilterDrawer ref={drawerRef} tab="strategies" tickets={pool}
         ticketFilters={effectiveFilters} setTicketFilters={setProfileFilters} picksFilters={INITIAL_PICKS_FILTERS} isTicketLive={isTicketLive} nowMs={nowMs} availableDates={dates}
         profileOptions={profiles}
         onResetTicketFilters={resetFilters}
-        totalTicketsCount={pool.length} filteredTicketsCount={selected.length} />}
+        totalTicketsCount={pool.length} filteredTicketsCount={selected.length} />
     </div>
   );
 }
@@ -1041,7 +1041,7 @@ function HourlyTickets({ assembled, finals, classicTickets, onNavigateToMatch, a
   const [state, setState] = useState({ status: 'loading', data: null });
   const [filters, setFilters] = useState(() => ({ ...INITIAL_TICKET_FILTERS, maxLegs: null }));
   const [visible, setVisible] = useState(INITIAL_VISIBLE_TICKETS);
-  const [drawer, setDrawer] = useState(false);
+  const drawerRef = useRef(null);
   const meta = assembled?.metadata;
   const sessionKey = JSON.stringify([meta?.run_id, meta?.source_matrix, meta?.attempt_id]);
   useEffect(() => {
@@ -1089,7 +1089,7 @@ function HourlyTickets({ assembled, finals, classicTickets, onNavigateToMatch, a
       <div className="flex flex-col gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap gap-2">
           <input aria-label="Rechercher un ticket Horaire" placeholder="Rechercher" value={filters.searchQuery} onChange={e => setProfileFilters(f => ({ ...f, searchQuery: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-          <button type="button" onClick={() => setDrawer(true)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"><Filter size={14} /> Filtres{activeCount > 0 && ` (${activeCount})`}</button>
+          <button type="button" onClick={() => drawerRef.current?.open()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"><Filter size={14} /> Filtres{activeCount > 0 && ` (${activeCount})`}</button>
         </div>
         <TicketDimensionControls quickLive={<SpecializedLivePill active={Boolean(filters.liveEstimatedOnly)} count={liveTicketsCount} onToggle={() => setProfileFilters(prev => ({ ...prev, liveEstimatedOnly: !prev.liveEstimatedOnly }))} />} onReset={resetFilters} tickets={tickets} filters={effectiveFilters} setFilters={setProfileFilters} profiles={profiles} isTicketLive={isTicketLive} nowMs={nowMs} />
         {auditMode && <DecisionPanel data={state.data} />}
@@ -1102,11 +1102,11 @@ function HourlyTickets({ assembled, finals, classicTickets, onNavigateToMatch, a
         </div>)}
       </div>
       {visible < selected.length && <button type="button" onClick={() => setVisible(v => v + VISIBLE_TICKETS_STEP)} className="p-3 rounded-lg bg-emerald-600 text-white">Afficher plus</button>}
-      {drawer && <TicketFilterDrawer isOpen={drawer} onClose={() => setDrawer(false)} tab="strategies" tickets={pool}
+      <ManagedTicketFilterDrawer ref={drawerRef} tab="strategies" tickets={pool}
         ticketFilters={effectiveFilters} setTicketFilters={setProfileFilters} picksFilters={INITIAL_PICKS_FILTERS} isTicketLive={isTicketLive} nowMs={nowMs} availableDates={dates}
         profileOptions={profiles} ticketTitle="Filtres Tickets Horaires"
         onResetTicketFilters={resetFilters}
-        totalTicketsCount={pool.length} filteredTicketsCount={selected.length} />}
+        totalTicketsCount={pool.length} filteredTicketsCount={selected.length} />
     </div>
   );
 }
@@ -1116,7 +1116,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
   const [profileOpened, setProfileOpened] = useState(false);
   const [hourlyOpened, setHourlyOpened] = useState(false);
   const [auditMode, setAuditMode] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const drawerRef = useRef(null);
 
   const { isTicketFavorite, toggleTicketFavorite, store } = useFavorites();
   const personalTickets = usePersonalTickets();
@@ -2235,7 +2235,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
 
               <button
                 type="button"
-                onClick={() => setIsDrawerOpen(true)}
+                onClick={() => drawerRef.current?.open()}
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
                   ticketActiveCriteriaCount > 0
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
@@ -2420,7 +2420,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
             setIsSearchOpen={setIsCompactSearchOpen}
             searchInputRef={compactSearchInputRef}
             activeCriteriaCount={ticketActiveCriteriaCount}
-            onOpenDrawer={() => setIsDrawerOpen(true)}
+            onOpenDrawer={() => drawerRef.current?.open()}
           />
 
           {/* Tickets Grid */}
@@ -2557,7 +2557,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
 
               <button
                 type="button"
-                onClick={() => setIsDrawerOpen(true)}
+                onClick={() => drawerRef.current?.open()}
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
                   picksActiveCriteriaCount > 0
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
@@ -2661,7 +2661,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
             setIsSearchOpen={setIsCompactSearchOpen}
             searchInputRef={compactSearchInputRef}
             activeCriteriaCount={picksActiveCriteriaCount}
-            onOpenDrawer={() => setIsDrawerOpen(true)}
+            onOpenDrawer={() => drawerRef.current?.open()}
           />
 
           {/* Picks List */}
@@ -2926,9 +2926,8 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
       </div>
 
       {/* ADVANCED FILTER DRAWER (SLIDE-OVER) */}
-      <TicketFilterDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
+      <ManagedTicketFilterDrawer
+        ref={drawerRef}
         tab={activeView === 'picks' ? 'picks' : 'strategies'}
         tickets={ticketsList}
         picks={enrichedPicks}
