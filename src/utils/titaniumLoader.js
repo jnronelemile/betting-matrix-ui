@@ -966,6 +966,80 @@ export async function loadHourlyTickets({ runId, sourceMatrix, attemptId, path, 
   }
 }
 
+// Completeness and compatibility are separate from publication freshness.
+export function ticketIdentityStatus(actual, expected) {
+  const keys = ['run_id', 'source_matrix', 'attempt_id'];
+  if (keys.some(k => typeof actual?.[k] !== 'string' || !actual[k].trim() ||
+      typeof expected?.[k] !== 'string' || !expected[k].trim())) return 'INDETERMINATE';
+  return keys.every(k => actual[k] === expected[k]) ? 'VERIFIED' : 'MISMATCH';
+}
+
+export function buildFinalPickIndexes(selections) {
+  const byBet = new Map();
+  const conflicts = new Set();
+  const stable = value => JSON.stringify(value, function(key, item) {
+    return item && typeof item === 'object' && !Array.isArray(item)
+      ? Object.fromEntries(Object.keys(item).sort().map(k => [k, item[k]])) : item;
+  });
+  for (const selection of selections) {
+    if (!selection.Bet_ID) continue;
+    const previous = byBet.get(selection.Bet_ID);
+    if (previous && stable(previous) !== stable(selection)) conflicts.add(selection.Bet_ID);
+    else byBet.set(selection.Bet_ID, selection);
+  }
+  const byMatchId = new Map(), byMatchup = new Map();
+  const append = (map, key, selection) => {
+    if (key) map.set(key, [...(map.get(key) || []), selection]);
+  };
+  for (const [id, selection] of byBet) {
+    if (conflicts.has(id)) continue;
+    append(byMatchId, selection.Match_ID, selection);
+    append(byMatchup, cleanStr(selection.Match), selection);
+  }
+  return { byMatchId, byMatchup, conflicts: [...conflicts] };
+}
+
+// Text fallback requires a shared league and a shared temporal anchor. Missing
+// context is not evidence of equality; any available contradiction vetoes it.
+function fallbackContextMatches(pred, selection, requireEvidence = true) {
+  const league = cleanStr(pred.League), otherLeague = cleanStr(selection.League);
+  if (league && otherLeague && league !== otherLeague) return false;
+  const date = value => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const timestamp = Date.parse(`${value}T00:00:00Z`);
+    return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value ? value : null;
+  };
+  const pd = date(pred.Match_Date), sd = date(selection.Match_Date || selection.Date);
+  const kickoff = value => typeof value === 'string' && /(?:Z|[+-]\d{2}:\d{2})$/i.test(value) && Number.isFinite(Date.parse(value)) ? Date.parse(value) : null;
+  const pk = kickoff(pred.kickoff_utc), sk = kickoff(selection.kickoff_utc);
+  if ((pred.Match_Date && !pd) || ((selection.Match_Date || selection.Date) && !sd) ||
+      (pred.kickoff_utc && pk === null) || (selection.kickoff_utc && sk === null)) return !requireEvidence;
+  if (pd && sd && pd !== sd) return false;
+  if (pk !== null && sk !== null && pk !== sk) return false;
+  return !requireEvidence || Boolean(league && otherLeague &&
+    ((pd && sd) || (pk !== null && sk !== null)));
+}
+
+export function resolveFinalPicks(pred, predictions, indexes) {
+  const usableId = value => typeof value === 'string' && value.trim().length > 0;
+  // An explicit identifier is authoritative, even when it has no matching pick.
+  if (usableId(pred.Match_ID)) return indexes.byMatchId.get(pred.Match_ID) || [];
+  const name = cleanStr(pred.Matchup);
+  if (!name) return [];
+  const candidates = (indexes.byMatchup.get(name) || []).filter(s => fallbackContextMatches(pred, s));
+  const encounters = new Set(candidates.map(s => usableId(s.Match_ID) ? `id:${s.Match_ID}` :
+    JSON.stringify([cleanStr(s.League), s.Match_Date || s.Date || null, s.kickoff_utc ? Date.parse(s.kickoff_utc) : null])));
+  if (encounters.size !== 1) return [];
+  // Every retained pick must identify this prediction alone, including predictions
+  // with an identifier: an unnamed row cannot steal their selections.
+  for (const selection of candidates) {
+    const owners = predictions.filter(p => cleanStr(p.Matchup) === name &&
+      fallbackContextMatches(p, selection, false));
+    if (owners.length !== 1 || owners[0] !== pred) return [];
+  }
+  return candidates;
+}
+
 export async function loadTitaniumV2Session(options = {}) {
   const fetchFn = options.fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
   if (!fetchFn) {
@@ -1078,6 +1152,7 @@ export async function loadTitaniumV2Session(options = {}) {
   // 4. Load Tickets and CHOIX_FINAUX
   let ticketsAssembled = null;
   let ticketsFinals = null;
+  const ticketProvenance = {};
 
   const assembledPath = manifest.tickets?.assembled || '/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json';
   const finalsPath = manifest.tickets?.finals || '/data/titanium_v2/tickets/auxiliary/CHOIX_FINAUX.json';
@@ -1093,27 +1168,37 @@ export async function loadTitaniumV2Session(options = {}) {
       try {
         parsedTickets = await tRes.json();
       } catch (jsonErr) {
+        ticketProvenance.assembled = 'PARSE_ERROR';
         warnings.push(`Tickets assemblés corrompus (erreur de parsing JSON : ${jsonErr.message}).`);
         ticketsAssembled = null;
       }
 
       if (parsedTickets) {
         const validation = validateAssembledTickets(parsedTickets, predSessionId, predRunId, predFileName);
-        if (validation.valid) {
+        const meta = parsedTickets.metadata;
+        const identity = meta ? ticketIdentityStatus(meta, {
+          run_id: predSessionId, source_matrix: predFileName, attempt_id: meta.attempt_id
+        }) : 'LEGACY';
+        ticketProvenance.assembled = validation.valid ? identity : 'MISMATCH';
+        if (validation.valid && (identity === 'VERIFIED' || identity === 'LEGACY')) {
           ticketsAssembled = parsedTickets;
         } else {
-          warnings.push(`Tickets assemblés EXCLUS : ${validation.reason || 'provenance incompatible'}.`);
+          warnings.push(`Tickets assemblés EXCLUS (${ticketProvenance.assembled}) : ${validation.reason || 'provenance incompatible'}.`);
           ticketsAssembled = null;
         }
       }
     } else {
+      ticketProvenance.assembled = 'ABSENT';
       missingSources.push('TICKETS_ASSEMBLES');
       warnings.push('Tickets assemblés unavailable');
     }
 
     if (fRes && fRes.ok) {
       const parsedFinals = await fRes.json();
-      const rawSelections = Array.isArray(parsedFinals.Selections) ? parsedFinals.Selections : [];
+      const identity = ticketIdentityStatus(parsedFinals, ticketsAssembled?.metadata);
+      ticketProvenance.finals = identity;
+      if (identity !== 'VERIFIED') warnings.push(`Choix finaux EXCLUS : provenance ${identity}.`);
+      const rawSelections = identity === 'VERIFIED' && Array.isArray(parsedFinals.Selections) ? parsedFinals.Selections : [];
       const validSelections = [];
       let rejectedCount = 0;
 
@@ -1121,7 +1206,9 @@ export async function loadTitaniumV2Session(options = {}) {
         const isSessionOk = areSessionsCompatible(sel.session_id || sel.run_id, predSessionId, predRunId);
         const isMatrixOk = !sel.source_matrix || (normalizeSourceMatrix(sel.source_matrix) === normalizeSourceMatrix(predFileName));
 
-        if (isSessionOk && isMatrixOk) {
+        const isAttemptOk = sel.attempt_id == null || sel.attempt_id === parsedFinals.attempt_id;
+        const isRunOk = !sel.run_id || sel.run_id === parsedFinals.run_id;
+        if (isSessionOk && isMatrixOk && isAttemptOk && isRunOk) {
           validSelections.push(sel);
         } else {
           rejectedCount++;
@@ -1129,7 +1216,7 @@ export async function loadTitaniumV2Session(options = {}) {
       });
 
       if (rejectedCount > 0) {
-        warnings.push(`Choix finaux : ${rejectedCount} sélection(s) exclue(s) pour incompatibilité de session ou de source_matrix.`);
+        warnings.push(`Choix finaux : ${rejectedCount} sélection(s) exclue(s) pour incompatibilité de session, de source_matrix ou de tentative.`);
       }
 
       if (validSelections.length > 0) {
@@ -1147,6 +1234,7 @@ export async function loadTitaniumV2Session(options = {}) {
         ticketsFinals = null;
       }
     } else {
+      ticketProvenance.finals = 'ABSENT';
       missingSources.push('CHOIX_FINAUX');
       warnings.push('Choix finaux unavailable');
     }
@@ -1155,19 +1243,9 @@ export async function loadTitaniumV2Session(options = {}) {
   }
 
   // Build Map for CHOIX_FINAUX lookup (ONLY from strictly validated selections)
-  const finalPicksByMatchId = new Map();
-  const finalPicksByMatchup = new Map();
-
-  if (ticketsFinals?.Selections && Array.isArray(ticketsFinals.Selections)) {
-    ticketsFinals.Selections.forEach(sel => {
-      if (sel.Match_ID) {
-        finalPicksByMatchId.set(sel.Match_ID, sel);
-      }
-      if (sel.Match) {
-        finalPicksByMatchup.set(cleanStr(sel.Match), sel);
-      }
-    });
-  }
+  const finalPickIndexes = buildFinalPickIndexes(ticketsFinals?.Selections || []);
+  const { conflicts } = finalPickIndexes;
+  if (conflicts.length) warnings.push(`Choix finaux : Bet_ID contradictoires exclus des jointures (${conflicts.join(', ')}).`);
 
   // Build Set of Match_IDs present in assembled tickets
   const ticketMatchIds = new Set();
@@ -1222,15 +1300,8 @@ export async function loadTitaniumV2Session(options = {}) {
     }
 
     // Master Pick / CHOIX_FINAUX tagging (derived ONLY from validated selections)
-    let finalPick = null;
-    if (pred.Match_ID && finalPicksByMatchId.has(pred.Match_ID)) {
-      finalPick = finalPicksByMatchId.get(pred.Match_ID);
-    } else {
-      const cleanMatchupKey = cleanStr(pred.Matchup);
-      if (finalPicksByMatchup.has(cleanMatchupKey)) {
-        finalPick = finalPicksByMatchup.get(cleanMatchupKey);
-      }
-    }
+    const finalPicks = resolveFinalPicks(pred, predictionsRaw, finalPickIndexes);
+    const finalPick = finalPicks.length === 1 ? finalPicks[0] : null;
 
     return {
       ...pred,
@@ -1244,7 +1315,8 @@ export async function loadTitaniumV2Session(options = {}) {
       kickoff_utc: matchedFixture?.kickoff_utc || pred.kickoff_utc || null,
       fotmob_match_id: matchedFixture?.fotmob_match_id || null,
       team_player_batch_file: matchesFileName || null,
-      isFinalPick: !!finalPick,
+      isFinalPick: finalPicks.length > 0,
+      finalPicks,
       finalPick: finalPick || null,
       masterReason: finalPick?.Streak_Reason || null,
       inTickets: pred.Match_ID ? ticketMatchIds.has(pred.Match_ID) : false,
@@ -1282,6 +1354,7 @@ export async function loadTitaniumV2Session(options = {}) {
       predictionsCount: enrichedMatches.length,
       leaguesCount: uniqueLeagueNames.length,
       warnings,
+      ticketProvenance,
       missingSources
     }
   };

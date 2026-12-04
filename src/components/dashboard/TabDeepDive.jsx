@@ -21,7 +21,8 @@ export default function TabDeepDive({ match, leagueReport: propsLeagueReport, on
   const rejectedBets = leagueReport.filter(r => r.Streak_Status === 'STREAK_WARNING');
   const validatedBets = leagueReport.filter(r => r.Streak_Status === 'STREAK_CONFIRMED');
   const neutralBets = leagueReport.filter(r => r.Streak_Status === 'STREAK_NEUTRAL');
-  const masterReason = match.masterReason || null;
+  const multipleFinalPicks = (match.finalPicks || []).length > 1;
+  const masterReason = multipleFinalPicks ? null : match.masterReason || null;
 
   const serieIntel = match.Serie_Intelligence || {};
   const analytical = match.Analytical_Signals || {};
@@ -108,7 +109,7 @@ export default function TabDeepDive({ match, leagueReport: propsLeagueReport, on
             <div className="flex flex-col gap-1.5">
               <h3 className="text-xl lg:text-2xl font-serif font-black text-white uppercase tracking-tight leading-tight">Master Selection Insight</h3>
               <p className="text-emerald-50 max-w-3xl text-xs lg:text-sm leading-relaxed font-medium italic bg-black/20 p-4 rounded-2xl border border-white/10 shadow-inner">
-                {masterReason || "Titanium Engine High-Reliability situational pick."}
+                {multipleFinalPicks ? `${match.finalPicks.length} sélections finales distinctes — consulter Choix Finaux.` : masterReason || "Motif indisponible."}
               </p>
             </div>
             <div className="flex flex-wrap gap-2 pt-1 items-center justify-between">

@@ -344,9 +344,10 @@ export function buildMatchFavorite(match, originSession = null, initialGroupIds 
       isFinalPick: Boolean(match.isFinalPick),
       isKillSwitch,
       superSignals: activeSuperSignals,
-      scoreEV: sanitizeNumericMetric(match.finalPick?.Score_EV ?? match.score_ev),
-      tier: sanitizeNumericMetric(match.finalPick?.Tier ?? match.tier),
-      masterReason: match.masterReason ? sanitizeString(match.masterReason, 200) : null,
+      finalPickIds: (match.finalPicks || []).map(p => p.Bet_ID).filter(Boolean),
+      scoreEV: (match.finalPicks || []).length > 1 ? null : sanitizeNumericMetric(match.finalPick?.Score_EV ?? match.score_ev),
+      tier: (match.finalPicks || []).length > 1 ? null : sanitizeNumericMetric(match.finalPick?.Tier ?? match.tier),
+      masterReason: (match.finalPicks || []).length > 1 ? null : match.masterReason ? sanitizeString(match.masterReason, 200) : null,
       confidenceIndex: sanitizeNumericMetric(match.Calibration_Diagnostics?.confidence_index)
     }
   };
@@ -857,6 +858,11 @@ export function validateImportPayload(jsonStr) {
         ? sanitizeString(m.Match_ID.trim(), 100)
         : (!cleanKey.includes('__') ? cleanKey : null);
 
+    const finalPickIds = Array.isArray(m.snapshot?.finalPickIds)
+      ? [...new Set(m.snapshot.finalPickIds.filter(id => typeof id === 'string')
+        .map(id => sanitizeString(id, 160)).filter(Boolean))] : [];
+    const multipleFinalPicks = finalPickIds.length > 1;
+
     sanitizedMatches[cleanKey] = {
       id: cleanKey,
       matchId: sourceMatchId,
@@ -887,9 +893,10 @@ export function validateImportPayload(jsonStr) {
         isFinalPick: Boolean(m.snapshot?.isFinalPick),
         isKillSwitch: Boolean(m.snapshot?.isKillSwitch),
         superSignals: Array.isArray(m.snapshot?.superSignals) ? m.snapshot.superSignals.map(s => sanitizeString(s, 50)) : [],
-        scoreEV: sanitizeNumericMetric(m.snapshot?.scoreEV),
-        tier: sanitizeNumericMetric(m.snapshot?.tier),
-        masterReason: m.snapshot?.masterReason ? sanitizeString(m.snapshot.masterReason, 200) : null,
+        finalPickIds,
+        scoreEV: multipleFinalPicks ? null : sanitizeNumericMetric(m.snapshot?.scoreEV),
+        tier: multipleFinalPicks ? null : sanitizeNumericMetric(m.snapshot?.tier),
+        masterReason: multipleFinalPicks ? null : m.snapshot?.masterReason ? sanitizeString(m.snapshot.masterReason, 200) : null,
         confidenceIndex: sanitizeNumericMetric(m.snapshot?.confidenceIndex)
       }
     };
