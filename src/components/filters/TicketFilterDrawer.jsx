@@ -33,6 +33,8 @@ import {
   sanitizeLegFilters,
   getScopeTypeLabel,
   MARKET_SUBDISCIPLINES,
+  canonicalMarketFamily,
+  classifyMarketLeg,
   GEOGRAPHIC_LEAGUE_HIERARCHY,
   getLeagueCountryMeta,
   normalizeLeagueCode
@@ -101,15 +103,12 @@ export function TicketFilterDrawer({
     return Array.from(set).sort();
   }, [availablePicksLeagues, availableLeagues, isTickets, picks]);
 
-  // Table de correspondance biunivoque entre libellés de familles brutes et identifiants canoniques
-  const RAW_TO_FAMILY_ID = React.useMemo(() => ({
-    'Prop Totaux': 'PROP_TOTAUX',
-    'Prop H2H': 'PROP_H2H',
-    'Classique Buts': 'CLASSIQUE_BUTS',
-    'Team Goals': 'TEAM_GOALS',
-    'Classique 1X2': 'CLASSIQUE_1X2',
-    'Contrarien': 'CONTRARIEN'
-  }), []);
+  // Specialized views pass their own population, without a precomputed family list.
+  const effectiveMarketFamilies = React.useMemo(() => {
+    if (availableMarketFamilies.length > 0) return availableMarketFamilies;
+    return [...new Set(tickets.flatMap(ticket => (ticket.legs || []).map(leg =>
+      leg.family_name || leg.Type || classifyMarketLeg(leg).familyId)).filter(Boolean))].sort();
+  }, [availableMarketFamilies, tickets]);
 
   // Découverte dynamique de tous les scope_type réellement présents dans les tickets de la session
   const availableScopeTypes = React.useMemo(() => {
@@ -130,10 +129,15 @@ export function TicketFilterDrawer({
     const map = {};
     (tickets || []).forEach(t => {
       (t.legs || []).forEach(l => {
-        const fam = l.family_name || l.Type;
+        const classification = classifyMarketLeg(l);
+        const fam = l.family_name || l.Type || classification.familyId;
         if (!fam) return;
         if (!map[fam]) map[fam] = new Set();
 
+        if (classification.familyId === 'TEAM_STAT' && MARKET_SUBDISCIPLINES[classification.subMarketId]) {
+          map[fam].add(classification.subMarketId);
+          return;
+        }
         const marche = String(l.Marche || '').toUpperCase();
         if (fam === 'Prop Totaux' || fam === 'PROP_BET' || fam === 'PROP_TOTAUX') {
           if (marche.includes('CORNER')) map[fam].add('CORNERS_TOTALS');
@@ -186,7 +190,7 @@ export function TicketFilterDrawer({
       const nextFamilies = exists ? current.filter(f => f !== family) : [...current, family];
 
       // Nettoyage explicite des sous-marchés devenus incompatibles
-      const activeFamilyIds = new Set(nextFamilies.map(f => RAW_TO_FAMILY_ID[f] || f));
+      const activeFamilyIds = new Set(nextFamilies.map(f => canonicalMarketFamily(f)));
       const nextSubMarkets = (prev.selectedSubMarkets || []).filter(subId => {
         const meta = MARKET_SUBDISCIPLINES[subId];
         return meta && activeFamilyIds.has(meta.familyId);
@@ -235,7 +239,7 @@ export function TicketFilterDrawer({
       productCode: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'productCode', PRODUCT_FAMILIES.map(f => f.code)),
       leagueGroup: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'leagueGroup', ['ALL', ...Object.keys(LEAGUE_GROUPS)]),
       selectedLeagues: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedLeagues', effectiveTicketLeagues),
-      selectedMarketFamilies: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedMarketFamilies', availableMarketFamilies),
+      selectedMarketFamilies: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedMarketFamilies', effectiveMarketFamilies),
       selectedSubMarkets: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedSubMarkets', allAvailableSubMarketIds),
       selectedDate: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedDate', ['ALL', ...availableDates]),
       timeSlot: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'timeSlot', ['ALL', ...Object.keys(SUB_TIME_SLOTS), ...Object.keys(TIME_SLOTS)]),
@@ -245,7 +249,7 @@ export function TicketFilterDrawer({
         'ANY', 'AT_LEAST_2', 'AT_LEAST_3', 'CUSTOM', 'ALL'
       ])
     };
-  }, [isTickets, candidateTickets, ticketFilters, effectiveTicketLeagues, availableMarketFamilies, allAvailableSubMarketIds, availableDates, availableScopeTypes]);
+  }, [isTickets, candidateTickets, ticketFilters, effectiveTicketLeagues, effectiveMarketFamilies, allAvailableSubMarketIds, availableDates, availableScopeTypes]);
 
   // Compteurs pays pour tickets assemblés
   const ticketCountryWhatIfCounts = React.useMemo(() => {
@@ -595,7 +599,7 @@ export function TicketFilterDrawer({
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
-                  {availableMarketFamilies.map(fam => {
+                  {effectiveMarketFamilies.map(fam => {
                     const isSelected = ticketFilters.selectedMarketFamilies?.includes(fam);
                     const count = ticketWhatIfCounts?.selectedMarketFamilies?.[fam] ?? 0;
                     return (

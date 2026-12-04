@@ -108,3 +108,26 @@ test('tentatives isolées et provenance indéterminée distincte de l’absence'
   assert.equal(await loadProfileTickets({ ...args, attemptId: undefined, path: '/missing-export', fetchFn: async () => ({ status: 404, ok: false }) }), null);
   assert.equal(await loadProfileTickets({ ...args, attemptId: undefined, path: null }), null);
 });
+
+
+test('Team: disciplines, affiliations et identités conservées après normalisation', () => {
+  const raw = source.tickets;
+  const snapshot = JSON.stringify(source);
+  const catalog = buildProfileCatalog(source, classic);
+  const ids = list => new Set(list.map(t => t.ticket_id));
+  const bets = list => new Set(list.flatMap(t => (t.legs || []).map(l => l.Bet_ID)));
+  assert.deepEqual(ids(catalog), ids(raw));
+  assert.deepEqual(bets(catalog), bets(raw));
+  const base = { ...INITIAL_TICKET_FILTERS, maxLegs: null };
+  assert.deepEqual(ids(filterTickets(catalog, base)), ids(raw));
+  assert.deepEqual(bets(filterTickets(catalog, base)), bets(raw));
+  for (const market of ['TEAM_CORNERS', 'TEAM_SOT', 'TEAM_SHOTS', 'TEAM_THROWS']) {
+    const expected = catalog.filter(t => t.legs.some(l => l.team_stat?.market_type === market));
+    const filters = { ...base, selectedMarketFamilies: ['TEAM_STAT'], selectedSubMarkets: [market] };
+    const result = filterTickets(catalog, filters);
+    assert.deepEqual(ids(result), ids(expected));
+    assert.equal(computeTicketWhatIfCounts(catalog, { ...base, selectedMarketFamilies: ['TEAM_STAT'] }, 'selectedSubMarkets', [market])[market], expected.length);
+    for (const t of result) assert.deepEqual(t.profileMemberships, catalog.find(x => x.ticket_id === t.ticket_id).profileMemberships);
+  }
+  assert.equal(JSON.stringify(source), snapshot);
+});

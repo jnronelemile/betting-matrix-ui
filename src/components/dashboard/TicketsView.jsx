@@ -34,7 +34,8 @@ import {
   transitionSetSelectedLeagues,
   hasActiveLegCriteria,
   sanitizeLegFilters,
-  MARKET_SUBDISCIPLINES
+  MARKET_SUBDISCIPLINES,
+  canonicalMarketFamily
 } from '../../utils/ticketFilters';
 import { buildProfileCatalog, buildHourlyCatalog, classifyProfileMarket, getLegDate } from '../../utils/ticketFilters';
 import { TicketFilterDrawer } from '../filters/TicketFilterDrawer';
@@ -828,15 +829,7 @@ function ActiveTicketFilters({ ticketFilters, setTicketFilters, ticketActiveCrit
                       type="button"
                       onClick={() => setTicketFilters(prev => {
                         const nextFams = (prev.selectedMarketFamilies || []).filter(x => x !== f);
-                        const RAW_TO_FAM = {
-                          'Prop Totaux': 'PROP_TOTAUX',
-                          'Prop H2H': 'PROP_H2H',
-                          'Classique Buts': 'CLASSIQUE_BUTS',
-                          'Team Goals': 'TEAM_GOALS',
-                          'Classique 1X2': 'CLASSIQUE_1X2',
-                          'Contrarien': 'CONTRARIEN'
-                        };
-                        const activeFamIds = new Set(nextFams.map(fam => RAW_TO_FAM[fam] || fam));
+                        const activeFamIds = new Set(nextFams.map(fam => canonicalMarketFamily(fam)));
                         const nextSubs = (prev.selectedSubMarkets || []).filter(subId => {
                           const meta = MARKET_SUBDISCIPLINES[subId];
                           return meta && activeFamIds.has(meta.familyId);

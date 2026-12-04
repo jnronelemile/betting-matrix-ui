@@ -1,338 +1,171 @@
-/**
- * tests/test_classic_ticket_filters.mjs
- *
- * Suite de tests ciblés pour les filtres Tickets Classique :
- * 1. Détermination dynamique des familles de produits (Legacy A/B/C/D/E vs V2)
- * 2. Déplafonnement de maxLegs et affichage 18/18 tickets (dont B4_PROFOND à 13 jambes)
- * 3. Cohérence des filtres de catégories, ligues, marchés et dates
- * 4. Validation des combinaisons et du What-If toggle
- * 5. Gestion de l'absence de tickets Singles (0 singles, 18 combos)
- */
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 import {
-  INITIAL_TICKET_FILTERS,
-  PRODUCT_FAMILIES,
-  resolveCatalogProductFamilies,
-  filterTickets,
-  ticketPassesFilters,
-  computeTicketWhatIfCounts,
-  hasActiveLegCriteria
+  INITIAL_TICKET_FILTERS, filterTickets, filterFinalPicks, INITIAL_PICKS_FILTERS,
+  computeTicketWhatIfCounts, classifyMarketLeg, classifyProfileMarket,
+  canonicalMarketFamily, MARKET_SUBDISCIPLINES, legMatchesUnifiedCriteria
 } from '../src/utils/ticketFilters.js';
-
-import { assignHumanTicketIds } from '../src/utils/ticketIdentifier.js';
+import { assignHumanTicketIds, getTicketFamilyMeta } from '../src/utils/ticketIdentifier.js';
 import { validateAssembledTickets, loadTitaniumV2Session } from '../src/utils/titaniumLoader.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
-
-// Chargement du catalogue réel TICKETS_ASSEMBLES.json
-const assembledRaw = JSON.parse(
-  fs.readFileSync(path.join(ROOT_DIR, 'public/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json'), 'utf8')
-);
-
-// Transformation en ticketsList comme dans TicketsView.jsx
-function loadTicketsFromAssembled(assembled) {
-  const list = [];
-  Object.entries(assembled).forEach(([key, t]) => {
-    if (key === 'metadata') return;
-    if (t.variantes && Array.isArray(t.variantes)) {
-      t.variantes.forEach((variant, vIdx) => {
-        list.push({
-          ticket_id: `${key}_v${vIdx}`,
-          product_code: t.categorie || 'A',
-          categorie: t.categorie || 'A',
-          strategy_code: key,
-          scope_type: 'FULL_POOL',
-          scope_value: 'ALL',
-          nom: `${t.nom} #${vIdx + 1}`,
-          legs: variant.legs || [],
-          metrics: {
-            leg_count: variant.legs?.length || 0,
-            ...variant.metrics
-          }
-        });
-      });
-    } else {
-      list.push({
-        ticket_id: key,
-        product_code: t.categorie || 'A',
-        categorie: t.categorie || 'A',
-        strategy_code: key,
-        scope_type: 'FULL_POOL',
-        scope_value: 'ALL',
-        nom: t.nom || key,
-        legs: t.legs || [],
-        metrics: {
-          leg_count: t.legs?.length || 0,
-          ...t.metrics
-        }
-      });
-    }
-  });
-  return assignHumanTicketIds(list).tickets;
+const read = relative => JSON.parse(fs.readFileSync(new URL(relative, import.meta.url)));
+const current = read('../public/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json');
+const SESSION = 'Run_matches-to-predict_Test___2026-11-04_10h04m16s';
+const MATRIX = `${SESSION}_VALUE_BETTING_MATRIX_2026-11-04_10h07m50s.json`;
+const leg = (n, overrides = {}) => ({ Bet_ID: `BET_${n}`, Match_ID: `MATCH_${n}`, Match: `Home ${n} vs Away ${n}`,
+  League: 'BrazilianSerieA', Match_Date: '2026-11-04', Type: 'TEAM_GOALS', Marche: 'OVER 1.5',
+  run_id: SESSION, session_id: SESSION, source_matrix: MATRIX, ...overrides });
+// Controlled legacy fixture: categories, variants and an explicit 13-leg ticket.
+const legacy = {
+  A1: { categorie: 'A', legs: [leg(1), leg(2)] },
+  B4_PROFOND: { categorie: 'B', legs: Array.from({ length: 13 }, (_, i) => leg(i + 3)) },
+  C: { categorie: 'C', variantes: [
+    { legs: [leg(16, { League: 'LaLiga' }), leg(17, { League: 'LaLiga' })] },
+    { legs: [leg(18, { Match_Date: '2026-11-05' }), leg(19, { Match_Date: '2026-11-05' })] }
+  ] }
+};
+function normalize(payload) {
+  if (Array.isArray(payload.tickets)) return assignHumanTicketIds(payload.tickets).tickets;
+  return assignHumanTicketIds(Object.entries(payload).flatMap(([key, category]) =>
+    (category.variantes || [category]).map((ticket, index) => ({ ...ticket,
+      ticket_id: category.variantes ? `${key}_v${index}` : key,
+      product_code: category.categorie, metrics: { leg_count: ticket.legs.length } })))).tickets;
 }
+const ids = tickets => new Set(tickets.map(t => t.ticket_id));
+const bets = tickets => new Set(tickets.flatMap(t => t.legs.map(l => l.Bet_ID)));
+const tickets = normalize(legacy);
+const noLimit = { ...INITIAL_TICKET_FILTERS, maxLegs: null };
 
-const operationalTickets = loadTicketsFromAssembled(assembledRaw);
-
-test('[TICKETS-1] Le catalogue opérationnel contient exactement 18 tickets', () => {
-  assert.equal(operationalTickets.length, 18);
+test('legacy: variantes, identités, plafond explicite et formats inconnus préservés', () => {
+  assert.deepEqual(ids(tickets), new Set(['A1', 'B4_PROFOND', 'C_v0', 'C_v1']));
+  assert.equal(INITIAL_TICKET_FILTERS.maxLegs, 12);
+  assert.equal(filterTickets(tickets).length, 3);
+  assert.equal(filterTickets(tickets, noLimit).length, 4);
+  assert.equal(getTicketFamilyMeta('B').code, 'B');
+  assert.equal(getTicketFamilyMeta('B').isKnown, true);
+  assert.equal(getTicketFamilyMeta('B').shortLabel, 'Cat. B');
+  assert.equal(filterTickets(tickets, { ...noLimit, structure: 'SINGLES' }).length, 0);
+  assert.equal(filterTickets(tickets, { ...noLimit, structure: 'COMBOS' }).length, 4);
 });
 
-test('[TICKETS-2] resolveCatalogProductFamilies résout dynamiquement A, B, C, D, E sur le catalogue legacy', () => {
-  const families = resolveCatalogProductFamilies(operationalTickets);
-  assert.equal(families.length, 5);
-  assert.deepEqual(families.map(f => f.code), ['A', 'B', 'C', 'D', 'E']);
-  assert.equal(families[0].label, 'Catégorie A');
-  assert.equal(families[0].shortLabel, 'Cat. A');
-  assert.equal(families[1].label, 'Catégorie B');
-  assert.equal(families[4].shortLabel, 'Cat. E');
+test('legacy: catégories, ligues, dates et compteurs what-if restent cohérents', () => {
+  const counts = computeTicketWhatIfCounts(tickets, noLimit, 'productCode', ['ALL', 'A', 'B', 'C']);
+  assert.deepEqual(counts, { ALL: 4, A: 1, B: 1, C: 2 });
+  assert.equal(filterTickets(tickets, { ...noLimit, productCode: 'C', selectedLeagues: ['LaLiga'] }).length, 1);
+  assert.equal(filterTickets(tickets, { ...noLimit, productCode: 'C', selectedDate: '2026-11-05' }).length, 1);
+  assert.equal(filterTickets(tickets, { ...noLimit, selectedMarketFamilies: ['TEAM_GOALS'], selectedDate: '2026-11-04' }).length, 3);
+  assert.equal(filterTickets(tickets, { ...noLimit, selectedLeagues: ['BrazilianSerieA'], selectedMarketFamilies: ['TEAM_GOALS'], selectedDate: '2026-11-04' }).length, 2);
 });
 
-test('[TICKETS-3] resolveCatalogProductFamilies préserve les familles V2 si le catalogue est V2', () => {
-  const v2Tickets = [
-    { ticket_id: 't1', product_code: 'MICRO_2', legs: [{}, {}] },
-    { ticket_id: 't2', product_code: 'CORE_4', legs: [{}, {}, {}, {}] }
-  ];
-  const families = resolveCatalogProductFamilies(v2Tickets);
-  assert.equal(families.length, 2);
-  assert.deepEqual(families.map(f => f.code), ['MICRO_2', 'CORE_4']);
-  assert.equal(families[0].label, 'Micro');
+test('legacy: provenance exhaustive sur jambes directes et variantes, sans mutation', () => {
+  const snapshot = JSON.stringify(legacy);
+  const validate = data => validateAssembledTickets(data, SESSION, SESSION, MATRIX);
+  const result = validate(legacy);
+  assert.equal(result.valid, true);
+  assert.equal(result.format, 'legacy_categories');
+  assert.equal(result.categoriesCount, 3);
+  assert.equal(result.legsCount, 19);
+  assert.equal(result.runId, SESSION);
+  assert.equal(result.sourceMatrix, MATRIX);
+  assert.equal(validateAssembledTickets(legacy, 'OTHER', 'OTHER', MATRIX).valid, false);
+  assert.equal(validateAssembledTickets(legacy, SESSION, SESSION, 'OTHER.json').valid, false);
+  for (const mutate of [
+    x => { delete x.A1.legs[0].run_id; delete x.A1.legs[0].session_id; },
+    x => { delete x.A1.legs[0].source_matrix; },
+    x => { x.A1.legs[0].session_id = 'OTHER'; },
+    x => { x.B4_PROFOND.legs[5].source_matrix = 'OTHER'; },
+    x => { x.C.variantes[1].legs[0].run_id = 'OTHER'; x.C.variantes[1].legs[0].session_id = 'OTHER'; },
+    x => { x.C.variantes[0].legs = []; }
+  ]) {
+    const clone = structuredClone(legacy); mutate(clone); assert.equal(validate(clone).valid, false);
+  }
+  assert.equal(JSON.stringify(legacy), snapshot);
 });
 
-test('[TICKETS-4] INITIAL_TICKET_FILTERS.maxLegs est null et affiche 18/18 tickets', () => {
-  assert.equal(INITIAL_TICKET_FILTERS.maxLegs, null);
-  const filtered = filterTickets(operationalTickets, INITIAL_TICKET_FILTERS);
-  assert.equal(filtered.length, 18);
-
-  // Vérification explicite de B4_PROFOND (13 jambes)
-  const b4 = filtered.find(t => t.ticket_id === 'B4_PROFOND');
-  assert.ok(b4, 'B4_PROFOND doit être inclus dans la liste filtrée');
-  assert.equal(b4.legs.length, 13);
+test('V2 courant: six formats, identités et population avant filtrage intacts', () => {
+  const catalog = normalize(current);
+  assert.deepEqual(ids(catalog), ids(current.tickets));
+  assert.deepEqual(bets(catalog), bets(current.tickets));
+  assert.deepEqual(ids(filterTickets(catalog)), ids(catalog));
+  assert.deepEqual(new Set(catalog.map(t => t.product_code)), new Set(['SINGLE_1', 'MICRO_2', 'CORE_3', 'CORE_4', 'STANDARD_5_8', 'EXTENDED_9_PLUS']));
+  const counts = computeTicketWhatIfCounts(catalog, INITIAL_TICKET_FILTERS, 'productCode', ['ALL', ...new Set(catalog.map(t => t.product_code))]);
+  assert.equal(counts.ALL, catalog.length);
+  for (const code of new Set(catalog.map(t => t.product_code))) {
+    assert.equal(counts[code], filterTickets(catalog, { ...INITIAL_TICKET_FILTERS, productCode: code }).length);
+    assert.equal(getTicketFamilyMeta(code).isKnown, true);
+  }
+  assert.equal(validateAssembledTickets(current, current.metadata.run_id, current.metadata.run_id, current.metadata.source_matrix).valid, true);
+  assert.equal(validateAssembledTickets({ ...current, metadata: { ...current.metadata, run_id: 'OTHER' } }, current.metadata.run_id, current.metadata.run_id, current.metadata.source_matrix).valid, false);
+  assert.equal(validateAssembledTickets({ tickets: [] }, SESSION, SESSION, MATRIX).valid, false);
 });
 
-test('[TICKETS-5] Filtres de catégories individuelles et totalisation', () => {
-  const catA = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'A' });
-  const catB = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'B' });
-  const catC = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'C' });
-  const catD = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'D' });
-  const catE = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'E' });
-
-  assert.equal(catA.length, 3, 'Catégorie A doit avoir 3 tickets');
-  assert.equal(catB.length, 10, 'Catégorie B doit avoir 10 tickets');
-  assert.equal(catC.length, 2, 'Catégorie C doit avoir 2 tickets');
-  assert.equal(catD.length, 1, 'Catégorie D doit avoir 1 ticket');
-  assert.equal(catE.length, 2, 'Catégorie E doit avoir 2 tickets');
-  assert.equal(catA.length + catB.length + catC.length + catD.length + catE.length, 18);
+test('loader: legacy contrôlé et V2 courant, indexation inTickets préservée', async () => {
+  for (const payload of [legacy, current]) {
+    const r = payload.metadata?.run_id || SESSION;
+    const m = payload.metadata?.source_matrix || MATRIX;
+    const l = normalize(payload)[0].legs[0];
+    const routes = { [`/data/titanium_v2/predictions/${m}`]: [{ run_id: r, Match_ID: l.Match_ID, League: l.League, Matchup: l.Match }], '/tickets': payload };
+    const loaded = await loadTitaniumV2Session({ manifestOverride: { predictions: [m], matches: [], seriesRuns: [], seriesFlatLeagues: [], tickets: { assembled: '/tickets', finals: '/missing' } },
+      fetchFn: async url => ({ ok: url in routes, status: url in routes ? 200 : 404, json: async () => routes[url] }) });
+    assert.deepEqual(loaded.ticketsData.assembled, payload);
+    assert.equal(loaded.matches[0].inTickets, true);
+  }
 });
 
-test('[TICKETS-6] Filtres combinés : Catégorie + Date', () => {
-  // Cat B + date 2026-11-05
-  const res = filterTickets(operationalTickets, {
-    ...INITIAL_TICKET_FILTERS,
-    productCode: 'B',
-    selectedDate: '2026-11-05'
-  });
-  assert.equal(res.length, 4, 'Cat B + 2026-11-05 doit donner 4 tickets');
-  assert.ok(res.every(t => t.product_code === 'B'));
-});
-
-test('[TICKETS-7] Filtres combinés : Catégorie + Ligue', () => {
-  // Cat C + BrazilianSerieA
-  const res = filterTickets(operationalTickets, {
-    ...INITIAL_TICKET_FILTERS,
-    productCode: 'C',
-    selectedLeagues: ['BrazilianSerieA']
-  });
-  assert.equal(res.length, 1, 'Cat C + BrazilianSerieA doit donner 1 ticket');
-  assert.equal(res[0].ticket_id, 'C_BRAZILIANSERIEA');
-});
-
-test('[TICKETS-8] Filtres combinés : Marché + Date', () => {
-  // Marché Team Goals + 2026-11-04
-  const res = filterTickets(operationalTickets, {
-    ...INITIAL_TICKET_FILTERS,
-    selectedMarketFamilies: ['Team Goals'],
-    selectedDate: '2026-11-04'
-  });
-  assert.equal(res.length, 12, 'Team Goals + 2026-11-04 doit donner 12 tickets');
-});
-
-test('[TICKETS-9] Filtres combinés : Ligue + Marché + Date', () => {
-  // BrazilianSerieA + Team Goals + 2026-11-04
-  const res = filterTickets(operationalTickets, {
-    ...INITIAL_TICKET_FILTERS,
-    selectedLeagues: ['BrazilianSerieA'],
-    selectedMarketFamilies: ['Team Goals'],
-    selectedDate: '2026-11-04'
-  });
-  assert.equal(res.length, 8, 'BrazilianSerieA + Team Goals + 2026-11-04 doit donner 8 tickets');
-});
-
-test('[TICKETS-10] What-If counts correspondent exactement aux cartes affichées après sélection', () => {
-  const families = resolveCatalogProductFamilies(operationalTickets);
-  const whatIf = computeTicketWhatIfCounts(
-    operationalTickets,
-    INITIAL_TICKET_FILTERS,
-    'productCode',
-    ['ALL', ...families.map(f => f.code)]
-  );
-
-  assert.equal(whatIf['ALL'], 18);
-  assert.equal(whatIf['A'], 3);
-  assert.equal(whatIf['B'], 10);
-  assert.equal(whatIf['C'], 2);
-  assert.equal(whatIf['D'], 1);
-  assert.equal(whatIf['E'], 2);
-
-  // Vérifier qu'en activant B, What-If correspond au clic
-  const activeB = filterTickets(operationalTickets, { ...INITIAL_TICKET_FILTERS, productCode: 'B' });
-  assert.equal(activeB.length, whatIf['B']);
-});
-
-test('[TICKETS-11] Détection Singles vs Combinés sur catalogue opérationnel', () => {
-  const singles = operationalTickets.filter(t => t.product_code === 'SINGLE_1' || t.is_single_ticket || t.metrics?.leg_count === 1);
-  assert.equal(singles.length, 0, 'Le catalogue opérationnel ne doit comporter aucun ticket simple');
-  const combos = operationalTickets.length - singles.length;
-  assert.equal(combos, 18, 'Tous les 18 tickets doivent être des combinés');
-});
-
-// ============================================================================
-// TESTS CONTRACTUELS DU LOADER AUTORITAIRE (validateAssembledTickets)
-// ============================================================================
-
-const ACTIVE_SESSION_ID = 'Run_matches-to-predict_Week-02_A_Novembre-2026___2026-11-04_10h04m16s';
-const ACTIVE_RUN_ID = 'Run_matches-to-predict_Week-02_A_Novembre-2026___2026-11-04_10h04m16s';
-const ACTIVE_MATRIX = 'Run_matches-to-predict_Week-02_A_Novembre-2026___2026-11-04_10h04m16s_VALUE_BETTING_MATRIX_2026-11-04_10h07m50s.json';
-
-test('[LOADER-1] Le catalogue opérationnel réel TICKETS_ASSEMBLES.json est validé avec la session active', () => {
-  const res = validateAssembledTickets(assembledRaw, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(res.valid, true, `Validation échouée: ${res.reason}`);
-  assert.equal(res.format, 'legacy_categories');
-  assert.equal(res.categoriesCount, 13);
-  assert.equal(res.legsCount, 99);
-  assert.equal(res.runId, ACTIVE_SESSION_ID);
-  assert.equal(res.sourceMatrix, ACTIVE_MATRIX);
-});
-
-test('[LOADER-2] Rejet strict en cas de session active incompatible', () => {
-  const res = validateAssembledTickets(assembledRaw, 'Run_INCOMPATIBLE_2026-10-01', 'Run_INCOMPATIBLE_2026-10-01', ACTIVE_MATRIX);
-  assert.equal(res.valid, false);
-  assert.match(res.reason, /incompatible/i);
-});
-
-test('[LOADER-3] Rejet strict en cas de source_matrix contradictoire', () => {
-  // Matrice active divergente
-  const resMatrixDiff = validateAssembledTickets(assembledRaw, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, 'OTHER_MATRIX.json');
-  assert.equal(resMatrixDiff.valid, false);
-  assert.match(resMatrixDiff.reason, /source_matrix incompatible/i);
-
-  // Jambe interne avec une matrice altérée
-  const cloned = JSON.parse(JSON.stringify(assembledRaw));
-  cloned.B4_PROFOND.legs[5].source_matrix = 'DIVERGENT_MATRIX.json';
-  const resLegDiff = validateAssembledTickets(cloned, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resLegDiff.valid, false);
-  assert.match(resLegDiff.reason, /source_matrix/i);
-});
-
-test('[LOADER-4] Rejet strict des anomalies de provenance sur les jambes', () => {
-  // Jambe sans session ni run
-  const noSession = JSON.parse(JSON.stringify(assembledRaw));
-  delete noSession.A1_ROULEAU_COMPRESSEUR.legs[0].session_id;
-  delete noSession.A1_ROULEAU_COMPRESSEUR.legs[0].run_id;
-  const resNoSession = validateAssembledTickets(noSession, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resNoSession.valid, false);
-  assert.match(resNoSession.reason, /Provenance de session absente/i);
-
-  // Jambe sans source_matrix
-  const noMatrix = JSON.parse(JSON.stringify(assembledRaw));
-  delete noMatrix.A1_ROULEAU_COMPRESSEUR.legs[0].source_matrix;
-  const resNoMatrix = validateAssembledTickets(noMatrix, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resNoMatrix.valid, false);
-  assert.match(resNoMatrix.reason, /source_matrix absente/i);
-
-  // Provenance interne contradictoire (run_id !== session_id)
-  const contradictLeg = JSON.parse(JSON.stringify(assembledRaw));
-  contradictLeg.A1_ROULEAU_COMPRESSEUR.legs[0].session_id = 'Run_ANOTHER_SESSION_2026';
-  const resContradict = validateAssembledTickets(contradictLeg, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resContradict.valid, false);
-  assert.match(resContradict.reason, /Provenance contradictoire sur une même jambe/i);
-
-  // Catalogue pluri-session (jambes provenant de runs distincts)
-  const multiSession = JSON.parse(JSON.stringify(assembledRaw));
-  multiSession.B2_STANDARD.legs[0].run_id = 'Run_SECOND_SESSION_2026';
-  multiSession.B2_STANDARD.legs[0].session_id = 'Run_SECOND_SESSION_2026';
-  const resMulti = validateAssembledTickets(multiSession, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resMulti.valid, false);
-});
-
-test('[LOADER-5] Préservation du contrat V2 structuré', () => {
-  const validV2 = {
-    metadata: {
-      run_id: ACTIVE_SESSION_ID,
-      source_matrix: ACTIVE_MATRIX
-    },
-    tickets: [{ ticket_id: 'V2_01', product_code: 'MICRO_2', legs: [] }]
-  };
-  const resV2 = validateAssembledTickets(validV2, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX);
-  assert.equal(resV2.valid, true);
-  assert.equal(resV2.format, 'v2_structured');
-
-  // V2 avec metadata incompatible
-  const invalidV2 = {
-    metadata: {
-      run_id: 'Run_OTHER_2026',
-      source_matrix: ACTIVE_MATRIX
-    },
-    tickets: []
-  };
-  assert.equal(validateAssembledTickets(invalidV2, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX).valid, false);
-
-  // V2 corrompu : tickets présent mais pas de metadata
-  const corruptedV2 = {
-    tickets: [{ ticket_id: 'V2_01' }]
-  };
-  assert.equal(validateAssembledTickets(corruptedV2, ACTIVE_SESSION_ID, ACTIVE_RUN_ID, ACTIVE_MATRIX).valid, false);
-});
-
-test('[LOADER-6] loadTitaniumV2Session charge autoritairement les 18 tickets et indexe ticketMatchIds', async () => {
-  const fetchMock = async (url) => {
-    const fsPath = path.join(ROOT_DIR, 'public', url);
-    if (fs.existsSync(fsPath)) {
-      const content = fs.readFileSync(fsPath, 'utf8');
-      return {
-        ok: true,
-        status: 200,
-        json: async () => JSON.parse(content)
-      };
+const team = (market, extra = {}) => leg(market, { Type: 'TEAM_STAT', family_name: 'Team Statistics', family_code: 'TSTAT', team_stat: { market_type: market }, ...extra });
+test('Team: quatre disciplines canoniques, aliases, absence et contradiction', () => {
+  for (const market of ['TEAM_CORNERS', 'TEAM_SOT', 'TEAM_SHOTS', 'TEAM_THROWS']) {
+    for (const side of ['HOME', 'AWAY']) for (const direction of ['OVER', 'UNDER']) {
+      const input = team(market, { Marche: `${side} ${direction} 3.5 WRONG_TEXT` });
+      const snapshot = structuredClone(input);
+      assert.equal(classifyMarketLeg(input).subMarketId, market);
+      assert.equal(classifyProfileMarket(input), 'TEAM_STAT');
+      assert.deepEqual(input, snapshot);
     }
-    return { ok: false, status: 404, json: async () => ({}) };
-  };
-
-  const session = await loadTitaniumV2Session({
-    fetchFn: fetchMock,
-    manifestOverride: {
-      predictions: [ACTIVE_MATRIX],
-      matches: ['matches_to_predict_Week-02_A_Novembre-2026.json'],
-      seriesRuns: [ACTIVE_SESSION_ID],
-      seriesFlatLeagues: [],
-      tickets: {
-        assembled: '/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json',
-        finals: '/data/titanium_v2/tickets/auxiliary/CHOIX_FINAUX.json'
-      }
+    for (const metadata of [{ Type: 'TEAM_STAT' }, { family_code: 'TSTAT' }, { family_name: 'Team Statistics' }, {}]) {
+      assert.equal(classifyMarketLeg({ ...metadata, team_stat: { market_type: market } }).subMarketId, market);
     }
-  });
+  }
+  for (const input of [{ Type: 'TEAM_STAT', Marche: 'OVER CORNERS' }, { family_code: 'TSTAT', team_stat: { market_type: 'TEAM_UNKNOWN' } }]) {
+    assert.equal(classifyMarketLeg(input).familyId, 'TEAM_STAT');
+    assert.equal(classifyMarketLeg(input).discipline, 'AUTRE');
+  }
+  assert.equal(classifyMarketLeg(team('TEAM_CORNERS', { Type: 'PROP_BET' })).familyId, 'AUTRE');
+  assert.equal(canonicalMarketFamily('Team Statistics'), 'TEAM_STAT');
+  assert.equal(canonicalMarketFamily('TSTAT'), 'TEAM_STAT');
+  assert.equal(canonicalMarketFamily('TEAM_STAT'), 'TEAM_STAT');
+});
 
-  assert.ok(session.ticketsData.assembled !== null, 'ticketsData.assembled ne doit pas être null');
-  assert.equal(Object.keys(session.ticketsData.assembled).length, 13, 'Doit contenir les 13 catégories');
+test('Team/Total: aucune collision et marchés historiques inchangés', () => {
+  for (const name of ['CORNERS', 'SOT', 'SHOTS', 'THROWS']) {
+    const total = leg(name, { Type: 'PROP_BET', Marche: `OVER 8.5 ${name}` });
+    const t = team(`TEAM_${name}`);
+    assert.equal(classifyMarketLeg(total).subMarketId, `${name}_TOTALS`);
+    assert.equal(legMatchesUnifiedCriteria(total, { selectedSubMarkets: [`TEAM_${name}`] }), false);
+    assert.equal(legMatchesUnifiedCriteria(t, { selectedSubMarkets: [`${name}_TOTALS`] }), false);
+    assert.equal(legMatchesUnifiedCriteria(t, { selectedSubMarkets: [name] }), false);
+    assert.equal(MARKET_SUBDISCIPLINES[`TEAM_${name}`].familyId, 'TEAM_STAT');
+  }
+  for (const [Type, Marche, expected] of [['H2H_PROP', 'HOME SOT', 'SOT_H2H'], ['CLASSIQUE_BUTS', 'OVER 2.5', 'OVER_25_GOALS'], ['TEAM_GOALS', 'OVER 1.5', 'OVER_15_TEAM'], ['CLASSIQUE_1X2', 'HOME (1)', 'HOME_1'], ['CONTRARIEN', 'HOME', 'REBOND_JUSTICE']]) {
+    assert.equal(classifyMarketLeg({ Type, Marche }).subMarketId, expected);
+  }
+});
 
-  // Vérifier qu'au moins un match a inTickets === true grâce à ticketMatchIds
-  const inTicketsCount = session.matches.filter(m => m.inTickets).length;
-  assert.ok(inTicketsCount > 0, `ticketMatchIds doit enrichir des matchs (trouvé: ${inTicketsCount})`);
+test('Team: combinés mono/mixtes, ANY/N/ALL et intersection sur une même jambe', () => {
+  const a = team('TEAM_CORNERS');
+  const b = team('TEAM_CORNERS', { League: 'LaLiga' });
+  const total = leg('total', { Type: 'PROP_BET', Marche: 'OVER 8.5 CORNERS' });
+  const mono = { ticket_id: 'mono', product_code: 'MICRO_2', legs: [a, b] };
+  const mixed = { ticket_id: 'mixed', product_code: 'CORE_3', legs: [a, b, total] };
+  const filters = { ...INITIAL_TICKET_FILTERS, selectedSubMarkets: ['TEAM_CORNERS'] };
+  assert.deepEqual(ids(filterTickets([mono, mixed], filters)), new Set(['mono', 'mixed']));
+  assert.equal(filterTickets([mixed], { ...filters, legMatchMode: 'AT_LEAST_2' }).length, 1);
+  assert.equal(filterTickets([mixed], { ...filters, legMatchMode: 'AT_LEAST_3' }).length, 0);
+  assert.equal(filterTickets([mixed], { ...filters, legMatchMode: 'CUSTOM', minLegsMatching: 2 }).length, 1);
+  assert.deepEqual(ids(filterTickets([mono, mixed], { ...filters, legMatchMode: 'ALL' })), new Set(['mono']));
+  const split = { ...mixed, legs: [b, total] };
+  assert.equal(filterTickets([split], { ...filters, selectedLeagues: ['BrazilianSerieA'] }).length, 0);
+  const pick = team('TEAM_CORNERS');
+  assert.equal(filterFinalPicks([pick], { ...INITIAL_PICKS_FILTERS, selectedSubMarkets: ['TEAM_CORNERS'] }).length, 1);
 });

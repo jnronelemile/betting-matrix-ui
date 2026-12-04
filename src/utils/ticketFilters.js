@@ -457,7 +457,28 @@ export function isUnclassifiedLeague(leagueName) {
  * Registre canonique des sous-marchés statistiques et disciplines de cotes modélisées (WEB-FILTERS-001).
  * Préserve l'association stricte avec la famille parente pour éliminer tout risque de correspondance croisée.
  */
+// Shared by classification, drawer transitions and active filter chips.
+export const MARKET_FAMILY_IDS = Object.freeze({
+  'Prop Totaux': 'PROP_TOTAUX', PROP_BET: 'PROP_TOTAUX', PTOT: 'PROP_TOTAUX',
+  'Prop H2H': 'PROP_H2H', H2H_PROP: 'PROP_H2H', PH2H: 'PROP_H2H',
+  'Classique Buts': 'CLASSIQUE_BUTS', CB: 'CLASSIQUE_BUTS',
+  'Team Goals': 'TEAM_GOALS', TG: 'TEAM_GOALS',
+  'Classique 1X2': 'CLASSIQUE_1X2', C1X2: 'CLASSIQUE_1X2',
+  Contrarien: 'CONTRARIEN', CONTR: 'CONTRARIEN',
+  'Team Statistics': 'TEAM_STAT', TSTAT: 'TEAM_STAT'
+});
+
+export function canonicalMarketFamily(value) {
+  const raw = String(value || '').trim();
+  return MARKET_FAMILY_IDS[raw] || raw;
+}
+
 export const MARKET_SUBDISCIPLINES = {
+  TEAM_CORNERS: { id: 'TEAM_CORNERS', familyId: 'TEAM_STAT', label: 'Team Corners', discipline: 'TEAM_CORNERS' },
+  TEAM_SOT: { id: 'TEAM_SOT', familyId: 'TEAM_STAT', label: 'Team SOT', discipline: 'TEAM_SOT' },
+  TEAM_SHOTS: { id: 'TEAM_SHOTS', familyId: 'TEAM_STAT', label: 'Team Shots', discipline: 'TEAM_SHOTS' },
+  TEAM_THROWS: { id: 'TEAM_THROWS', familyId: 'TEAM_STAT', label: 'Team Throws', discipline: 'TEAM_THROWS' },
+
   // 1. Prop Totaux (PTOT / PROP_BET)
   CORNERS_TOTALS: { id: 'CORNERS_TOTALS', familyId: 'PROP_TOTAUX', label: 'Corners Totaux', discipline: 'CORNERS' },
   SHOTS_TOTALS: { id: 'SHOTS_TOTALS', familyId: 'PROP_TOTAUX', label: 'Tirs Totaux', discipline: 'SHOTS' },
@@ -502,6 +523,21 @@ export const MARKET_SUBDISCIPLINES = {
 export function classifyMarketLeg(leg) {
   if (!leg || typeof leg !== 'object') {
     return { familyId: 'AUTRE', subMarketId: 'AUTRE', discipline: 'AUTRE', label: 'Inconnu' };
+  }
+
+  const marketType = leg.team_stat?.market_type;
+  const teamMarket = MARKET_SUBDISCIPLINES[marketType];
+  const families = [leg.family_name, leg.Type, leg.family_code].filter(Boolean).map(canonicalMarketFamily);
+  const isTeam = families.includes('TEAM_STAT') || teamMarket?.familyId === 'TEAM_STAT';
+  if (isTeam) {
+    // Contradictory explicit families must never turn a Team market into a Total.
+    if (families.some(family => family !== 'TEAM_STAT')) {
+      return { familyId: 'AUTRE', subMarketId: 'AUTRE', discipline: 'AUTRE', label: 'Conflicting market metadata' };
+    }
+    if (teamMarket?.familyId === 'TEAM_STAT') {
+      return { familyId: 'TEAM_STAT', subMarketId: teamMarket.id, discipline: teamMarket.discipline, label: teamMarket.label };
+    }
+    return { familyId: 'TEAM_STAT', subMarketId: 'AUTRE_TEAM_STAT', discipline: 'AUTRE', label: 'Team Statistics' };
   }
 
   const marche = String(leg.Marche || '').trim();
@@ -977,7 +1013,6 @@ export function buildHourlyCatalog(data, classicTickets = []) {
 }
 
 export function classifyProfileMarket(leg) {
-  if (leg?.family_code === 'TSTAT' || leg?.Type === 'TEAM_STAT' || leg?.family_name === 'Team Statistics') return 'TEAM_STAT';
   return classifyMarketLeg(leg).familyId;
 }
 
