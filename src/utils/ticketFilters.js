@@ -686,7 +686,7 @@ export function resolveFilterTransition(currentFilters = {}, dimensionKey, val, 
     }
   }
 
-  return sanitizeLegFilters(nextFilters);
+  return synchronizeFilterState(currentFilters, nextFilters);
 }
 
 /**
@@ -756,6 +756,63 @@ export function formatDateDisplay(isoDate) {
  * @param {Object} criteria
  * @returns {boolean}
  */
+export const EXTRA_FILTER_DEFAULTS = {selectedStatMarkets:[],statScopes:[],statDisciplines:[],selectedProfiles:[],selectedProducts:[],selectedRoutes:[],selectedHours:[],selectedConstructionScopes:[],
+ requiredSubMarkets:[],composition:'ALL',teamDirections:[],teamSides:[],teamLines:[],confidenceCategories:[],selectionRanks:[]};
+export function extraCriteriaCount(filters) {
+ return Object.keys(EXTRA_FILTER_DEFAULTS).filter(k=>Array.isArray(filters[k])?filters[k].length:filters[k] && filters[k]!=='ALL').length;
+}
+export function synchronizeFilterState(prev, next) {
+ const out={...next};
+ if(next.legMatchMode==='ANY' && next.legMatchMode!==prev.legMatchMode) out.minLegsMatching=1;
+ if(next.selectedProducts!==prev.selectedProducts && Array.isArray(next.selectedProducts)) out.productCode='ALL';
+ else if(next.productCode!==prev.productCode) out.selectedProducts=[];
+ if(next.selectedProfiles!==prev.selectedProfiles && Array.isArray(next.selectedProfiles)) out.selectedProfile='ALL';
+ else if(next.selectedProfile!==prev.selectedProfile) out.selectedProfiles=[];
+ return sanitizeLegFilters(out);
+}
+export const STAT_DISCIPLINES = {CORNERS:'Corners',SOT:'SOT',SHOTS:'Shots',THROWS:'Throw-ins'};
+export const STAT_MARKETS = Object.fromEntries(Object.keys(STAT_DISCIPLINES).flatMap(d=>[[`${d}_TOTALS`,{scope:'TOTAL',discipline:d}],[`TEAM_${d}`,{scope:'TEAM',discipline:d}]]));
+// Shared transition for the market picker and profile-menu shortcuts.
+export function toggleStatMarket(state, scope, discipline) {
+  const chosen=state.selectedStatMarkets||[];
+  const restricted=chosen.length || (state.statScopes||[]).length || (state.statDisciplines||[]).length;
+  const effective=chosen.length?chosen:Object.keys(STAT_MARKETS).filter(id=>{
+    const m=STAT_MARKETS[id];
+    return (!(state.statScopes||[]).length||state.statScopes.includes(m.scope)) &&
+      (!(state.statDisciplines||[]).length||state.statDisciplines.includes(m.discipline));
+  });
+  const group=Object.keys(STAT_MARKETS).filter(id=>STAT_MARKETS[id].scope===scope && (!discipline||STAT_MARKETS[id].discipline===discipline));
+  if (!group.length) return state;
+  const all=Boolean(restricted && group.every(id=>effective.includes(id)));
+  let next=!restricted?group:all?effective.filter(id=>!group.includes(id)):[...new Set([...effective,...group])];
+  return {...state,selectedStatMarkets:next,statScopes:[],statDisciplines:[]};
+}
+
+export const EXTENDED_LEG_FIELDS = ['selectedStatMarkets','statScopes','statDisciplines','teamDirections','teamSides','teamLines','confidenceCategories','selectionRanks'];
+export function legMatchesMetadata(leg, filters = {}) {
+  if(!leg || typeof leg !== 'object') return false;
+  const stat = STAT_MARKETS[classifyMarketLeg(leg).subMarketId];
+  const values = {selectedStatMarkets:stat ? classifyMarketLeg(leg).subMarketId : null,statScopes:stat?.scope,statDisciplines:stat?.discipline,teamDirections:leg.team_stat?.direction,teamSides:leg.team_stat?.team_side,
+    teamLines:leg.team_stat?.line,confidenceCategories:leg.confidence_category,selectionRanks:leg.selectionMetadata?.rank};
+  return EXTENDED_LEG_FIELDS.every(key => !(filters[key]?.length) ||
+    (values[key] != null && filters[key].some(v => String(v) === String(values[key]))));
+}
+export function ticketMatchesComposition(ticket, filters = {}) {
+  if(!ticket || typeof ticket !== 'object') return false;
+  const ids = new Set((ticket.legs || []).map(l => classifyMarketLeg(l).subMarketId));
+  if(filters.composition && filters.composition !== 'ALL' && [...ids].some(id=>id.startsWith('AUTRE'))) return false;
+  if(filters.composition === 'MONO' && ids.size !== 1) return false;
+  if(filters.composition === 'MIXED' && ids.size < 2) return false;
+  if(filters.requiredSubMarkets?.some(id => !ids.has(id))) return false;
+  if(filters.selectedProducts?.length && !filters.selectedProducts.includes(ticket.product_code)) return false;
+  if(filters.selectedProfiles?.length && !ticket.profileMemberships?.some(p=>filters.selectedProfiles.includes(p.code))) return false;
+  if(filters.selectedRoutes?.length && !ticket.profileMemberships?.some(p=>filters.selectedRoutes.includes(p.code))) return false;
+  if(filters.selectedConstructionScopes?.length && !filters.selectedConstructionScopes.some(scope =>
+    (ticket.matched_scopes||[]).includes(scope) || `${ticket.scope_type}:${ticket.scope_value}`===scope)) return false;
+  if(filters.selectedHours?.length && !ticket.hourlyMemberships?.some(p=>filters.selectedHours.includes(p.code))) return false;
+  return true;
+}
+
 export function legMatchesUnifiedCriteria(leg, {
   leagueGroup = 'ALL',
   selectedLeagues = [],
@@ -764,9 +821,12 @@ export function legMatchesUnifiedCriteria(leg, {
   selectedDate = 'ALL',
   selectedTimeSlot = 'ALL',
   timeSlot = 'ALL',
-  displayTimeZone = null
+  displayTimeZone = null,
+  ...metadataFilters
 } = {}) {
   if (!leg || typeof leg !== 'object') return false;
+
+  if (!legMatchesMetadata(leg, metadataFilters)) return false;
 
   // 1. Groupe de ligues
   if (leagueGroup && leagueGroup !== 'ALL') {
@@ -837,7 +897,8 @@ export function hasActiveLegCriteria({
   selectedSubMarkets = [],
   selectedDate = 'ALL',
   selectedTimeSlot = 'ALL',
-  timeSlot = 'ALL'
+  timeSlot = 'ALL',
+  ...metadataFilters
 } = {}) {
   const hasGroup = Boolean(leagueGroup && leagueGroup !== 'ALL');
   const hasLeagues = Boolean(Array.isArray(selectedLeagues) && selectedLeagues.length > 0 && !selectedLeagues.includes('ALL'));
@@ -845,7 +906,7 @@ export function hasActiveLegCriteria({
   const hasSubMarkets = Boolean(Array.isArray(selectedSubMarkets) && selectedSubMarkets.length > 0 && !selectedSubMarkets.includes('ALL'));
   const hasDate = Boolean(selectedDate && selectedDate !== 'ALL');
   const hasSlot = Boolean((selectedTimeSlot && selectedTimeSlot !== 'ALL') || (timeSlot && timeSlot !== 'ALL'));
-  return hasGroup || hasLeagues || hasFamilies || hasSubMarkets || hasDate || hasSlot;
+  return hasGroup || hasLeagues || hasFamilies || hasSubMarkets || hasDate || hasSlot || EXTENDED_LEG_FIELDS.some(k=>metadataFilters[k]?.length);
 }
 
 /**
@@ -1017,6 +1078,7 @@ export function classifyProfileMarket(leg) {
 }
 
 export const INITIAL_TICKET_FILTERS = {
+  ...EXTRA_FILTER_DEFAULTS,
   searchQuery: '',
   structure: 'ALL', // 'ALL' | 'SINGLES' | 'COMBOS'
   productCode: 'ALL',
@@ -1101,6 +1163,7 @@ function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
 
   // 6. Prédicat unifié sur les dimensions relatives aux jambes (ANY / AT_LEAST_N / ALL sur la même jambe)
   const legCriteriaMatch = ticketMatchesLegCriteria(ticket, {
+    ...Object.fromEntries(EXTENDED_LEG_FIELDS.map(k=>[k,filters[k]])),
     leagueGroup: filters.leagueGroup,
     selectedLeagues: filters.selectedLeagues,
     selectedMarketFamilies: filters.selectedMarketFamilies,
@@ -1158,6 +1221,7 @@ function classicTicketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
 }
 
 export function ticketPassesFilters(ticket, filters = INITIAL_TICKET_FILTERS) {
+  if (!ticketMatchesComposition(ticket, filters)) return false;
   if (ticket?.[PROFILE_TICKET] && isValidNumericMetric(filters?.minProbThreshold) &&
       filters.minProbThreshold > 0 &&
       !isValidNumericMetric(ticket.metrics?.min_leg_model_probability)) return false;
@@ -1208,6 +1272,7 @@ export function filterTickets(tickets = [], filters = INITIAL_TICKET_FILTERS) {
  * État de filtres par défaut pour les Choix Finaux (CHOIX_FINAUX).
  */
 export const INITIAL_PICKS_FILTERS = {
+  ...EXTRA_FILTER_DEFAULTS,
   searchQuery: '',
   tier: 'ALL', // 'ALL' | '1' | '2' | '3'
   leagueGroup: 'ALL',
@@ -1233,6 +1298,11 @@ export const INITIAL_PICKS_FILTERS = {
  * @returns {boolean}
  */
 export function pickPassesFilters(pick, filters = INITIAL_PICKS_FILTERS) {
+  if (!legMatchesMetadata(pick, filters)) return false;
+  if(filters.selectedProfiles?.length) {
+    const profiles=Array.isArray(pick.Profile)?pick.Profile:(pick.Profile?[pick.Profile]:[]);
+    if(!profiles.some(p=>filters.selectedProfiles.includes(p))) return false;
+  }
   if (!pick || typeof pick !== 'object') return false;
 
   // 1. Tier

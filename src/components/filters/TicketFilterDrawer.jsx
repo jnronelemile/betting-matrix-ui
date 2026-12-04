@@ -1,1376 +1,157 @@
 import React from 'react';
-import {
-  X,
-  Check,
-  RotateCcw,
-  Layers,
-  Globe,
-  Calendar,
-  Clock,
-  Percent,
-  Sliders,
-  Zap,
-  Flame,
-  ShieldCheck,
-  Sparkles,
-  AlertCircle,
-  ChevronDown,
-  ChevronRight
-} from 'lucide-react';
-import {
-  LEAGUE_GROUPS,
-  PRODUCT_FAMILIES,
-  TIME_SLOTS,
-  SUB_TIME_SLOTS,
-  hasActiveLegCriteria,
-  formatDateDisplay,
-  computeTicketWhatIfCounts,
-  computePickWhatIfCounts,
-  pickPassesFilters,
-  ticketPassesFilters,
-  transitionSelectLeagueGroup,
-  transitionSetSelectedLeagues,
-  sanitizeLegFilters,
-  getScopeTypeLabel,
-  MARKET_SUBDISCIPLINES,
-  canonicalMarketFamily,
-  classifyMarketLeg,
-  GEOGRAPHIC_LEAGUE_HIERARCHY,
-  getLeagueCountryMeta,
-  normalizeLeagueCode
-} from '../../utils/ticketFilters.js';
-import { LeagueTreeSelector } from './LeagueTreeSelector.jsx';
+import { X, Check, RotateCcw, Sliders, ChevronDown, Search } from 'lucide-react';
+import { PRODUCT_FAMILIES, MARKET_SUBDISCIPLINES, SUB_TIME_SLOTS, TIME_SLOTS, LEAGUE_GROUPS,
+ STAT_DISCIPLINES, STAT_MARKETS, canonicalMarketFamily, classifyMarketLeg, getLegDate, formatDateDisplay,
+ getScopeTypeLabel, toggleStatMarket, ticketPassesFilters, pickPassesFilters, synchronizeFilterState, resolveFilterTransition } from '../../utils/ticketFilters.js';
+import { PROFILE_LABELS, SELECTION_ROUTES } from '../../utils/ticketMetadata.js';
 
-export function TicketFilterDrawer({
-  isOpen,
-  onClose,
-  tab = 'strategies', // 'strategies' | 'picks'
-  tickets = [],
-  picks = [],
-  ticketFilters,
-  setTicketFilters,
-  picksFilters,
-  setPicksFilters,
-  onResetTicketFilters,
-  onResetPicksFilters,
-  totalTicketsCount = 0,
-  filteredTicketsCount = 0,
-  totalPicksCount = 0,
-  filteredPicksCount = 0,
-  availableLeagues = [],
-  availableTicketLeagues,
-  availablePicksLeagues,
-  availableMarketFamilies = [],
-  availablePicksProfiles = [],
-  availablePicksTypes = [],
-  availableDates = [],
-  profileOptions,
-  ticketTitle,
-  isTicketLive,
-  nowMs = Date.now()
-}) {
-  const isTickets = tab === 'strategies';
-  const [showAdvancedOptions, setShowAdvancedOptions] = React.useState(false);
+const inputClass='w-full rounded-lg bg-slate-100 dark:bg-slate-800/70 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-500/50';
+const unique=values=>[...new Set(values.filter(v=>v!==null && v!==undefined && v!==''))].sort();
+const scalarKeys=['composition','selectedDate','timeSlot','scopeType','structure','tier','streakStatus','selectedType','sortBy','leagueGroup','legMatchMode'];
+const booleanKeys=['favoritesOnly','liveEstimatedOnly','liveOnly','alphaOnly','superSignalOnly'];
+const scopeLabel=value=>value.split(/[:|]/).map(p=>PROFILE_LABELS[p]||SUB_TIME_SLOTS[p]?.label||({FULL_DAY:'Daily',FULL_POOL:'Pool général',PROFILE_SCOPED:'Profil',TIME_WINDOW:'Créneau',LEAGUE_SCOPED:'Ligue',LEAGUE_GROUP_SCOPED:'Groupe de ligues',ALL:'Tous'})[p]||p).join(' · ');
 
-  // Détermination robuste et isolée des univers de ligues
-  const effectiveTicketLeagues = React.useMemo(() => {
-    if (Array.isArray(availableTicketLeagues) && availableTicketLeagues.length > 0) {
-      return availableTicketLeagues;
-    }
-    if (isTickets && Array.isArray(availableLeagues) && availableLeagues.length > 0) {
-      return availableLeagues;
-    }
-    const set = new Set();
-    (tickets || []).forEach(t => {
-      (t.legs || []).forEach(l => {
-        if (l.League) set.add(l.League);
-      });
-    });
-    return Array.from(set).sort();
-  }, [availableTicketLeagues, availableLeagues, isTickets, tickets]);
-
-  const effectivePicksLeagues = React.useMemo(() => {
-    if (Array.isArray(availablePicksLeagues) && availablePicksLeagues.length > 0) {
-      return availablePicksLeagues;
-    }
-    if (!isTickets && Array.isArray(availableLeagues) && availableLeagues.length > 0) {
-      return availableLeagues;
-    }
-    const set = new Set();
-    (picks || []).forEach(p => {
-      if (p.League) set.add(p.League);
-    });
-    return Array.from(set).sort();
-  }, [availablePicksLeagues, availableLeagues, isTickets, picks]);
-
-  // Specialized views pass their own population, without a precomputed family list.
-  const effectiveMarketFamilies = React.useMemo(() => {
-    if (availableMarketFamilies.length > 0) return availableMarketFamilies;
-    return [...new Set(tickets.flatMap(ticket => (ticket.legs || []).map(leg =>
-      leg.family_name || leg.Type || classifyMarketLeg(leg).familyId)).filter(Boolean))].sort();
-  }, [availableMarketFamilies, tickets]);
-
-  // Découverte dynamique de tous les scope_type réellement présents dans les tickets de la session
-  const availableScopeTypes = React.useMemo(() => {
-    const set = new Set();
-    (tickets || []).forEach(t => {
-      if (t.scope_type) set.add(t.scope_type);
-    });
-    const preferredOrder = ['FULL_POOL', 'LEAGUE_SCOPED', 'COMPOUND_SCOPE', 'TIME_WINDOW', 'MARKET_SCOPED'];
-    const ordered = preferredOrder.filter(st => set.has(st));
-    set.forEach(st => {
-      if (!ordered.includes(st)) ordered.push(st);
-    });
-    return ordered;
-  }, [tickets]);
-
-  // Découverte dynamique des sous-marchés réellement présents dans les tickets, groupés par famille parente
-  const availableSubMarketsByFamily = React.useMemo(() => {
-    const map = {};
-    (tickets || []).forEach(t => {
-      (t.legs || []).forEach(l => {
-        const classification = classifyMarketLeg(l);
-        const fam = l.family_name || l.Type || classification.familyId;
-        if (!fam) return;
-        if (!map[fam]) map[fam] = new Set();
-
-        if (classification.familyId === 'TEAM_STAT' && MARKET_SUBDISCIPLINES[classification.subMarketId]) {
-          map[fam].add(classification.subMarketId);
-          return;
-        }
-        const marche = String(l.Marche || '').toUpperCase();
-        if (fam === 'Prop Totaux' || fam === 'PROP_BET' || fam === 'PROP_TOTAUX') {
-          if (marche.includes('CORNER')) map[fam].add('CORNERS_TOTALS');
-          if (marche.includes('SHOT')) map[fam].add('SHOTS_TOTALS');
-          if (marche.includes('SOT')) map[fam].add('SOT_TOTALS');
-          if (marche.includes('THROW') || marche.includes('TOUCHE')) map[fam].add('THROWS_TOTALS');
-        } else if (fam === 'Prop H2H' || fam === 'H2H_PROP' || fam === 'PROP_H2H') {
-          if (marche.includes('CORNER')) map[fam].add('CORNERS_H2H');
-          if (marche.includes('SOT')) map[fam].add('SOT_H2H');
-          if (marche.includes('SHOT')) map[fam].add('SHOTS_H2H');
-          if (marche.includes('THROW') || marche.includes('TOUCHE')) map[fam].add('THROWS_H2H');
-        } else if (fam === 'Classique Buts' || fam === 'CLASSIQUE_BUTS') {
-          if (marche.includes('BTTS') || marche.includes('BOTH TEAMS')) map[fam].add('BTTS');
-          if (marche.includes('OVER 1.5')) map[fam].add('OVER_15_GOALS');
-          if (marche.includes('OVER 2.5')) map[fam].add('OVER_25_GOALS');
-          if (marche.includes('UNDER 2.5')) map[fam].add('UNDER_25_GOALS');
-          if (marche.includes('UNDER 3.5')) map[fam].add('UNDER_35_GOALS');
-        } else if (fam === 'Team Goals' || fam === 'TEAM_GOALS') {
-          if (marche.includes('OVER 0.5')) map[fam].add('OVER_05_TEAM');
-          if (marche.includes('OVER 1.5')) map[fam].add('OVER_15_TEAM');
-        } else if (fam === 'Classique 1X2' || fam === 'CLASSIQUE_1X2') {
-          if (marche.includes('(1)') || marche.includes('HOME')) map[fam].add('HOME_1');
-          if (marche.includes('(2)') || marche.includes('AWAY')) map[fam].add('AWAY_2');
-        } else if (fam === 'Contrarien' || fam === 'CONTRARIEN') {
-          map[fam].add('REBOND_JUSTICE');
-        }
-      });
-    });
-
-    const result = {};
-    for (const [f, subSet] of Object.entries(map)) {
-      result[f] = Array.from(subSet);
-    }
-    return result;
-  }, [tickets]);
-
-  // Liste plate de tous les sous-marchés disponibles
-  const allAvailableSubMarketIds = React.useMemo(() => {
-    const set = new Set();
-    Object.values(availableSubMarketsByFamily).forEach(list => {
-      list.forEach(id => set.add(id));
-    });
-    return Array.from(set);
-  }, [availableSubMarketsByFamily]);
-
-  const handleToggleMarketFamily = (family) => {
-    setTicketFilters(prev => {
-      const current = prev.selectedMarketFamilies || [];
-      const exists = current.includes(family);
-      const nextFamilies = exists ? current.filter(f => f !== family) : [...current, family];
-
-      // Nettoyage explicite des sous-marchés devenus incompatibles
-      const activeFamilyIds = new Set(nextFamilies.map(f => canonicalMarketFamily(f)));
-      const nextSubMarkets = (prev.selectedSubMarkets || []).filter(subId => {
-        const meta = MARKET_SUBDISCIPLINES[subId];
-        return meta && activeFamilyIds.has(meta.familyId);
-      });
-
-      return sanitizeLegFilters({
-        ...prev,
-        selectedMarketFamilies: nextFamilies,
-        selectedSubMarkets: nextSubMarkets
-      });
-    });
-  };
-
-  const handleToggleSubMarket = (subMarketId) => {
-    setTicketFilters(prev => {
-      const current = prev.selectedSubMarkets || [];
-      const exists = current.includes(subMarketId);
-      const nextSubMarkets = exists
-        ? current.filter(s => s !== subMarketId)
-        : [...current, subMarketId];
-      return sanitizeLegFilters({
-        ...prev,
-        selectedSubMarkets: nextSubMarkets
-      });
-    });
-  };
-
-  const handleClearSubMarkets = () => {
-    setTicketFilters(prev => sanitizeLegFilters({
-      ...prev,
-      selectedSubMarkets: []
-    }));
-  };
-
-  // Détermination des tickets candidats en respectant le filtre LIVE estimé si actif
-  const candidateTickets = React.useMemo(() => {
-    if (!ticketFilters?.liveEstimatedOnly || typeof isTicketLive !== 'function') return tickets;
-    return tickets.filter(t => isTicketLive(t, nowMs));
-  }, [tickets, ticketFilters?.liveEstimatedOnly, isTicketLive, nowMs]);
-
-  // Calcul des compteurs prospectifs (Toggle What-If) pour les tickets assemblés
-  const ticketWhatIfCounts = React.useMemo(() => {
-    if (!isTickets) return {};
-    return {
-      structure: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'structure', ['ALL', 'SINGLES', 'COMBOS']),
-      productCode: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'productCode', PRODUCT_FAMILIES.map(f => f.code)),
-      leagueGroup: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'leagueGroup', ['ALL', ...Object.keys(LEAGUE_GROUPS)]),
-      selectedLeagues: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedLeagues', effectiveTicketLeagues),
-      selectedMarketFamilies: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedMarketFamilies', effectiveMarketFamilies),
-      selectedSubMarkets: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedSubMarkets', allAvailableSubMarketIds),
-      selectedDate: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'selectedDate', ['ALL', ...availableDates]),
-      timeSlot: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'timeSlot', ['ALL', ...Object.keys(SUB_TIME_SLOTS), ...Object.keys(TIME_SLOTS)]),
-      minProbThreshold: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'minProbThreshold', [0, 0.70, 0.75, 0.80, 0.85]),
-      scopeType: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'scopeType', ['ALL', ...availableScopeTypes]),
-      legMatchMode: computeTicketWhatIfCounts(candidateTickets, ticketFilters, 'legMatchMode', [
-        'ANY', 'AT_LEAST_2', 'AT_LEAST_3', 'CUSTOM', 'ALL'
-      ])
-    };
-  }, [isTickets, candidateTickets, ticketFilters, effectiveTicketLeagues, effectiveMarketFamilies, allAvailableSubMarketIds, availableDates, availableScopeTypes]);
-
-  // Compteurs pays pour tickets assemblés
-  const ticketCountryWhatIfCounts = React.useMemo(() => {
-    if (!isTickets) return {};
-    const counts = {};
-    for (const region of Object.values(GEOGRAPHIC_LEAGUE_HIERARCHY)) {
-      for (const [code, country] of Object.entries(region.countries)) {
-        const cLeagues = effectiveTicketLeagues.filter(l => getLeagueCountryMeta(l)?.code === code);
-        if (cLeagues.length === 0) {
-          counts[code] = 0;
-          continue;
-        }
-        const isLeagueSelected = (l, list) => (list || []).some(sel => sel === l || normalizeLeagueCode(sel) === normalizeLeagueCode(l));
-        const allSelected = cLeagues.every(l => isLeagueSelected(l, ticketFilters.selectedLeagues));
-        let testLeagues;
-        if (allSelected) {
-          testLeagues = (ticketFilters.selectedLeagues || []).filter(sel => !cLeagues.some(l => l === sel || normalizeLeagueCode(l) === normalizeLeagueCode(sel)));
-        } else {
-          testLeagues = Array.from(new Set([...(ticketFilters.selectedLeagues || []), ...cLeagues]));
-        }
-        const testFilters = {
-          ...ticketFilters,
-          selectedLeagues: testLeagues,
-          leagueGroup: testLeagues.length > 0 ? 'ALL' : ticketFilters.leagueGroup
-        };
-        counts[code] = candidateTickets.filter(t => ticketPassesFilters(t, testFilters)).length;
-      }
-    }
-    return counts;
-  }, [isTickets, candidateTickets, ticketFilters, effectiveTicketLeagues]);
-
-  // Compteurs prospectifs pour les Choix Finaux
-  const picksWhatIfCounts = React.useMemo(() => {
-    if (isTickets) return {};
-    const effectivePicksFilters = { ...picksFilters, currentNowMs: nowMs };
-    return {
-      tier: computePickWhatIfCounts(picks, effectivePicksFilters, 'tier', ['ALL', '1', '2', '3', '4']),
-      leagueGroup: computePickWhatIfCounts(picks, effectivePicksFilters, 'leagueGroup', ['ALL', ...Object.keys(LEAGUE_GROUPS)]),
-      selectedLeagues: computePickWhatIfCounts(picks, effectivePicksFilters, 'selectedLeagues', effectivePicksLeagues),
-      selectedType: computePickWhatIfCounts(picks, effectivePicksFilters, 'selectedType', ['ALL', ...availablePicksTypes]),
-      selectedProfile: computePickWhatIfCounts(picks, effectivePicksFilters, 'selectedProfile', ['ALL', ...availablePicksProfiles]),
-      selectedDate: computePickWhatIfCounts(picks, effectivePicksFilters, 'selectedDate', ['ALL', ...availableDates]),
-      timeSlot: computePickWhatIfCounts(picks, effectivePicksFilters, 'timeSlot', ['ALL', ...Object.keys(SUB_TIME_SLOTS), ...Object.keys(TIME_SLOTS)]),
-      alphaOnly: picks.filter(p => pickPassesFilters(p, { ...effectivePicksFilters, alphaOnly: !picksFilters.alphaOnly })).length,
-      superSignalOnly: picks.filter(p => pickPassesFilters(p, { ...effectivePicksFilters, superSignalOnly: !picksFilters.superSignalOnly })).length,
-      liveOnly: picks.filter(p => pickPassesFilters(p, { ...effectivePicksFilters, liveOnly: !picksFilters.liveOnly })).length,
-      liveEstimatedOnly: picks.filter(p => pickPassesFilters(p, { ...effectivePicksFilters, liveEstimatedOnly: !picksFilters.liveEstimatedOnly })).length,
-      streakStatus: picks.filter(p => pickPassesFilters(p, {
-        ...effectivePicksFilters,
-        streakStatus: picksFilters.streakStatus === 'STREAK_CONFIRMED' ? 'ALL' : 'STREAK_CONFIRMED'
-      })).length
-    };
-  }, [isTickets, picks, picksFilters, effectivePicksLeagues, availablePicksTypes, availablePicksProfiles, availableDates, nowMs]);
-
-  // Compteurs pays pour Choix Finaux
-  const picksCountryWhatIfCounts = React.useMemo(() => {
-    if (isTickets) return {};
-    const counts = {};
-    const effectivePicksFilters = { ...picksFilters, currentNowMs: nowMs };
-    for (const region of Object.values(GEOGRAPHIC_LEAGUE_HIERARCHY)) {
-      for (const [code, country] of Object.entries(region.countries)) {
-        const cLeagues = effectivePicksLeagues.filter(l => getLeagueCountryMeta(l)?.code === code);
-        if (cLeagues.length === 0) {
-          counts[code] = 0;
-          continue;
-        }
-        const isLeagueSelected = (l, list) => (list || []).some(sel => sel === l || normalizeLeagueCode(sel) === normalizeLeagueCode(l));
-        const allSelected = cLeagues.every(l => isLeagueSelected(l, picksFilters.selectedLeagues));
-        let testLeagues;
-        if (allSelected) {
-          testLeagues = (picksFilters.selectedLeagues || []).filter(sel => !cLeagues.some(l => l === sel || normalizeLeagueCode(l) === normalizeLeagueCode(sel)));
-        } else {
-          testLeagues = Array.from(new Set([...(picksFilters.selectedLeagues || []), ...cLeagues]));
-        }
-        const testFilters = {
-          ...effectivePicksFilters,
-          selectedLeagues: testLeagues,
-          leagueGroup: testLeagues.length > 0 ? 'ALL' : picksFilters.leagueGroup
-        };
-        counts[code] = picks.filter(p => pickPassesFilters(p, testFilters)).length;
-      }
-    }
-    return counts;
-  }, [isTickets, picks, picksFilters, effectivePicksLeagues, nowMs]);
-
-  // Tiers disponibles
-  const availableTiers = React.useMemo(() => {
-    const tiers = new Set();
-    picks.forEach(p => {
-      if (p.Tier !== undefined && p.Tier !== null) tiers.add(p.Tier);
-    });
-    return Array.from(tiers).sort((a, b) => a - b);
-  }, [picks]);
-
-  // Détection si des options avancées sont actives
-  const hasActiveAdvancedOptions = React.useMemo(() => {
-    if (!isTickets || !ticketFilters) return false;
-    const hasProb = Boolean(ticketFilters.minProbThreshold && ticketFilters.minProbThreshold > 0);
-    const hasProduct = Boolean(ticketFilters.productCode && ticketFilters.productCode !== 'ALL');
-    const hasLegMode = Boolean(hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode && ticketFilters.legMatchMode !== 'ANY');
-    return hasProb || hasProduct || hasLegMode;
-  }, [isTickets, ticketFilters]);
-
-  // Si le tiroir est fermé, on ne rend rien dans le DOM, mais tous les Hooks ont été exécutés inconditionnellement
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/60 backdrop-blur-xs flex justify-end">
-      <div className="w-full max-w-lg bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800 animate-in slide-in-from-right duration-200">
-
-        {/* Drawer Header */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
-          <div className="flex items-center gap-2">
-            <Sliders size={18} className="text-emerald-500" />
-            <h3 className="font-black text-sm uppercase tracking-wider text-slate-900 dark:text-white">
-              {isTickets ? (ticketTitle || (profileOptions ? 'Filtres Tickets Profil' : 'Filtres Tickets Assemblés')) : 'Filtres Choix Finaux'}
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            title="Fermer"
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        {/* Scrollable Criteria Body */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4 custom-scrollbar text-xs">
-          {isTickets ? (
-            /* =========================================================================
-             * SECTION TICKETS ASSEMBLÉS (Réorganisée selon l'ordre canonique UX)
-             * ========================================================================= */
-            <>
-              {/* Ligne compacte : Structure du Ticket (Tous / Singles / Combinés) */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <Layers size={12} className="text-emerald-500" /> Structure
-                  </span>
-                  {ticketFilters.structure !== 'ALL' && (
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, structure: 'ALL' }))}
-                      className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
-                    >
-                      Tous
-                    </button>
-                  )}
-                </div>
-                <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
-                  {[
-                    { id: 'ALL', label: 'Tous', count: ticketWhatIfCounts?.structure?.['ALL'] ?? totalTicketsCount },
-                    { id: 'SINGLES', label: 'Singles', count: ticketWhatIfCounts?.structure?.['SINGLES'] ?? 0 },
-                    { id: 'COMBOS', label: 'Combinés', count: ticketWhatIfCounts?.structure?.['COMBOS'] ?? 0 }
-                  ].map(opt => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({
-                        ...prev,
-                        structure: opt.id,
-                        productCode: opt.id === 'ALL' || opt.id === 'SINGLES' ? 'ALL' : prev.productCode
-                      }))}
-                      className={`py-1.5 px-2 rounded-lg font-bold text-xs transition-all flex items-center justify-center gap-1 min-h-[36px] ${
-                        ticketFilters.structure === opt.id && (opt.id !== 'COMBOS' || ticketFilters.productCode === 'ALL')
-                          ? 'bg-emerald-600 text-white shadow-2xs'
-                          : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/50'
-                      }`}
-                    >
-                      <span>{opt.label}</span>
-                      <span className="text-[10px] font-mono opacity-80">({opt.count})</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 1. Date du match et créneaux horaires */}
-              <div className="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800/80 space-y-3">
-                {/* Date du match */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Calendar size={13} className="text-sky-500" /> Date du Match
-                    </label>
-                    {ticketFilters.selectedDate !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({ ...prev, selectedDate: 'ALL' }))}
-                        className="text-[10px] font-bold text-sky-600 dark:text-sky-400 hover:underline"
-                      >
-                        Toutes les dates
-                      </button>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, selectedDate: 'ALL' }))}
-                      className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1 min-h-[34px] ${
-                        ticketFilters.selectedDate === 'ALL'
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                      }`}
-                    >
-                      <span>Toutes</span>
-                      <span className="text-[10px] font-mono opacity-80">({ticketWhatIfCounts?.selectedDate?.['ALL'] ?? totalTicketsCount})</span>
-                    </button>
-                    {availableDates.map(dateStr => (
-                      <button
-                        key={dateStr}
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({ ...prev, selectedDate: dateStr }))}
-                        className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1 min-h-[34px] ${
-                          ticketFilters.selectedDate === dateStr
-                            ? 'bg-sky-600 text-white border-sky-600 shadow-2xs font-bold'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                      >
-                        <span>{formatDateDisplay(dateStr)}</span>
-                        <span className="text-[10px] font-mono opacity-80">({ticketWhatIfCounts?.selectedDate?.[dateStr] ?? 0})</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Créneaux horaires */}
-                <div className="space-y-1.5 pt-1 border-t border-slate-200/60 dark:border-slate-800/60">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Clock size={13} className="text-indigo-500" /> Créneaux Horaires
-                    </label>
-                    {ticketFilters.timeSlot && ticketFilters.timeSlot !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({ ...prev, timeSlot: 'ALL' }))}
-                        className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
-                      >
-                        Tous les créneaux
-                      </button>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, timeSlot: 'ALL' }))}
-                      className={`py-1.5 px-2 rounded-lg text-center text-xs font-semibold border transition-all flex flex-col items-center justify-center min-h-[38px] ${
-                        (ticketFilters.timeSlot || 'ALL') === 'ALL'
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <span>Tous</span>
-                      <span className="text-[9px] font-mono opacity-80">({ticketWhatIfCounts?.timeSlot?.['ALL'] ?? candidateTickets.length})</span>
-                    </button>
-                    {Object.values(SUB_TIME_SLOTS).map(slot => (
-                      <button
-                        key={slot.id}
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({ ...prev, timeSlot: prev.timeSlot === slot.id ? 'ALL' : slot.id }))}
-                        title={`${slot.label} (${slot.period || slot.hoursRange}) : ${slot.description}`}
-                        className={`py-1.5 px-1.5 rounded-lg text-center text-xs font-semibold border transition-all flex flex-col items-center justify-center min-h-[38px] ${
-                          ticketFilters.timeSlot === slot.id
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        <span className="truncate max-w-full text-[10px] leading-tight">{slot.label}</span>
-                        <span className="text-[9px] font-mono opacity-80">({ticketWhatIfCounts?.timeSlot?.[slot.id] ?? 0})</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* 2. Groupe de Ligues */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <Globe size={13} className="text-purple-500" /> Groupe de Ligues
-                  </label>
-                  {ticketFilters.leagueGroup !== 'ALL' && (
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))}
-                      className="text-[10px] font-bold text-purple-600 dark:text-purple-400 hover:underline"
-                    >
-                      Tous les groupes
-                    </button>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setTicketFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))}
-                    className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between min-h-[36px] ${
-                      ticketFilters.leagueGroup === 'ALL'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-2xs font-bold'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                    }`}
-                  >
-                    <span>Tous les groupes</span>
-                    <span className="text-[10px] font-mono opacity-80">({ticketWhatIfCounts?.leagueGroup?.['ALL'] ?? totalTicketsCount})</span>
-                  </button>
-                  {Object.values(LEAGUE_GROUPS).map(grp => (
-                    <button
-                      key={grp.id}
-                      type="button"
-                      onClick={() => setTicketFilters(prev => transitionSelectLeagueGroup(prev, grp.id))}
-                      className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between gap-1 truncate min-h-[36px] ${
-                        ticketFilters.leagueGroup === grp.id
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                      }`}
-                      title={grp.description}
-                    >
-                      <span className="truncate">{grp.label}</span>
-                      <span className="text-[10px] font-mono opacity-80 shrink-0">({ticketWhatIfCounts?.leagueGroup?.[grp.id] ?? 0})</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. Famille de marché et sous-marchés */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                      <Sliders size={13} className="text-blue-500" /> Marchés & Disciplines
-                    </label>
-                    {ticketFilters.selectedMarketFamilies?.length > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-md font-mono text-[10px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
-                        {ticketFilters.selectedMarketFamilies.length} active{ticketFilters.selectedMarketFamilies.length > 1 ? 's' : ''}
-                      </span>
-                    )}
-                  </div>
-                  {ticketFilters.selectedMarketFamilies?.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => sanitizeLegFilters({ ...prev, selectedMarketFamilies: [], selectedSubMarkets: [] }))}
-                      className="text-[10px] text-blue-600 dark:text-blue-400 font-bold hover:underline"
-                    >
-                      Effacer marchés
-                    </button>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {effectiveMarketFamilies.map(fam => {
-                    const isSelected = ticketFilters.selectedMarketFamilies?.includes(fam);
-                    const count = ticketWhatIfCounts?.selectedMarketFamilies?.[fam] ?? 0;
-                    return (
-                      <button
-                        key={fam}
-                        type="button"
-                        onClick={() => handleToggleMarketFamily(fam)}
-                        className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 min-h-[34px] ${
-                          isSelected
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
-                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300'
-                        }`}
-                        title={isSelected ? `Famille active. Résultat après retrait : ${count}` : `Famille inactive. Résultat après sélection : ${count}`}
-                      >
-                        <span>{fam}</span>
-                        <span className="text-[10px] font-mono opacity-80">
-                          {isSelected ? `retrait → ${count}` : `(${count})`}
-                        </span>
-                        {isSelected && <Check size={12} strokeWidth={3} />}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Sous-marchés contextuels (dépliés pour les familles sélectionnées) */}
-                {ticketFilters.selectedMarketFamilies?.length > 0 && (
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                          Sous-marchés précis
-                        </span>
-                        {ticketFilters.selectedSubMarkets?.length > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-md font-mono text-[9px] font-bold bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">
-                            {ticketFilters.selectedSubMarkets.length}×
-                          </span>
-                        )}
-                      </div>
-                      {ticketFilters.selectedSubMarkets?.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleClearSubMarkets}
-                          className="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1"
-                        >
-                          <RotateCcw size={10} />
-                          <span>Effacer</span>
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="space-y-2">
-                      {ticketFilters.selectedMarketFamilies.map(fam => {
-                        const subIds = availableSubMarketsByFamily[fam] || [];
-                        if (subIds.length === 0) return null;
-
-                        return (
-                          <div key={fam} className="space-y-1">
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                              • {fam} :
-                            </span>
-                            <div className="flex flex-wrap gap-1">
-                              {subIds.map(subId => {
-                                const meta = MARKET_SUBDISCIPLINES[subId] || { label: subId };
-                                const isSelected = (ticketFilters.selectedSubMarkets || []).includes(subId);
-                                const count = ticketWhatIfCounts?.selectedSubMarkets?.[subId] ?? 0;
-                                return (
-                                  <button
-                                    key={subId}
-                                    type="button"
-                                    onClick={() => handleToggleSubMarket(subId)}
-                                    className={`px-2 py-1 rounded-md text-xs font-semibold border transition-all flex items-center gap-1 min-h-[30px] ${
-                                      isSelected
-                                        ? 'bg-cyan-600 text-white border-cyan-600 shadow-2xs font-bold'
-                                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                                    }`}
-                                    title={isSelected ? `Sous-marché actif. Retrait : ${count}` : `Sous-marché inactif. Sélection : ${count}`}
-                                  >
-                                    <span>{meta.label}</span>
-                                    <span className="text-[9px] font-mono opacity-80">
-                                      {isSelected ? `retrait → ${count}` : `(${count})`}
-                                    </span>
-                                    {isSelected && <Check size={11} strokeWidth={3} />}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* 4. Périmètre d'assemblage (scope_type) */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <Layers size={13} className="text-indigo-500" /> Périmètre d&apos;assemblage
-                  </label>
-                  {ticketFilters.scopeType !== 'ALL' && (
-                    <button
-                      type="button"
-                      onClick={() => setTicketFilters(prev => ({ ...prev, scopeType: 'ALL' }))}
-                      className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
-                    >
-                      Tous les périmètres
-                    </button>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setTicketFilters(prev => ({ ...prev, scopeType: 'ALL' }))}
-                    className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between gap-1 min-h-[36px] ${
-                      ticketFilters.scopeType === 'ALL'
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                    }`}
-                    title="Tous les périmètres d'assemblage"
-                  >
-                    <span className="truncate">Tous les périmètres</span>
-                    <span className="text-[10px] font-mono opacity-80 shrink-0">({ticketWhatIfCounts?.scopeType?.['ALL'] ?? totalTicketsCount})</span>
-                  </button>
-                  {availableScopeTypes.map(st => {
-                    const isSelected = ticketFilters.scopeType === st;
-                    const count = ticketWhatIfCounts?.scopeType?.[st] ?? 0;
-                    const label = getScopeTypeLabel(st);
-                    return (
-                      <button
-                        key={st}
-                        type="button"
-                        onClick={() => setTicketFilters(prev => ({ ...prev, scopeType: st }))}
-                        className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between gap-1 min-h-[36px] ${
-                          isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                        title={`Valeur canonique : ${st}`}
-                      >
-                        <span className="truncate">{label}</span>
-                        <span className="text-[10px] font-mono opacity-80 shrink-0">({count})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 5. Sélection géographique des ligues */}
-              <LeagueTreeSelector
-                selectedLeagues={ticketFilters.selectedLeagues || []}
-                onSetSelectedLeagues={(nextLeagues) => {
-                  setTicketFilters(prev => transitionSetSelectedLeagues(prev, nextLeagues));
-                }}
-                availableLeagues={effectiveTicketLeagues}
-                leagueWhatIfCounts={ticketWhatIfCounts?.selectedLeagues || {}}
-                countryWhatIfCounts={ticketCountryWhatIfCounts}
-                isTickets={true}
-              />
-
-              {/* 6. Options avancées (Section repliable compacte) */}
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 overflow-hidden shadow-2xs">
-                <button
-                  type="button"
-                  onClick={() => setShowAdvancedOptions(prev => !prev)}
-                  className="w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-100/60 dark:hover:bg-slate-800/60 transition-colors text-left min-h-[44px]"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Sparkles size={14} className="text-amber-500 shrink-0" />
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 truncate">
-                      Options avancées
-                    </span>
-                    {hasActiveAdvancedOptions && (
-                      <span className="px-1.5 py-0.2 rounded-md font-mono text-[9px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                        Actives
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0 text-slate-400">
-                    <span className="text-[10px] font-mono">
-                      {showAdvancedOptions ? 'Replier' : 'Déplier'}
-                    </span>
-                    {showAdvancedOptions ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                  </div>
-                </button>
-
-                {showAdvancedOptions && (
-                  <div className="p-3.5 pt-1 space-y-4 border-t border-slate-200/60 dark:border-slate-800/60">
-                    {/* A. Correspondance des jambes */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                          Correspondance des jambes
-                        </span>
-                        {!hasActiveLegCriteria(ticketFilters) && (
-                          <span className="px-1.5 py-0.2 rounded font-mono text-[9px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400">
-                            Neutralisé
-                          </span>
-                        )}
-                      </div>
-
-                      {!hasActiveLegCriteria(ticketFilters) ? (
-                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-200 space-y-1">
-                          <div className="flex items-center gap-1.5 font-bold">
-                            <AlertCircle size={13} className="shrink-0 text-amber-500" />
-                            <span>Contrôle neutralisé</span>
-                          </div>
-                          <p className="leading-snug text-slate-600 dark:text-slate-400">
-                            Aucun critère relatif aux jambes n&apos;est actif (ligue, marché, date ou créneau). Dès qu&apos;un critère sera activé, le mode standard « Au moins 1 » s&apos;appliquera.
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                          {[
-                            { id: 'ANY', label: 'Au moins 1' },
-                            { id: 'AT_LEAST_2', label: 'Au moins 2' },
-                            { id: 'AT_LEAST_3', label: 'Au moins 3' },
-                            { id: 'CUSTOM', label: 'Au moins N' },
-                            { id: 'ALL', label: 'Toutes les jambes (ALL)', colSpan: 'sm:col-span-2' }
-                          ].map(mode => (
-                            <button
-                              key={mode.id}
-                              type="button"
-                              onClick={() => setTicketFilters(prev => ({
-                                ...prev,
-                                legMatchMode: mode.id,
-                                minLegsMatching: mode.id === 'CUSTOM' ? (prev.minLegsMatching || 2) : prev.minLegsMatching
-                              }))}
-                              className={`py-1.5 px-2 rounded-lg font-bold text-xs border transition-all text-left flex items-center justify-between min-h-[34px] ${mode.colSpan || ''} ${
-                                ticketFilters.legMatchMode === mode.id
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
-                              }`}
-                            >
-                              <span className="truncate">{mode.label}</span>
-                              <span className="text-[10px] font-mono opacity-80 shrink-0">
-                                ({ticketWhatIfCounts?.legMatchMode?.[mode.id] ?? 0})
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-
-                      {hasActiveLegCriteria(ticketFilters) && ticketFilters.legMatchMode === 'CUSTOM' && (
-                        <div className="p-2.5 rounded-lg bg-sky-50 dark:bg-slate-900 border border-sky-200 dark:border-slate-800 space-y-1.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                              Seuil minimum de jambes N :
-                            </span>
-                            <span className="text-sm font-mono font-black text-sky-600 dark:text-sky-400">
-                              ≥ {ticketFilters.minLegsMatching || 1}
-                            </span>
-                          </div>
-                          <input
-                            type="range"
-                            min="1"
-                            max="12"
-                            step="1"
-                            value={ticketFilters.minLegsMatching || 1}
-                            onChange={(e) => {
-                              const val = Math.max(1, Math.min(12, parseInt(e.target.value, 10) || 1));
-                              setTicketFilters(prev => ({ ...prev, minLegsMatching: val }));
-                            }}
-                            className="w-full accent-sky-600 cursor-pointer"
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* B. Seuil de probabilité minimale */}
-                    <div className="space-y-1.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
-                      <div className="flex items-center justify-between">
-                        <label className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                          <Percent size={13} className="text-emerald-500" /> Prob. Min. d&apos;une jambe
-                        </label>
-                        {ticketFilters.minProbThreshold > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setTicketFilters(prev => ({ ...prev, minProbThreshold: 0 }))}
-                            className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
-                          >
-                            Tous
-                          </button>
-                        )}
-                      </div>
-                      <div className="grid grid-cols-5 gap-1">
-                        {[
-                          { val: 0, label: 'Tous' },
-                          { val: 0.70, label: '≥ 70%' },
-                          { val: 0.75, label: '≥ 75%' },
-                          { val: 0.80, label: '≥ 80%' },
-                          { val: 0.85, label: '≥ 85%' }
-                        ].map(lvl => (
-                          <button
-                            key={lvl.val}
-                            type="button"
-                            onClick={() => setTicketFilters(prev => ({ ...prev, minProbThreshold: lvl.val }))}
-                            className={`py-1.5 px-1 rounded-lg text-center text-xs font-bold border transition-all flex flex-col items-center justify-center min-h-[36px] ${
-                              ticketFilters.minProbThreshold === lvl.val
-                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                            }`}
-                          >
-                            <span>{lvl.label}</span>
-                            <span className="text-[9px] font-mono opacity-80">({ticketWhatIfCounts?.minProbThreshold?.[lvl.val] ?? 0})</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* C. Familles de combinés */}
-                    <div className="space-y-1.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                          <Sparkles size={13} className="text-sky-500" /> Familles de Combinés
-                        </span>
-                        {ticketFilters.productCode !== 'ALL' && (
-                          <button
-                            type="button"
-                            onClick={() => setTicketFilters(prev => ({ ...prev, productCode: 'ALL' }))}
-                            className="text-[10px] text-sky-600 dark:text-sky-400 font-bold hover:underline"
-                          >
-                            Toutes
-                          </button>
-                        )}
-                      </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                        {PRODUCT_FAMILIES.map(fam => {
-                          const isSelected = ticketFilters.productCode === fam.code;
-                          const count = ticketWhatIfCounts?.productCode?.[fam.code] ?? 0;
-                          return (
-                            <button
-                              key={fam.code}
-                              type="button"
-                              onClick={() => setTicketFilters(prev => ({
-                                ...prev,
-                                productCode: prev.productCode === fam.code ? 'ALL' : fam.code,
-                                structure: prev.structure === 'SINGLES' ? 'ALL' : prev.structure
-                              }))}
-                              className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all flex items-center justify-between gap-1 text-left min-h-[34px] ${
-                                isSelected
-                                  ? 'bg-sky-600 text-white border-sky-600 shadow-2xs font-bold'
-                                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                              }`}
-                            >
-                              <span className="truncate">{fam.label}</span>
-                              <span className="text-[10px] font-mono opacity-80 shrink-0">({count})</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            /* =========================================================================
-             * SECTION CHOIX FINAUX (CHOIX_FINAUX)
-             * ========================================================================= */
-            <>
-              {/* 1. Date du match et créneaux horaires */}
-              <div className="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800/80 space-y-3">
-                {/* Date du match */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Calendar size={13} className="text-sky-500" /> Date du Match
-                    </label>
-                    {picksFilters.selectedDate !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setPicksFilters(prev => ({ ...prev, selectedDate: 'ALL' }))}
-                        className="text-[10px] font-bold text-sky-600 dark:text-sky-400 hover:underline"
-                      >
-                        Toutes les dates
-                      </button>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setPicksFilters(prev => ({ ...prev, selectedDate: 'ALL' }))}
-                      className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1 min-h-[34px] ${
-                        picksFilters.selectedDate === 'ALL'
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                      }`}
-                    >
-                      <span>Toutes</span>
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.selectedDate?.ALL ?? totalPicksCount})</span>
-                    </button>
-                    {availableDates.map(dateStr => (
-                      <button
-                        key={dateStr}
-                        type="button"
-                        onClick={() => setPicksFilters(prev => ({ ...prev, selectedDate: dateStr }))}
-                        className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1 min-h-[34px] ${
-                          picksFilters.selectedDate === dateStr
-                            ? 'bg-sky-600 text-white border-sky-600 shadow-2xs font-bold'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                      >
-                        <span>{formatDateDisplay(dateStr)}</span>
-                        <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.selectedDate?.[dateStr] ?? 0})</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Créneaux horaires */}
-                <div className="space-y-1.5 pt-1 border-t border-slate-200/60 dark:border-slate-800/60">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Clock size={13} className="text-indigo-500" /> Créneaux Horaires
-                    </label>
-                    {picksFilters.timeSlot && picksFilters.timeSlot !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setPicksFilters(prev => ({ ...prev, timeSlot: 'ALL' }))}
-                        className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
-                      >
-                        Tous les créneaux
-                      </button>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setPicksFilters(prev => ({ ...prev, timeSlot: 'ALL' }))}
-                      className={`py-1.5 px-2 rounded-lg text-center text-xs font-semibold border transition-all flex flex-col items-center justify-center min-h-[38px] ${
-                        (picksFilters.timeSlot || 'ALL') === 'ALL'
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <span>Tous</span>
-                      <span className="text-[9px] font-mono opacity-80">({picksWhatIfCounts?.timeSlot?.['ALL'] ?? totalPicksCount})</span>
-                    </button>
-                    {Object.values(SUB_TIME_SLOTS).map(slot => (
-                      <button
-                        key={slot.id}
-                        type="button"
-                        onClick={() => setPicksFilters(prev => ({ ...prev, timeSlot: prev.timeSlot === slot.id ? 'ALL' : slot.id }))}
-                        title={`${slot.label} (${slot.period || slot.hoursRange}) : ${slot.description}`}
-                        className={`py-1.5 px-1.5 rounded-lg text-center text-xs font-semibold border transition-all flex flex-col items-center justify-center min-h-[38px] ${
-                          picksFilters.timeSlot === slot.id
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-bold'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        <span className="truncate max-w-full text-[10px] leading-tight">{slot.label}</span>
-                        <span className="text-[9px] font-mono opacity-80">({picksWhatIfCounts?.timeSlot?.[slot.id] ?? 0})</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* 2. Groupe de Ligues */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <Globe size={13} className="text-purple-500" /> Groupe de Ligues
-                  </label>
-                  {picksFilters.leagueGroup !== 'ALL' && (
-                    <button
-                      type="button"
-                      onClick={() => setPicksFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))}
-                      className="text-[10px] font-bold text-purple-600 dark:text-purple-400 hover:underline"
-                    >
-                      Tous les groupes
-                    </button>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setPicksFilters(prev => transitionSelectLeagueGroup(prev, 'ALL'))}
-                    className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between min-h-[36px] ${
-                      picksFilters.leagueGroup === 'ALL'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-2xs font-bold'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                    }`}
-                  >
-                    <span>Tous les groupes</span>
-                    <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.leagueGroup?.['ALL'] ?? totalPicksCount})</span>
-                  </button>
-                  {Object.values(LEAGUE_GROUPS).map(grp => (
-                    <button
-                      key={grp.id}
-                      type="button"
-                      onClick={() => setPicksFilters(prev => transitionSelectLeagueGroup(prev, grp.id))}
-                      className={`py-1.5 px-2.5 rounded-lg text-left text-xs font-semibold border transition-all flex items-center justify-between gap-1 truncate min-h-[36px] ${
-                        picksFilters.leagueGroup === grp.id
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
-                      }`}
-                      title={grp.description}
-                    >
-                      <span className="truncate">{grp.label}</span>
-                      <span className="text-[10px] font-mono opacity-80 shrink-0">({picksWhatIfCounts?.leagueGroup?.[grp.id] ?? 0})</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. Sélection géographique des ligues */}
-              <LeagueTreeSelector
-                selectedLeagues={picksFilters.selectedLeagues || []}
-                onSetSelectedLeagues={(nextLeagues) => {
-                  setPicksFilters(prev => transitionSetSelectedLeagues(prev, nextLeagues));
-                }}
-                availableLeagues={effectivePicksLeagues}
-                leagueWhatIfCounts={picksWhatIfCounts?.selectedLeagues || {}}
-                countryWhatIfCounts={picksCountryWhatIfCounts}
-                isTickets={false}
-              />
-
-              {/* 4. Type de marché */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Type / Famille de Sélection
-                  </label>
-                  {picksFilters.selectedType !== 'ALL' && (
-                    <button
-                      type="button"
-                      onClick={() => setPicksFilters(prev => ({ ...prev, selectedType: 'ALL' }))}
-                      className="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
-                    >
-                      Tous les types
-                    </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setPicksFilters(prev => ({ ...prev, selectedType: 'ALL' }))}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all min-h-[34px] ${
-                      picksFilters.selectedType === 'ALL'
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-2xs font-bold'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span>Tous les types</span>
-                    <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.selectedType?.ALL ?? totalPicksCount})</span>
-                  </button>
-                  {availablePicksTypes.map(t => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setPicksFilters(prev => ({ ...prev, selectedType: t }))}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all min-h-[34px] ${
-                        picksFilters.selectedType === t
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-2xs font-bold'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <span>{t}</span>
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.selectedType?.[t] ?? 0})</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 5. Niveau de Tier */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Niveau de Tier
-                  </label>
-                  <span className="text-[10px] font-mono text-slate-400">
-                    {picksWhatIfCounts?.tier?.['ALL'] ?? totalPicksCount} au total
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setPicksFilters(prev => ({ ...prev, tier: 'ALL' }))}
-                    className={`py-1.5 px-2.5 rounded-lg text-center font-bold text-xs border transition-all min-h-[34px] ${
-                      picksFilters.tier === 'ALL'
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    Tous ({picksWhatIfCounts?.tier?.['ALL'] ?? totalPicksCount})
-                  </button>
-                  {availableTiers.map(t => {
-                    const count = picksWhatIfCounts?.tier?.[String(t)] ?? 0;
-                    const isDisabled = count === 0;
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        disabled={isDisabled}
-                        onClick={() => !isDisabled && setPicksFilters(prev => ({ ...prev, tier: String(t) }))}
-                        className={`py-1.5 px-2.5 rounded-lg text-center font-bold text-xs border transition-all min-h-[34px] ${
-                          isDisabled
-                            ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400'
-                            : picksFilters.tier === String(t)
-                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        Tier {t} ({count})
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 6. Profils & Signaux Analytiques */}
-              <div className="space-y-2">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Signaux & Profils
-                </label>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <div
-                    onClick={() => setPicksFilters(prev => ({ ...prev, liveOnly: !prev.liveOnly }))}
-                    className={`p-2 rounded-xl border flex items-center justify-between cursor-pointer select-none transition-all min-h-[38px] ${
-                      picksFilters.liveOnly
-                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold flex items-center gap-1.5 text-xs">
-                      <ShieldCheck size={13} className="text-emerald-500 shrink-0" /> Live Eligible
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.liveOnly ?? 0})</span>
-                      {picksFilters.liveOnly && <Check size={13} className="text-emerald-600 font-bold" />}
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={() => setPicksFilters(prev => ({ ...prev, liveEstimatedOnly: !prev.liveEstimatedOnly }))}
-                    className={`p-2 rounded-xl border flex items-center justify-between cursor-pointer select-none transition-all min-h-[38px] ${
-                      picksFilters.liveEstimatedOnly
-                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold flex items-center gap-1.5 text-xs">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                      LIVE estimé
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.liveEstimatedOnly ?? 0})</span>
-                      {picksFilters.liveEstimatedOnly && <Check size={13} className="text-emerald-600 font-bold" />}
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={() => setPicksFilters(prev => ({ ...prev, alphaOnly: !prev.alphaOnly }))}
-                    className={`p-2 rounded-xl border flex items-center justify-between cursor-pointer select-none transition-all min-h-[38px] ${
-                      picksFilters.alphaOnly
-                        ? 'bg-amber-500/15 border-amber-500/50 text-amber-700 dark:text-amber-300'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold flex items-center gap-1.5 text-xs">
-                      <Zap size={13} className="text-amber-500 shrink-0" /> Alpha
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.alphaOnly ?? 0})</span>
-                      {picksFilters.alphaOnly && <Check size={13} className="text-amber-600 font-bold" />}
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={() => setPicksFilters(prev => ({ ...prev, superSignalOnly: !prev.superSignalOnly }))}
-                    className={`p-2 rounded-xl border flex items-center justify-between cursor-pointer select-none transition-all min-h-[38px] ${
-                      picksFilters.superSignalOnly
-                        ? 'bg-amber-500/15 border-amber-500/50 text-amber-700 dark:text-amber-300'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold flex items-center gap-1.5 text-xs">
-                      <Flame size={13} className="text-amber-500 shrink-0" /> Super Signal
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.superSignalOnly ?? 0})</span>
-                      {picksFilters.superSignalOnly && <Check size={13} className="text-amber-600 font-bold" />}
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={() => setPicksFilters(prev => ({
-                      ...prev,
-                      streakStatus: prev.streakStatus === 'STREAK_CONFIRMED' ? 'ALL' : 'STREAK_CONFIRMED'
-                    }))}
-                    className={`p-2 rounded-xl border col-span-2 flex items-center justify-between cursor-pointer select-none transition-all min-h-[38px] ${
-                      picksFilters.streakStatus === 'STREAK_CONFIRMED'
-                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold text-xs truncate">Série Confirmée (STREAK_CONFIRMED)</span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono opacity-80">({picksWhatIfCounts?.streakStatus ?? 0})</span>
-                      {picksFilters.streakStatus === 'STREAK_CONFIRMED' && <Check size={13} className="text-emerald-600 font-bold" />}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Profils contextuels (si présents) */}
-                {availablePicksProfiles.length > 0 && (
-                  <div className="pt-1 space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Profils :
-                    </span>
-                    <div className="flex flex-wrap gap-1">
-                      <button
-                        type="button"
-                        onClick={() => setPicksFilters(prev => ({ ...prev, selectedProfile: 'ALL' }))}
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold border transition-all min-h-[30px] ${
-                          picksFilters.selectedProfile === 'ALL'
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        <span>Tous</span>
-                        <span className="text-[9px] font-mono opacity-80">({picksWhatIfCounts?.selectedProfile?.ALL ?? totalPicksCount})</span>
-                      </button>
-                      {availablePicksProfiles.map(p => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setPicksFilters(prev => ({ ...prev, selectedProfile: p }))}
-                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold border transition-all min-h-[30px] ${
-                            picksFilters.selectedProfile === p
-                              ? 'bg-emerald-600 text-white border-emerald-600 font-bold'
-                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                          }`}
-                        >
-                          <span className="truncate max-w-[120px]">{p.replace(/_/g, ' ')}</span>
-                          <span className="text-[9px] font-mono opacity-80">({picksWhatIfCounts?.selectedProfile?.[p] ?? 0})</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Footer Actions */}
-        <div className="p-3 sm:p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 flex items-center justify-between gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={isTickets ? onResetTicketFilters : onResetPicksFilters}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors min-h-[40px]"
-          >
-            <RotateCcw size={13} />
-            <span>Réinitialiser</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-xs text-center min-h-[40px] flex items-center justify-center gap-1"
-          >
-            <span>Voir les résultats</span>
-            <span className="font-mono">({isTickets ? filteredTicketsCount : filteredPicksCount})</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+export function TicketFilterDrawer(props) {
+ const {isOpen,onClose,tab='strategies',ticketFilters,picksFilters,setTicketFilters,setPicksFilters,onResetTicketFilters,onResetPicksFilters,filteredTicketsCount=0,filteredPicksCount=0}=props;
+ const isTickets=tab==='strategies';const ref=React.useRef(null);
+ React.useEffect(()=>{
+  if(!isOpen) return;
+  const previous=document.activeElement;ref.current?.querySelector('button')?.focus();
+  return ()=>previous?.focus?.();
+ },[isOpen]);
+ if(!isOpen) return null;
+ return <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex justify-end" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+  <div ref={ref} role="dialog" aria-modal="true" aria-label="Filtres avancés" onKeyDown={e=>{
+   if(e.key==='Escape'){e.stopPropagation();onClose();}
+   if(e.key==='Tab') {const nodes=[...ref.current.querySelectorAll('button,input,summary,select,a[href]')].filter(n=>n.getClientRects().length&&!n.disabled);const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
+  }} className="w-full sm:max-w-md h-full bg-white dark:bg-slate-900 shadow-2xl flex flex-col text-slate-900 dark:text-slate-100">
+   <header className="flex items-center justify-between px-5 py-5"><h2 className="flex items-center gap-3 font-semibold text-lg"><Sliders size={18} className="text-emerald-500"/>Filtres</h2><button type="button" title="Fermer" aria-label="Fermer les filtres" onClick={onClose} className="p-2 text-slate-400 hover:text-emerald-400 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"><X size={20}/></button></header>
+   <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-4"><TicketDimensionControls {...props} quick={false} isTickets={isTickets} filters={isTickets?ticketFilters:picksFilters} setFilters={isTickets?setTicketFilters:setPicksFilters} /></div>
+   <footer className="px-5 py-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800/60 flex gap-3 items-center"><button type="button" onClick={isTickets?onResetTicketFilters:onResetPicksFilters} className="flex items-center gap-2 text-xs text-slate-500 hover:text-emerald-500"><RotateCcw size={14}/>Réinitialiser</button><button type="button" onClick={onClose} className="flex-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 py-3 font-semibold text-sm">Voir {isTickets?filteredTicketsCount:filteredPicksCount} résultats</button></footer>
+  </div>
+ </div>;
 }
-
 export default TicketFilterDrawer;
+
+export function TicketDimensionControls({tickets=[],picks=[],filters={},setFilters,isTickets=true,profiles=[],profileOptions=[],quick=true,nowMs=Date.now(),isTicketLive,onReset,quickLive}) {
+ const rows=isTickets?tickets:picks, legs=isTickets?rows.flatMap(t=>t.legs||[]):rows;
+ const [query,setQuery]=React.useState('');
+ const candidates=profiles.length?profiles:profileOptions;
+ const profileEntries=candidates.length?candidates:unique(isTickets?rows.flatMap(t=>(t.profileMemberships||[]).map(p=>p.code)):rows.flatMap(p=>Array.isArray(p.Profile)?p.Profile:(p.Profile?[p.Profile]:[]))).map(p=>[p,PROFILE_LABELS[p]||p]);
+ const families=unique(legs.map(l=>classifyMarketLeg(l).familyId)).map(f=>[f,({PROP_TOTAUX:'Total Match',TEAM_STAT:'Team Statistics',PROP_H2H:'Statistiques H2H',TEAM_GOALS:'Team Goals',CLASSIQUE_BUTS:'Buts',CLASSIQUE_1X2:'1X2',CONTRARIEN:'Contrarien'})[f]||f]);
+ const groups=[
+  ['Profils et formats',[
+   ['selectedProfiles','Profils TITANIUM',profileEntries.map(([code,name])=>[code,`${name} (${code})`])],
+   ...(isTickets?[
+    ['selectedProducts','Formats',[['SINGLE_1','Simple'],...PRODUCT_FAMILIES.filter(p=>p.code!=='SINGLE_1').map(p=>[p.code,p.label])]],
+    ['structure','Structure',[['ALL','Tous'],['SINGLES','Simples'],['COMBOS','Combinés']]]
+   ]:[])
+  ]],
+  ['Marchés et composition',[
+   ['statScopes','Périmètre statistique',[['STAT_ALL','Tous les marchés statistiques'],['TOTAL','Total Match'],['TEAM','Team Statistics']]],
+   ['statDisciplines','Disciplines statistiques',Object.entries(STAT_DISCIPLINES)],
+   ['selectedMarketFamilies','Familles de marchés',families],
+   ['selectedSubMarkets','Marchés classiques',Object.values(MARKET_SUBDISCIPLINES).filter(m=>!STAT_MARKETS[m.id]).map(m=>[m.id,m.label])],
+   ...(isTickets?[
+    ['composition','Composition',[['ALL','Tous'],['MONO','Mono'],['MIXED','Mixte']]],
+    ['requiredSubMarkets','Disciplines obligatoires',Object.values(MARKET_SUBDISCIPLINES).map(m=>[m.id,m.label])]
+   ]:[])
+  ]],
+  ['Périmètres et horaires',[
+   ['selectedDate','Date des matchs',[['ALL','Toutes'],...unique(legs.map(getLegDate)).map(v=>[v,formatDateDisplay(v)])]],
+   ['timeSlot','Heure des matchs',[['ALL','Toutes'],...Object.entries({...TIME_SLOTS,...SUB_TIME_SLOTS}).map(([id,m])=>[id,m.label])]],
+   ...(isTickets?[
+    ['selectedConstructionScopes','Construction · Daily et créneaux',unique(rows.flatMap(t=>[...(t.matched_scopes||[]),...(t.scope_type&&t.scope_value?[`${t.scope_type}:${t.scope_value}`]:[])])).map(v=>[v,scopeLabel(v)])],
+    ['scopeType','Type de construction',[['ALL','Tous'],...unique(rows.map(t=>t.scope_type)).map(v=>[v,getScopeTypeLabel(v)])]],
+    ['selectedHours','Créneaux de construction',unique(rows.flatMap(t=>(t.hourlyMemberships||[]).map(m=>m.code))).map(v=>[v,SUB_TIME_SLOTS[v]?.label||v])]
+   ]:[]),
+   ['leagueGroup','Groupe de ligues',[['ALL','Tous'],...Object.entries(LEAGUE_GROUPS).map(([id,m])=>[id,m.label])]],
+   ['selectedLeagues','Ligues',unique(legs.map(l=>l.League)).map(v=>[v,v])]
+  ]],
+  ['Critères de sélection',[
+   ['teamDirections','Direction Team',[['OVER','Over'],['UNDER','Under']]],
+   ['teamSides','Équipe Team',[['HOME','Home'],['AWAY','Away']]],
+   ['teamLines','Ligne Team',unique(legs.map(l=>l.team_stat?.line)).map(v=>[String(v),String(v)])],
+   ['confidenceCategories','Confiance publiée',unique(legs.map(l=>l.confidence_category)).map(v=>[v,v])],
+   ['selectionRanks','Rang publié',unique(legs.map(l=>l.selectionMetadata?.rank)).map(v=>[String(v),`Rang ${v}`])],
+   ...(isTickets?[
+    ['selectedRoutes','Voies publiées',SELECTION_ROUTES.map(v=>[v,PROFILE_LABELS[v]])],
+    ['legMatchMode','Critères sur une même jambe',[['ANY','Au moins une · ANY'],['AT_LEAST_2','Au moins 2'],['AT_LEAST_3','Au moins 3'],['CUSTOM','Au moins N'],['ALL','Toutes · ALL']]],
+    ['favoritesOnly','Favoris uniquement',[[true,'Favoris uniquement']]]
+   ]:[
+    ['tier','Tier',[['ALL','Tous'],...unique(rows.map(p=>p.Tier)).map(v=>[String(v),`Tier ${v}`])]],
+    ['streakStatus','Series',[['ALL','Tous'],['STREAK_CONFIRMED','STREAK_CONFIRMED'],['STREAK_NEUTRAL','STREAK_NEUTRAL'],['STREAK_WARNING','STREAK_WARNING']]],
+    ['alphaOnly','Alpha',[[true,'Alpha uniquement']]],['superSignalOnly','Super Signal',[[true,'Super Signal uniquement']]],['liveOnly','Éligibilité moteur',[[true,'Live Eligible']]],
+    ['selectedType','Type publié',[['ALL','Tous'],...unique(rows.map(p=>p.Type)).map(v=>[v,v])]]
+   ]),
+   ['liveEstimatedOnly','LIVE estimé',[[true,'LIVE estimé']]]
+  ]]
+ ];
+ const valuesFor=(state,key)=>key==='selectedProducts'&&!state[key]?.length&&state.productCode&&state.productCode!=='ALL'?[state.productCode]:key==='selectedProfiles'&&!state[key]?.length&&state.selectedProfile&&state.selectedProfile!=='ALL'?[state.selectedProfile]:state[key]||[];
+ const transition=(state,key,value)=>{
+  if(key==='statScopes'&&value==='STAT_ALL') return {...state,statScopes:state.statScopes?.length===2?[]:['TOTAL','TEAM']};
+  if(booleanKeys.includes(key)) return {...state,[key]:!state[key]};
+  const list=valuesFor(state,key);
+  const next=scalarKeys.includes(key)?{...state,[key]:value}:resolveFilterTransition({...state,[key]:list},key,value);
+  return synchronizeFilterState(state,next);
+ };
+ const count=next=>rows.filter(row=>(isTickets?ticketPassesFilters(row,next):pickPassesFilters(row,{...next,currentNowMs:nowMs}))&&(!isTickets||!next.liveEstimatedOnly||!isTicketLive||isTicketLive(row,nowMs))).length;
+ const selected=(key,id)=>key==='statScopes'&&id==='STAT_ALL'?filters.statScopes?.includes('TOTAL')&&filters.statScopes?.includes('TEAM'):id==='ALL'&&!scalarKeys.includes(key)?!valuesFor(filters,key).length:booleanKeys.includes(key)?Boolean(filters[key]):scalarKeys.includes(key)?(filters[key]||'ALL')===id:valuesFor(filters,key).includes(id);
+ const renderField=([key,label,options])=>{ if(!options.length)return null; if(key==='statScopes')return <StatMarketPicker key="statistics" filters={filters} setFilters={setFilters} rows={rows} count={count} />;if(key==='statDisciplines')return null; const field=<FilterField key={key} label={label} options={scalarKeys.includes(key)||booleanKeys.includes(key)?options:[['ALL',key==='statDisciplines'?'Toutes les disciplines':key==='statScopes'?'Tous les marchés':'Tous'],...options]} selected={id=>selected(key,id)} onSelect={id=>setFilters(prev=>transition(prev,key,id))} count={id=>count(transition(filters,key,id))}/>;
+  const fold=['selectedMarketFamilies','selectedSubMarkets','requiredSubMarkets'].includes(key)||(!quick&&['selectedConstructionScopes','selectedHours','selectedLeagues','selectedProfiles'].includes(key));
+  return fold?<details key={key} className="py-2"><summary className="cursor-pointer text-xs text-slate-500 hover:text-emerald-400">{label}</summary><div className="mt-2">{field}</div></details>:field;
+ };
+ const marketFields=groups[1][1], periodFields=groups[2][1];
+ const quickGroups=[['Profils',groups[0][1].filter(([k])=>k==='selectedProfiles')],...(isTickets?[['Formats',groups[0][1].filter(([k])=>k==='selectedProducts')]]:[]),['Marchés',marketFields.filter(([k])=>['statScopes','statDisciplines','selectedMarketFamilies','selectedSubMarkets'].includes(k))],['Périodes',periodFields.filter(([k])=>['selectedDate','timeSlot','selectedConstructionScopes','selectedHours'].includes(k))]];
+ const fields=groups.flatMap(([,items])=>items);
+ if(filters.selectedStatMarkets?.length) fields.push(['selectedStatMarkets','Marché statistique',Object.entries(STAT_MARKETS).map(([id,m])=>[id,`${m.scope==='TEAM'?'Team':'Total'} ${STAT_DISCIPLINES[m.discipline]}`])]);
+ const active=fields.flatMap(([key,label,options])=>{
+  const values=booleanKeys.includes(key)?(filters[key]?[true]:[]):scalarKeys.includes(key)?(filters[key]&&filters[key]!=='ALL'&&filters[key]!=='ANY'?[filters[key]]:[]):valuesFor(filters,key);
+  return values.map(value=>({key,value,label:options.find(([id])=>id===value)?.[1]||value,dimension:label}));
+ });
+ for(const [key,label] of [['minLegs','Jambes min.'],['maxLegs','Jambes max.'],['minLegsMatching','N jambes'],['minProbThreshold','Seuil probabilité']]) {if((key==='minLegs'&&filters[key]>1)||(key==='maxLegs'&&filters[key]!=null&&filters[key]!==12)||(key==='minLegsMatching'&&filters.legMatchMode==='CUSTOM')||(key==='minProbThreshold'&&filters[key]>0))active.push({key,value:filters[key],label:`${label} ${filters[key]}`,dimension:label,numeric:true});}
+ const clear=({key,value,numeric})=>setFilters(prev=>synchronizeFilterState(prev,{...prev,[key]:numeric?(key==='minLegs'||key==='minLegsMatching'?1:key==='minProbThreshold'?0:null):booleanKeys.includes(key)?false:scalarKeys.includes(key)?'ALL':valuesFor(prev,key).filter(v=>v!==value),...(key==='selectedProducts'?{productCode:'ALL'}:{}),...(key==='selectedProfiles'?{selectedProfile:'ALL'}:{})}));
+ return <section aria-label="Dimensions des tickets" className={quick?'contents':'space-y-3'}>
+  {!quick&&<><div className="relative mb-4"><Search size={15} className="absolute left-3 top-3 text-slate-400"/><input aria-label="Rechercher un filtre" placeholder="Rechercher un filtre…" value={query} onChange={e=>setQuery(e.target.value)} className={inputClass+' pl-9'}/></div><p className="text-[11px] text-slate-500 mb-4">Actuellement : {count(filters)} résultats. Options : résultats après ajout ou retrait.</p></>}
+  {quick?<div className="col-span-full flex flex-wrap items-center gap-1.5 sm:gap-2">{quickGroups.filter(([,items])=>items.some(([, ,o])=>o.length)).map(([label,items])=><FilterPopover key={label} label={label}>{items.map(renderField)}</FilterPopover>)}{quickLive&&<div className="ml-auto flex items-center">{quickLive}</div>}</div>:
+   <div className="divide-y divide-slate-200 dark:divide-slate-800/60">{groups.map(([title,items])=>{
+    const visible=items.filter(([,label,opts])=>opts.length&&(!query||`${title} ${label} ${opts.flat().join(' ')}`.toLowerCase().includes(query.toLowerCase())));
+    return visible.length?<details key={title} open={query?true:undefined} className="py-2.5"><summary className="flex items-center justify-between cursor-pointer font-semibold text-sm list-none">{title}<ChevronDown size={15} className="text-slate-500"/></summary><div className="mt-3 space-y-3">{visible.map(renderField)}{title==='Critères de sélection'&&isTickets&&<div className="grid grid-cols-2 gap-3">{[['minLegs','Jambes min.'],['maxLegs','Jambes max.'],['minLegsMatching','N jambes'],['minProbThreshold','Seuil probabilité']].filter(([key])=>key!=='minLegsMatching'||filters.legMatchMode==='CUSTOM').map(([key,label])=><label key={key} className="text-xs text-slate-400 space-y-1 block">{label}<input aria-label={label} type="number" min={key==='minProbThreshold'?0:1} max={key==='minProbThreshold'?1:undefined} step={key==='minProbThreshold'?0.05:1} value={filters[key]??''} onChange={e=>setFilters(prev=>({...prev,[key]:e.target.value===''?null:Number(e.target.value)}))} className={inputClass}/></label>)}<p className="col-span-2 text-[11px] text-slate-500">Le seuil utilise le minimum publié ; Classic conserve son repli historique sur la moyenne. ANY/N/ALL porte sur une même jambe, indépendamment de la composition.</p></div>}</div></details>:null;
+   })}</div>}
+  {quick&&<div className="flex flex-wrap gap-1.5 items-center" aria-label="Dimensions actives">{active.map(item=><button type="button" key={item.key+item.value} aria-label={`Retirer ${item.dimension} ${item.value}`} onClick={()=>clear(item)} className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2.5 py-1 text-xs">{item.label}<X size={12}/></button>)}{active.length>0&&onReset&&<button type="button" onClick={onReset} className="ml-2 text-xs text-slate-500 hover:text-emerald-500">Effacer</button>}</div>}
+  {!quick&&<p className="text-[11px] text-slate-500 mt-4">Compteurs : résultats après ajout ou retrait du critère. Dans chaque liste : OR ; entre dimensions : AND. Les disciplines obligatoires portent sur le ticket. Un zéro ne démontre pas une impossibilité de construction.</p>}
+ </section>;
+}
+function StatMarketPicker({filters,setFilters,count}) {
+ const apply=toggleStatMarket;
+ const active=id=>{
+  const chosen=filters.selectedStatMarkets||[];const m=STAT_MARKETS[id];
+  return chosen.length?chosen.includes(id):(!(filters.statScopes||[]).length||filters.statScopes.includes(m.scope))&&(!(filters.statDisciplines||[]).length||filters.statDisciplines.includes(m.discipline));
+ };
+ const restricted=(filters.selectedStatMarkets||[]).length||(filters.statScopes||[]).length||(filters.statDisciplines||[]).length;
+ return <div className="space-y-2.5"><div className="flex items-center justify-between"><span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">Marchés statistiques</span><button type="button" onClick={()=>setFilters(prev=>({...prev,selectedStatMarkets:[],statScopes:[],statDisciplines:[]}))} className="text-xs text-emerald-600 dark:text-emerald-400">Tous</button></div>
+ {['TOTAL','TEAM'].map(scope=><fieldset key={scope}><legend className="text-[10px] text-slate-500 font-semibold mb-1">{scope==='TOTAL'?'Total Match':'Team Statistics'}</legend><div className="grid grid-cols-2 gap-1">{Object.keys(STAT_MARKETS).filter(id=>STAT_MARKETS[id].scope===scope).map(id=>{
+ const m=STAT_MARKETS[id],selected=Boolean(restricted&&active(id)),n=count(apply(filters,scope,m.discipline));
+ return <button type="button" key={id} aria-label={`${scope==='TOTAL'?'Total':'Team'} ${STAT_DISCIPLINES[m.discipline]}`} aria-pressed={selected} onClick={()=>setFilters(prev=>apply(prev,scope,m.discipline))} className={'rounded-md px-2 py-2 sm:py-1 min-h-[40px] sm:min-h-[30px] text-xs flex items-center justify-between gap-1 min-w-0 '+(selected?'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300':'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300')}><span className="min-w-0 truncate">{STAT_DISCIPLINES[m.discipline]}</span><span className="shrink-0 text-[10px] opacity-60">{n}</span></button>})}</div><button type="button" onClick={()=>setFilters(prev=>apply(prev,scope))} className="text-[11px] text-slate-500 hover:text-emerald-500 mt-1">Basculer les quatre {scope==='TOTAL'?'Total':'Team'}</button></fieldset>)}
+ </div>;
+}
+function FilterField({label,options,selected,onSelect,count}) {
+ const [query,setQuery]=React.useState('');
+ const visible=options.filter(([id,name])=>`${id} ${name}`.toLowerCase().includes(query.toLowerCase()));
+ return <fieldset className="min-w-0"><legend className="mb-2 text-[10px] uppercase tracking-wider font-semibold text-slate-500">{label}</legend>
+  {options.length>12&&<input aria-label={`Rechercher ${label}`} placeholder="Rechercher…" value={query} onChange={e=>setQuery(e.target.value)} className={inputClass+' mb-2'}/>}
+  <div className={'grid gap-1.5 '+(options.length>12?'grid-cols-1 sm:grid-cols-2':'grid-cols-2')}>
+   {visible.map(([id,name])=>{const checked=selected(id);const n=count(id);return <button type="button" key={String(id)} aria-pressed={checked} title={`Après ${checked?'retrait ou sélection':'sélection'} : ${n} résultats`} onClick={()=>onSelect(id)} className={'flex items-center gap-2 text-left rounded-lg px-2 sm:px-2 py-2 sm:py-1 min-h-[40px] sm:min-h-[30px] text-xs transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none '+(checked?'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300':'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800')}><span className="flex-1">{name}</span><span className="text-[10px] opacity-60 font-mono">{n}</span>{checked&&<Check size={12}/>}</button>})}
+  </div>
+ </fieldset>;
+}
+function FilterPopover({label,children}) {
+ const [open,setOpen]=React.useState(false),[top,setTop]=React.useState(160);const ref=React.useRef(null);
+ React.useEffect(()=>{
+  if(!open)return;const close=e=>{if(!ref.current?.contains(e.target))ref.current.open=false;};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close);
+ },[open]);
+ return <details ref={ref} onToggle={e=>{setOpen(e.currentTarget.open);setTop(Math.max(64,Math.min(e.currentTarget.getBoundingClientRect().bottom+8,window.innerHeight-350)));}} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();ref.current.open=false;ref.current.querySelector('summary').focus();}}} className="relative">
+  <summary className="flex items-center justify-between gap-1 sm:gap-2 list-none cursor-pointer min-h-[40px] rounded-lg bg-slate-100 dark:bg-slate-800/70 px-2 sm:px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"><span className="truncate">{label}</span><ChevronDown size={13} className="text-slate-400"/></summary>
+  {open&&<div style={{'--filter-top':`${top}px`}} className="fixed left-3 right-3 top-[var(--filter-top)] sm:absolute sm:top-full sm:left-0 sm:right-auto sm:w-96 mt-2 max-h-[min(calc(100dvh-5rem),32rem)] overflow-y-auto z-40 rounded-xl bg-white dark:bg-slate-900 shadow-2xl p-3 space-y-3 ring-1 ring-slate-200 dark:ring-slate-800/80"><p className="text-[10px] text-slate-500">Nombre après action sur le critère</p>{children}</div>}
+ </details>;
+}
