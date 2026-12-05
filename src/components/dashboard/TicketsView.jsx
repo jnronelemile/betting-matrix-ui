@@ -137,6 +137,18 @@ export const isTicketLive = (ticket, currentNowMs) => {
   return ticket.legs.some(leg => isLegLive(leg, currentNowMs));
 };
 
+const confidenceStyles = {
+  GOLD: 'border-amber-400/70 bg-amber-100 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200',
+  PLATINUM: 'border-cyan-400/70 bg-cyan-100 text-cyan-900 dark:bg-cyan-400/20 dark:text-cyan-200',
+  SILVER: 'border-slate-400/70 bg-slate-200 text-slate-800 dark:bg-slate-400/20 dark:text-slate-100',
+};
+
+function ConfidenceBadge({category, level}) {
+  if (!category || typeof category !== 'string') return null;
+  const style = confidenceStyles[category] || 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
+  return <span title={`Confiance publiée · ${level}`} aria-label={`Confiance ${level} : ${category}`} className={`inline-flex items-center rounded border px-1 py-0 text-[9px] font-bold shrink-0 ${style}`}>{level==='sélection'?'• ':level==='ticket'?'Ticket · ':''}{category}</span>;
+}
+
 const TicketLeg = ({ leg, legIndex, onNavigate, nowMs, single = false }) => {
   const [expanded, setExpanded] = useState(false);
   const leagueCode = leg.League || 'ALL';
@@ -168,6 +180,7 @@ const TicketLeg = ({ leg, legIndex, onNavigate, nowMs, single = false }) => {
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
                   {displayAway}
                 </span>
+                {!single && <ConfidenceBadge category={leg.confidence_category} level="jambe" />}
                 {leg.Alpha && (
                   <span className="text-[10px] px-1.5 py-0.2 bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold rounded shrink-0">
                     ALPHA
@@ -251,11 +264,6 @@ const TicketLeg = ({ leg, legIndex, onNavigate, nowMs, single = false }) => {
       {expanded && (
         <div className="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            {leg.confidence_category && (
-              <Badge className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] px-2 py-0.5 rounded-md font-bold uppercase">
-                {leg.confidence_badge ? `${leg.confidence_badge} ` : ''}{leg.confidence_category}
-              </Badge>
-            )}
             {leg.Tier != null && (
               <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[11px] px-2 py-0.5 rounded-md font-bold">
                 Tier {leg.Tier}
@@ -437,6 +445,8 @@ const TicketCard = ({
             <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold border shadow-xs shrink-0 ${familyMeta.badgeClass}`}>
               {familyMeta.label}
             </span>
+            <ConfidenceBadge category={ticket.confidence_category} level="ticket" />
+            {legCount === 1 && !ticket.confidence_category && <ConfidenceBadge category={legs[0]?.confidence_category} level="sélection" />}
             {ticket.nom && (
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[220px]" title={ticket.nom}>
                 {ticket.nom}
