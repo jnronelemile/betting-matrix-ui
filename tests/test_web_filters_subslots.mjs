@@ -321,4 +321,33 @@ console.log('\n[TEST 4] Intégration dans MatchList.jsx : État, réinitialisati
   console.log('  ✓ Test 4 validé : Structure, synchronisation d\'état et règles de rendu validées.');
 }
 
-console.log('\n=== TOUS LES TESTS WEB-FILTERS-001 ONT RÉUSSI AVEC SUCCÈS (4/4) ===');
+// ---------------------------------------------------------------------------
+// TEST 5 : Non-régression avec squadAlertsOnly (WEB-009 Lot 2)
+// ---------------------------------------------------------------------------
+console.log('\n[TEST 5] Compatibilité sous-créneaux horaires + filtre squadAlertsOnly');
+{
+  const { INITIAL_FILTERS_STATE, filterMatches } = await import('../src/utils/filterPredicates.js');
+  const { getTpiMatchKey } = await import('../src/utils/teamPlayerIntelligenceLoader.js');
+  const sample = [
+    { League: 'Bundesliga', fotmob_match_id: '11', hours: '13:30' },
+    { League: 'Bundesliga', fotmob_match_id: '12', hours: '19:30' },
+    { League: 'SerieA', fotmob_match_id: '13', hours: '13:45' }
+  ];
+  const alertKeys = new Set([getTpiMatchKey(sample[0]), getTpiMatchKey(sample[1])]);
+  const alertFiltered = filterMatches(
+    sample,
+    { ...INITIAL_FILTERS_STATE, squadAlertsOnly: true },
+    { squadAlertMatchKeys: alertKeys }
+  );
+  const slotAndAlert = alertFiltered.filter(m => matchesTimeSlot(getLegSubTimeSlot(m), 'DEBUT_APRES_MIDI'));
+  assert.strictEqual(alertFiltered.length, 2);
+  assert.strictEqual(slotAndAlert.length, 1);
+  assert.strictEqual(slotAndAlert[0].fotmob_match_id, '11');
+
+  const matchListCode = fs.readFileSync(path.join(ROOT_DIR, 'src/components/MatchList.jsx'), 'utf-8');
+  assert(matchListCode.includes('SquadAlertBadge'));
+  assert(!matchListCode.includes('aria-modal'));
+  console.log('  ✓ Test 5 validé : Le cumul squadAlertsOnly + sous-créneaux horaires reste exact.');
+}
+
+console.log('\n=== TOUS LES TESTS WEB-FILTERS-001 ONT RÉUSSI AVEC SUCCÈS (5/5) ===');

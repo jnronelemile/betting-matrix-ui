@@ -1,0 +1,1461 @@
+{
+  "analyses": [
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "5841de3df6c30b98bdb202ab39baf4a252174f97672b905680a64d1e41d48fc2",
+      "match_id": "5803687",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "JEF United Chiba : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour JEF United Chiba, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:40.302375+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/kashima-antlers-vs-jef-united-chiba/1nn02x"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "9756",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T04:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "f8bc642652c928d6142435f2b1b4fea939f001c920aa1b324b32a3063332edb2",
+      "match_id": "5803687",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Kashima Antlers : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Kashima Antlers, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:40.302375+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/kashima-antlers-vs-jef-united-chiba/1nn02x"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "4397",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T04:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "9a75b08f05a5a8b24c41db693735e7d76979efc46170d0cc7bb01468989dd5bc",
+      "match_id": "5803693",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Tokyo Verdy : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Tokyo Verdy, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:51.026847+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/tokyo-verdy-vs-kyoto-sanga-fc/1swn8p"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "6223",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "68c7837b8d3e965e8042acfaf1cbdea00bda3c05834d1631e1f9bea50dab453e",
+      "match_id": "5803693",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Kyoto Sanga FC : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Kyoto Sanga FC, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:51.026847+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/tokyo-verdy-vs-kyoto-sanga-fc/1swn8p"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "8542",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "ea5305779bbc870c48dd6d45bbac7119b5e38e324e3315d43c3f0ed5d2214cee",
+      "match_id": "5803692",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Urawa Red Diamonds : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Urawa Red Diamonds, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:57.266314+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/urawa-red-diamonds-vs-nagoya-grampus/1oghot"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "6244",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "104ce286bb7088207c022f5b1c3d725295e0a6eaf0938c611b58737ffd081a29",
+      "match_id": "5803692",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Nagoya Grampus : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Nagoya Grampus, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:27:57.266314+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/urawa-red-diamonds-vs-nagoya-grampus/1oghot"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "8006",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "3d73aede442b27482e013a8a3832cb22f6c463d02b34f9e7a2d8b52831d3a8c4",
+      "match_id": "5803686",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Cerezo Osaka : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Cerezo Osaka, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:28:03.529334+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/cerezo-osaka-vs-mito-hollyhock/6eb0l1c"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "4692",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "240331c51e402757d4bd43d1a602ebc58c2e0a62bbd679e22548bcd002569046",
+      "match_id": "5803686",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Mito Hollyhock : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Mito Hollyhock, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:28:03.529334+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/cerezo-osaka-vs-mito-hollyhock/6eb0l1c"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "162195",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "01935439e7a9732e1082d2740f55649f6cf15bc56df5a1357f1597f0421c9930",
+      "match_id": "5803694",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "V-Varen Nagasaki : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour V-Varen Nagasaki, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:28:10.373884+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/shimizu-s-pulse-vs-v-varen-nagasaki/91mqz4h"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "194016",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T19:38:05.529139+00:00",
+      "input_hash": "0c974a667dbcf1cce9f5e239a0b4e51e46782eba8a789264a7b4c8dc29aa1ed3",
+      "match_id": "5803694",
+      "observation_ids": [],
+      "status": "stale",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Shimizu S-Pulse : 0 joueur(s) signalé(s) par FotMob ; couverture unknown."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Signalements fournisseur ; confirmation officielle non recueillie.",
+            "Temporalité non établie en l’absence de transition documentée."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Shimizu S-Pulse, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-04T15:28:10.373884+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/shimizu-s-pulse-vs-v-varen-nagasaki/91mqz4h"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "4426",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-05T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.670338+00:00",
+      "input_hash": "8583599103a722714765c52b20cc9b74c14f244e62b3354bd555539683ed83a3",
+      "match_id": "5803691",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Sanfrecce Hiroshima : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Sanfrecce Hiroshima, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:38.917844+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/vissel-kobe-vs-sanfrecce-hiroshima/zgb6o"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "6224",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.671250+00:00",
+      "input_hash": "8ef7d76aafcae30dbc5705a9fd42761a3a93f852edfb9f6e4d1694ee31a5375f",
+      "match_id": "5803691",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Vissel Kobe : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Vissel Kobe, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:38.917844+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/vissel-kobe-vs-sanfrecce-hiroshima/zgb6o"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "4688",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T05:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.671823+00:00",
+      "input_hash": "bb267d5a80a2240bcff6fcccdd6e066613c950ad8b5b817ceb5275f2707cded9",
+      "match_id": "5803688",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Gamba Osaka : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Gamba Osaka, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:47.708778+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/yokohama-fmarinos-vs-gamba-osaka/1fl420"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "6582",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.672369+00:00",
+      "input_hash": "f0403cc38664aba616c5600cd6e4eb58f880b887958477dfe281cec7712ffeb6",
+      "match_id": "5803688",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Yokohama F.Marinos : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Yokohama F.Marinos, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:47.708778+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/yokohama-fmarinos-vs-gamba-osaka/1fl420"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "6581",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T06:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.672876+00:00",
+      "input_hash": "6e25c4a2955d5f012878abd654882ec396de186edabf7f8c44965895db8d62a4",
+      "match_id": "5803689",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Kashiwa Reysol : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Kashiwa Reysol, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:54.957572+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/avispa-fukuoka-vs-kashiwa-reysol/2dq7wo"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "8699",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T07:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.673331+00:00",
+      "input_hash": "339d17d5a2392487056a264f78a0fe85c12cb982f75abe07aec37d0534aca5f9",
+      "match_id": "5803689",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Avispa Fukuoka : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Avispa Fukuoka, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:27:54.957572+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/avispa-fukuoka-vs-kashiwa-reysol/2dq7wo"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "8270",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T07:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.673828+00:00",
+      "input_hash": "adfec2cefd3fb088f438c0b7c8e6a9c67cd5fa7b9268e39577442d57082d625d",
+      "match_id": "5803690",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Machida Zelvia : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Machida Zelvia, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:28:03.750428+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/fagiano-okayama-fc-vs-machida-zelvia/tk90kp8"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "194011",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T07:00:00+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-06T01:45:33.674362+00:00",
+      "input_hash": "795bed3d75db41beb5778d677d16e6f48605f67bd833cebab294330849eac3ed",
+      "match_id": "5803690",
+      "observation_ids": [],
+      "status": "current",
+      "structured": {
+        "availability_assessment": {
+          "alert": null,
+          "disruption_state": "not_evaluable",
+          "reasons": [
+            "SQUAD_COVERAGE_UNKNOWN"
+          ],
+          "result": "not_evaluable"
+        },
+        "player_significance": [],
+        "rules_version": "data_005_v1",
+        "synthesis": {
+          "findings": [],
+          "interpretation": null,
+          "main_information": {
+            "claim_ids": [
+              "coverage"
+            ],
+            "classification": "fact",
+            "observation_ids": [],
+            "text": "Fagiano Okayama FC : couverture FotMob unknown sans joueur signalé pour le match du 2026-12-06."
+          },
+          "sectors": [],
+          "uncertainties": [
+            "Couverture FotMob unknown : liste complète des indisponibles non garantie."
+          ]
+        },
+        "task_id": "DATA-005"
+      },
+      "supplements": [
+        {
+          "claim": "FotMob : couverture unknown pour Fagiano Okayama FC, 0 joueur(s) signalé(s).",
+          "claim_id": "coverage",
+          "classification": "provider_reported",
+          "evidence": [
+            {
+              "collected_at": "2026-12-06T01:28:03.750428+00:00",
+              "note": "Provider assertion; no official confirmation.",
+              "published_at": null,
+              "source": "fotmob",
+              "source_updated_at": null,
+              "url": "https://www.fotmob.com/matches/fagiano-okayama-fc-vs-machida-zelvia/tk90kp8"
+            }
+          ],
+          "observation_ids": []
+        }
+      ],
+      "team_id": "164739",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-06T07:00:00+00:00"
+    }
+  ],
+  "batch_id": "matches_to_predict_week_01_decembre_2026_68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+  "batch_path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-01-Decembre-2026.json",
+  "batch_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+  "fixtures": [
+    {
+      "canonical_match_id": null,
+      "collected_at": null,
+      "errors": [
+        "KICKOFF_REACHED_BEFORE_PUBLICATION"
+      ],
+      "evidence": null,
+      "kickoff_utc": "2026-12-04T09:30:00+00:00",
+      "league_id": 308,
+      "match_id": "5803685",
+      "season": null,
+      "status": "skipped_started",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "FC Tokyo",
+          "players": [],
+          "team_id": null
+        },
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Kawasaki Frontale",
+          "players": [],
+          "team_id": null
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:27:40.302375+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:27:40.302375+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/kashima-antlers-vs-jef-united-chiba/1nn02x"
+      },
+      "kickoff_utc": "2026-12-05T04:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803687",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "JEF United Chiba",
+          "players": [],
+          "team_id": "9756"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Kashima Antlers",
+          "players": [],
+          "team_id": "4397"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:27:51.026847+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:27:51.026847+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/tokyo-verdy-vs-kyoto-sanga-fc/1swn8p"
+      },
+      "kickoff_utc": "2026-12-05T05:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803693",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Tokyo Verdy",
+          "players": [],
+          "team_id": "6223"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Kyoto Sanga FC",
+          "players": [],
+          "team_id": "8542"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:27:57.266314+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:27:57.266314+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/urawa-red-diamonds-vs-nagoya-grampus/1oghot"
+      },
+      "kickoff_utc": "2026-12-05T05:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803692",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Urawa Red Diamonds",
+          "players": [],
+          "team_id": "6244"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Nagoya Grampus",
+          "players": [],
+          "team_id": "8006"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:28:03.529334+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:28:03.529334+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/cerezo-osaka-vs-mito-hollyhock/6eb0l1c"
+      },
+      "kickoff_utc": "2026-12-05T06:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803686",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Cerezo Osaka",
+          "players": [],
+          "team_id": "4692"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Mito Hollyhock",
+          "players": [],
+          "team_id": "162195"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:28:10.373884+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:28:10.373884+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/shimizu-s-pulse-vs-v-varen-nagasaki/91mqz4h"
+      },
+      "kickoff_utc": "2026-12-05T06:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803694",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "V-Varen Nagasaki",
+          "players": [],
+          "team_id": "194016"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Shimizu S-Pulse",
+          "players": [],
+          "team_id": "4426"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-06T01:27:38.917844+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-06T01:27:38.917844+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/vissel-kobe-vs-sanfrecce-hiroshima/zgb6o"
+      },
+      "kickoff_utc": "2026-12-06T05:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803691",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Sanfrecce Hiroshima",
+          "players": [],
+          "team_id": "6224"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Vissel Kobe",
+          "players": [],
+          "team_id": "4688"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-06T01:27:47.708778+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-06T01:27:47.708778+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/yokohama-fmarinos-vs-gamba-osaka/1fl420"
+      },
+      "kickoff_utc": "2026-12-06T06:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803688",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Gamba Osaka",
+          "players": [],
+          "team_id": "6582"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Yokohama F.Marinos",
+          "players": [],
+          "team_id": "6581"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-06T01:27:54.957572+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-06T01:27:54.957572+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/avispa-fukuoka-vs-kashiwa-reysol/2dq7wo"
+      },
+      "kickoff_utc": "2026-12-06T07:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803689",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Kashiwa Reysol",
+          "players": [],
+          "team_id": "8699"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Avispa Fukuoka",
+          "players": [],
+          "team_id": "8270"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-06T01:28:03.750428+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-06T01:28:03.750428+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/fagiano-okayama-fc-vs-machida-zelvia/tk90kp8"
+      },
+      "kickoff_utc": "2026-12-06T07:00:00+00:00",
+      "league_id": 308,
+      "match_id": "5803690",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Machida Zelvia",
+          "players": [],
+          "team_id": "194011"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Fagiano Okayama FC",
+          "players": [],
+          "team_id": "164739"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-06T01:28:03.753268+00:00",
+  "league_id": 308,
+  "league_slug": "j1_league",
+  "mode": "update",
+  "provider_league_id": 223,
+  "run_id": null,
+  "schema_version": "1.2.0",
+  "storage": "batch",
+  "task_id": "DATA-004"
+}

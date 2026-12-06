@@ -27,6 +27,8 @@ import { TeamLogo, LeagueLogo, getLeagueDisplayName, getLeagueCountryLabel } fro
 import { useFavorites } from '../context/FavoritesContext.jsx';
 import { GroupManagerModal } from './favorites/GroupManagerModal.jsx';
 import { getLateGameSignals } from '../utils/filterPredicates';
+import { SquadAlertBadge } from './SquadAlertBadge';
+import { getTpiMatchKey } from '../utils/teamPlayerIntelligenceLoader';
 
 // Libellés compacts et conviviaux pour la navigation progressive par sous-créneaux (WEB-FILTERS-001)
 const MACRO_ALL_LABELS = {
@@ -80,7 +82,16 @@ const formatDateShort = (dateStr) => {
  * 2. Équipes sur 2 lignes nettes avec écussons (Domicile au-dessus, Extérieur en dessous)
  * 3. Signaux analytiques critiques (sans badge "Standard" non-informatif)
  */
-function MatchCard({ match, isSelected, onSelectMatch, isMultiDate = false, currentTime, onOpenClassify }) {
+function MatchCard({
+  match,
+  isSelected,
+  onSelectMatch,
+  isMultiDate = false,
+  currentTime,
+  onOpenClassify,
+  matchAlertInfo = null,
+  onOpenTeams = null
+}) {
   const { isMatchFavorite, toggleMatchFavorite, getMatchFavorite, getGroup } = useFavorites();
   const isFav = isMatchFavorite(match);
   const favoriteData = isFav ? getMatchFavorite(match) : null;
@@ -192,15 +203,31 @@ function MatchCard({ match, isSelected, onSelectMatch, isMultiDate = false, curr
       <div className="flex flex-col gap-1.5 min-w-0 pl-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <TeamLogo teamName={rawHome} league={match.League} size="sm" alt={homeDisplay} />
-          <span className="font-sans font-semibold text-[13px] text-slate-900 dark:text-slate-100 leading-tight truncate">
-            {homeDisplay}
-          </span>
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="font-sans font-semibold text-[13px] text-slate-900 dark:text-slate-100 leading-tight truncate">
+              {homeDisplay}
+            </span>
+            <SquadAlertBadge
+              teamName={homeDisplay}
+              alertInfo={matchAlertInfo?.teams?.[0]}
+              onOpenTeams={onOpenTeams ? () => onOpenTeams(match) : null}
+              compact
+            />
+          </div>
         </div>
         <div className="flex items-center gap-2 min-w-0">
           <TeamLogo teamName={rawAway} league={match.League} size="sm" alt={awayDisplay} />
-          <span className="font-sans font-medium text-[13px] text-slate-700 dark:text-slate-300 leading-tight truncate">
-            {awayDisplay}
-          </span>
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="font-sans font-medium text-[13px] text-slate-700 dark:text-slate-300 leading-tight truncate">
+              {awayDisplay}
+            </span>
+            <SquadAlertBadge
+              teamName={awayDisplay}
+              alertInfo={matchAlertInfo?.teams?.[1]}
+              onOpenTeams={onOpenTeams ? () => onOpenTeams(match) : null}
+              compact
+            />
+          </div>
         </div>
       </div>
 
@@ -272,7 +299,15 @@ function MatchCard({ match, isSelected, onSelectMatch, isMultiDate = false, curr
   );
 }
 
-export function MatchList({ matches, selectedMatch, onSelectMatch, isScrolled = false, onScrollChange }) {
+export function MatchList({
+  matches,
+  selectedMatch,
+  onSelectMatch,
+  isScrolled = false,
+  onScrollChange,
+  tpiAlertsByMatchKey = null,
+  onOpenMatchTeams = null
+}) {
   const [collapsedDates, setCollapsedDates] = useState({});
   const [showLiveOnly, setShowLiveOnly] = useState(false);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('ALL');
@@ -919,6 +954,9 @@ export function MatchList({ matches, selectedMatch, onSelectMatch, isScrolled = 
                   selectedMatch.Matchup === match.Matchup
                 );
 
+                const tpiKey = getTpiMatchKey(match);
+                const matchAlertInfo = tpiKey && tpiAlertsByMatchKey instanceof Map ? tpiAlertsByMatchKey.get(tpiKey) || null : null;
+
                 return (
                   <MatchCard
                     key={match.Match_ID || `${date}-${idx}`}
@@ -928,6 +966,8 @@ export function MatchList({ matches, selectedMatch, onSelectMatch, isScrolled = 
                     isMultiDate={sortedDates.length > 1}
                     currentTime={currentTime}
                     onOpenClassify={(m) => setClassifyMatch(m)}
+                    matchAlertInfo={matchAlertInfo}
+                    onOpenTeams={onOpenMatchTeams}
                   />
                 );
               })}

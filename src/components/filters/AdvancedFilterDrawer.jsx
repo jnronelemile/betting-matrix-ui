@@ -33,6 +33,8 @@ export function AdvancedFilterDrawer({
   baseMatches = [],
   filteredMatchesCount = 0,
   activeFiltersCount = 0,
+  filterContext = null,
+  tpiFilterAvailability = null,
 }) {
   // États de dépliage des sections secondaires (toujours appelés de manière inconditionnelle)
   const [openComplementaires, setOpenComplementaires] = React.useState(false);
@@ -58,6 +60,7 @@ export function AdvancedFilterDrawer({
     if (safeFilters.streakConfirmedOnly) count++;
     if (safeFilters.undervaluedTeamOnly) count++;
     if (safeFilters.fireMomentumOnly) count++;
+    if (safeFilters.squadAlertsOnly) count++;
     return count;
   }, [safeFilters]);
 
@@ -99,10 +102,13 @@ export function AdvancedFilterDrawer({
     onToggle,
     whatIfCount,
     compact = false,
+    statusToken = null,
+    forceDisabled = false,
   }) => {
     // Un critère actif peut TOUJOURS être décoché.
-    // Un critère inactif dont le whatIfCount vaut 0 est désactivé pour éviter les impasses.
-    const isDisabled = !isActive && whatIfCount === 0;
+    // Un critère inactif dont le whatIfCount vaut 0 ou dont la source n'est pas prête est désactivé.
+    const isDisabled = !isActive && (forceDisabled || whatIfCount === 0);
+    const badgeLabel = isActive ? `Actif (${filteredMatchesCount})` : statusToken != null ? `(${statusToken})` : `(${whatIfCount})`;
 
     return (
       <div
@@ -156,7 +162,7 @@ export function AdvancedFilterDrawer({
                   ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'}
             `}>
-              {isActive ? `Actif (${filteredMatchesCount})` : `(${whatIfCount})`}
+              {badgeLabel}
             </span>
           </div>
 
@@ -270,7 +276,7 @@ export function AdvancedFilterDrawer({
                 icon: <Trophy size={12} className="text-amber-500" />,
                 isActive: safeFilters.masterPicksOnly,
                 onToggle: () => onToggleFilter('masterPicksOnly'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'masterPicksOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'masterPicksOnly', null, filterContext),
               })}
 
               {renderFilterRow({
@@ -280,7 +286,7 @@ export function AdvancedFilterDrawer({
                 icon: <Ticket size={12} className="text-blue-500" />,
                 isActive: safeFilters.inTicketsOnly,
                 onToggle: () => onToggleFilter('inTicketsOnly'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'inTicketsOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'inTicketsOnly', null, filterContext),
               })}
 
               {renderFilterRow({
@@ -290,7 +296,24 @@ export function AdvancedFilterDrawer({
                 icon: <Activity size={12} className="text-emerald-500" />,
                 isActive: safeFilters.superSignalsAny,
                 onToggle: () => onToggleFilter('superSignalsAny'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'superSignalsAny'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'superSignalsAny', null, filterContext),
+              })}
+
+              {renderFilterRow({
+                id: 'squadAlertsOnly',
+                label: 'Alertes effectif',
+                desc:
+                  tpiFilterAvailability && !tpiFilterAvailability.ready
+                    ? tpiFilterAvailability.title
+                    : tpiFilterAvailability?.hasIntegrityWarning
+                      ? `${tpiFilterAvailability.title} — Rencontres avec au moins une alerte DATA-005 active`
+                      : 'Rencontres comportant au moins une alerte effectif DATA-005 active (modérée ou élevée)',
+                icon: <AlertTriangle size={12} className="text-amber-500" />,
+                isActive: safeFilters.squadAlertsOnly,
+                onToggle: () => onToggleFilter('squadAlertsOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'squadAlertsOnly', null, filterContext),
+                statusToken: tpiFilterAvailability && !tpiFilterAvailability.ready ? tpiFilterAvailability.countToken : null,
+                forceDisabled: Boolean(tpiFilterAvailability && !tpiFilterAvailability.ready),
               })}
 
               {renderFilterRow({
@@ -299,7 +322,7 @@ export function AdvancedFilterDrawer({
                 icon: <Activity size={12} className="text-indigo-500" />,
                 isActive: (safeFilters.lateGameTypes || []).length > 0,
                 onToggle: () => onToggleFilter('lateGameTypes'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes', null, filterContext),
               })}
               <div className="ml-2 pl-2.5 border-l-2 border-indigo-500/25 space-y-1.5 py-0.5">
                 <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Types de signal (OU)</span>
@@ -308,7 +331,7 @@ export function AdvancedFilterDrawer({
                     id: type.id, label: type.label, desc: type.id,
                     isActive: (safeFilters.lateGameTypes || []).includes(type.id),
                     onToggle: () => onToggleFilter('lateGameTypes', type.id),
-                    whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes', type.id),
+                    whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'lateGameTypes', type.id, filterContext),
                     compact: true,
                   }))}
                 </div>
@@ -329,7 +352,7 @@ export function AdvancedFilterDrawer({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {SUPER_SIGNAL_KEYS.map(ss => {
                     const isSsActive = (safeFilters.superSignalsSpecific || []).includes(ss.id);
-                    const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'superSignalsSpecific', ss.id);
+                    const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'superSignalsSpecific', ss.id, filterContext);
                     return renderFilterRow({
                       id: ss.id,
                       label: ss.label,
@@ -350,7 +373,7 @@ export function AdvancedFilterDrawer({
                 icon: <Target size={12} className="text-emerald-500" />,
                 isActive: safeFilters.streakConfirmedOnly,
                 onToggle: () => onToggleFilter('streakConfirmedOnly'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'streakConfirmedOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'streakConfirmedOnly', null, filterContext),
               })}
 
               {renderFilterRow({
@@ -360,7 +383,7 @@ export function AdvancedFilterDrawer({
                 icon: <Scale size={12} className="text-indigo-500" />,
                 isActive: safeFilters.undervaluedTeamOnly,
                 onToggle: () => onToggleFilter('undervaluedTeamOnly'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'undervaluedTeamOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'undervaluedTeamOnly', null, filterContext),
               })}
 
               {renderFilterRow({
@@ -370,7 +393,7 @@ export function AdvancedFilterDrawer({
                 icon: <Flame size={12} className="text-orange-500" />,
                 isActive: safeFilters.fireMomentumOnly,
                 onToggle: () => onToggleFilter('fireMomentumOnly'),
-                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'fireMomentumOnly'),
+                whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'fireMomentumOnly', null, filterContext),
               })}
             </div>
           </section>
@@ -407,7 +430,7 @@ export function AdvancedFilterDrawer({
                   desc: 'Probabilités 1X2 actives et non interdites par le Risk Manager',
                   isActive: safeFilters.market1X2UnblockedOnly,
                   onToggle: () => onToggleFilter('market1X2UnblockedOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'market1X2UnblockedOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'market1X2UnblockedOnly', null, filterContext),
                   compact: true,
                 })}
 
@@ -417,7 +440,7 @@ export function AdvancedFilterDrawer({
                   desc: 'Probabilités Buts actives et marché Over 2.5 non exclu',
                   isActive: safeFilters.marketGoalsUnblockedOnly,
                   onToggle: () => onToggleFilter('marketGoalsUnblockedOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'marketGoalsUnblockedOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'marketGoalsUnblockedOnly', null, filterContext),
                   compact: true,
                 })}
 
@@ -428,7 +451,7 @@ export function AdvancedFilterDrawer({
                   icon: <AlertTriangle size={12} className="text-amber-500" />,
                   isActive: safeFilters.streakWarningOnly,
                   onToggle: () => onToggleFilter('streakWarningOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'streakWarningOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'streakWarningOnly', null, filterContext),
                   compact: true,
                 })}
               </div>
@@ -472,7 +495,7 @@ export function AdvancedFilterDrawer({
                   icon: <ShieldCheck size={12} className="text-emerald-500" />,
                   isActive: safeFilters.operationalCleanOnly,
                   onToggle: () => onToggleFilter('operationalCleanOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'operationalCleanOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'operationalCleanOnly', null, filterContext),
                   compact: true,
                 })}
 
@@ -483,7 +506,7 @@ export function AdvancedFilterDrawer({
                   icon: <AlertTriangle size={12} className="text-rose-500" />,
                   isActive: safeFilters.killSwitchActiveOnly,
                   onToggle: () => onToggleFilter('killSwitchActiveOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'killSwitchActiveOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'killSwitchActiveOnly', null, filterContext),
                   compact: true,
                 })}
 
@@ -493,7 +516,7 @@ export function AdvancedFilterDrawer({
                   desc: 'Au moins un marché frappé d\'un veto spécifique (blocked_markets)',
                   isActive: safeFilters.hasBlockedMarketsOnly,
                   onToggle: () => onToggleFilter('hasBlockedMarketsOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'hasBlockedMarketsOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'hasBlockedMarketsOnly', null, filterContext),
                   compact: true,
                 })}
 
@@ -503,7 +526,7 @@ export function AdvancedFilterDrawer({
                   desc: 'Vulnérabilité tactique identifiée sur le favori du marché',
                   isActive: safeFilters.falseFavoriteAlertOnly,
                   onToggle: () => onToggleFilter('falseFavoriteAlertOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'falseFavoriteAlertOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'falseFavoriteAlertOnly', null, filterContext),
                   compact: true,
                 })}
               </div>
@@ -542,7 +565,7 @@ export function AdvancedFilterDrawer({
                   desc: 'Couverture complète des projections statistiques modélisées : SHOTS, SOT et THROWS',
                   isActive: safeFilters.fullPropsOnly,
                   onToggle: () => onToggleFilter('fullPropsOnly'),
-                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'fullPropsOnly'),
+                  whatIfCount: computeWhatIfCount(baseMatches, safeFilters, 'fullPropsOnly', null, filterContext),
                   compact: true,
                 })}
               </div>

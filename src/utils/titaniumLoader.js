@@ -152,7 +152,14 @@ export const VERIFIED_ALIASES = {
   'atalanta bc': 'atalanta',
   'ss lazio': 'lazio',
   'cagliari calcio': 'cagliari',
-  'parma calcio 1913': 'parma'
+  'parma calcio 1913': 'parma',
+  // WEB-009 Lot 1 — verified aliases for B3 unmatched batch fixtures
+  'bayern munich': 'bayern munchen',
+  'sc paderborn 07': 'paderborn',
+  'tsg hoffenheim': 'hoffenheim',
+  'fsv mainz 05': 'mainz 05',
+  'lr vicenza': 'vicenza',
+  'volos nfc': 'nfc volos'
 };
 
 export function getCanonicalTokens(name) {
