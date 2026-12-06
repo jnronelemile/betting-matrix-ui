@@ -16,9 +16,12 @@ import {
   Target,
   Shield,
   Info,
-  RotateCcw
+  RotateCcw,
+  AlertTriangle
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
+import { TeamLogo } from '../../utils/teamLogos';
+import { groupH2hStreaks } from '../../utils/seriesH2hAttribution';
 
 const TREND_FAMILY_CONFIG = {
   CORNERS: {
@@ -89,8 +92,12 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   }
 
   const { streaks, goal_distribution, metadata, fatigue_profile, live_indices, game_state_distribution, descriptive_trends } = stats;
-  const homeTeam = match?.displayHome || match?.shortHome || match?.Matchup?.split(' vs ')[0] || 'Home';
-  const awayTeam = match?.displayAway || match?.shortAway || match?.Matchup?.split(' vs ')[1] || 'Away';
+  const matchupParts = (match?.Matchup || '').split(' vs ');
+  const metaFixtureParts = (metadata?.fixture || '').split(' vs ');
+  const rawHome = matchupParts[0]?.trim() || metaFixtureParts[0]?.trim() || '';
+  const rawAway = matchupParts[1]?.trim() || metaFixtureParts[1]?.trim() || '';
+  const homeTeam = match?.displayHome || match?.shortHome || rawHome || 'Home';
+  const awayTeam = match?.displayAway || match?.shortAway || rawAway || 'Away';
 
   // Descriptive Trends calculations (TKT-001 - Lot B)
   const trendContexts = descriptive_trends?.contexts || {};
@@ -147,9 +154,22 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   const homeStreaks = streaks.team_streaks?.home || [];
   const awayStreaks = streaks.team_streaks?.away || [];
   const h2hStreaks = streaks.h2h_streaks || [];
+  const h2hGrouped = groupH2hStreaks(h2hStreaks, stats, match);
 
   const displayedHomeStreaks = isHomeExpanded ? homeStreaks : homeStreaks.slice(0, INITIAL_VISIBLE_COUNT);
   const displayedAwayStreaks = isAwayExpanded ? awayStreaks : awayStreaks.slice(0, INITIAL_VISIBLE_COUNT);
+
+  const getStreakIcon = (cleanLabel) => {
+    const lower = (cleanLabel || '').toLowerCase();
+    if (lower.includes('corner')) return <Zap size={12} className="text-blue-500 shrink-0" />;
+    if (lower.includes('card') || lower.includes('foul')) return <ShieldAlert size={12} className="text-amber-500 shrink-0" />;
+    if (lower.includes('goal') || lower.includes('score') || lower.includes('btts') || lower.includes('clean') || lower.includes('conceded')) {
+      return <Goal size={12} className="text-emerald-500 shrink-0" />;
+    }
+    if (lower.includes('sot') || lower.includes('shot') || lower.includes('first')) return <Target size={12} className="text-indigo-500 shrink-0" />;
+    if (lower.includes('save') || lower.includes('keeper')) return <Shield size={12} className="text-teal-500 shrink-0" />;
+    return <TrendingUp size={12} className="text-slate-400 dark:text-slate-500 shrink-0" />;
+  };
 
   // Helper to parse streak string cleanly without losing labels or values
   const parseStreak = (streakStr) => {
@@ -166,15 +186,7 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
     const cleanLabel = rawLabel.replace(/\([^)]+\)/, '').trim();
     const teamPrefix = teamMatch ? teamMatch[1].trim() : null;
 
-    const lower = cleanLabel.toLowerCase();
-    let icon = <TrendingUp size={12} className="text-slate-400 dark:text-slate-500" />;
-    if (lower.includes('corner')) icon = <Zap size={12} className="text-blue-500 shrink-0" />;
-    else if (lower.includes('card') || lower.includes('foul')) icon = <ShieldAlert size={12} className="text-amber-500 shrink-0" />;
-    else if (lower.includes('goal') || lower.includes('score') || lower.includes('btts') || lower.includes('clean')) icon = <Goal size={12} className="text-emerald-500 shrink-0" />;
-    else if (lower.includes('sot') || lower.includes('shot') || lower.includes('first')) icon = <Target size={12} className="text-indigo-500 shrink-0" />;
-    else if (lower.includes('save') || lower.includes('keeper')) icon = <Shield size={12} className="text-teal-500 shrink-0" />;
-
-    return { label: cleanLabel, value, teamPrefix, icon };
+    return { label: cleanLabel, value, teamPrefix, icon: getStreakIcon(cleanLabel) };
   };
 
   const renderStreakRow = (streakStr, idx, isHomeSide) => {
@@ -386,47 +398,169 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
         </div>
       </div>
 
-      {/* 2. Head-to-Head History (Dense Grid / Dual-Theme Compatible) */}
+      {/* 2. Head-to-Head History (3 Explicit Groups + Fail-Closed Indeterminate) */}
       <div className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
               <Users size={16} />
             </div>
-            <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-xs sm:text-sm">
+            <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-xs sm:text-sm truncate">
               Head-to-Head History
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-slate-400">
-            {h2hStreaks.length} confrontation{h2hStreaks.length > 1 ? 's' : ''} directe{h2hStreaks.length > 1 ? 's' : ''}
+          <span
+            data-testid="h2h-series-count"
+            className="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0"
+          >
+            {h2hGrouped.totalSeriesCount} série{h2hGrouped.totalSeriesCount > 1 ? 's' : ''} H2H
           </span>
         </div>
 
-        {h2hStreaks.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            {h2hStreaks.map((streak, idx) => {
-              const { label, value, icon } = parseStreak(streak);
-              return (
-                <div
-                  key={idx}
-                  className="bg-slate-50 dark:bg-slate-950/60 p-2.5 rounded-lg border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between gap-2 hover:border-indigo-500/30 transition-colors"
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="text-slate-400 dark:text-slate-500 shrink-0">{icon}</span>
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 break-words leading-tight" title={label}>
-                      {label}
+        {h2hGrouped.totalSeriesCount > 0 ? (
+          <div className="flex flex-col gap-3">
+            {[
+              {
+                key: 'home',
+                testId: 'h2h-group-home',
+                title: homeTeam,
+                badgeText: `DOM • ${h2hGrouped.home.length}`,
+                items: h2hGrouped.home,
+                borderClass: 'border-emerald-500/25 dark:border-emerald-500/20',
+                headerBgClass: 'bg-emerald-500/5 dark:bg-emerald-500/10',
+                badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+                valueClass: 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/25',
+                iconEl: (
+                  <TeamLogo
+                    teamName={rawHome || homeTeam}
+                    league={match?.League || match?.league || metadata?.competition || null}
+                    size="sm"
+                    alt={homeTeam}
+                  />
+                )
+              },
+              {
+                key: 'away',
+                testId: 'h2h-group-away',
+                title: awayTeam,
+                badgeText: `EXT • ${h2hGrouped.away.length}`,
+                items: h2hGrouped.away,
+                borderClass: 'border-blue-500/25 dark:border-blue-500/20',
+                headerBgClass: 'bg-blue-500/5 dark:bg-blue-500/10',
+                badgeClass: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+                valueClass: 'text-blue-700 dark:text-blue-300 bg-blue-500/10 dark:bg-blue-500/15 border-blue-500/25',
+                iconEl: (
+                  <TeamLogo
+                    teamName={rawAway || awayTeam}
+                    league={match?.League || match?.league || metadata?.competition || null}
+                    size="sm"
+                    alt={awayTeam}
+                  />
+                )
+              },
+              {
+                key: 'match',
+                testId: 'h2h-group-match',
+                title: 'Total du match',
+                badgeText: `MATCH • ${h2hGrouped.match.length}`,
+                items: h2hGrouped.match,
+                borderClass: 'border-indigo-500/25 dark:border-indigo-500/20',
+                headerBgClass: 'bg-indigo-500/5 dark:bg-indigo-500/10',
+                badgeClass: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+                valueClass: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 dark:bg-indigo-500/15 border-indigo-500/20',
+                iconEl: <Scale size={14} className="text-indigo-500 shrink-0" />
+              }
+            ].map(group => (
+              <div
+                key={group.key}
+                data-testid={group.testId}
+                className={`rounded-xl border ${group.borderClass} bg-slate-50/50 dark:bg-slate-950/40 overflow-hidden`}
+              >
+                <div className={`flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-200/70 dark:border-slate-800/70 ${group.headerBgClass}`}>
+                  <div className="flex items-center gap-2 min-w-0">
+                    {group.iconEl}
+                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={group.title}>
+                      {group.title}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 dark:bg-indigo-500/15 px-1.5 py-0.5 rounded border border-indigo-500/20 shrink-0">
-                    {value || '--'}
+                  <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${group.badgeClass}`}>
+                    {group.badgeText}
                   </span>
                 </div>
-              );
-            })}
+
+                {group.items.length > 0 ? (
+                  <div className="p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                    {group.items.map((item, idx) => (
+                      <div
+                        key={`${group.key}-${idx}`}
+                        title={item.raw}
+                        className="bg-white dark:bg-slate-900/90 px-2.5 py-2 rounded-lg border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2"
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="text-slate-400 dark:text-slate-500 shrink-0">
+                            {getStreakIcon(item.displayLabel)}
+                          </span>
+                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 break-words leading-tight">
+                            {item.displayLabel}
+                          </span>
+                        </div>
+                        <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${group.valueClass}`}>
+                          {item.value || '--'}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="px-3 py-2 text-[11px] text-slate-400 dark:text-slate-500 italic">
+                    Aucune série H2H dédiée
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {h2hGrouped.indeterminate.length > 0 && (
+              <div
+                data-testid="h2h-group-indeterminate"
+                className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 overflow-hidden"
+              >
+                <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-amber-500/20">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <AlertTriangle size={14} className="text-amber-500 shrink-0" />
+                    <span className="text-xs font-bold text-amber-800 dark:text-amber-300 truncate">
+                      Périmètre indéterminé
+                    </span>
+                  </div>
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 shrink-0">
+                    INDÉTERMINÉ • {h2hGrouped.indeterminate.length}
+                  </span>
+                </div>
+                <div className="p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                  {h2hGrouped.indeterminate.map((item, idx) => (
+                    <div
+                      key={`indeterminate-${idx}`}
+                      title={item.raw}
+                      className="bg-white dark:bg-slate-900/90 px-2.5 py-2 rounded-lg border border-amber-500/30 flex items-center justify-between gap-2"
+                    >
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-amber-500 shrink-0">
+                          {getStreakIcon(item.displayLabel)}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 break-words leading-tight">
+                          {item.displayLabel}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30 shrink-0">
+                        {item.value || '--'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <div className="py-4 text-center text-slate-400 text-xs italic">
-            Aucune confrontation directe récente enregistrée
+            Aucune série H2H qualifiée disponible
           </div>
         )}
       </div>
@@ -1086,10 +1220,29 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                 const famConfig = TREND_FAMILY_CONFIG[trend.family] || { label: trend.family, color: 'text-slate-500', badge: 'bg-slate-100 text-slate-600' };
                 const isAvailable = trend.status === 'AVAILABLE';
                 const isOver = trend.direction === 'OVER';
+                const isMatchScope = trend.stat_scope === 'MATCH';
+                const isHomeSide = !isMatchScope && trend.fixture_side === 'HOME';
+                const isAwaySide = !isMatchScope && trend.fixture_side === 'AWAY';
+                const sideBadgeLabel = isMatchScope ? 'MATCH' : isHomeSide ? 'DOM' : isAwaySide ? 'EXT' : 'N/D';
+                const sideBadgeClass = isMatchScope
+                  ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20'
+                  : isHomeSide
+                    ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                    : isAwaySide
+                      ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
+                      : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700';
+                const subjectDisplay = isMatchScope
+                  ? `${homeTeam} vs ${awayTeam}`
+                  : (trend.subject_team || 'Périmètre non précisé');
+                const fallbackDescription = isMatchScope
+                  ? `${homeTeam} vs ${awayTeam} (${trend.status})`
+                  : (trend.subject_team && trend.opponent_team
+                      ? `${trend.subject_team} vs ${trend.opponent_team} (${trend.status})`
+                      : `${subjectDisplay} (${trend.status})`);
 
                 return (
                   <div
-                    key={`${trend.subject_team}_${trend.family}_${trend.stat_scope}_${trend.line}_${idx}`}
+                    key={`${trend.subject_team || 'MATCH'}_${trend.family}_${trend.stat_scope}_${trend.line}_${idx}`}
                     className={`p-3 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
                       isAvailable
                         ? 'bg-slate-50/80 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-400 dark:hover:border-indigo-600'
@@ -1099,15 +1252,11 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                     {/* Top Row: Team, Side & Family */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold font-mono uppercase shrink-0 ${
-                          trend.fixture_side === 'HOME'
-                            ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
-                            : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                        }`}>
-                          {trend.fixture_side === 'HOME' ? 'DOM' : 'EXT'}
+                        <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold font-mono uppercase shrink-0 ${sideBadgeClass}`}>
+                          {sideBadgeLabel}
                         </span>
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={trend.subject_team}>
-                          {trend.subject_team}
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={subjectDisplay}>
+                          {subjectDisplay}
                         </span>
                       </div>
                       <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 ${famConfig.badge}`}>
@@ -1161,7 +1310,7 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
 
                     {/* Description label */}
                     <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
-                      {trend.label || `${trend.subject_team} vs ${trend.opponent_team} (${trend.status})`}
+                      {trend.label || fallbackDescription}
                     </div>
                   </div>
                 );
