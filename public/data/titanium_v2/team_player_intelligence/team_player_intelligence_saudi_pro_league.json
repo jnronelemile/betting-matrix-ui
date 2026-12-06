@@ -1,0 +1,635 @@
+{
+  "analyses": [
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:06.053373+00:00",
+      "input_hash": "cdbd5048c86f065a1933e71ef2b713baf29c177a9798744d669487a37abcbd00",
+      "match_id": "1000021481",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "101918",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:06.053373+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:06.053373+00:00",
+      "input_hash": "81a1b9112ac5650a1834e2a590f4feaa3a9d918ea700c2e8cf203262422d7735",
+      "match_id": "1000021481",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "101919",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:06.053373+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:13.332747+00:00",
+      "input_hash": "d0b37e0c96044c9f96eec9da15f56a695ba4a0a4ec2451b5a9ae0595cddcf346",
+      "match_id": "1000021478",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "582749",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:13.332747+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:13.332747+00:00",
+      "input_hash": "a8d7ea358d0197764a08b987e794b53084d373262cdc2f44dd5c12c9cee9993a",
+      "match_id": "1000021478",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "177356",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:13.332747+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:19.947073+00:00",
+      "input_hash": "e7e5d9bec74400df8d6a3b959223c7ab6a4a1ba27b3b15aff19b52ef60d147e6",
+      "match_id": "1000021482",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "582739",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:19.947073+00:00"
+    },
+    {
+      "error": null,
+      "generated_at": "2026-12-04T15:27:19.947073+00:00",
+      "input_hash": "795feb668b1df56fc2f0bb0bbaf6cbf1f257418e09d703ebffd766c1ce339a60",
+      "match_id": "1000021482",
+      "observation_ids": [],
+      "status": "pending",
+      "supplements": [],
+      "team_id": "101911",
+      "temporal_scope": "prematch",
+      "text": "",
+      "valid_until": "2026-12-04T15:27:19.947073+00:00"
+    }
+  ],
+  "batch_id": "matches_to_predict_week_01_decembre_2026_68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+  "batch_path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-01-Decembre-2026.json",
+  "batch_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+  "fixtures": [
+    {
+      "canonical_match_id": null,
+      "collected_at": null,
+      "errors": [
+        "KICKOFF_REACHED_BEFORE_PUBLICATION"
+      ],
+      "evidence": null,
+      "kickoff_utc": "2026-12-04T12:40:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021485",
+      "season": null,
+      "status": "skipped_started",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Neom SC",
+          "players": [],
+          "team_id": null
+        },
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Al Kholood",
+          "players": [],
+          "team_id": null
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": null,
+      "errors": [
+        "KICKOFF_REACHED_BEFORE_PUBLICATION"
+      ],
+      "evidence": null,
+      "kickoff_utc": "2026-12-04T12:55:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021480",
+      "season": null,
+      "status": "skipped_started",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Al Khaleej",
+          "players": [],
+          "team_id": null
+        },
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Al Ittihad",
+          "players": [],
+          "team_id": null
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": null,
+      "errors": [
+        "KICKOFF_REACHED_BEFORE_PUBLICATION"
+      ],
+      "evidence": null,
+      "kickoff_utc": "2026-12-04T15:15:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021477",
+      "season": null,
+      "status": "skipped_started",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Al Ahli",
+          "players": [],
+          "team_id": null
+        },
+        {
+          "coverage": "unknown",
+          "missing": [],
+          "name": "Al-Faisaly",
+          "players": [],
+          "team_id": null
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:26:58.905554+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:26:58.905554+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/al-nassr-fc-vs-al-qadsiah/9jkvloi"
+      },
+      "kickoff_utc": "2026-12-04T17:30:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021481",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "reported",
+          "missing": [],
+          "name": "Al Nassr FC",
+          "players": [
+            {
+              "availability": "injured",
+              "change": "new",
+              "confirmation": "provider_reported",
+              "continuity": "first_observation",
+              "evidence": [
+                {
+                  "collected_at": "2026-12-04T15:26:58.905554+00:00",
+                  "note": "Provider assertion; no official confirmation.",
+                  "published_at": null,
+                  "source": "fotmob",
+                  "source_updated_at": null,
+                  "url": "https://www.fotmob.com/matches/al-nassr-fc-vs-al-qadsiah/9jkvloi"
+                },
+                {
+                  "collected_at": "2026-12-04T15:27:06.046364+00:00",
+                  "note": "Provider assertion; no official confirmation.",
+                  "published_at": null,
+                  "source": "fotmob",
+                  "source_updated_at": "2026-05-18T00:00:00.000Z",
+                  "url": "https://www.fotmob.com/players/722259/sultan-al-ghannam"
+                }
+              ],
+              "expected_return": "Mid January 2027",
+              "first_observed_at": "2026-12-04T15:26:58.905554+00:00",
+              "last_verified_at": "2026-12-04T15:26:58.905554+00:00",
+              "missing": [
+                "unavailable_since:NOT_SOURCED",
+                "published_at:NOT_EXPOSED",
+                "official_confirmation:NOT_COLLECTED"
+              ],
+              "name": "Sultan Al Ghannam",
+              "observation_id": "101918:722259",
+              "player_id": "722259",
+              "position": "Right Back",
+              "profile_injury": {
+                "expected_return_key": "expected_return_date_mid",
+                "expected_return_parameter": "January 2027",
+                "expected_return_text": "Mid January 2027",
+                "key": "injury_76",
+                "name": "Cruciate ligament injury",
+                "source_updated_at": "2026-05-18T00:00:00.000Z",
+                "source_url": "https://www.fotmob.com/players/722259/sultan-al-ghannam"
+              },
+              "reason": "Cruciate ligament injury",
+              "role": null,
+              "statistics": {
+                "assists": 1,
+                "chances_created": 25.0,
+                "consecutive_matches_missed": null,
+                "crosses": null,
+                "evidence": {
+                  "collected_at": "2026-12-04T15:27:06.046364+00:00",
+                  "note": "Provider assertion; no official confirmation.",
+                  "published_at": null,
+                  "source": "fotmob",
+                  "source_updated_at": null,
+                  "url": "https://www.fotmob.com/players/722259/sultan-al-ghannam"
+                },
+                "fixture_season": "2026/27",
+                "goals": 0,
+                "interceptions": 28.0,
+                "last_appearance_at": "2026-05-16T17:45:00.000Z",
+                "last_club_appearance_at": "2026-05-16T17:45:00.000Z",
+                "league_id": 306,
+                "matches": 32,
+                "minutes": 1784,
+                "missing": [
+                  "consecutive_matches_missed:COMPLETE_PARTICIPATION_SEQUENCE_UNAVAILABLE",
+                  "team_contribution:NO_SOURCED_DENOMINATOR",
+                  "team_rank:NOT_EXPOSED",
+                  "shots_on_target:NOT_EXPOSED_IN_VERIFIED_SCOPE",
+                  "crosses:NOT_EXPOSED_IN_VERIFIED_SCOPE",
+                  "tackles:NOT_EXPOSED_IN_VERIFIED_SCOPE"
+                ],
+                "provider_league_id": 536,
+                "recent_performances": [
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-05-16T17:45:00.000Z",
+                    "match_id": "5276693",
+                    "minutes": 45,
+                    "provider_league_id": 9469,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-05-12T18:00:00.000Z",
+                    "match_id": "4927590",
+                    "minutes": 7,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-05-07T18:00:00.000Z",
+                    "match_id": "4927600",
+                    "minutes": 86,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-05-03T18:00:00.000Z",
+                    "match_id": "4927582",
+                    "minutes": 5,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-04-29T18:00:00.000Z",
+                    "match_id": "4927570",
+                    "minutes": 1,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-04-22T16:00:00.000Z",
+                    "match_id": "5276692",
+                    "minutes": 29,
+                    "provider_league_id": 9469,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-04-15T18:00:00.000Z",
+                    "match_id": "4927564",
+                    "minutes": 22,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-04-11T18:00:00.000Z",
+                    "match_id": "4927554",
+                    "minutes": 23,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-04-03T18:00:00.000Z",
+                    "match_id": "4927545",
+                    "minutes": 57,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-03-14T19:00:00.000Z",
+                    "match_id": "4927534",
+                    "minutes": 6,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-03-07T19:00:00.000Z",
+                    "match_id": "4927527",
+                    "minutes": 26,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-28T19:00:00.000Z",
+                    "match_id": "4927514",
+                    "minutes": 26,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-21T19:00:00.000Z",
+                    "match_id": "4927509",
+                    "minutes": 74,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-18T18:15:00.000Z",
+                    "match_id": "5118292",
+                    "minutes": 13,
+                    "provider_league_id": 9469,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-14T17:30:00.000Z",
+                    "match_id": "4927495",
+                    "minutes": 86,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-06T17:30:00.000Z",
+                    "match_id": "4927490",
+                    "minutes": 89,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-02-02T15:15:00.000Z",
+                    "match_id": "4927483",
+                    "minutes": 88,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-30T17:30:00.000Z",
+                    "match_id": "4927472",
+                    "minutes": 90,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-26T17:30:00.000Z",
+                    "match_id": "4927465",
+                    "minutes": 89,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-21T17:30:00.000Z",
+                    "match_id": "4927458",
+                    "minutes": 90,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-17T17:30:00.000Z",
+                    "match_id": "4927447",
+                    "minutes": 89,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-12T17:30:00.000Z",
+                    "match_id": "4927436",
+                    "minutes": 7,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-08T17:30:00.000Z",
+                    "match_id": "4927427",
+                    "minutes": 90,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 1,
+                    "goals": 0,
+                    "kickoff_utc": "2026-01-02T17:30:00.000Z",
+                    "match_id": "4927414",
+                    "minutes": 45,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2025-12-30T17:30:00.000Z",
+                    "match_id": "4927406",
+                    "minutes": 86,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2025-12-27T14:50:00.000Z",
+                    "match_id": "4927401",
+                    "minutes": 69,
+                    "provider_league_id": 536,
+                    "team_id": "101918"
+                  },
+                  {
+                    "assists": 0,
+                    "goals": 0,
+                    "kickoff_utc": "2025-12-24T16:00:00.000Z",
+                    "match_id": "4933596",
+                    "minutes": 90,
+                    "provider_league_id": 9469,
+                    "team_id": "101918"
+                  }
+                ],
+                "refresh_context": "7ec665ccd1a46430354f79a4c9673268b6b0255d7dcc7e599a0e0752a918fe10",
+                "season": "2025/2026",
+                "season_scope": "historical",
+                "shots": 10.0,
+                "shots_on_target": null,
+                "starts": 19,
+                "status": "available",
+                "tackles": null,
+                "team_contribution": null,
+                "team_rank": null,
+                "team_scope": "unverified",
+                "xa": 3.32,
+                "xg": 0.71
+              },
+              "suspension_applicability": "not_applicable",
+              "team_id": "101918",
+              "unavailable_since": null
+            }
+          ],
+          "team_id": "101918"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Al Qadsiah",
+          "players": [],
+          "team_id": "101919"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:27:13.329061+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:27:13.329061+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/al-fateh-fc-vs-al-fayha/3opk5fei"
+      },
+      "kickoff_utc": "2026-12-05T12:15:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021478",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Al-Fayha",
+          "players": [],
+          "team_id": "582749"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Al Fateh FC",
+          "players": [],
+          "team_id": "177356"
+        }
+      ]
+    },
+    {
+      "canonical_match_id": null,
+      "collected_at": "2026-12-04T15:27:19.943399+00:00",
+      "errors": [],
+      "evidence": {
+        "collected_at": "2026-12-04T15:27:19.943399+00:00",
+        "note": "Provider assertion; no official confirmation.",
+        "published_at": null,
+        "source": "fotmob",
+        "source_updated_at": null,
+        "url": "https://www.fotmob.com/matches/al-hazem-vs-al-riyadh/2zo42kca"
+      },
+      "kickoff_utc": "2026-12-05T14:40:00+00:00",
+      "league_id": 306,
+      "match_id": "1000021482",
+      "season": null,
+      "status": "partial",
+      "teams": [
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Al Riyadh",
+          "players": [],
+          "team_id": "582739"
+        },
+        {
+          "coverage": "unknown",
+          "missing": [
+            "unavailable:NOT_EXPOSED"
+          ],
+          "name": "Al Hazem",
+          "players": [],
+          "team_id": "101911"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-06T01:27:21.626894+00:00",
+  "league_id": 306,
+  "league_slug": "saudi_pro_league",
+  "mode": "update",
+  "provider_league_id": 536,
+  "run_id": null,
+  "schema_version": "1.1.0",
+  "storage": "batch",
+  "task_id": "DATA-004"
+}

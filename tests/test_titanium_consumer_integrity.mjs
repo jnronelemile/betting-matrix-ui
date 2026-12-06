@@ -50,24 +50,66 @@ test('chargement intégré : refus attempt et métadonnées absentes avant joint
  }
 });
 
+function verifyFinalsSelectionIntegrity(rawFinals, loadedSelections) {
+ assert.ok(Array.isArray(rawFinals?.Selections));
+ assert.ok(Array.isArray(loadedSelections));
+ const expectedCount = rawFinals.Selections.length;
+ const expectedByBetId = new Map(rawFinals.Selections.map(p => [p.Bet_ID, p]));
+ assert.equal(expectedByBetId.size, expectedCount);
+ assert.equal(loadedSelections.length, expectedCount);
+
+ const indexed = buildFinalPickIndexes(loadedSelections);
+ assert.equal(indexed.conflicts.length, 0);
+ const retained = [...indexed.byMatchId.values()].flat();
+ assert.equal(retained.length, expectedCount);
+ assert.equal(new Set(retained.map(p => p.Bet_ID)).size, expectedCount);
+ assert.deepEqual(new Map(retained.map(p => [p.Bet_ID, p])), expectedByBetId);
+ return expectedCount;
+}
+
 test('S1/S2 publiés : tous les Bet_ID et probabilités conservés', async()=>{
  const {execFileSync}=await import('node:child_process');
  // Optional historical reconciliation; ordinary tests need no local archive or Git history.
  const historical=path=>JSON.parse(execFileSync('git',['show',process.env.WEB005_S2_REF+':'+root+path],{maxBuffer:100*1024*1024}).toString());
- for(const [label,a,f,count,read] of [['S1',assembled,finals,133,path=>JSON.parse(fs.readFileSync(root+path))],...(process.env.WEB005_S2_REF ? [['S2',historical('tickets/TICKETS_ASSEMBLES.json'),historical('tickets/auxiliary/CHOIX_FINAUX.json'),747,historical]] : [])]) {
+ for(const [label,a,f,read] of [['S1',assembled,finals,path=>JSON.parse(fs.readFileSync(root+path))],...(process.env.WEB005_S2_REF ? [['S2',historical('tickets/TICKETS_ASSEMBLES.json'),historical('tickets/auxiliary/CHOIX_FINAUX.json'),historical]] : [])]) {
   const snapshot=JSON.stringify([a,f]);
+  assert.equal(ticketIdentityStatus(f,a.metadata),'VERIFIED');
   for(const path of ['tickets/TICKETS_PROFILS_V2.json','tickets/TICKETS_HORAIRES_V2.json']) assert.equal(ticketIdentityStatus(read(path),a.metadata),'VERIFIED');
   const predictions=read('predictions/'+a.metadata.source_matrix);
   const session=await loadTitaniumV2Session({manifestOverride:{predictions:[a.metadata.source_matrix],matches:[],seriesRuns:[],seriesFlatLeagues:[],tickets:{assembled:'/a',finals:'/f'}},fetchFn:async path=>({ok:true,json:async()=>path==='/a'?a:path==='/f'?f:predictions})});
-  assert.equal(session.ticketsData.finals.Selections.length,count);
-  const indexed=buildFinalPickIndexes(session.ticketsData.finals.Selections);
-  assert.equal(indexed.conflicts.length,0);
-  const retained=[...indexed.byMatchId.values()].flat();
-  assert.equal(new Set(retained.map(p=>p.Bet_ID)).size,count);
-  assert.deepEqual(new Map(retained.map(p=>[p.Bet_ID,p])),new Map(f.Selections.map(p=>[p.Bet_ID,p])));
+  const count=verifyFinalsSelectionIntegrity(f,session.ticketsData.finals.Selections);
   assert.equal(JSON.stringify([a,f]),snapshot);
   console.log(label,count,'Bet_ID conservés');
  }
+});
+
+test('intégrité CHOIX_FINAUX : détecte sélection perdue, probabilité altérée ou conflit Bet_ID', () => {
+ const baseSelections = finals.Selections.length >= 2
+  ? finals.Selections.slice(0, 2)
+  : [
+     { Bet_ID: 'neg-1', Match_ID: 'm-1', Match: 'H1 vs A1', Prob: 0.55 },
+     { Bet_ID: 'neg-2', Match_ID: 'm-2', Match: 'H2 vs A2', Prob: 0.62 }
+    ];
+ const rawRef = { ...finals, Selections: structuredClone(baseSelections) };
+
+ // Cas sain (y compris contrat vide à 0 sélection)
+ assert.equal(verifyFinalsSelectionIntegrity({ ...finals, Selections: [] }, []), 0);
+ assert.equal(verifyFinalsSelectionIntegrity(rawRef, structuredClone(baseSelections)), baseSelections.length);
+
+ // Sélection perdue
+ assert.throws(() => verifyFinalsSelectionIntegrity(rawRef, structuredClone(baseSelections.slice(1))));
+
+ // Probabilité altérée
+ const altered = structuredClone(baseSelections);
+ altered[0].Prob = (typeof altered[0].Prob === 'number' ? altered[0].Prob : 0.5) + 0.01;
+ assert.throws(() => verifyFinalsSelectionIntegrity(rawRef, altered));
+
+ // Conflit Bet_ID
+ const conflicted = [
+  ...structuredClone(baseSelections),
+  { ...structuredClone(baseSelections[0]), Prob: (typeof baseSelections[0].Prob === 'number' ? baseSelections[0].Prob : 0.5) + 0.02 }
+ ];
+ assert.throws(() => verifyFinalsSelectionIntegrity(rawRef, conflicted));
 });
 
 test('favoris multiples : aucune métrique ou raison représentative',async()=>{

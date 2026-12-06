@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock } from 'lucide-react';
 import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
@@ -19,6 +19,8 @@ import {
 } from './utils/filterPredicates';
 import { useFavorites } from './context/FavoritesContext.jsx';
 import { findExactMatch } from './utils/favoritesStorage.js';
+import { useTeamPlayerIntelligenceSession } from './hooks/useTeamPlayerIntelligenceSession.js';
+import { getTpiMatchKey } from './utils/teamPlayerIntelligenceLoader.js';
 
 const MASTER_HUB_LEAGUE = { id: 'TICKETS', name: 'Master Selections', code: 'TICKETS', flag: '🏆' };
 const ALL_LEAGUES_DEFAULT = { id: 'ALL', name: 'Toutes les Ligues', code: 'ALL', flag: '🌍' };
@@ -52,6 +54,17 @@ export default function App() {
   const [matchListOpen, setMatchListOpen] = useState(true);
   const [filtersState, setFiltersState] = useState(INITIAL_FILTERS_STATE);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [requestedTab, setRequestedTab] = useState(null);
+  const tabRequestCounterRef = useRef(0);
+  const handleConsumeRequestedTab = useCallback((consumedRequest) => {
+    setRequestedTab(prev => (prev === consumedRequest ? null : prev));
+  }, []);
+
+  const tpiSession = useTeamPlayerIntelligenceSession(sessionData, sessionMetadata);
+  const filterContext = useMemo(
+    () => ({ squadAlertMatchKeys: tpiSession.snapshot.squadAlertMatchKeys }),
+    [tpiSession.snapshot.squadAlertMatchKeys]
+  );
 
   const handleToggleFilter = (key, subKey = null) => {
     setFiltersState(prev => getNextFiltersState(prev, key, subKey));
@@ -231,15 +244,17 @@ export default function App() {
     const handlePopState = () => {
       setSelectedMatch(null);
       setSelectedMatchReport(null);
+      setRequestedTab(null);
       activeMatchRequestRef.current = null;
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleSelectMatch = async (match) => {
+  const handleSelectMatch = async (match, { targetTab = null } = {}) => {
     if (!match) return;
     setSelectedMatch(match);
+    setRequestedTab(targetTab ? { tabId: targetTab, nonce: ++tabRequestCounterRef.current } : null);
     setSidebarOpen(false);
 
     // Fetch league report for Deep-Dive without in-place mutation
@@ -281,10 +296,25 @@ export default function App() {
   const handleCloseMatch = () => {
     setSelectedMatch(null);
     setSelectedMatchReport(null);
+    setRequestedTab(null);
     activeMatchRequestRef.current = null;
     if (window.history.state?.matchSelected) {
       window.history.back();
     }
+  };
+
+  const handleOpenMatchTeams = (match) => {
+    if (!match) return;
+    const isSameMatch =
+      selectedMatch &&
+      (selectedMatch === match ||
+        (selectedMatch.Match_ID && selectedMatch.Match_ID === match.Match_ID) ||
+        (selectedMatch.fotmob_match_id && selectedMatch.fotmob_match_id === match.fotmob_match_id));
+    if (isSameMatch) {
+      setRequestedTab({ tabId: 'team_player_intelligence', nonce: ++tabRequestCounterRef.current });
+      return;
+    }
+    handleSelectMatch(match, { targetTab: 'team_player_intelligence' });
   };
 
   const handleNavigateToMatch = (matchIdentifier, leagueIdentifier) => {
@@ -434,15 +464,16 @@ export default function App() {
   }, [leagueMatches, searchQuery, selectedDate]);
 
   const filteredMatches = useMemo(() => {
-    return filterMatches(baseMatches, filtersState);
-  }, [baseMatches, filtersState]);
+    return filterMatches(baseMatches, filtersState, filterContext);
+  }, [baseMatches, filtersState, filterContext]);
 
-  const masterWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'masterPicksOnly'), [baseMatches, filtersState]);
-  const ticketsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'inTicketsOnly'), [baseMatches, filtersState]);
-  const superWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'superSignalsAny'), [baseMatches, filtersState]);
-  const lateWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'lateGameTypes'), [baseMatches, filtersState]);
+  const masterWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'masterPicksOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const ticketsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'inTicketsOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const superWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'superSignalsAny', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const lateWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'lateGameTypes', null, filterContext), [baseMatches, filtersState, filterContext]);
   const lateActive = filtersState.lateGameTypes?.length > 0;
-  const killSwitchWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'killSwitchActiveOnly'), [baseMatches, filtersState]);
+  const squadAlertsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'squadAlertsOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const killSwitchWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'killSwitchActiveOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
   const activeFiltersCount = useMemo(() => countActiveFilters(filtersState), [filtersState]);
   const activeFilterChips = useMemo(() => getActiveFilterChips(filtersState), [filtersState]);
 
@@ -452,6 +483,13 @@ export default function App() {
     if (windowWidth < 1380) return true;
     return false;
   }, [sidebarOpen, matchListOpen, windowWidth]);
+
+  const squadAvailability = tpiSession.filterAvailability;
+  const squadCountLabel = filtersState.squadAlertsOnly
+    ? filteredMatches.length
+    : squadAvailability.ready
+      ? squadAlertsWhatIf
+      : squadAvailability.countToken;
 
   // Définition partagée des filtres rapides analytiques (classes statiques)
   const quickSignalFilters = useMemo(() => [
@@ -507,6 +545,21 @@ export default function App() {
       activeDropdownClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-500/30'
     },
     {
+      id: 'squadAlerts',
+      key: 'squadAlertsOnly',
+      label: 'Alertes effectif',
+      longLabel: 'Alertes effectif',
+      title: squadAvailability.title,
+      count: squadCountLabel,
+      icon: <AlertTriangle size={12} />,
+      dropdownIcon: <AlertTriangle size={14} className="text-amber-500" />,
+      active: filtersState.squadAlertsOnly,
+      disabled: !filtersState.squadAlertsOnly && (!squadAvailability.ready || squadAlertsWhatIf === 0),
+      toggle: () => handleToggleFilter('squadAlertsOnly'),
+      activeDirectClass: 'bg-amber-600 border-amber-500 text-white shadow-xs',
+      activeDropdownClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30'
+    },
+    {
       id: 'kill',
       key: 'killSwitchActiveOnly',
       label: 'KILL-SWITCH',
@@ -520,7 +573,7 @@ export default function App() {
       activeDirectClass: 'bg-rose-600 border-rose-500 text-white shadow-xs',
       activeDropdownClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/30'
     }
-  ], [filtersState, filteredMatches.length, masterWhatIf, ticketsWhatIf, superWhatIf, killSwitchWhatIf, lateActive, lateWhatIf]);
+  ], [filtersState, filteredMatches.length, masterWhatIf, ticketsWhatIf, superWhatIf, killSwitchWhatIf, lateActive, lateWhatIf, squadAvailability, squadCountLabel, squadAlertsWhatIf]);
 
   const activeSignalsCount = useMemo(() => quickSignalFilters.filter(f => f.active).length, [quickSignalFilters]);
 
@@ -973,6 +1026,7 @@ export default function App() {
                                   role="menuitem"
                                   onClick={sig.toggle}
                                   disabled={sig.disabled}
+                                  title={sig.title || sig.longLabel}
                                   className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left ${
                                     sig.disabled
                                       ? 'opacity-40 cursor-not-allowed text-slate-400'
@@ -1001,6 +1055,7 @@ export default function App() {
                               type="button"
                               onClick={sig.toggle}
                               disabled={sig.disabled}
+                              title={sig.title || sig.longLabel}
                               className={`min-h-[44px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 transition-all ${
                                 sig.disabled
                                   ? 'opacity-40 cursor-not-allowed bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
@@ -1342,6 +1397,16 @@ export default function App() {
                   activeClass: 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
                 },
                 {
+                  id: 'squadAlerts',
+                  label: `Alertes effectif (${squadCountLabel})`,
+                  title: squadAvailability.title,
+                  icon: <AlertTriangle size={12} />,
+                  active: filtersState.squadAlertsOnly,
+                  disabled: !filtersState.squadAlertsOnly && (!squadAvailability.ready || squadAlertsWhatIf === 0),
+                  toggle: () => handleToggleFilter('squadAlertsOnly'),
+                  activeClass: 'bg-amber-600 border-amber-500 text-white shadow-sm'
+                },
+                {
                   id: 'kill',
                   label: filtersState.killSwitchActiveOnly ? `KILL-SWITCH (${filteredMatches.length})` : `KILL-SWITCH (${killSwitchWhatIf})`,
                   icon: <AlertTriangle size={12} />,
@@ -1355,6 +1420,7 @@ export default function App() {
                   key={sig.id}
                   onClick={sig.toggle}
                   disabled={sig.disabled}
+                  title={sig.title || sig.label}
                   className={`flex items-center gap-1 px-2 py-1 rounded-md text-[9px] transition-all font-bold border shrink-0 snap-start ${
                     sig.disabled
                       ? 'opacity-40 cursor-not-allowed bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
@@ -1428,6 +1494,12 @@ export default function App() {
                     leagueReport={selectedMatchReport}
                     sessionId={sessionMetadata?.sessionId}
                     onClose={handleCloseMatch}
+                    tpiMatchData={selectedMatch ? tpiSession.snapshot.byMatchKey.get(getTpiMatchKey(selectedMatch)) || null : null}
+                    tpiSessionStatus={tpiSession.status}
+                    tpiNow={tpiSession.now}
+                    tpiRefresh={tpiSession.refresh}
+                    requestedTab={requestedTab}
+                    onConsumeRequestedTab={handleConsumeRequestedTab}
                   />
                 </div>
               )}
@@ -1508,6 +1580,8 @@ export default function App() {
                       onSelectMatch={handleSelectMatch}
                       isScrolled={isMatchListScrolled}
                       onScrollChange={setIsMatchListScrolled}
+                      tpiAlertsByMatchKey={tpiSession.snapshot.byMatchKey}
+                      onOpenMatchTeams={handleOpenMatchTeams}
                     />
                   )}
                 </div>
@@ -1526,6 +1600,12 @@ export default function App() {
                       leagueReport={selectedMatchReport}
                       sessionId={sessionMetadata?.sessionId}
                       onClose={handleCloseMatch}
+                      tpiMatchData={selectedMatch ? tpiSession.snapshot.byMatchKey.get(getTpiMatchKey(selectedMatch)) || null : null}
+                      tpiSessionStatus={tpiSession.status}
+                      tpiNow={tpiSession.now}
+                      tpiRefresh={tpiSession.refresh}
+                      requestedTab={requestedTab}
+                      onConsumeRequestedTab={handleConsumeRequestedTab}
                     />
                   </div>
                 ) : (
@@ -1556,6 +1636,8 @@ export default function App() {
         baseMatches={baseMatches}
         filteredMatchesCount={filteredMatches.length}
         activeFiltersCount={activeFiltersCount}
+        filterContext={filterContext}
+        tpiFilterAvailability={tpiSession.filterAvailability}
       />
     </div>
   );

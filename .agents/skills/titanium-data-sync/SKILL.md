@@ -11,17 +11,18 @@ Ce skill automatise l'ensemble de la procédure de synchronisation des sorties d
 ## Contexte & Objectif
 
 Lorsqu'une nouvelle session de calcul TITANIUM produit de nouveaux fichiers JSON dans `public/data/titanium_v2/` :
-1. De nouveaux fichiers (prédictions, tickets, séries, diagnostics) sont déposés ou mis à jour.
+1. De nouveaux fichiers (prédictions, tickets, séries, diagnostics, `team_player_intelligence`) sont déposés ou mis à jour.
 2. Les anciennes matrices de prédictions obsolètes doivent être nettoyées pour garantir qu'une seule session active ne soit servie.
-3. Le build Vite (`npm run build`) doit être validé pour s'assurer que le plugin `titanium-manifest` et l'UI restent intègres.
-4. Les données doivent être indexées dans Git (`git add public/data/titanium_v2/`), commitées (`chore(data): sync operational titanium_v2 datasets (<tag>)`), puis poussées vers `origin/<branche>`.
+3. En présence de jeux de données sous `public/data/titanium_v2/team_player_intelligence/`, la validation canonique Python (`scripts/validate_team_player_intelligence.py --write` puis `--check`) régénère et contrôle `src/generated/tpiValidationAttestation.json` avant le build (sinon une ancienne attestation obsolète est supprimée).
+4. Le build Vite (`npm run build`) doit être validé pour s'assurer que le plugin `titanium-manifest`, la vérification stricte de l'attestation TPI et l'UI restent intègres.
+5. Les données (`public/data/titanium_v2/`) et `src/generated/tpiValidationAttestation.json` (si applicable) doivent être indexées de façon isolée dans Git (`git commit --only`), commitées (`chore(data): sync operational titanium_v2 datasets (<tag>)`), puis poussées vers `origin/<branche>`.
 
 ---
 
 ## Garde-fous & Sécurité
 
-- **Ciblage strict** : Seul le répertoire `public/data/titanium_v2/` est indexé et commité par cette procédure. Les fichiers de configuration (`node_modules/`, `dist/`, code applicatif non validé) ne sont jamais mélangés au commit de synchronisation de données.
-- **Validation bloquante** : Tout échec lors de `npm run build` interrompt immédiatement la procédure : aucun commit ni push n'est effectué si le build échoue.
+- **Ciblage strict** : Seul le répertoire `public/data/titanium_v2/` (et `src/generated/tpiValidationAttestation.json` lorsque des fichiers TPI sont présents ou pour nettoyer une attestation obsolète) est indexé et commité via `git commit --only`. Les fichiers de configuration, caches et fichiers hors périmètre (`node_modules/`, `dist/`, code applicatif pré-indexé) ne sont jamais mélangés au commit de synchronisation de données.
+- **Validation bloquante** : Tout échec de `scripts/validate_team_player_intelligence.py` ou de `npm run build` interrompt immédiatement la procédure avant tout `git add`, `git commit` ou `git push`.
 
 ---
 

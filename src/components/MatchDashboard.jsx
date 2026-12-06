@@ -51,8 +51,36 @@ import {
 import { getMatchScheduleDetails } from '../utils/matchSchedule';
 import { useFavorites } from '../context/FavoritesContext.jsx';
 import { GroupManagerModal } from './favorites/GroupManagerModal.jsx';
+import { SquadAlertBadge } from './SquadAlertBadge';
 
-export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
+export function useRequestedTabNavigation({ requestedTab, navigateToTab, onConsumeRequestedTab }) {
+  const navigateToTabRef = useRef(navigateToTab);
+  navigateToTabRef.current = navigateToTab;
+  const onConsumeRef = useRef(onConsumeRequestedTab);
+  onConsumeRef.current = onConsumeRequestedTab;
+  const lastHandledRequestRef = useRef(null);
+
+  useEffect(() => {
+    if (!requestedTab?.tabId) return;
+    if (lastHandledRequestRef.current === requestedTab) return;
+    lastHandledRequestRef.current = requestedTab;
+    navigateToTabRef.current(requestedTab.tabId);
+    onConsumeRef.current?.(requestedTab);
+  }, [requestedTab]);
+}
+
+export function MatchDashboard({
+  match,
+  leagueReport,
+  sessionId,
+  onClose,
+  tpiMatchData = null,
+  tpiSessionStatus = undefined,
+  tpiNow = undefined,
+  tpiRefresh = undefined,
+  requestedTab = null,
+  onConsumeRequestedTab = null
+}) {
   const { isMatchFavorite, toggleMatchFavorite, getMatchFavorite, getGroup } = useFavorites();
   const isFav = isMatchFavorite(match);
   const [groupModalOpen, setGroupModalOpen] = useState(false);
@@ -358,6 +386,8 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
       }
     };
   }, []);
+
+  useRequestedTabNavigation({ requestedTab, navigateToTab, onConsumeRequestedTab });
 
   // Mesure optimisée de la géométrie des onglets (évite les reflows pendant le swipe)
   const updateTabsGeometry = useCallback(() => {
@@ -916,7 +946,15 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
       case 'intelligence':
         return <TabFootballIntelligence match={match} fiState={currentMatchFi} loading={fiLoading} />;
       case 'team_player_intelligence':
-        return <TeamPlayerIntelligence match={match} />;
+        return (
+          <TeamPlayerIntelligence
+            match={match}
+            sharedEntry={tpiMatchData?.entry || null}
+            sharedStatus={tpiSessionStatus}
+            sharedNow={tpiNow}
+            onRefreshShared={tpiRefresh}
+          />
+        );
       case 'series_diagnostic':
         return (
           <TabSeriesV9Diagnostic
@@ -998,12 +1036,20 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
             <div className="flex items-center justify-center gap-3 xl:gap-4 w-full max-w-lg mx-auto min-w-0">
               {/* Club Domicile */}
               <div className="flex items-center justify-end gap-2.5 flex-1 min-w-0 text-right">
-                <span
-                  title={homeName}
-                  className="font-sans font-bold text-sm lg:text-[15px] xl:text-base text-slate-900 dark:text-white leading-tight truncate tracking-tight"
-                >
-                  {homeName}
-                </span>
+                <div className="flex items-center justify-end gap-1 min-w-0">
+                  <SquadAlertBadge
+                    teamName={homeName}
+                    alertInfo={tpiMatchData?.teams?.[0]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                  />
+                  <span
+                    title={homeName}
+                    className="font-sans font-bold text-sm lg:text-[15px] xl:text-base text-slate-900 dark:text-white leading-tight truncate tracking-tight"
+                  >
+                    {homeName}
+                  </span>
+                </div>
                 <TeamLogo
                   teamName={rawHome}
                   league={match.League}
@@ -1027,12 +1073,21 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
                   alt={awayName}
                   className="drop-shadow-xs shrink-0"
                 />
-                <span
-                  title={awayName}
-                  className="font-sans font-bold text-sm lg:text-[15px] xl:text-base text-slate-900 dark:text-white leading-tight truncate tracking-tight"
-                >
-                  {awayName}
-                </span>
+                <div className="flex items-center justify-start gap-1 min-w-0">
+                  <span
+                    title={awayName}
+                    className="font-sans font-bold text-sm lg:text-[15px] xl:text-base text-slate-900 dark:text-white leading-tight truncate tracking-tight"
+                  >
+                    {awayName}
+                  </span>
+                  <SquadAlertBadge
+                    teamName={awayName}
+                    alertInfo={tpiMatchData?.teams?.[1]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                    align="right"
+                  />
+                </div>
               </div>
             </div>
 
@@ -1241,12 +1296,20 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
                   alt={homeName}
                   className="drop-shadow-xs shrink-0"
                 />
-                <span
-                  title={homeName}
-                  className="mt-1 font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[110px] xs:max-w-[130px] tracking-tight"
-                >
-                  {homeName}
-                </span>
+                <div className="mt-1 flex items-center justify-center gap-0.5 max-w-full">
+                  <span
+                    title={homeName}
+                    className="font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[110px] xs:max-w-[130px] tracking-tight"
+                  >
+                    {homeName}
+                  </span>
+                  <SquadAlertBadge
+                    teamName={homeName}
+                    alertInfo={tpiMatchData?.teams?.[0]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                  />
+                </div>
               </div>
 
               {/* Bloc Horaire Centré ou Fallback VS */}
@@ -1286,12 +1349,21 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
                   alt={awayName}
                   className="drop-shadow-xs shrink-0"
                 />
-                <span
-                  title={awayName}
-                  className="mt-1 font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[110px] xs:max-w-[130px] tracking-tight"
-                >
-                  {awayName}
-                </span>
+                <div className="mt-1 flex items-center justify-center gap-0.5 max-w-full">
+                  <span
+                    title={awayName}
+                    className="font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[110px] xs:max-w-[130px] tracking-tight"
+                  >
+                    {awayName}
+                  </span>
+                  <SquadAlertBadge
+                    teamName={awayName}
+                    alertInfo={tpiMatchData?.teams?.[1]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                    align="right"
+                  />
+                </div>
               </div>
             </div>
 
@@ -1444,12 +1516,20 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
                   alt={homeName}
                   className="drop-shadow-xs shrink-0"
                 />
-                <span
-                  title={homeName}
-                  className="mt-1 font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[120px] xs:max-w-[140px] tracking-tight"
-                >
-                  {homeName}
-                </span>
+                <div className="mt-1 flex items-center justify-center gap-0.5 max-w-full">
+                  <span
+                    title={homeName}
+                    className="font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[120px] xs:max-w-[140px] tracking-tight"
+                  >
+                    {homeName}
+                  </span>
+                  <SquadAlertBadge
+                    teamName={homeName}
+                    alertInfo={tpiMatchData?.teams?.[0]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                  />
+                </div>
               </div>
 
               {/* VS Central */}
@@ -1466,12 +1546,21 @@ export function MatchDashboard({ match, leagueReport, sessionId, onClose }) {
                   alt={awayName}
                   className="drop-shadow-xs shrink-0"
                 />
-                <span
-                  title={awayName}
-                  className="mt-1 font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[120px] xs:max-w-[140px] tracking-tight"
-                >
-                  {awayName}
-                </span>
+                <div className="mt-1 flex items-center justify-center gap-0.5 max-w-full">
+                  <span
+                    title={awayName}
+                    className="font-sans font-bold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 break-words max-w-[120px] xs:max-w-[140px] tracking-tight"
+                  >
+                    {awayName}
+                  </span>
+                  <SquadAlertBadge
+                    teamName={awayName}
+                    alertInfo={tpiMatchData?.teams?.[1]}
+                    onOpenTeams={() => navigateToTab('team_player_intelligence')}
+                    compact
+                    align="right"
+                  />
+                </div>
               </div>
             </div>
 

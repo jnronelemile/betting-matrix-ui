@@ -3,6 +3,8 @@
  * Strictly consumes TITANIUM outputs without recalculating probabilities or risk decisions.
  */
 
+import { getTpiMatchKey } from './teamPlayerIntelligenceLoader.js';
+
 export const INITIAL_FILTERS_STATE = {
   // Family 1: Selection & Pipeline
   masterPicksOnly: false,
@@ -22,6 +24,7 @@ export const INITIAL_FILTERS_STATE = {
   streakWarningOnly: false,
   undervaluedTeamOnly: false,
   fireMomentumOnly: false,
+  squadAlertsOnly: false,
 
   // Family 4: Risk & Integrity
   killSwitchActiveOnly: false,
@@ -67,7 +70,7 @@ export function isMatchKillSwitch(match) {
 /**
  * Pure evaluation of a match against the analytical filters
  */
-export function matchPassesAnalyticalFilters(match, filtersState) {
+export function matchPassesAnalyticalFilters(match, filtersState, context = null) {
   if (!match || !filtersState) return true;
 
   // Family 1: Selection & Pipeline
@@ -137,6 +140,11 @@ export function matchPassesAnalyticalFilters(match, filtersState) {
     const isFire = mp.home?.momentum === 'FIRE' || mp.away?.momentum === 'FIRE';
     if (!isFire) return false;
   }
+  if (filtersState.squadAlertsOnly) {
+    const alertKeys = context?.squadAlertMatchKeys;
+    const key = getTpiMatchKey(match);
+    if (!alertKeys || !key || !alertKeys.has(key)) return false;
+  }
 
   // Family 4: Risk & Integrity
   if (filtersState.killSwitchActiveOnly) {
@@ -157,9 +165,9 @@ export function matchPassesAnalyticalFilters(match, filtersState) {
 /**
  * Filter an array of matches by analytical filters state
  */
-export function filterMatches(matches, filtersState) {
+export function filterMatches(matches, filtersState, context = null) {
   if (!Array.isArray(matches)) return [];
-  return matches.filter(m => matchPassesAnalyticalFilters(m, filtersState));
+  return matches.filter(m => matchPassesAnalyticalFilters(m, filtersState, context));
 }
 
 /**
@@ -203,10 +211,10 @@ export function getNextFiltersState(currentState, toggleKey, subKey = null) {
 /**
  * Computes What-If count: the number of matching items if action is taken
  */
-export function computeWhatIfCount(baseMatches, currentState, toggleKey, subKey = null) {
+export function computeWhatIfCount(baseMatches, currentState, toggleKey, subKey = null, context = null) {
   if (!Array.isArray(baseMatches)) return 0;
   const next = getNextFiltersState(currentState, toggleKey, subKey);
-  return filterMatches(baseMatches, next).length;
+  return filterMatches(baseMatches, next, context).length;
 }
 
 /**
@@ -277,6 +285,9 @@ export function getActiveFilterChips(filtersState) {
   }
   if (filtersState.fireMomentumOnly) {
     chips.push({ key: 'fireMomentumOnly', label: 'Momentum Fire' });
+  }
+  if (filtersState.squadAlertsOnly) {
+    chips.push({ key: 'squadAlertsOnly', label: 'Alertes effectif' });
   }
   if (filtersState.killSwitchActiveOnly) {
     chips.push({ key: 'killSwitchActiveOnly', label: 'Kill-Switch Actif' });
