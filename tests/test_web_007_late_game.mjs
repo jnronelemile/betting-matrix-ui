@@ -1,10 +1,36 @@
 import assert from 'node:assert/strict';
-import { buildSync } from 'esbuild';
+import { build } from 'esbuild';
 import { createRequire } from 'node:module';
+import viteConfig from '../vite.config.js';
 const require = createRequire(import.meta.url);
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
-const compiled = buildSync({ entryPoints: ['src/components/dashboard/LateGameIntelligence.jsx'], bundle: true, platform: 'node', format: 'cjs', external: ['react'], write: false }).outputFiles[0].text;
+const manifestPlugin = viteConfig.plugins.flat().find(p => p?.name === 'titanium-manifest');
+assert(manifestPlugin && typeof manifestPlugin.resolveId === 'function' && typeof manifestPlugin.load === 'function', 'titanium-manifest plugin requis');
+const virtualManifestPlugin = {
+  name: 'resolve-virtual-titanium-manifest',
+  setup(b) {
+    b.onResolve({ filter: /^virtual:titanium-manifest$/ }, () => ({
+      path: 'virtual:titanium-manifest',
+      namespace: 'titanium-virtual'
+    }));
+    b.onLoad({ filter: /.*/, namespace: 'titanium-virtual' }, () => {
+      const resolvedId = manifestPlugin.resolveId('virtual:titanium-manifest');
+      const contents = manifestPlugin.load(resolvedId);
+      assert(typeof contents === 'string' && contents.includes('export default'), 'Manifeste virtuel invalide');
+      return { contents, loader: 'js' };
+    });
+  }
+};
+const compiled = (await build({
+  entryPoints: ['src/components/dashboard/LateGameIntelligence.jsx'],
+  bundle: true,
+  platform: 'node',
+  format: 'cjs',
+  external: ['react'],
+  plugins: [virtualManifestPlugin],
+  write: false
+})).outputFiles[0].text;
 const mod = { exports: {} };
 new Function('module', 'exports', 'require', compiled)(mod, mod.exports, require);
 const View = mod.exports.default;
