@@ -74,11 +74,69 @@ export const TEAM_TREND_SCOPE_BADGES = Object.freeze({
   [TEAM_TREND_SCOPES.UNKNOWN]: 'N/D'
 });
 
+export const SERIES_VALUE_KINDS = Object.freeze({
+  CONSECUTIVE: 'CONSECUTIVE',
+  FREQUENCY: 'FREQUENCY',
+  UNKNOWN: 'UNKNOWN'
+});
+
 function cleanDisplayLabel(rawLabel) {
   return rawLabel
     .replace(/\s*\(Team\)$/i, '')
     .replace(/^Opponent\s+/i, '')
     .trim();
+}
+
+function decomposeLabelStructure(displayLabel) {
+  const match = displayLabel.match(/^(Over|Under)\s+(\d+(?:\.\d+)?)\s+(.+)$/);
+  if (match) {
+    return {
+      direction: match[1].toUpperCase(),
+      threshold: match[2],
+      metric: match[3].trim().toUpperCase().replace(/\s+/g, '_')
+    };
+  }
+  return {
+    direction: 'EVENT',
+    threshold: null,
+    metric: displayLabel.trim().toUpperCase().replace(/\s+/g, '_')
+  };
+}
+
+/**
+ * Valide strictement le format et les bornes arithmétiques d'une valeur de série
+ * (entiers sûrs, dénominateur > 0, numérateur <= dénominateur) sans normalisation.
+ */
+export function classifySeriesValueKind(valueStr) {
+  if (typeof valueStr !== 'string') {
+    return SERIES_VALUE_KINDS.UNKNOWN;
+  }
+  const trimmed = valueStr.trim();
+  if (!trimmed) {
+    return SERIES_VALUE_KINDS.UNKNOWN;
+  }
+
+  if (/^\d+$/.test(trimmed)) {
+    const num = Number(trimmed);
+    return Number.isSafeInteger(num) && num > 0
+      ? SERIES_VALUE_KINDS.CONSECUTIVE
+      : SERIES_VALUE_KINDS.UNKNOWN;
+  }
+
+  const parts = trimmed.split('/');
+  if (parts.length === 2 && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1])) {
+    const num = Number(parts[0]);
+    const den = Number(parts[1]);
+    return Number.isSafeInteger(num) &&
+      Number.isSafeInteger(den) &&
+      den > 0 &&
+      num >= 0 &&
+      num <= den
+      ? SERIES_VALUE_KINDS.FREQUENCY
+      : SERIES_VALUE_KINDS.UNKNOWN;
+  }
+
+  return SERIES_VALUE_KINDS.UNKNOWN;
 }
 
 function buildCatalogEntries() {
@@ -200,18 +258,30 @@ function buildCatalogEntries() {
   ];
 
   const catalogObj = {};
+  const structuralKeys = new Set();
   for (const [family, scope, labels] of specs) {
     for (const rawLabel of labels) {
       if (Object.prototype.hasOwnProperty.call(catalogObj, rawLabel)) {
         throw new Error(`Duplicate label in TEAM_TREND_LABEL_CATALOG: ${rawLabel}`);
       }
+      const displayLabel = cleanDisplayLabel(rawLabel);
+      const { metric, direction, threshold } = decomposeLabelStructure(displayLabel);
+      const structuralKey = `${scope}|${metric}|${direction}|${threshold ?? 'NONE'}`;
+      if (structuralKeys.has(structuralKey)) {
+        throw new Error(`Duplicate structural identity in TEAM_TREND_LABEL_CATALOG: ${structuralKey}`);
+      }
+      structuralKeys.add(structuralKey);
+
       catalogObj[rawLabel] = Object.freeze({
         rawLabel,
-        displayLabel: cleanDisplayLabel(rawLabel),
+        displayLabel,
         family,
         familyLabel: TEAM_TREND_FAMILY_META[family].label,
         scope,
-        scopeBadge: TEAM_TREND_SCOPE_BADGES[scope]
+        scopeBadge: TEAM_TREND_SCOPE_BADGES[scope],
+        metric,
+        direction,
+        threshold
       });
     }
   }
@@ -279,8 +349,15 @@ export function classifyTeamStreak(rawStr, nativeIndex = 0) {
   const spec = !parsed.isMalformed && Object.prototype.hasOwnProperty.call(TEAM_TREND_LABEL_CATALOG, parsed.rawLabel)
     ? TEAM_TREND_LABEL_CATALOG[parsed.rawLabel]
     : null;
+  const seriesKind = parsed.isMalformed
+    ? SERIES_VALUE_KINDS.UNKNOWN
+    : classifySeriesValueKind(parsed.value);
 
   if (spec) {
+    const matchKey = seriesKind !== SERIES_VALUE_KINDS.UNKNOWN
+      ? `${spec.scope}|${spec.metric}|${spec.direction}|${spec.threshold ?? 'NONE'}|${seriesKind}`
+      : null;
+
     return {
       raw: parsed.raw,
       rawLabel: parsed.rawLabel,
@@ -290,6 +367,11 @@ export function classifyTeamStreak(rawStr, nativeIndex = 0) {
       familyLabel: spec.familyLabel,
       scope: spec.scope,
       scopeBadge: spec.scopeBadge,
+      metric: spec.metric,
+      direction: spec.direction,
+      threshold: spec.threshold,
+      seriesKind,
+      matchKey,
       isKnown: true,
       nativeIndex
     };
@@ -304,9 +386,39 @@ export function classifyTeamStreak(rawStr, nativeIndex = 0) {
     familyLabel: TEAM_TREND_FAMILY_META[TEAM_TREND_FAMILIES.OTHER].label,
     scope: TEAM_TREND_SCOPES.UNKNOWN,
     scopeBadge: TEAM_TREND_SCOPE_BADGES[TEAM_TREND_SCOPES.UNKNOWN],
+    metric: null,
+    direction: null,
+    threshold: null,
+    seriesKind,
+    matchKey: null,
     isKnown: false,
     nativeIndex
   };
+}
+
+function groupItemsByFamilyOrder(items, getFamilyKey) {
+  const buckets = new Map();
+  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
+    buckets.set(familyKey, []);
+  }
+  for (const item of items) {
+    const familyKey = getFamilyKey(item);
+    const targetBucket = buckets.get(familyKey) || buckets.get(TEAM_TREND_FAMILIES.OTHER);
+    targetBucket.push(item);
+  }
+
+  const families = [];
+  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
+    const bucket = buckets.get(familyKey);
+    if (bucket && bucket.length > 0) {
+      families.push({
+        key: familyKey,
+        label: TEAM_TREND_FAMILY_META[familyKey].label,
+        items: bucket
+      });
+    }
+  }
+  return families;
 }
 
 /**
@@ -325,27 +437,7 @@ export function sliceAndGroupTeamStreaks(
 
   const visibleRaw = expanded ? list : list.slice(0, limit);
   const classifiedVisible = visibleRaw.map((raw, idx) => classifyTeamStreak(raw, idx));
-
-  const buckets = new Map();
-  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
-    buckets.set(familyKey, []);
-  }
-  for (const item of classifiedVisible) {
-    const targetBucket = buckets.get(item.family) || buckets.get(TEAM_TREND_FAMILIES.OTHER);
-    targetBucket.push(item);
-  }
-
-  const families = [];
-  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
-    const items = buckets.get(familyKey);
-    if (items && items.length > 0) {
-      families.push({
-        key: familyKey,
-        label: TEAM_TREND_FAMILY_META[familyKey].label,
-        items
-      });
-    }
-  }
+  const families = groupItemsByFamilyOrder(classifiedVisible, item => item.family);
 
   return {
     totalCount: list.length,
@@ -353,6 +445,90 @@ export function sliceAndGroupTeamStreaks(
     hiddenCount: Math.max(0, list.length - classifiedVisible.length),
     items: classifiedVisible,
     families
+  };
+}
+
+/**
+ * Partitionne les listes complètes Home/Away avant toute troncature en :
+ * - séries communes (univoques, même périmètre, métrique, direction, seuil et nature),
+ * - séries spécifiques restantes côté Home et Away dans leur ordre natif exact.
+ * Tout libellé inconnu, valeur invalide ou doublon intra-équipe reste spécifique (fail-closed).
+ */
+export function partitionCommonTeamStreaks(homeStreaks, awayStreaks) {
+  const rawHomeList = Array.isArray(homeStreaks) ? homeStreaks : [];
+  const rawAwayList = Array.isArray(awayStreaks) ? awayStreaks : [];
+
+  const homeClassified = rawHomeList.map((raw, idx) => classifyTeamStreak(raw, idx));
+  const awayClassified = rawAwayList.map((raw, idx) => classifyTeamStreak(raw, idx));
+
+  const homeKeyCounts = new Map();
+  const awayKeyCounts = new Map();
+  const awayByUniqueKey = new Map();
+
+  for (const item of homeClassified) {
+    if (item.matchKey) {
+      homeKeyCounts.set(item.matchKey, (homeKeyCounts.get(item.matchKey) || 0) + 1);
+    }
+  }
+  for (const item of awayClassified) {
+    if (item.matchKey) {
+      awayKeyCounts.set(item.matchKey, (awayKeyCounts.get(item.matchKey) || 0) + 1);
+      awayByUniqueKey.set(item.matchKey, item);
+    }
+  }
+
+  const matchedKeys = new Set();
+  for (const [key, hCount] of homeKeyCounts.entries()) {
+    if (hCount === 1 && awayKeyCounts.get(key) === 1) {
+      matchedKeys.add(key);
+    }
+  }
+
+  const common = [];
+  const specificHome = [];
+  for (const item of homeClassified) {
+    if (item.matchKey && matchedKeys.has(item.matchKey)) {
+      const awayItem = awayByUniqueKey.get(item.matchKey);
+      common.push({
+        matchKey: item.matchKey,
+        family: item.family,
+        familyLabel: item.familyLabel,
+        scope: item.scope,
+        scopeBadge: item.scopeBadge,
+        displayLabel: item.displayLabel,
+        metric: item.metric,
+        direction: item.direction,
+        threshold: item.threshold,
+        seriesKind: item.seriesKind,
+        homeItem: item,
+        awayItem
+      });
+    } else {
+      specificHome.push(item.raw);
+    }
+  }
+
+  const specificAway = [];
+  for (const item of awayClassified) {
+    if (!(item.matchKey && matchedKeys.has(item.matchKey))) {
+      specificAway.push(item.raw);
+    }
+  }
+
+  const commonFamilies = groupItemsByFamilyOrder(common, entry => entry.family);
+
+  return {
+    common,
+    commonFamilies,
+    specificHome,
+    specificAway,
+    counts: {
+      totalHome: rawHomeList.length,
+      totalAway: rawAwayList.length,
+      commonPairs: common.length,
+      specificHome: specificHome.length,
+      specificAway: specificAway.length
+    }
   };
 }
 
@@ -383,25 +559,5 @@ export function classifyH2hMarketFamily(h2hItem) {
  */
 export function groupH2hItemsByFamily(items) {
   const list = Array.isArray(items) ? items : [];
-  const buckets = new Map();
-  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
-    buckets.set(familyKey, []);
-  }
-  for (const item of list) {
-    const familyKey = classifyH2hMarketFamily(item);
-    buckets.get(familyKey).push(item);
-  }
-
-  const families = [];
-  for (const familyKey of TEAM_TREND_FAMILY_ORDER) {
-    const bucket = buckets.get(familyKey);
-    if (bucket && bucket.length > 0) {
-      families.push({
-        key: familyKey,
-        label: TEAM_TREND_FAMILY_META[familyKey].label,
-        items: bucket
-      });
-    }
-  }
-  return families;
+  return groupItemsByFamilyOrder(list, item => classifyH2hMarketFamily(item));
 }

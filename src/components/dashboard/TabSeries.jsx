@@ -27,6 +27,7 @@ import {
   TEAM_TREND_FAMILIES,
   TEAM_TREND_SCOPES,
   sliceAndGroupTeamStreaks,
+  partitionCommonTeamStreaks,
   groupH2hItemsByFamily
 } from '../../utils/seriesTeamTrendsGrouping';
 
@@ -66,9 +67,10 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   const [liveScope, setLiveScope] = useState('season'); // 'season' or 'venue'
   const [gameStateScope, setGameStateScope] = useState('season'); // 'season' or 'venue'
 
-  // Independent expansion state for home and away streaks
+  // Independent expansion state for home and away streaks + optional common grouping (WEB-012)
   const [isHomeExpanded, setIsHomeExpanded] = useState(false);
   const [isAwayExpanded, setIsAwayExpanded] = useState(false);
+  const [groupCommonTrends, setGroupCommonTrends] = useState(false);
 
   // Accordion state for complementary sections
   const [isLateGameOpen, setIsLateGameOpen] = useState(false);
@@ -164,11 +166,16 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   const h2hGrouped = groupH2hStreaks(h2hStreaks, stats, match);
   const leagueHint = match?.League || match?.league || metadata?.competition || null;
 
-  const homeGroupedTrends = sliceAndGroupTeamStreaks(homeStreaks, {
+  const commonPartition = partitionCommonTeamStreaks(homeStreaks, awayStreaks);
+  const isCommonActive = groupCommonTrends && commonPartition.counts.commonPairs > 0;
+  const activeHomeStreaks = isCommonActive ? commonPartition.specificHome : homeStreaks;
+  const activeAwayStreaks = isCommonActive ? commonPartition.specificAway : awayStreaks;
+
+  const homeGroupedTrends = sliceAndGroupTeamStreaks(activeHomeStreaks, {
     expanded: isHomeExpanded,
     initialCount: INITIAL_VISIBLE_COUNT
   });
-  const awayGroupedTrends = sliceAndGroupTeamStreaks(awayStreaks, {
+  const awayGroupedTrends = sliceAndGroupTeamStreaks(activeAwayStreaks, {
     expanded: isAwayExpanded,
     initialCount: INITIAL_VISIBLE_COUNT
   });
@@ -281,6 +288,51 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
     );
   };
 
+  const renderCommonTrendCell = (item, idx) => {
+    const scopeTitle = item.scope === TEAM_TREND_SCOPES.OPPONENT
+      ? `Adversaires historiques de chaque équipe — ${item.homeItem.raw} / ${item.awayItem.raw}`
+      : `${item.homeItem.raw} | ${item.awayItem.raw}`;
+
+    return (
+      <div
+        key={`${item.matchKey}-${idx}`}
+        data-testid="common-trend-cell"
+        data-scope={item.scope}
+        data-family={item.family}
+        data-kind={item.seriesKind}
+        title={scopeTitle}
+        className="flex items-center justify-between gap-2 min-h-[24px] py-0.5 px-2 rounded-md bg-slate-100/75 dark:bg-slate-800/45 hover:bg-slate-100 dark:hover:bg-slate-800/75 transition-colors"
+      >
+        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <span
+            className={`text-[10px] font-mono font-semibold uppercase tracking-wide shrink-0 leading-none ${getScopeTextClass(item.scope, true)}`}
+          >
+            {item.scopeBadge}
+          </span>
+          <span className="text-[12.5px] font-medium text-slate-900 dark:text-slate-100 tracking-tight leading-[16px] break-words">
+            {item.displayLabel}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          <span
+            title={`${homeTeam} (Domicile) — ${item.homeItem.raw}`}
+            className="flex items-baseline gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 leading-none"
+          >
+            <span className="text-[10px] font-sans font-semibold opacity-80">Dom</span>
+            <span className="text-xs font-mono font-semibold tabular-nums">{item.homeItem.value}</span>
+          </span>
+          <span
+            title={`${awayTeam} (Extérieur) — ${item.awayItem.raw}`}
+            className="flex items-baseline gap-1 px-1.5 py-0.5 rounded bg-blue-500/15 dark:bg-blue-500/20 text-blue-800 dark:text-blue-200 leading-none"
+          >
+            <span className="text-[10px] font-sans font-semibold opacity-80">Ext</span>
+            <span className="text-xs font-mono font-semibold tabular-nums">{item.awayItem.value}</span>
+          </span>
+        </div>
+      </div>
+    );
+  };
+
   const renderH2hCell = (
     item,
     keyPrefix,
@@ -356,124 +408,221 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   return (
     <div className="flex flex-col gap-4 animate-in fade-in duration-300">
 
-      {/* 1. Team Trends (Compact Rectangular Dual Panels with Family Dividers) */}
-      <div data-testid="team-trends-section" className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-        {[
-          {
-            side: 'home',
-            testId: 'team-trends-home',
-            toggleTestId: 'team-trends-toggle-home',
-            teamName: homeTeam,
-            logoName: rawHome || homeTeam,
-            badgeText: `HOME • ${homeStreaks.length}`,
-            badgeVariant: 'success',
-            accentClass: 'bg-emerald-500',
-            eyebrowClass: 'text-emerald-600 dark:text-emerald-400',
-            toggleClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 hover:bg-emerald-500/10 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border-emerald-500/20 focus:ring-emerald-500',
-            emptyText: 'Aucune série notable domicile',
-            grouped: homeGroupedTrends,
-            isExpanded: isHomeExpanded,
-            onToggle: () => setIsHomeExpanded(prev => !prev),
-            isHomeSide: true
-          },
-          {
-            side: 'away',
-            testId: 'team-trends-away',
-            toggleTestId: 'team-trends-toggle-away',
-            teamName: awayTeam,
-            logoName: rawAway || awayTeam,
-            badgeText: `AWAY • ${awayStreaks.length}`,
-            badgeVariant: 'info',
-            accentClass: 'bg-blue-500',
-            eyebrowClass: 'text-blue-600 dark:text-blue-400',
-            toggleClass: 'text-blue-600 dark:text-blue-400 bg-blue-500/5 hover:bg-blue-500/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 border-blue-500/20 focus:ring-blue-500',
-            emptyText: 'Aucune série notable extérieur',
-            grouped: awayGroupedTrends,
-            isExpanded: isAwayExpanded,
-            onToggle: () => setIsAwayExpanded(prev => !prev),
-            isHomeSide: false
-          }
-        ].map(panel => (
+      {/* 1. Team Trends (+ Optional Common Trends Grouping WEB-012) */}
+      <div data-testid="team-trends-section" className="flex flex-col gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-0.5">
+          <div className="text-[11px] font-sans leading-tight text-slate-600 dark:text-slate-300">
+            TM : équipe · OPP : adversaires historiques · MATCH : total
+          </div>
+          <button
+            type="button"
+            data-testid="toggle-common-trends"
+            aria-pressed={groupCommonTrends}
+            onClick={() => setGroupCommonTrends(prev => !prev)}
+            className={`flex items-center gap-1.5 self-start sm:self-auto px-2 py-0.5 rounded-md border text-[11px] font-sans font-medium transition-colors shrink-0 ${
+              groupCommonTrends
+                ? 'bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border-indigo-500/35'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+            }`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${groupCommonTrends ? 'bg-indigo-500' : 'bg-slate-400 dark:bg-slate-500'}`} />
+            <span>Regrouper les séries communes</span>
+            <span className="text-[10px] font-mono font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+              ({commonPartition.counts.commonPairs})
+            </span>
+          </button>
+        </div>
+
+        {isCommonActive && (
           <div
-            key={panel.side}
-            data-testid={panel.testId}
+            data-testid="common-trends-section"
             className="bg-white dark:bg-slate-900 rounded-xl p-2.5 sm:p-3 border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col"
           >
-            <div className={`absolute top-0 left-0 w-1 h-full ${panel.accentClass}`}></div>
+            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
 
-            <div className="flex items-center justify-between gap-2 mb-1 pl-1.5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2 pl-1.5">
               <div className="flex items-center gap-2 min-w-0">
-                <TeamLogo
-                  teamName={panel.logoName}
-                  league={leagueHint}
-                  size="sm"
-                  alt={panel.teamName}
-                />
                 <div className="flex flex-col min-w-0">
-                  <span className={`text-[9px] font-bold uppercase tracking-widest leading-none mb-0.5 ${panel.eyebrowClass}`}>
-                    Team Trends
+                  <span className="text-[9px] font-bold uppercase tracking-widest leading-none mb-0.5 text-indigo-600 dark:text-indigo-400">
+                    Common Trends
                   </span>
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate" title={panel.teamName}>
-                    {panel.teamName}
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate">
+                    Séries communes ({commonPartition.counts.commonPairs})
                   </h3>
                 </div>
               </div>
-              <Badge variant={panel.badgeVariant} className="font-mono text-[9px] px-2 py-0.5 shadow-2xs shrink-0">
-                {panel.badgeText}
-              </Badge>
+
+              <div className="flex items-center gap-3 text-[11px] font-sans text-slate-700 dark:text-slate-200 shrink-0">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <TeamLogo
+                    teamName={rawHome || homeTeam}
+                    league={leagueHint}
+                    size="sm"
+                    alt={homeTeam}
+                  />
+                  <span className="font-medium truncate max-w-[110px]" title={homeTeam}>{homeTeam}</span>
+                  <span className="text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-300">(Dom)</span>
+                </div>
+                <span className="text-slate-300 dark:text-slate-700">·</span>
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <TeamLogo
+                    teamName={rawAway || awayTeam}
+                    league={leagueHint}
+                    size="sm"
+                    alt={awayTeam}
+                  />
+                  <span className="font-medium truncate max-w-[110px]" title={awayTeam}>{awayTeam}</span>
+                  <span className="text-[10px] font-mono font-semibold text-blue-700 dark:text-blue-300">(Ext)</span>
+                </div>
+              </div>
             </div>
 
-            <div className="pl-1.5 mb-1.5 text-[11px] font-sans leading-tight text-slate-600 dark:text-slate-300">
-              TM : équipe · OPP : adversaires historiques · MATCH : total
-            </div>
-
-            {panel.grouped.families.length > 0 ? (
-              <div data-testid="team-trends-families" className="flex flex-col gap-1.5 pl-1.5">
-                {panel.grouped.families.map(family => (
-                  <div
-                    key={family.key}
-                    data-testid="team-trends-family"
-                    data-family={family.key}
-                    className="flex flex-col gap-0.5"
-                  >
-                    {renderFamilyHeader(family)}
-                    <div className={family.items.length > 1 ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-1.5 gap-y-1' : 'grid grid-cols-1 gap-y-1'}>
-                      {family.items.map((item, idx) => renderTeamTrendCell(item, idx, panel.isHomeSide))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div data-testid="team-trends-families" className="py-4 text-center text-slate-400 text-xs italic pl-1.5">
-                {panel.emptyText}
-              </div>
-            )}
-
-            {panel.grouped.totalCount > INITIAL_VISIBLE_COUNT && (
-              <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80 pl-1.5">
-                <button
-                  type="button"
-                  data-testid={panel.toggleTestId}
-                  onClick={panel.onToggle}
-                  className={`w-full py-1 px-2.5 rounded-lg text-xs font-sans font-semibold border flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-1 ${panel.toggleClass}`}
-                  aria-expanded={panel.isExpanded}
+            <div data-testid="common-trends-families" className="flex flex-col gap-1.5 pl-1.5">
+              {commonPartition.commonFamilies.map(family => (
+                <div
+                  key={`common-${family.key}`}
+                  data-testid="common-trends-family"
+                  data-family={family.key}
+                  className="flex flex-col gap-0.5"
                 >
-                  {panel.isExpanded ? (
-                    <>
-                      <span>Réduire aux {INITIAL_VISIBLE_COUNT} premières séries</span>
-                      <ChevronUp size={14} />
-                    </>
-                  ) : (
-                    <>
-                      <span>Afficher les {panel.grouped.hiddenCount} autres séries (+{panel.grouped.hiddenCount})</span>
-                      <ChevronDown size={14} />
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
+                  {renderFamilyHeader(family)}
+                  <div className={family.items.length > 1 ? 'grid grid-cols-1 lg:grid-cols-2 gap-x-2 gap-y-1' : 'grid grid-cols-1 gap-y-1'}>
+                    {family.items.map((item, idx) => renderCommonTrendCell(item, idx))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+          {[
+            {
+              side: 'home',
+              testId: 'team-trends-home',
+              toggleTestId: 'team-trends-toggle-home',
+              teamName: homeTeam,
+              logoName: rawHome || homeTeam,
+              badgeText: isCommonActive
+                ? `HOME · ${commonPartition.counts.specificHome}/${homeStreaks.length}`
+                : `HOME • ${homeStreaks.length}`,
+              badgeTitle: isCommonActive
+                ? `${commonPartition.counts.specificHome} séries spécifiques sur ${homeStreaks.length} au total`
+                : undefined,
+              badgeVariant: 'success',
+              accentClass: 'bg-emerald-500',
+              eyebrowClass: 'text-emerald-600 dark:text-emerald-400',
+              toggleClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 hover:bg-emerald-500/10 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border-emerald-500/20 focus:ring-emerald-500',
+              emptyText: isCommonActive && homeStreaks.length > 0
+                ? 'Toutes les séries sont regroupées dans Common Trends'
+                : 'Aucune série notable domicile',
+              grouped: homeGroupedTrends,
+              isExpanded: isHomeExpanded,
+              onToggle: () => setIsHomeExpanded(prev => !prev),
+              isHomeSide: true
+            },
+            {
+              side: 'away',
+              testId: 'team-trends-away',
+              toggleTestId: 'team-trends-toggle-away',
+              teamName: awayTeam,
+              logoName: rawAway || awayTeam,
+              badgeText: isCommonActive
+                ? `AWAY · ${commonPartition.counts.specificAway}/${awayStreaks.length}`
+                : `AWAY • ${awayStreaks.length}`,
+              badgeTitle: isCommonActive
+                ? `${commonPartition.counts.specificAway} séries spécifiques sur ${awayStreaks.length} au total`
+                : undefined,
+              badgeVariant: 'info',
+              accentClass: 'bg-blue-500',
+              eyebrowClass: 'text-blue-600 dark:text-blue-400',
+              toggleClass: 'text-blue-600 dark:text-blue-400 bg-blue-500/5 hover:bg-blue-500/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 border-blue-500/20 focus:ring-blue-500',
+              emptyText: isCommonActive && awayStreaks.length > 0
+                ? 'Toutes les séries sont regroupées dans Common Trends'
+                : 'Aucune série notable extérieur',
+              grouped: awayGroupedTrends,
+              isExpanded: isAwayExpanded,
+              onToggle: () => setIsAwayExpanded(prev => !prev),
+              isHomeSide: false
+            }
+          ].map(panel => (
+            <div
+              key={panel.side}
+              data-testid={panel.testId}
+              className="bg-white dark:bg-slate-900 rounded-xl p-2.5 sm:p-3 border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col"
+            >
+              <div className={`absolute top-0 left-0 w-1 h-full ${panel.accentClass}`}></div>
+
+              <div className="flex items-center justify-between gap-2 mb-1.5 pl-1.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <TeamLogo
+                    teamName={panel.logoName}
+                    league={leagueHint}
+                    size="sm"
+                    alt={panel.teamName}
+                  />
+                  <div className="flex flex-col min-w-0">
+                    <span className={`text-[9px] font-bold uppercase tracking-widest leading-none mb-0.5 ${panel.eyebrowClass}`}>
+                      Team Trends
+                    </span>
+                    <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate" title={panel.teamName}>
+                      {panel.teamName}
+                    </h3>
+                  </div>
+                </div>
+                <Badge variant={panel.badgeVariant} className="font-mono text-[9px] px-2 py-0.5 shadow-2xs shrink-0" title={panel.badgeTitle}>
+                  {panel.badgeText}
+                </Badge>
+              </div>
+
+              {panel.grouped.families.length > 0 ? (
+                <div data-testid="team-trends-families" className="flex flex-col gap-1.5 pl-1.5">
+                  {panel.grouped.families.map(family => (
+                    <div
+                      key={family.key}
+                      data-testid="team-trends-family"
+                      data-family={family.key}
+                      className="flex flex-col gap-0.5"
+                    >
+                      {renderFamilyHeader(family)}
+                      <div className={family.items.length > 1 ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-1.5 gap-y-1' : 'grid grid-cols-1 gap-y-1'}>
+                        {family.items.map((item, idx) => renderTeamTrendCell(item, idx, panel.isHomeSide))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div data-testid="team-trends-families" className="py-4 text-center text-slate-400 text-xs italic pl-1.5">
+                  {panel.emptyText}
+                </div>
+              )}
+
+              {panel.grouped.totalCount > INITIAL_VISIBLE_COUNT && (
+                <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80 pl-1.5">
+                  <button
+                    type="button"
+                    data-testid={panel.toggleTestId}
+                    onClick={panel.onToggle}
+                    className={`w-full py-1 px-2.5 rounded-lg text-xs font-sans font-semibold border flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-1 ${panel.toggleClass}`}
+                    aria-expanded={panel.isExpanded}
+                  >
+                    {panel.isExpanded ? (
+                      <>
+                        <span>Réduire aux {INITIAL_VISIBLE_COUNT} premières séries</span>
+                        <ChevronUp size={14} />
+                      </>
+                    ) : (
+                      <>
+                        <span>Afficher les {panel.grouped.hiddenCount} autres séries (+{panel.grouped.hiddenCount})</span>
+                        <ChevronDown size={14} />
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* 2. Head-to-Head History (3 Explicit Groups + Fail-Closed Indeterminate, Compact Rectangular Cards) */}
