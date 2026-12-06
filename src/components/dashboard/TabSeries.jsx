@@ -22,6 +22,13 @@ import {
 import { Badge } from '../ui/Badge';
 import { TeamLogo } from '../../utils/teamLogos';
 import { groupH2hStreaks } from '../../utils/seriesH2hAttribution';
+import {
+  INITIAL_TEAM_TRENDS_VISIBLE_COUNT,
+  TEAM_TREND_FAMILIES,
+  TEAM_TREND_SCOPES,
+  sliceAndGroupTeamStreaks,
+  groupH2hItemsByFamily
+} from '../../utils/seriesTeamTrendsGrouping';
 
 const TREND_FAMILY_CONFIG = {
   CORNERS: {
@@ -52,7 +59,7 @@ const TREND_SCOPE_LABELS = {
   MATCH: 'Match complet'
 };
 
-const INITIAL_VISIBLE_COUNT = 8;
+const INITIAL_VISIBLE_COUNT = INITIAL_TEAM_TRENDS_VISIBLE_COUNT;
 
 export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   const [distMode, setDistMode] = useState('season'); // 'season', 'venue', 'recent_form'
@@ -155,86 +162,148 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   const awayStreaks = streaks.team_streaks?.away || [];
   const h2hStreaks = streaks.h2h_streaks || [];
   const h2hGrouped = groupH2hStreaks(h2hStreaks, stats, match);
+  const leagueHint = match?.League || match?.league || metadata?.competition || null;
 
-  const displayedHomeStreaks = isHomeExpanded ? homeStreaks : homeStreaks.slice(0, INITIAL_VISIBLE_COUNT);
-  const displayedAwayStreaks = isAwayExpanded ? awayStreaks : awayStreaks.slice(0, INITIAL_VISIBLE_COUNT);
+  const homeGroupedTrends = sliceAndGroupTeamStreaks(homeStreaks, {
+    expanded: isHomeExpanded,
+    initialCount: INITIAL_VISIBLE_COUNT
+  });
+  const awayGroupedTrends = sliceAndGroupTeamStreaks(awayStreaks, {
+    expanded: isAwayExpanded,
+    initialCount: INITIAL_VISIBLE_COUNT
+  });
 
-  const getStreakIcon = (cleanLabel) => {
-    const lower = (cleanLabel || '').toLowerCase();
-    if (lower.includes('corner')) return <Zap size={12} className="text-blue-500 shrink-0" />;
-    if (lower.includes('card') || lower.includes('foul')) return <ShieldAlert size={12} className="text-amber-500 shrink-0" />;
-    if (lower.includes('goal') || lower.includes('score') || lower.includes('btts') || lower.includes('clean') || lower.includes('conceded')) {
-      return <Goal size={12} className="text-emerald-500 shrink-0" />;
+  const getFamilyVisual = (familyKey) => {
+    switch (familyKey) {
+      case TEAM_TREND_FAMILIES.RESULTS_GOALS:
+        return {
+          icon: <Goal size={13} className="text-emerald-600 dark:text-emerald-400 shrink-0" />,
+          titleClass: 'text-emerald-700 dark:text-emerald-400'
+        };
+      case TEAM_TREND_FAMILIES.SHOTS:
+        return {
+          icon: <Target size={13} className="text-indigo-600 dark:text-indigo-400 shrink-0" />,
+          titleClass: 'text-indigo-700 dark:text-indigo-400'
+        };
+      case TEAM_TREND_FAMILIES.CORNERS:
+        return {
+          icon: <Zap size={13} className="text-sky-600 dark:text-sky-400 shrink-0" />,
+          titleClass: 'text-sky-700 dark:text-sky-400'
+        };
+      case TEAM_TREND_FAMILIES.DISCIPLINE:
+        return {
+          icon: <ShieldAlert size={13} className="text-amber-600 dark:text-amber-400 shrink-0" />,
+          titleClass: 'text-amber-700 dark:text-amber-400'
+        };
+      case TEAM_TREND_FAMILIES.THROWS_OFFSIDES:
+        return {
+          icon: <Activity size={13} className="text-purple-600 dark:text-purple-400 shrink-0" />,
+          titleClass: 'text-purple-700 dark:text-purple-400'
+        };
+      case TEAM_TREND_FAMILIES.GOALKEEPERS:
+        return {
+          icon: <Shield size={13} className="text-teal-600 dark:text-teal-400 shrink-0" />,
+          titleClass: 'text-teal-700 dark:text-teal-400'
+        };
+      default:
+        return {
+          icon: <TrendingUp size={13} className="text-slate-600 dark:text-slate-300 shrink-0" />,
+          titleClass: 'text-slate-700 dark:text-slate-300'
+        };
     }
-    if (lower.includes('sot') || lower.includes('shot') || lower.includes('first')) return <Target size={12} className="text-indigo-500 shrink-0" />;
-    if (lower.includes('save') || lower.includes('keeper')) return <Shield size={12} className="text-teal-500 shrink-0" />;
-    return <TrendingUp size={12} className="text-slate-400 dark:text-slate-500 shrink-0" />;
   };
 
-  // Helper to parse streak string cleanly without losing labels or values
-  const parseStreak = (streakStr) => {
-    if (!streakStr) return { label: '', value: '', teamPrefix: null, icon: null };
-    const colonIdx = streakStr.indexOf(':');
-    if (colonIdx === -1) {
-      return { label: streakStr, value: '', teamPrefix: null, icon: <TrendingUp size={12} /> };
-    }
-
-    const rawLabel = streakStr.slice(0, colonIdx).trim();
-    const value = streakStr.slice(colonIdx + 1).trim();
-
-    const teamMatch = rawLabel.match(/\(([^)]+)\)/);
-    const cleanLabel = rawLabel.replace(/\([^)]+\)/, '').trim();
-    const teamPrefix = teamMatch ? teamMatch[1].trim() : null;
-
-    return { label: cleanLabel, value, teamPrefix, icon: getStreakIcon(cleanLabel) };
-  };
-
-  const renderStreakRow = (streakStr, idx, isHomeSide) => {
-    const { label, value, teamPrefix, icon } = parseStreak(streakStr);
-    const isHome = teamPrefix && (homeTeam.toLowerCase().includes(teamPrefix.toLowerCase()) || teamPrefix.toLowerCase().includes(homeTeam.toLowerCase()));
-    const isAway = teamPrefix && (awayTeam.toLowerCase().includes(teamPrefix.toLowerCase()) || teamPrefix.toLowerCase().includes(awayTeam.toLowerCase()));
-
+  const renderFamilyHeader = (family) => {
+    const visual = getFamilyVisual(family.key);
     return (
-      <div
-        key={idx}
-        className="flex items-center justify-between gap-2.5 py-1.5 px-2.5 rounded-lg border border-transparent hover:border-slate-200/80 dark:hover:border-slate-800 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors group min-h-[30px]"
-      >
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <span className="shrink-0">{icon}</span>
-          {teamPrefix && (
-            <span
-              className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${
-                isHome
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
-                  : isAway
-                    ? 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700'
-              }`}
-            >
-              {teamPrefix}
-            </span>
-          )}
-          <span
-            title={label}
-            className="text-xs font-semibold text-slate-800 dark:text-slate-200 tracking-tight leading-snug break-words"
-          >
-            {label}
-          </span>
-        </div>
-        <div className="shrink-0 flex items-center">
-          <span
-            className={`text-xs font-mono font-bold px-2 py-0.5 rounded border shadow-2xs ${
-              isHomeSide
-                ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/25'
-                : 'text-blue-700 dark:text-blue-300 bg-blue-500/10 dark:bg-blue-500/15 border-blue-500/25'
-            }`}
-          >
-            {value || '--'}
-          </span>
-        </div>
+      <div className="flex items-center gap-1.5 px-0.5">
+        {visual.icon}
+        <span className={`text-xs font-semibold tracking-tight shrink-0 ${visual.titleClass}`}>
+          {family.label}
+        </span>
+        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+          {family.items.length}
+        </span>
+        <div className="h-px flex-1 bg-slate-200/60 dark:bg-slate-800/70" />
       </div>
     );
   };
+
+  const getScopeTextClass = (scope, isHomeSide) => {
+    if (scope === TEAM_TREND_SCOPES.OPPONENT) {
+      return 'text-amber-700 dark:text-amber-300';
+    }
+    if (scope === TEAM_TREND_SCOPES.MATCH) {
+      return 'text-indigo-700 dark:text-indigo-300';
+    }
+    if (scope === TEAM_TREND_SCOPES.UNKNOWN) {
+      return 'text-slate-600 dark:text-slate-300';
+    }
+    return isHomeSide
+      ? 'text-emerald-700 dark:text-emerald-300'
+      : 'text-blue-700 dark:text-blue-300';
+  };
+
+  const renderTeamTrendCell = (item, idx, isHomeSide) => {
+    const scopeTitle = item.scope === TEAM_TREND_SCOPES.OPPONENT
+      ? `Adversaires historiques de cette équipe — ${item.raw}`
+      : item.raw;
+
+    return (
+      <div
+        key={`${item.nativeIndex}-${idx}`}
+        data-testid="team-trend-cell"
+        data-scope={item.scope}
+        data-family={item.family}
+        title={scopeTitle}
+        className="flex items-center justify-between gap-1.5 min-h-[24px] py-0.5 px-2 rounded-md bg-slate-100/75 dark:bg-slate-800/45 hover:bg-slate-100 dark:hover:bg-slate-800/75 transition-colors"
+      >
+        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <span
+            className={`text-[10px] font-mono font-semibold uppercase tracking-wide shrink-0 leading-none ${getScopeTextClass(item.scope, isHomeSide)}`}
+          >
+            {item.scopeBadge}
+          </span>
+          <span className="text-[12.5px] font-medium text-slate-900 dark:text-slate-100 tracking-tight leading-[16px] break-words">
+            {item.displayLabel}
+          </span>
+        </div>
+        <span
+          className={`text-xs font-mono font-semibold tabular-nums px-1.5 py-0.5 rounded shrink-0 leading-none ${
+            isHomeSide
+              ? 'text-emerald-800 dark:text-emerald-200 bg-emerald-500/15 dark:bg-emerald-500/20'
+              : 'text-blue-800 dark:text-blue-200 bg-blue-500/15 dark:bg-blue-500/20'
+          }`}
+        >
+          {item.value || '--'}
+        </span>
+      </div>
+    );
+  };
+
+  const renderH2hCell = (
+    item,
+    keyPrefix,
+    idx,
+    valueClass,
+    surfaceClass = 'bg-white/95 dark:bg-slate-900/80'
+  ) => (
+    <div
+      key={`${keyPrefix}-${idx}`}
+      data-testid="h2h-trend-cell"
+      title={item.raw}
+      className={`${surfaceClass} min-h-[26px] px-2 py-1 rounded-md flex items-center justify-between gap-1.5`}
+    >
+      <div className="flex items-center gap-1.5 min-w-0 flex-1">
+        <span className="text-[12.5px] font-medium text-slate-900 dark:text-slate-100 break-words leading-[16px]">
+          {item.displayLabel}
+        </span>
+      </div>
+      <span className={`text-xs font-mono font-semibold tabular-nums px-1.5 py-0.5 rounded shrink-0 leading-none ${valueClass}`}>
+        {item.value || '--'}
+      </span>
+    </div>
+  );
 
   const renderGoalBarGroup = (scoredArr, fullConcededArr, maxIdx, label) => {
     if (!scoredArr || !Array.isArray(scoredArr)) return null;
@@ -287,123 +356,132 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
   return (
     <div className="flex flex-col gap-4 animate-in fade-in duration-300">
 
-      {/* 1. Team Trends (Home & Away Dual-Column Terminal) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Home Streaks */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
-          <div>
-            <div className="flex items-center justify-between mb-3 pl-1.5">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-emerald-500/10 rounded-lg text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <CheckCircle2 size={16} />
-                </div>
+      {/* 1. Team Trends (Compact Rectangular Dual Panels with Family Dividers) */}
+      <div data-testid="team-trends-section" className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+        {[
+          {
+            side: 'home',
+            testId: 'team-trends-home',
+            toggleTestId: 'team-trends-toggle-home',
+            teamName: homeTeam,
+            logoName: rawHome || homeTeam,
+            badgeText: `HOME • ${homeStreaks.length}`,
+            badgeVariant: 'success',
+            accentClass: 'bg-emerald-500',
+            eyebrowClass: 'text-emerald-600 dark:text-emerald-400',
+            toggleClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 hover:bg-emerald-500/10 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border-emerald-500/20 focus:ring-emerald-500',
+            emptyText: 'Aucune série notable domicile',
+            grouped: homeGroupedTrends,
+            isExpanded: isHomeExpanded,
+            onToggle: () => setIsHomeExpanded(prev => !prev),
+            isHomeSide: true
+          },
+          {
+            side: 'away',
+            testId: 'team-trends-away',
+            toggleTestId: 'team-trends-toggle-away',
+            teamName: awayTeam,
+            logoName: rawAway || awayTeam,
+            badgeText: `AWAY • ${awayStreaks.length}`,
+            badgeVariant: 'info',
+            accentClass: 'bg-blue-500',
+            eyebrowClass: 'text-blue-600 dark:text-blue-400',
+            toggleClass: 'text-blue-600 dark:text-blue-400 bg-blue-500/5 hover:bg-blue-500/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 border-blue-500/20 focus:ring-blue-500',
+            emptyText: 'Aucune série notable extérieur',
+            grouped: awayGroupedTrends,
+            isExpanded: isAwayExpanded,
+            onToggle: () => setIsAwayExpanded(prev => !prev),
+            isHomeSide: false
+          }
+        ].map(panel => (
+          <div
+            key={panel.side}
+            data-testid={panel.testId}
+            className="bg-white dark:bg-slate-900 rounded-xl p-2.5 sm:p-3 border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col"
+          >
+            <div className={`absolute top-0 left-0 w-1 h-full ${panel.accentClass}`}></div>
+
+            <div className="flex items-center justify-between gap-2 mb-1 pl-1.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <TeamLogo
+                  teamName={panel.logoName}
+                  league={leagueHint}
+                  size="sm"
+                  alt={panel.teamName}
+                />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest leading-none mb-0.5">Team Trends</span>
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate" title={homeTeam}>
-                    {homeTeam}
+                  <span className={`text-[9px] font-bold uppercase tracking-widest leading-none mb-0.5 ${panel.eyebrowClass}`}>
+                    Team Trends
+                  </span>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate" title={panel.teamName}>
+                    {panel.teamName}
                   </h3>
                 </div>
               </div>
-              <Badge variant="success" className="font-mono text-[9px] px-2 py-0.5 shadow-2xs">
-                HOME • {homeStreaks.length}
+              <Badge variant={panel.badgeVariant} className="font-mono text-[9px] px-2 py-0.5 shadow-2xs shrink-0">
+                {panel.badgeText}
               </Badge>
             </div>
 
-            <div className="flex flex-col gap-0.5 divide-y divide-slate-100 dark:divide-slate-800/60 pl-1">
-              {displayedHomeStreaks.length > 0 ? (
-                displayedHomeStreaks.map((streak, idx) => renderStreakRow(streak, idx, true))
-              ) : (
-                <div className="py-6 text-center text-slate-400 text-xs italic">Aucune série notable domicile</div>
-              )}
+            <div className="pl-1.5 mb-1.5 text-[11px] font-sans leading-tight text-slate-600 dark:text-slate-300">
+              TM : équipe · OPP : adversaires historiques · MATCH : total
             </div>
-          </div>
 
-          {homeStreaks.length > INITIAL_VISIBLE_COUNT && (
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <button
-                type="button"
-                onClick={() => setIsHomeExpanded(!isHomeExpanded)}
-                className="w-full py-1.5 px-3 rounded-lg text-xs font-semibold font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 hover:bg-emerald-500/10 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border border-emerald-500/20 flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                aria-expanded={isHomeExpanded}
-              >
-                {isHomeExpanded ? (
-                  <>
-                    <span>Réduire aux {INITIAL_VISIBLE_COUNT} premières séries</span>
-                    <ChevronUp size={14} />
-                  </>
-                ) : (
-                  <>
-                    <span>Afficher les {homeStreaks.length - INITIAL_VISIBLE_COUNT} autres séries (+{homeStreaks.length - INITIAL_VISIBLE_COUNT})</span>
-                    <ChevronDown size={14} />
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Away Streaks */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-          <div>
-            <div className="flex items-center justify-between mb-3 pl-1.5">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-blue-500/10 rounded-lg text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                  <CheckCircle2 size={16} />
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <span className="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest leading-none mb-0.5">Team Trends</span>
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-sm truncate" title={awayTeam}>
-                    {awayTeam}
-                  </h3>
-                </div>
+            {panel.grouped.families.length > 0 ? (
+              <div data-testid="team-trends-families" className="flex flex-col gap-1.5 pl-1.5">
+                {panel.grouped.families.map(family => (
+                  <div
+                    key={family.key}
+                    data-testid="team-trends-family"
+                    data-family={family.key}
+                    className="flex flex-col gap-0.5"
+                  >
+                    {renderFamilyHeader(family)}
+                    <div className={family.items.length > 1 ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-1.5 gap-y-1' : 'grid grid-cols-1 gap-y-1'}>
+                      {family.items.map((item, idx) => renderTeamTrendCell(item, idx, panel.isHomeSide))}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <Badge variant="info" className="font-mono text-[9px] px-2 py-0.5 shadow-2xs">
-                AWAY • {awayStreaks.length}
-              </Badge>
-            </div>
+            ) : (
+              <div data-testid="team-trends-families" className="py-4 text-center text-slate-400 text-xs italic pl-1.5">
+                {panel.emptyText}
+              </div>
+            )}
 
-            <div className="flex flex-col gap-0.5 divide-y divide-slate-100 dark:divide-slate-800/60 pl-1">
-              {displayedAwayStreaks.length > 0 ? (
-                displayedAwayStreaks.map((streak, idx) => renderStreakRow(streak, idx, false))
-              ) : (
-                <div className="py-6 text-center text-slate-400 text-xs italic">Aucune série notable extérieur</div>
-              )}
-            </div>
+            {panel.grouped.totalCount > INITIAL_VISIBLE_COUNT && (
+              <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80 pl-1.5">
+                <button
+                  type="button"
+                  data-testid={panel.toggleTestId}
+                  onClick={panel.onToggle}
+                  className={`w-full py-1 px-2.5 rounded-lg text-xs font-sans font-semibold border flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-1 ${panel.toggleClass}`}
+                  aria-expanded={panel.isExpanded}
+                >
+                  {panel.isExpanded ? (
+                    <>
+                      <span>Réduire aux {INITIAL_VISIBLE_COUNT} premières séries</span>
+                      <ChevronUp size={14} />
+                    </>
+                  ) : (
+                    <>
+                      <span>Afficher les {panel.grouped.hiddenCount} autres séries (+{panel.grouped.hiddenCount})</span>
+                      <ChevronDown size={14} />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
-
-          {awayStreaks.length > INITIAL_VISIBLE_COUNT && (
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <button
-                type="button"
-                onClick={() => setIsAwayExpanded(!isAwayExpanded)}
-                className="w-full py-1.5 px-3 rounded-lg text-xs font-semibold font-mono text-blue-600 dark:text-blue-400 bg-blue-500/5 hover:bg-blue-500/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 border border-blue-500/20 flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500"
-                aria-expanded={isAwayExpanded}
-              >
-                {isAwayExpanded ? (
-                  <>
-                    <span>Réduire aux {INITIAL_VISIBLE_COUNT} premières séries</span>
-                    <ChevronUp size={14} />
-                  </>
-                ) : (
-                  <>
-                    <span>Afficher les {awayStreaks.length - INITIAL_VISIBLE_COUNT} autres séries (+{awayStreaks.length - INITIAL_VISIBLE_COUNT})</span>
-                    <ChevronDown size={14} />
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-        </div>
+        ))}
       </div>
 
-      {/* 2. Head-to-Head History (3 Explicit Groups + Fail-Closed Indeterminate) */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between gap-2 mb-3">
+      {/* 2. Head-to-Head History (3 Explicit Groups + Fail-Closed Indeterminate, Compact Rectangular Cards) */}
+      <div data-testid="h2h-section" className="bg-white dark:bg-slate-900 rounded-xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
-              <Users size={16} />
+            <div className="p-1 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
+              <Users size={15} />
             </div>
             <h3 className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-xs sm:text-sm truncate">
               Head-to-Head History
@@ -411,14 +489,14 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
           </div>
           <span
             data-testid="h2h-series-count"
-            className="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0"
+            className="text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300 shrink-0"
           >
             {h2hGrouped.totalSeriesCount} série{h2hGrouped.totalSeriesCount > 1 ? 's' : ''} H2H
           </span>
         </div>
 
         {h2hGrouped.totalSeriesCount > 0 ? (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             {[
               {
                 key: 'home',
@@ -429,11 +507,11 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                 borderClass: 'border-emerald-500/25 dark:border-emerald-500/20',
                 headerBgClass: 'bg-emerald-500/5 dark:bg-emerald-500/10',
                 badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-                valueClass: 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/25',
+                valueClass: 'text-emerald-800 dark:text-emerald-200 bg-emerald-500/15 dark:bg-emerald-500/20',
                 iconEl: (
                   <TeamLogo
                     teamName={rawHome || homeTeam}
-                    league={match?.League || match?.league || metadata?.competition || null}
+                    league={leagueHint}
                     size="sm"
                     alt={homeTeam}
                   />
@@ -448,11 +526,11 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                 borderClass: 'border-blue-500/25 dark:border-blue-500/20',
                 headerBgClass: 'bg-blue-500/5 dark:bg-blue-500/10',
                 badgeClass: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
-                valueClass: 'text-blue-700 dark:text-blue-300 bg-blue-500/10 dark:bg-blue-500/15 border-blue-500/25',
+                valueClass: 'text-blue-800 dark:text-blue-200 bg-blue-500/15 dark:bg-blue-500/20',
                 iconEl: (
                   <TeamLogo
                     teamName={rawAway || awayTeam}
-                    league={match?.League || match?.league || metadata?.competition || null}
+                    league={leagueHint}
                     size="sm"
                     alt={awayTeam}
                   />
@@ -467,99 +545,97 @@ export default function TabSeries({ stats, match, loading, onNavigateTab }) {
                 borderClass: 'border-indigo-500/25 dark:border-indigo-500/20',
                 headerBgClass: 'bg-indigo-500/5 dark:bg-indigo-500/10',
                 badgeClass: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
-                valueClass: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 dark:bg-indigo-500/15 border-indigo-500/20',
+                valueClass: 'text-indigo-800 dark:text-indigo-200 bg-indigo-500/15 dark:bg-indigo-500/20',
                 iconEl: <Scale size={14} className="text-indigo-500 shrink-0" />
               }
-            ].map(group => (
-              <div
-                key={group.key}
-                data-testid={group.testId}
-                className={`rounded-xl border ${group.borderClass} bg-slate-50/50 dark:bg-slate-950/40 overflow-hidden`}
-              >
-                <div className={`flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-200/70 dark:border-slate-800/70 ${group.headerBgClass}`}>
-                  <div className="flex items-center gap-2 min-w-0">
-                    {group.iconEl}
-                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={group.title}>
-                      {group.title}
+            ].map(group => {
+              const h2hFamilies = group.items.length >= 8 ? groupH2hItemsByFamily(group.items) : [];
+              const useFamilyClusters =
+                group.items.length >= 8 &&
+                h2hFamilies.length >= 2 &&
+                group.items.length / h2hFamilies.length >= 2;
+
+              return (
+                <div
+                  key={group.key}
+                  data-testid={group.testId}
+                  className={`rounded-xl border ${group.borderClass} bg-slate-50/50 dark:bg-slate-950/40 overflow-hidden`}
+                >
+                  <div className={`flex items-center justify-between gap-2 px-2.5 py-1.5 border-b border-slate-200/70 dark:border-slate-800/70 ${group.headerBgClass}`}>
+                    <div className="flex items-center gap-2 min-w-0">
+                      {group.iconEl}
+                      <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate" title={group.title}>
+                        {group.title}
+                      </span>
+                    </div>
+                    <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-px rounded border shrink-0 ${group.badgeClass}`}>
+                      {group.badgeText}
                     </span>
                   </div>
-                  <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${group.badgeClass}`}>
-                    {group.badgeText}
-                  </span>
-                </div>
 
-                {group.items.length > 0 ? (
-                  <div className="p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                    {group.items.map((item, idx) => (
-                      <div
-                        key={`${group.key}-${idx}`}
-                        title={item.raw}
-                        className="bg-white dark:bg-slate-900/90 px-2.5 py-2 rounded-lg border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2"
-                      >
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-slate-400 dark:text-slate-500 shrink-0">
-                            {getStreakIcon(item.displayLabel)}
-                          </span>
-                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 break-words leading-tight">
-                            {item.displayLabel}
-                          </span>
-                        </div>
-                        <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${group.valueClass}`}>
-                          {item.value || '--'}
-                        </span>
+                  {group.items.length > 0 ? (
+                    useFamilyClusters ? (
+                      <div className="p-2 flex flex-col gap-1.5">
+                        {h2hFamilies.map(family => (
+                          <div
+                            key={`${group.key}-${family.key}`}
+                            data-testid="h2h-family-cluster"
+                            data-family={family.key}
+                            className="flex flex-col gap-0.5"
+                          >
+                            {renderFamilyHeader(family)}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
+                              {family.items.map((item, idx) => renderH2hCell(item, `${group.key}-${family.key}`, idx, group.valueClass))}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="px-3 py-2 text-[11px] text-slate-400 dark:text-slate-500 italic">
-                    Aucune série H2H dédiée
-                  </div>
-                )}
-              </div>
-            ))}
+                    ) : (
+                      <div className="p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
+                        {group.items.map((item, idx) => renderH2hCell(item, group.key, idx, group.valueClass))}
+                      </div>
+                    )
+                  ) : (
+                    <div className="px-2.5 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 italic">
+                      Aucune série H2H dédiée
+                    </div>
+                  )}
+                </div>
+              );
+            })}
 
             {h2hGrouped.indeterminate.length > 0 && (
               <div
                 data-testid="h2h-group-indeterminate"
                 className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 overflow-hidden"
               >
-                <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-amber-500/20">
+                <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 border-b border-amber-500/20">
                   <div className="flex items-center gap-2 min-w-0">
                     <AlertTriangle size={14} className="text-amber-500 shrink-0" />
                     <span className="text-xs font-bold text-amber-800 dark:text-amber-300 truncate">
                       Périmètre indéterminé
                     </span>
                   </div>
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 shrink-0">
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-px rounded border bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 shrink-0">
                     INDÉTERMINÉ • {h2hGrouped.indeterminate.length}
                   </span>
                 </div>
-                <div className="p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                  {h2hGrouped.indeterminate.map((item, idx) => (
-                    <div
-                      key={`indeterminate-${idx}`}
-                      title={item.raw}
-                      className="bg-white dark:bg-slate-900/90 px-2.5 py-2 rounded-lg border border-amber-500/30 flex items-center justify-between gap-2"
-                    >
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-amber-500 shrink-0">
-                          {getStreakIcon(item.displayLabel)}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 break-words leading-tight">
-                          {item.displayLabel}
-                        </span>
-                      </div>
-                      <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30 shrink-0">
-                        {item.value || '--'}
-                      </span>
-                    </div>
-                  ))}
+                <div className="p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
+                  {h2hGrouped.indeterminate.map((item, idx) =>
+                    renderH2hCell(
+                      item,
+                      'indeterminate',
+                      idx,
+                      'text-amber-800 dark:text-amber-200 bg-amber-500/15 dark:bg-amber-500/20',
+                      'bg-amber-500/10 dark:bg-amber-500/15'
+                    )
+                  )}
                 </div>
               </div>
             )}
           </div>
         ) : (
-          <div className="py-4 text-center text-slate-400 text-xs italic">
+          <div className="py-3 text-center text-slate-400 text-xs italic">
             Aucune série H2H qualifiée disponible
           </div>
         )}
