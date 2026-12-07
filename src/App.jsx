@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock } from 'lucide-react';
+import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock, Brain } from 'lucide-react';
 import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
 import TicketsView from './components/dashboard/TicketsView';
 import { FavoritesView } from './components/favorites/FavoritesView';
+import { PredictionIntelligenceView } from './components/predictionIntelligence/PredictionIntelligenceView';
 import { AdvancedFilterDrawer } from './components/filters/AdvancedFilterDrawer';
 import { BatchDateBar } from './components/filters/BatchDateBar';
 import { loadTitaniumV2Session, getLeagueReportUrl, cleanStr } from './utils/titaniumLoader';
@@ -48,7 +49,7 @@ export default function App() {
     totalMatchesCount,
     totalTicketsCount
   } = useFavorites();
-  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites'
+  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites' | 'prediction_intelligence'
 
   const [sidebarOpen, setSidebarOpen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : false);
   const [matchListOpen, setMatchListOpen] = useState(true);
@@ -703,6 +704,30 @@ export default function App() {
               <div className="flex items-center gap-2 min-w-0">
                 <Trophy size={15} className="text-emerald-500 shrink-0" />
                 <span className="truncate">Master Hub</span>
+              </div>
+            </button>
+
+            {/* 4. Bouton encadré : Prediction Intelligence (WEB-013) */}
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentMainView('prediction_intelligence');
+                setSelectedMatch(null);
+                if (window.innerWidth < 1024) {
+                  setSidebarOpen(false);
+                }
+              }}
+              className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
+                currentMainView === 'prediction_intelligence'
+                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 shadow-xs font-bold'
+                  : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+              }`}
+              aria-label="Accéder à Prediction Intelligence"
+              title="Prediction Intelligence (Analyst V1)"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Brain size={15} className="text-emerald-500 shrink-0" />
+                <span className="truncate">Prediction Intelligence</span>
               </div>
             </button>
           </nav>
@@ -1520,6 +1545,10 @@ export default function App() {
                 />
               </div>
             </>
+          ) : currentMainView === 'prediction_intelligence' ? (
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-4 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
+              <PredictionIntelligenceView />
+            </div>
           ) : currentMainView === 'hub' || selectedLeague.id === 'TICKETS' ? (
              <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-3 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
                <TicketsView

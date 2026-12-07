@@ -1,0 +1,3828 @@
+{
+  "schema_version": "prediction_analyst_summary/1.0",
+  "classification": "ANALYTICAL_DECISION_SUPPORT_ONLY",
+  "decision_authority": "NONE",
+  "analytical_priority": "STATISTICAL_MARKETS_FIRST",
+  "disclaimer": "Qualitative structural descriptor only; neither a calibrated probability nor a statistical guarantee.",
+  "run_id": "Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s",
+  "match_count": 197,
+  "league_count": 23,
+  "sources": {
+    "matrix": {
+      "file": "Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s_VALUE_BETTING_MATRIX_2026-12-04_08h08m29s.json",
+      "sha256": "2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b",
+      "size_bytes": 7455156
+    },
+    "manifest_sha256": "74416c6c6b282a29ac372e7373377f2df0c62d8656c679d05337f1f076ea7726",
+    "snapshot_sha256": "97605716bd60900be1cf7ccd74107e5a84647f051187fc259422fbfd749726b1",
+    "sidecar": {
+      "status": "VALID",
+      "schema_version": 3,
+      "source": {
+        "file": "goal_diagnostics_2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b.json",
+        "sha256": "7db13e997731911bf770a93f9ede7c34fa24396b143d78dbe15f137212796c89",
+        "size_bytes": 5001771
+      }
+    },
+    "goal_diagnostic": {
+      "origin": "PUBLISHED_PI_J2",
+      "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/prediction_intelligence/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/9595d682df54cb59d431a6f3f39b756801694a187a45f76e0690b5fde2bd81f2/diagnostic.json",
+      "sha256": "0b72100517805835947d3607e80118a671869c62c29e866095be5c766300bd9a",
+      "diagnostic_id": "9595d682df54cb59d431a6f3f39b756801694a187a45f76e0690b5fde2bd81f2"
+    },
+    "fe001_pilot": {
+      "status": "VERIFIED",
+      "schema": "FE001_TOTAL_MATCH_PILOT_V2",
+      "families": [
+        "CORNERS",
+        "SHOTS",
+        "THROWS"
+      ],
+      "publication_sha256": "15dc2888bf9b6cfa48432061d15c78d896db81047b52f1d36b61b318099b50ec",
+      "v9_reference_status": "VERIFIED"
+    },
+    "series_diagnostic": {
+      "status": "AVAILABLE_COMPLETE",
+      "reason": null,
+      "diagnostic_id": "27d8810470a00e2a4bbea925b12526063009e3eb4e6a0353adc44e8e2cec0770",
+      "sha256": "8fa0336b239c8cfd681bba7de22817f6f9b0045a81aecc03d4d65bebdba2e0ee",
+      "summary": {
+        "matrix_match_count": 197,
+        "identity_matched_count": 197,
+        "refusal_count": 0,
+        "comparison_count": 5122,
+        "unavailable_count": 30489
+      }
+    },
+    "sealed_inputs_verification": [
+      {
+        "logical_role": "LEAGUE_TACTICAL_MASTER",
+        "path": "data/analysis/league_tactical/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_LEAGUE_TACTICAL_MASTER_2026-12-04_08h01m15s.json",
+        "expected_sha256": "03c4733b98c3adb4a8f6c6f5d3f9bbf2756f86f8ffc44d39c948e21394a36262",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "03c4733b98c3adb4a8f6c6f5d3f9bbf2756f86f8ffc44d39c948e21394a36262",
+        "size_bytes": 1522814
+      },
+      {
+        "logical_role": "LEAGUE_DNA_SAISON_MASTER",
+        "path": "data/analysis/league_dna_saison/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/LEAGUE_DNA_SAISON_MASTER_2026-12-04_07h47m11s.json",
+        "expected_sha256": "1ffc916c49767b87d71be7f998ef2c2b4f339d98292e8f41985572025dd8bdac",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "1ffc916c49767b87d71be7f998ef2c2b4f339d98292e8f41985572025dd8bdac",
+        "size_bytes": 391865
+      },
+      {
+        "logical_role": "LEAGUE_DNA_FORM_L5_MASTER",
+        "path": "data/analysis/league_l5_form_dna/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/LEAGUE_DNA_FORM_L5_2026-12-04_07h43m23s.json",
+        "expected_sha256": "0d167d79098b799f2aa77a7291a0aa0910df2cab356641a48d67cba98a699082",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "0d167d79098b799f2aa77a7291a0aa0910df2cab356641a48d67cba98a699082",
+        "size_bytes": 1694077
+      },
+      {
+        "logical_role": "LEAGUE_CONTEXT_MASTER",
+        "path": "data/analysis/league_context/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_LEAGUE_CONTEXT_MASTER_2026-12-04_08h01m02s.json",
+        "expected_sha256": "ab95d14a85dc9fa95ae0006645afd83d9673a906e22ca9f48cfaa83d2ded797d",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "ab95d14a85dc9fa95ae0006645afd83d9673a906e22ca9f48cfaa83d2ded797d",
+        "size_bytes": 402518
+      },
+      {
+        "logical_role": "calibration_profiles",
+        "path": "data/databases/league_calibration_profiles.json",
+        "expected_sha256": "049c02de8334a7f12d00f0fe91d620aecabdff151172e442c3f9782afc6867bf",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "049c02de8334a7f12d00f0fe91d620aecabdff151172e442c3f9782afc6867bf",
+        "size_bytes": 83212
+      },
+      {
+        "logical_role": "match_batch",
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-01-Decembre-2026.json",
+        "expected_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+        "size_bytes": 51459
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_2.Bundesliga.json",
+        "expected_sha256": "24730864ad77080622b5065cd9c5c893b647f56d9887159723621c859f7f68f9",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "24730864ad77080622b5065cd9c5c893b647f56d9887159723621c859f7f68f9",
+        "size_bytes": 991440
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_AustrianBundesliga.json",
+        "expected_sha256": "dd60865eeac6e798bccec19815460e14e49f6b7ad09eb84d5114f96873a293cc",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "dd60865eeac6e798bccec19815460e14e49f6b7ad09eb84d5114f96873a293cc",
+        "size_bytes": 662414
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Bundesliga.json",
+        "expected_sha256": "309c74779f135ebf9ca9f161c5c8593d50b2cbce607006add8d34ab8ad83b6ac",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "309c74779f135ebf9ca9f161c5c8593d50b2cbce607006add8d34ab8ad83b6ac",
+        "size_bytes": 990707
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Championship.json",
+        "expected_sha256": "3b5ce3e499b6286fed2691b05477601c5d0b6429e1c8ace48d6adf1c04b47b10",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "3b5ce3e499b6286fed2691b05477601c5d0b6429e1c8ace48d6adf1c04b47b10",
+        "size_bytes": 1320044
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ekstraklasa.json",
+        "expected_sha256": "aeb2555c93f96e6ce8c8e1cf4b5dc084879e5bc03a9eba6f6128c129914f90a8",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "aeb2555c93f96e6ce8c8e1cf4b5dc084879e5bc03a9eba6f6128c129914f90a8",
+        "size_bytes": 991317
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Eliteserien.json",
+        "expected_sha256": "684951590ca975b34d56daa16c95d69a05e5c30c25cea737b4a599dfbdd1e934",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "684951590ca975b34d56daa16c95d69a05e5c30c25cea737b4a599dfbdd1e934",
+        "size_bytes": 881545
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Eredivisie.json",
+        "expected_sha256": "0e9a62de20fd3b5cc0e19c32cfd84cd011396d65db5cd80952a986e3ef603004",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "0e9a62de20fd3b5cc0e19c32cfd84cd011396d65db5cd80952a986e3ef603004",
+        "size_bytes": 990276
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_J1League.json",
+        "expected_sha256": "504f79d8e071f75183270cfe51f104637dd6480ae78b163dfe6a6039690b22a5",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "504f79d8e071f75183270cfe51f104637dd6480ae78b163dfe6a6039690b22a5",
+        "size_bytes": 1098190
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LaLiga.json",
+        "expected_sha256": "5e19cb6a097fb4242c33e26fe06522d692eb458ad4f544c9943b7c3a2ad8f655",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "5e19cb6a097fb4242c33e26fe06522d692eb458ad4f544c9943b7c3a2ad8f655",
+        "size_bytes": 1100195
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LaLiga2.json",
+        "expected_sha256": "8d664caf9e3388dc83c45b14c53dc288b9d26cfcd4d0e2ef6fa31a45f7b254d2",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "8d664caf9e3388dc83c45b14c53dc288b9d26cfcd4d0e2ef6fa31a45f7b254d2",
+        "size_bytes": 1210006
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LigaPortugal.json",
+        "expected_sha256": "d249c56184f2c868596dab6621c8044b7ae55ac246ad49d0c3b4f87b58fdae49",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "d249c56184f2c868596dab6621c8044b7ae55ac246ad49d0c3b4f87b58fdae49",
+        "size_bytes": 990848
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ligue1.json",
+        "expected_sha256": "de7134d4aa1f57ec26ceb34b0a3a3a7d9e19b6a03547e74773ea2073a97ec13c",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "de7134d4aa1f57ec26ceb34b0a3a3a7d9e19b6a03547e74773ea2073a97ec13c",
+        "size_bytes": 990442
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ligue2.json",
+        "expected_sha256": "bd7c4fa8710d8df90cb5d93a046fbde451ae4cc703750e7eed46e40e081163ee",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "bd7c4fa8710d8df90cb5d93a046fbde451ae4cc703750e7eed46e40e081163ee",
+        "size_bytes": 990513
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_PremierLeague.json",
+        "expected_sha256": "f6f3723f58104f1d10bb2335f10e857c164c78f2356506249dffce068760cd36",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "f6f3723f58104f1d10bb2335f10e857c164c78f2356506249dffce068760cd36",
+        "size_bytes": 1100914
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_RussianPremierLeague.json",
+        "expected_sha256": "02749957b51a3a0c804e4ff781f0e3c8839b1d1bd4c4497ae4a436ebdfc75f7b",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "02749957b51a3a0c804e4ff781f0e3c8839b1d1bd4c4497ae4a436ebdfc75f7b",
+        "size_bytes": 881597
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SaudiProLeague.json",
+        "expected_sha256": "e0941c147683fd299d920ff606c64b91c1762d82fa82b1b2f2f6e5792e27d85e",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "e0941c147683fd299d920ff606c64b91c1762d82fa82b1b2f2f6e5792e27d85e",
+        "size_bytes": 659573
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_ScottishPremiership.json",
+        "expected_sha256": "63d4af59f1f1ab0b58f94f7a868bcc083fbe12a590753062814ca77d2f5c7475",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "63d4af59f1f1ab0b58f94f7a868bcc083fbe12a590753062814ca77d2f5c7475",
+        "size_bytes": 663173
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SerieA.json",
+        "expected_sha256": "e2031d3bc4da8fd3f7c9e8505b472a9caea57d95866d3709ab4c05fc058681e5",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "e2031d3bc4da8fd3f7c9e8505b472a9caea57d95866d3709ab4c05fc058681e5",
+        "size_bytes": 1100489
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SerieB.json",
+        "expected_sha256": "f54c093573896d0b77d3cac9c4d0db4dde93b3162164577c64f2cc85fc6c9469",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "f54c093573896d0b77d3cac9c4d0db4dde93b3162164577c64f2cc85fc6c9469",
+        "size_bytes": 1099918
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SuperLeagueGreece.json",
+        "expected_sha256": "48848352e281d372965752c2821cd8b58713440079f0e9afb6e6241f517d6c8d",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "48848352e281d372965752c2821cd8b58713440079f0e9afb6e6241f517d6c8d",
+        "size_bytes": 662099
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Superligaen.json",
+        "expected_sha256": "23cf82f3a869a5e93777bab4ba56e3df4c2d93673c86f96448bb9f36f8416fb3",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "23cf82f3a869a5e93777bab4ba56e3df4c2d93673c86f96448bb9f36f8416fb3",
+        "size_bytes": 662812
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SwissSuperLeague.json",
+        "expected_sha256": "458da23e0a5b32db9835d7dc75e0712ea88fe2e05e3697e12f0b4c8ca275ba48",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "458da23e0a5b32db9835d7dc75e0712ea88fe2e05e3697e12f0b4c8ca275ba48",
+        "size_bytes": 663255
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SüperLig.json",
+        "expected_sha256": "32b218eff08d1484d71b69be9135ae6d007d0c38e67daf58b2b5e5a3cda18e4a",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "32b218eff08d1484d71b69be9135ae6d007d0c38e67daf58b2b5e5a3cda18e4a",
+        "size_bytes": 991382
+      }
+    ],
+    "optional_enrichments": {
+      "football_intelligence_files": 23,
+      "team_player_intelligence_files": 23
+    }
+  },
+  "post_inference_binding": {
+    "status": "VERIFIED",
+    "attempt_id": "risk_attempt_20261204T171259Z_dccf76a1",
+    "matrix_sha256_verified": true,
+    "matrix_provenance_sha": "2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b",
+    "risk_generated_at_utc": "2026-12-04T17:13:08.858059+00:00",
+    "downstream_code_sha": "dccf76a1",
+    "team_projection": {
+      "version": "total_team_pivot/1.0",
+      "risk_pool_sha256": "e36938ead9bc6f91266e7800092f9c75d95f458d93db2d3e27ecd1d2df887ef1"
+    },
+    "choix_finaux_binding_verified": true,
+    "validated_pool_count": 956,
+    "choix_finaux_count": 756,
+    "discovered_attempts": [
+      "risk_attempt_20261204T171110Z_dccf76a1",
+      "risk_attempt_20261204T171259Z_dccf76a1"
+    ]
+  },
+  "coverage_and_mechanisms": {
+    "fe001_decision_counts": {
+      "SUBSTITUTED": 267,
+      "V9_FALLBACK": 324
+    },
+    "series_signal_state_counts": {
+      "MISSING_DATA": 6837,
+      "NEUTRAL_SIGNAL": 3919,
+      "FAVORABLE_SIGNAL": 3862,
+      "UNFAVORABLE_SIGNAL": 1611
+    },
+    "parameter_provenance_counts": {
+      "NATIVE_CAPTURE_V3": 1913,
+      "VERIFIED_SNAPSHOT_RECONSTRUCTED": 14316
+    },
+    "l3_goal_auc_operand_categories": {
+      "ACTIVE_CONTRIBUTION": 204,
+      "LEGITIMATE_NEUTRALIZATION": 190,
+      "MISSING_MAPPING": 788,
+      "INSUFFICIENT_DATA": 0
+    }
+  },
+  "well_supported_candidates": [
+    {
+      "match_id": "20261204_ALTACH_SALZBURG",
+      "matchup": "Altach vs Salzburg",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261204_ALTACH_SALZBURG::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.7287,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=11.6813).",
+        "Clear lambda margin vs reference (+2.47 around ref=9.21).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_EINTRACHTFRANKFURT_WERDERBREMEN",
+      "matchup": "Eintracht Frankfurt vs Werder Bremen",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_EINTRACHTFRANKFURT_WERDERBREMEN::TOTAL_SHOTS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SHOTS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 30.5,
+      "probability": 0.7252,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=34.0974).",
+        "Clear lambda margin vs reference (+3.65 around ref=30.45)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RBLEIPZIG_FSVMAINZ05",
+      "matchup": "RB Leipzig vs FSV Mainz 05",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_RBLEIPZIG_FSVMAINZ05::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.7209,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+2.51 around ref=10.18).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_CHELSEA_LIVERPOOL",
+      "matchup": "Chelsea vs Liverpool",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_CHELSEA_LIVERPOOL::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.7083,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+2.00 around ref=8.38).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261204_TOULOUSEFC_PARISSAINTGERMAIN",
+      "matchup": "Toulouse FC vs Paris Saint-Germain",
+      "league": "Ligue1",
+      "prediction_key": "20261204_TOULOUSEFC_PARISSAINTGERMAIN::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6747,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.97 around ref=9.17).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261204_ALNASSRFC_ALQADSIAH",
+      "matchup": "Al Nassr FC vs Al Qadsiah",
+      "league": "SaudiProLeague",
+      "prediction_key": "20261204_ALNASSRFC_ALQADSIAH::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6401,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=10.8239).",
+        "Clear lambda margin vs reference (+1.20 around ref=9.62)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_CHARLTONATHLETIC_BIRMINGHAMCITY",
+      "matchup": "Charlton Athletic vs Birmingham City",
+      "league": "Championship",
+      "prediction_key": "20261205_CHARLTONATHLETIC_BIRMINGHAMCITY::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.6157,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=11.6556).",
+        "Clear lambda margin vs reference (+1.16 around ref=10.50)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_ATHLETICCLUB_REALMADRID",
+      "matchup": "Athletic Club vs Real Madrid",
+      "league": "LaLiga",
+      "prediction_key": "20261206_ATHLETICCLUB_REALMADRID::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6148,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=10.6018).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RCLENS_LEHAVREAC",
+      "matchup": "RC Lens vs Le Havre AC",
+      "league": "Ligue1",
+      "prediction_key": "20261205_RCLENS_LEHAVREAC::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6087,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.38 around ref=9.17).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_AFCBOURNEMOUTH_HULLCITY",
+      "matchup": "AFC Bournemouth vs Hull City",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_AFCBOURNEMOUTH_HULLCITY::TOTAL_THROWS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_THROWS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 34.5,
+      "probability": 0.8814,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=42.095).",
+        "Clear lambda margin vs reference (+8.02 around ref=34.08)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_AALESUND_BODØGLIMT",
+      "matchup": "Aalesund vs Bodø/Glimt",
+      "league": "Eliteserien",
+      "prediction_key": "20261205_AALESUND_BODØGLIMT::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.8333,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=14.139).",
+        "Clear lambda margin vs reference (+3.46 around ref=10.68).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_ATLETICOMADRID_REALBETIS",
+      "matchup": "Atletico Madrid vs Real Betis",
+      "league": "LaLiga",
+      "prediction_key": "20261206_ATLETICOMADRID_REALBETIS::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.7885,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+2.60 around ref=8.64).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_FROSINONECALCIO_INTERMILAN",
+      "matchup": "Frosinone Calcio vs Inter Milan",
+      "league": "SerieA",
+      "prediction_key": "20261205_FROSINONECALCIO_INTERMILAN::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.7844,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+2.86 around ref=9.46).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_ATHLETICCLUB_REALMADRID",
+      "matchup": "Athletic Club vs Real Madrid",
+      "league": "LaLiga",
+      "prediction_key": "20261206_ATHLETICCLUB_REALMADRID::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.7683,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+2.36 around ref=8.64).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_NOTTINGHAMFOREST_BRIGHTONHOVEALBION",
+      "matchup": "Nottingham Forest vs Brighton & Hove Albion",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_NOTTINGHAMFOREST_BRIGHTONHOVEALBION::TOTAL_THROWS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_THROWS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 34.5,
+      "probability": 0.7335,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=38.465).",
+        "Clear lambda margin vs reference (+4.39 around ref=34.08)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_VÅLERENGA_ROSENBORG",
+      "matchup": "Vålerenga vs Rosenborg",
+      "league": "Eliteserien",
+      "prediction_key": "20261205_VÅLERENGA_ROSENBORG::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.7094,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=12.5683).",
+        "Agreement between FE-001 challenger (0.7094) and V9 B1 baseline (0.6645).",
+        "Clear lambda margin vs reference (+1.89 around ref=10.68)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_ACMONZA_COMO1907",
+      "matchup": "AC Monza vs Como 1907",
+      "league": "SerieA",
+      "prediction_key": "20261205_ACMONZA_COMO1907::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6944,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.87 around ref=9.46).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261204_MOLDE_VIKING",
+      "matchup": "Molde vs Viking",
+      "league": "Eliteserien",
+      "prediction_key": "20261204_MOLDE_VIKING::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.6902,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=12.3683).",
+        "Clear lambda margin vs reference (+1.69 around ref=10.68)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_CHELSEA_LIVERPOOL",
+      "matchup": "Chelsea vs Liverpool",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_CHELSEA_LIVERPOOL::TOTAL_THROWS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_THROWS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 34.5,
+      "probability": 0.6605,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=37.16).",
+        "Clear lambda margin vs reference (+3.08 around ref=34.08)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_LEEDSUNITED_IPSWICHTOWN",
+      "matchup": "Leeds United vs Ipswich Town",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_LEEDSUNITED_IPSWICHTOWN::TOTAL_THROWS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_THROWS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 34.5,
+      "probability": 0.6134,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=36.39).",
+        "Clear lambda margin vs reference (+2.31 around ref=34.08)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_GOAHEADEAGLES_FCTWENTE",
+      "matchup": "Go Ahead Eagles vs FC Twente",
+      "league": "Eredivisie",
+      "prediction_key": "20261206_GOAHEADEAGLES_FCTWENTE::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6116,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=10.5746).",
+        "Clear lambda margin vs reference (+0.93 around ref=9.64)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_SSCNAPOLI_USLECCE",
+      "matchup": "SSC Napoli vs US Lecce",
+      "league": "SerieA",
+      "prediction_key": "20261205_SSCNAPOLI_USLECCE::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6084,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.09 around ref=9.46).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RACINGSANTANDER_DEPORTIVOLACORUÑA",
+      "matchup": "Racing Santander vs Deportivo La Coruña",
+      "league": "LaLiga",
+      "prediction_key": "20261205_RACINGSANTANDER_DEPORTIVOLACORUÑA::TOTAL_SOT::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_SOT",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.6069,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+0.85 around ref=8.64).",
+        "Series confirms match total direction."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (PROP_BET) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261207_PANETOLIKOS_ATROMITOS",
+      "matchup": "Panetolikos vs Atromitos",
+      "league": "SuperLeagueGreece",
+      "prediction_key": "20261207_PANETOLIKOS_ATROMITOS::TOTAL_CORNERS::UNDER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "UNDER",
+      "line": 9.5,
+      "probability": 0.6928,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=8.1902).",
+        "Agreement between FE-001 challenger (0.6928) and V9 B1 baseline (0.7674).",
+        "Clear lambda margin vs reference (+0.89 around ref=9.08)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Mechanistically supported prediction not retained by Post-Inference thresholds/rules."
+    },
+    {
+      "match_id": "20261206_ASTERASTRIPOLIS_KIFISIAFC",
+      "matchup": "Asteras Tripolis vs Kifisia FC",
+      "league": "SuperLeagueGreece",
+      "prediction_key": "20261206_ASTERASTRIPOLIS_KIFISIAFC::TOTAL_CORNERS::UNDER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "UNDER",
+      "line": 9.5,
+      "probability": 0.6124,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=8.8102).",
+        "Agreement between FE-001 challenger (0.6124) and V9 B1 baseline (0.6821)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Mechanistically supported prediction not retained by Post-Inference thresholds/rules."
+    },
+    {
+      "match_id": "20261205_AZALKMAAR_PSVEINDHOVEN",
+      "matchup": "AZ Alkmaar vs PSV Eindhoven",
+      "league": "Eredivisie",
+      "prediction_key": "20261205_AZALKMAAR_PSVEINDHOVEN::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.9401,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=4.368 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+1.495)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_AZALKMAAR_PSVEINDHOVEN",
+      "matchup": "AZ Alkmaar vs PSV Eindhoven",
+      "league": "Eredivisie",
+      "prediction_key": "20261205_AZALKMAAR_PSVEINDHOVEN::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.9397,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: PRESSURE_COLLAPSE (mult=1.08).",
+        "Team goal intensity lambda=2.041 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_GOAHEADEAGLES_FCTWENTE",
+      "matchup": "Go Ahead Eagles vs FC Twente",
+      "league": "Eredivisie",
+      "prediction_key": "20261206_GOAHEADEAGLES_FCTWENTE::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.9374,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=4.303 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.675)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RBLEIPZIG_FSVMAINZ05",
+      "matchup": "RB Leipzig vs FSV Mainz 05",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_RBLEIPZIG_FSVMAINZ05::FAV_O15",
+      "market_family": "team_goals_and_handicaps",
+      "market": "FAV_O15",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.9257,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: PRESSURE_RELIEF_CRITICAL (mult=1.15).",
+        "Team goal intensity lambda=3.029 aligns with line 1.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RBLEIPZIG_FSVMAINZ05",
+      "matchup": "RB Leipzig vs FSV Mainz 05",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_RBLEIPZIG_FSVMAINZ05::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.9206,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=4.069 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+1.537)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_BAYERLEVERKUSEN_BORUSSIAMONCHENGLADBACH",
+      "matchup": "Bayer Leverkusen vs Borussia Monchengladbach",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_BAYERLEVERKUSEN_BORUSSIAMONCHENGLADBACH::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.909,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.898 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.757)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_AALESUND_BODØGLIMT",
+      "matchup": "Aalesund vs Bodø/Glimt",
+      "league": "Eliteserien",
+      "prediction_key": "20261205_AALESUND_BODØGLIMT::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.9033,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.789 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.926)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_FCVADUZ_YOUNGBOYS",
+      "matchup": "FC Vaduz vs Young Boys",
+      "league": "SwissSuperLeague",
+      "prediction_key": "20261205_FCVADUZ_YOUNGBOYS::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.9005,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: PRESSURE_COLLAPSE (mult=1.08).",
+        "Team goal intensity lambda=1.795 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_FCNORDSJÆLLAND_LYNGBY",
+      "matchup": "FC Nordsjælland vs Lyngby",
+      "league": "Superligaen",
+      "prediction_key": "20261206_FCNORDSJÆLLAND_LYNGBY::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8969,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.733 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+1.308)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_PARISFC_LEMANSFC",
+      "matchup": "Paris FC vs Le Mans FC",
+      "league": "Ligue1",
+      "prediction_key": "20261205_PARISFC_LEMANSFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8949,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.704 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.828)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_VÅLERENGA_ROSENBORG",
+      "matchup": "Vålerenga vs Rosenborg",
+      "league": "Eliteserien",
+      "prediction_key": "20261205_VÅLERENGA_ROSENBORG::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8927,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.639 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.336)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_FCVADUZ_YOUNGBOYS",
+      "matchup": "FC Vaduz vs Young Boys",
+      "league": "SwissSuperLeague",
+      "prediction_key": "20261205_FCVADUZ_YOUNGBOYS::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8917,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.641 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.895)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_FROSINONECALCIO_INTERMILAN",
+      "matchup": "Frosinone Calcio vs Inter Milan",
+      "league": "SerieA",
+      "prediction_key": "20261205_FROSINONECALCIO_INTERMILAN::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8872,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.625 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+1.822)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_SCHEERENVEEN_CAMBUUR",
+      "matchup": "SC Heerenveen vs Cambuur",
+      "league": "Eredivisie",
+      "prediction_key": "20261206_SCHEERENVEEN_CAMBUUR::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.8864,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: SNIPER_PASSING, PRESSURE_COLLAPSE (mult=1.12).",
+        "Team goal intensity lambda=1.567 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261204_MOLDE_VIKING",
+      "matchup": "Molde vs Viking",
+      "league": "Eliteserien",
+      "prediction_key": "20261204_MOLDE_VIKING::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8748,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.452 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.416)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_FCAUGSBURG_1FCKÖLN",
+      "matchup": "FC Augsburg vs 1. FC Köln",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_FCAUGSBURG_1FCKÖLN::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8702,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.433 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.487)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_RCLENS_LEHAVREAC",
+      "matchup": "RC Lens vs Le Havre AC",
+      "league": "Ligue1",
+      "prediction_key": "20261205_RCLENS_LEHAVREAC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8699,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.439 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+0.468)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261204_TOULOUSEFC_PARISSAINTGERMAIN",
+      "matchup": "Toulouse FC vs Paris Saint-Germain",
+      "league": "Ligue1",
+      "prediction_key": "20261204_TOULOUSEFC_PARISSAINTGERMAIN::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.8678,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Combined goal intensity lambda_total=3.423 aligns with OVER_1.5.",
+        "Match openness above league median (delta_openness=+1.518)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (CLASSIQUE_BUTS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261206_SARPSBORG_BRANN",
+      "matchup": "Sarpsborg vs Brann",
+      "league": "Eliteserien",
+      "prediction_key": "20261206_SARPSBORG_BRANN::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.8546,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: PRESSURE_COLLAPSE (mult=1.08).",
+        "Team goal intensity lambda=1.567 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    },
+    {
+      "match_id": "20261205_MOTHERWELLFC_KILMARNOCKFC",
+      "matchup": "Motherwell FC vs Kilmarnock FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261205_MOTHERWELLFC_KILMARNOCKFC::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.8527,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_CONVERGENT_SUPPORT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: SNIPER_PASSING, PRESSURE_COLLAPSE (mult=1.12).",
+        "Team goal intensity lambda=1.433 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_GOALS) with STRONG_SUPPORT."
+    }
+  ],
+  "fragile_or_contradicted_high_nominal": [
+    {
+      "match_id": "20261205_RAPIDWIEN_LASKLINZ",
+      "matchup": "Rapid Wien vs LASK Linz",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261205_RAPIDWIEN_LASKLINZ::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.8003,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+3.31 around ref=9.21)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261207_ACFIORENTINA_CAGLIARICALCIO",
+      "matchup": "AC Fiorentina vs Cagliari Calcio",
+      "league": "SerieA",
+      "prediction_key": "20261207_ACFIORENTINA_CAGLIARICALCIO::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.7017088423050357,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_NÜRNBERG_VFLBOCHUM",
+      "matchup": "Nürnberg vs VfL Bochum",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261205_NÜRNBERG_VFLBOCHUM::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.675825133960775,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_VFLWOLFSBURG_FCMAGDEBURG",
+      "matchup": "VfL Wolfsburg vs FC Magdeburg",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261206_VFLWOLFSBURG_FCMAGDEBURG::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.6711293625773248,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_AGF_RANDERS",
+      "matchup": "AGF vs Randers",
+      "league": "Superligaen",
+      "prediction_key": "20261205_AGF_RANDERS::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.671,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.49 around ref=9.62)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261205_ZENITSTPETERSBURG_BALTIKAKALININGRAD",
+      "matchup": "Zenit St. Petersburg vs Baltika Kaliningrad",
+      "league": "RussianPremierLeague",
+      "prediction_key": "20261205_ZENITSTPETERSBURG_BALTIKAKALININGRAD::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.6697,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.46 around ref=8.56)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261204_BOLOGNAFC_ASROMA",
+      "matchup": "Bologna FC vs AS Roma",
+      "league": "SerieA",
+      "prediction_key": "20261204_BOLOGNAFC_ASROMA::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6553,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.50 around ref=9.46)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261205_SABADELL_EIBAR",
+      "matchup": "Sabadell vs Eibar",
+      "league": "LaLiga2",
+      "prediction_key": "20261205_SABADELL_EIBAR::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9998634022876097,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=16.79) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (45.14) diverges from FE-001 Match Total (45.76); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_SPARTAKMOSCOW_DYNAMOMOSCOW",
+      "matchup": "Spartak Moscow vs Dynamo Moscow",
+      "league": "RussianPremierLeague",
+      "prediction_key": "20261206_SPARTAKMOSCOW_DYNAMOMOSCOW::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9997817804430615,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=16.06) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (49.12) diverges from FE-001 Match Total (46.69); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_MANCHESTERUNITED_COVENTRYCITY",
+      "matchup": "Manchester United vs Coventry City",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_MANCHESTERUNITED_COVENTRYCITY::TEAM_THROWS::AWAY::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.9997637508236861,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.70) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (30.44) diverges from FE-001 Match Total (31.88); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_ALRIYADH_ALHAZEM",
+      "matchup": "Al Riyadh vs Al Hazem",
+      "league": "SaudiProLeague",
+      "prediction_key": "20261205_ALRIYADH_ALHAZEM::TEAM_THROWS::HOME::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.9997543193405364,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.67) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (29.20) diverges from FE-001 Match Total (33.71); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_SCHEERENVEEN_CAMBUUR",
+      "matchup": "SC Heerenveen vs Cambuur",
+      "league": "Eredivisie",
+      "prediction_key": "20261206_SCHEERENVEEN_CAMBUUR::TEAM_THROWS::AWAY::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.9997531576222082,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.67) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (33.69) diverges from FE-001 Match Total (35.13); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261207_BURGOSCF_CÁDIZ",
+      "matchup": "Burgos CF vs Cádiz",
+      "league": "LaLiga2",
+      "prediction_key": "20261207_BURGOSCF_CÁDIZ::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9996644534177532,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=15.39) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (46.32) diverges from FE-001 Match Total (45.20); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_STURMGRAZ_AUSTRIAWIEN",
+      "matchup": "Sturm Graz vs Austria Wien",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261206_STURMGRAZ_AUSTRIAWIEN::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9996251925835824,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=15.21) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (50.43) diverges from FE-001 Match Total (47.41); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_ADCEUTAFC_ALBACETE",
+      "matchup": "AD Ceuta FC vs Albacete",
+      "league": "LaLiga2",
+      "prediction_key": "20261206_ADCEUTAFC_ALBACETE::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9994572375083962,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.62) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (48.62) diverges from FE-001 Match Total (42.09); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_STURMGRAZ_AUSTRIAWIEN",
+      "matchup": "Sturm Graz vs Austria Wien",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261206_STURMGRAZ_AUSTRIAWIEN::TEAM_THROWS::AWAY::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9993001514258517,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.22) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (50.43) diverges from FE-001 Match Total (47.41); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261206_ATHLETICCLUB_REALMADRID",
+      "matchup": "Athletic Club vs Real Madrid",
+      "league": "LaLiga",
+      "prediction_key": "20261206_ATHLETICCLUB_REALMADRID::TEAM_THROWS::AWAY::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.999290402707335,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=13.69) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (34.34) diverges from FE-001 Match Total (35.12); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_KAISERSLAUTERN_GREUTHERFÜRTH",
+      "matchup": "Kaiserslautern vs Greuther Fürth",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261205_KAISERSLAUTERN_GREUTHERFÜRTH::TEAM_THROWS::HOME::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.999200617669098,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.00) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (42.64) diverges from FE-001 Match Total (43.05); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261204_SPORTINGCP_MARÍTIMO",
+      "matchup": "Sporting CP vs Marítimo",
+      "league": "LigaPortugal",
+      "prediction_key": "20261204_SPORTINGCP_MARÍTIMO::TEAM_THROWS::AWAY::10.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 10.5,
+      "probability": 0.9991505649445036,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=13.90) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (42.73) diverges from FE-001 Match Total (41.31); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_SABADELL_EIBAR",
+      "matchup": "Sabadell vs Eibar",
+      "league": "LaLiga2",
+      "prediction_key": "20261205_SABADELL_EIBAR::TEAM_THROWS::HOME::12.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 12.5,
+      "probability": 0.9991404287111679,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-0.67) leans conservatively for HOME OVER.",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=14.79) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (45.14) diverges from FE-001 Match Total (45.76); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261204_NEOMSC_ALKHOLOOD",
+      "matchup": "NEOM SC vs Al Kholood",
+      "league": "SaudiProLeague",
+      "prediction_key": "20261204_NEOMSC_ALKHOLOOD::TEAM_THROWS::HOME::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.9990395257120245,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "LIVE_ELIGIBLE_FALSE:PAST_KICKOFF",
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=13.39) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (33.49) diverges from FE-001 Match Total (32.56); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: LIVE_ELIGIBLE_FALSE:PAST_KICKOFF, INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_ASTONVILLA_CRYSTALPALACE",
+      "matchup": "Aston Villa vs Crystal Palace",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_ASTONVILLA_CRYSTALPALACE::TEAM_THROWS::AWAY::28.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 28.5,
+      "probability": 0.999030742301227,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=13.38) exposed to historical overdispersion (Pearson=1.85).",
+        "B1 Team sum (31.22) diverges from FE-001 Match Total (33.42); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261207_HIBERNIANFC_RANGERSFC",
+      "matchup": "Hibernian FC vs Rangers FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261207_HIBERNIANFC_RANGERSFC::TEAM_SHOTS::AWAY::6.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 6.5,
+      "probability": 0.9989793330481442,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=11.53) exposed to historical overdispersion (Pearson=2.18).",
+        "Historical AWAY overestimation (+0.47) warns against AWAY OVER."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_RAPIDWIEN_LASKLINZ",
+      "matchup": "Rapid Wien vs LASK Linz",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261205_RAPIDWIEN_LASKLINZ::TEAM_SHOTS::AWAY::6.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 6.5,
+      "probability": 0.9989615789206054,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=11.51) exposed to historical overdispersion (Pearson=2.18).",
+        "Historical AWAY overestimation (+0.47) warns against AWAY OVER."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_FROSINONECALCIO_INTERMILAN",
+      "matchup": "Frosinone Calcio vs Inter Milan",
+      "league": "SerieA",
+      "prediction_key": "20261205_FROSINONECALCIO_INTERMILAN::TEAM_SHOTS::AWAY::6.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 6.5,
+      "probability": 0.9989601658384121,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Tail line (|line-lambda|=11.51) exposed to historical overdispersion (Pearson=2.18).",
+        "Historical AWAY overestimation (+0.47) warns against AWAY OVER."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: INTERNAL_RESEARCH_ONLY"
+    },
+    {
+      "match_id": "20261205_BOLTONWANDERERS_BLACKBURNROVERS",
+      "matchup": "Bolton Wanderers vs Blackburn Rovers",
+      "league": "Championship",
+      "prediction_key": "20261205_BOLTONWANDERERS_BLACKBURNROVERS::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.7086,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Elevated finishing wastefulness (max=0.407) weighs on goal conversion."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_NEWCASTLEUNITED_SUNDERLANDAFC",
+      "matchup": "Newcastle United vs Sunderland AFC",
+      "league": "PremierLeague",
+      "prediction_key": "20261206_NEWCASTLEUNITED_SUNDERLANDAFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.703,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_ESTRELADAAMADORA_GILVICENTEFC",
+      "matchup": "Estrela da Amadora vs Gil Vicente FC",
+      "league": "LigaPortugal",
+      "prediction_key": "20261206_ESTRELADAAMADORA_GILVICENTEFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6999,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_ESTORILPRAIA_VITÓRIADEGUIMARÃES",
+      "matchup": "Estoril Praia vs Vitória de Guimarães",
+      "league": "LigaPortugal",
+      "prediction_key": "20261206_ESTORILPRAIA_VITÓRIADEGUIMARÃES::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6998,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_FCALVERCA_MOREIRENSEFC",
+      "matchup": "FC Alverca vs Moreirense FC",
+      "league": "LigaPortugal",
+      "prediction_key": "20261207_FCALVERCA_MOREIRENSEFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6878,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Elevated finishing wastefulness (max=0.767) weighs on goal conversion."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_CÓRDOBACF_UDLASPALMAS",
+      "matchup": "Córdoba CF vs UD Las Palmas",
+      "league": "LaLiga2",
+      "prediction_key": "20261207_CÓRDOBACF_UDLASPALMAS::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6658,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_PARISFC_LEMANSFC",
+      "matchup": "Paris FC vs Le Mans FC",
+      "league": "Ligue1",
+      "prediction_key": "20261205_PARISFC_LEMANSFC::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6589,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_BRØNDBYIF_ODENSEBOLDKLUB",
+      "matchup": "Brøndby IF vs Odense Boldklub",
+      "league": "Superligaen",
+      "prediction_key": "20261206_BRØNDBYIF_ODENSEBOLDKLUB::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6571,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_MOTORLUBLIN_LECHPOZNAŃ",
+      "matchup": "Motor Lublin vs Lech Poznań",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261205_MOTORLUBLIN_LECHPOZNAŃ::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6562,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261204_ALKHALEEJ_ALITTIHAD",
+      "matchup": "Al Khaleej vs Al Ittihad",
+      "league": "SaudiProLeague",
+      "prediction_key": "20261204_ALKHALEEJ_ALITTIHAD::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6553,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "LIVE_ELIGIBLE_FALSE:PAST_KICKOFF"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_AGF_RANDERS",
+      "matchup": "AGF vs Randers",
+      "league": "Superligaen",
+      "prediction_key": "20261205_AGF_RANDERS::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6533,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_BURGOSCF_CÁDIZ",
+      "matchup": "Burgos CF vs Cádiz",
+      "league": "LaLiga2",
+      "prediction_key": "20261207_BURGOSCF_CÁDIZ::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6526,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_FCAUGSBURG_1FCKÖLN",
+      "matchup": "FC Augsburg vs 1. FC Köln",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_FCAUGSBURG_1FCKÖLN::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6504,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_SABADELL_EIBAR",
+      "matchup": "Sabadell vs Eibar",
+      "league": "LaLiga2",
+      "prediction_key": "20261205_SABADELL_EIBAR::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.8209,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [
+        "Team Goals Alpha active: PRESSURE_COLLAPSE (mult=1.08).",
+        "Team goal intensity lambda=1.427 aligns with line 0.5."
+      ],
+      "fragilities_and_contradictions": [
+        "High team wastefulness (0.533) risks finishing underperformance.",
+        "Lambda favorite orientation diverges from 1X2 PRE_KILL favorite."
+      ],
+      "post_inference_explanation": "Not retained in CHOIX_FINAUX; consistent with analytical profile or probability level."
+    },
+    {
+      "match_id": "20261206_GOAHEADEAGLES_FCTWENTE",
+      "matchup": "Go Ahead Eagles vs FC Twente",
+      "league": "Eredivisie",
+      "prediction_key": "20261206_GOAHEADEAGLES_FCTWENTE::BTTS",
+      "market_family": "classic_1x2_goals",
+      "market": "BTTS",
+      "entity_or_side": "MATCH",
+      "direction": "YES",
+      "line": null,
+      "probability": 0.7428,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [
+        "Balanced two-sided goal intensity (lambda_home=1.524, lambda_away=2.779) aligns with BTTS.",
+        "Match openness above league median (delta_openness=+0.675)."
+      ],
+      "fragilities_and_contradictions": [
+        "Empirical Series contradiction (BTTS_YES_CONFLICT)."
+      ],
+      "post_inference_explanation": "Present in validated pool (CLASSIQUE_BUTS) but filtered out by Elite Selector due to STREAK_WARNING."
+    },
+    {
+      "match_id": "20261205_FROSINONECALCIO_INTERMILAN",
+      "matchup": "Frosinone Calcio vs Inter Milan",
+      "league": "SerieA",
+      "prediction_key": "20261205_FROSINONECALCIO_INTERMILAN::BTTS",
+      "market_family": "classic_1x2_goals",
+      "market": "BTTS",
+      "entity_or_side": "MATCH",
+      "direction": "YES",
+      "line": null,
+      "probability": 0.706,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": false,
+      "alignment_category": "EXCLUDED_BY_OPERATIONAL_RESTRICTION",
+      "supporting_mechanisms": [
+        "Balanced two-sided goal intensity (lambda_home=1.644, lambda_away=1.981) aligns with BTTS.",
+        "Match openness above league median (delta_openness=+1.822)."
+      ],
+      "fragilities_and_contradictions": [
+        "Empirical Series contradiction (BTTS_YES_CONFLICT)."
+      ],
+      "post_inference_explanation": "Excluded or non-actionable under operational restrictions: BLOCKED_BY_LEAGUE_PROFILE"
+    },
+    {
+      "match_id": "20261206_SVDARMSTADT98_EINTRACHTBRAUNSCHWEIG",
+      "matchup": "SV Darmstadt 98 vs Eintracht Braunschweig",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261206_SVDARMSTADT98_EINTRACHTBRAUNSCHWEIG::UNDER_3.5",
+      "market_family": "classic_1x2_goals",
+      "market": "UNDER_3.5",
+      "entity_or_side": "MATCH",
+      "direction": "UNDER",
+      "line": 3.5,
+      "probability": 0.6774,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Not retained in CHOIX_FINAUX; consistent with analytical profile or probability level."
+    },
+    {
+      "match_id": "20261206_PIASTGLIWICE_JAGIELLONIABIAŁYSTOK",
+      "matchup": "Piast Gliwice vs Jagiellonia Białystok",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261206_PIASTGLIWICE_JAGIELLONIABIAŁYSTOK::UNDER_3.5",
+      "market_family": "classic_1x2_goals",
+      "market": "UNDER_3.5",
+      "entity_or_side": "MATCH",
+      "direction": "UNDER",
+      "line": 3.5,
+      "probability": 0.6773,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Not retained in CHOIX_FINAUX; consistent with analytical profile or probability level."
+    },
+    {
+      "match_id": "20261206_KRASNODAR_RUBINKAZAN",
+      "matchup": "Krasnodar vs Rubin Kazan",
+      "league": "RussianPremierLeague",
+      "prediction_key": "20261206_KRASNODAR_RUBINKAZAN::UNDER_3.5",
+      "market_family": "classic_1x2_goals",
+      "market": "UNDER_3.5",
+      "entity_or_side": "MATCH",
+      "direction": "UNDER",
+      "line": 3.5,
+      "probability": 0.6772,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Not retained in CHOIX_FINAUX; consistent with analytical profile or probability level."
+    },
+    {
+      "match_id": "20261205_GKSKATOWICE_LEGIAWARSZAWA",
+      "matchup": "GKS Katowice vs Legia Warszawa",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261205_GKSKATOWICE_LEGIAWARSZAWA::BTTS",
+      "market_family": "classic_1x2_goals",
+      "market": "BTTS",
+      "entity_or_side": "MATCH",
+      "direction": "YES",
+      "line": null,
+      "probability": 0.677,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": false,
+      "alignment_category": "NOT_SELECTED_CONSISTENT",
+      "supporting_mechanisms": [
+        "Balanced two-sided goal intensity (lambda_home=1.942, lambda_away=1.479) aligns with BTTS.",
+        "Match openness above league median (delta_openness=+0.455)."
+      ],
+      "fragilities_and_contradictions": [
+        "Empirical Series contradiction (BTTS_YES_CONFLICT)."
+      ],
+      "post_inference_explanation": "Present in validated pool (CLASSIQUE_BUTS) but filtered out by Elite Selector due to STREAK_WARNING."
+    }
+  ],
+  "post_inference_divergences": [
+    {
+      "match_id": "20261205_RAPIDWIEN_LASKLINZ",
+      "matchup": "Rapid Wien vs LASK Linz",
+      "league": "AustrianBundesliga",
+      "prediction_key": "20261205_RAPIDWIEN_LASKLINZ::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.8003,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+3.31 around ref=9.21)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261207_ACFIORENTINA_CAGLIARICALCIO",
+      "matchup": "AC Fiorentina vs Cagliari Calcio",
+      "league": "SerieA",
+      "prediction_key": "20261207_ACFIORENTINA_CAGLIARICALCIO::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.7017088423050357,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_NÜRNBERG_VFLBOCHUM",
+      "matchup": "Nürnberg vs VfL Bochum",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261205_NÜRNBERG_VFLBOCHUM::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.675825133960775,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_VFLWOLFSBURG_FCMAGDEBURG",
+      "matchup": "VfL Wolfsburg vs FC Magdeburg",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261206_VFLWOLFSBURG_FCMAGDEBURG::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.6711293625773248,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_AGF_RANDERS",
+      "matchup": "AGF vs Randers",
+      "league": "Superligaen",
+      "prediction_key": "20261205_AGF_RANDERS::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.671,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.49 around ref=9.62)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261205_ZENITSTPETERSBURG_BALTIKAKALININGRAD",
+      "matchup": "Zenit St. Petersburg vs Baltika Kaliningrad",
+      "league": "RussianPremierLeague",
+      "prediction_key": "20261205_ZENITSTPETERSBURG_BALTIKAKALININGRAD::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.6697,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.46 around ref=8.56)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261204_BOLOGNAFC_ASROMA",
+      "matchup": "Bologna FC vs AS Roma",
+      "league": "SerieA",
+      "prediction_key": "20261204_BOLOGNAFC_ASROMA::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6553,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Clear lambda margin vs reference (+1.50 around ref=9.46)."
+      ],
+      "fragilities_and_contradictions": [
+        "FE-001 fallback to V9 B1 (OUTSIDE_AUTHORIZED_FIXTURES); opponent concessions not incorporated.",
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261205_AZALKMAAR_PSVEINDHOVEN",
+      "matchup": "AZ Alkmaar vs PSV Eindhoven",
+      "league": "Eredivisie",
+      "prediction_key": "20261205_AZALKMAAR_PSVEINDHOVEN::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 9.5,
+      "probability": 0.6479,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "BLOCKED_BY_LEAGUE_PROFILE"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=10.8943).",
+        "Agreement between FE-001 challenger (0.6479) and V9 B1 baseline (0.6953).",
+        "Clear lambda margin vs reference (+1.25 around ref=9.64)."
+      ],
+      "fragilities_and_contradictions": [
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_CELTICFC_STJOHNSTONEFC",
+      "matchup": "Celtic FC vs St Johnstone FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261205_CELTICFC_STJOHNSTONEFC::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.6443167629506519,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_FROSINONECALCIO_INTERMILAN",
+      "matchup": "Frosinone Calcio vs Inter Milan",
+      "league": "SerieA",
+      "prediction_key": "20261205_FROSINONECALCIO_INTERMILAN::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.6333803619234908,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_HIBERNIANFC_RANGERSFC",
+      "matchup": "Hibernian FC vs Rangers FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261207_HIBERNIANFC_RANGERSFC::TEAM_SHOTS::AWAY::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.6277733191972753,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Historical AWAY overestimation (+0.47) warns against AWAY OVER.",
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite CONTRADICTED analytical support."
+    },
+    {
+      "match_id": "20261204_ARMINIABIELEFELD_DYNAMODRESDEN",
+      "matchup": "Arminia Bielefeld vs Dynamo Dresden",
+      "league": "2.Bundesliga",
+      "prediction_key": "20261204_ARMINIABIELEFELD_DYNAMODRESDEN::TEAM_SOT::HOME::4.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SOT",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 4.5,
+      "probability": 0.6260648986570113,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=4.01 (median=4)."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261204_GALATASARAY_RIZESPOR",
+      "matchup": "Galatasaray vs Rizespor",
+      "league": "SüperLig",
+      "prediction_key": "20261204_GALATASARAY_RIZESPOR::TOTAL_CORNERS::OVER",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "TOTAL_CORNERS",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 8.5,
+      "probability": 0.6256,
+      "probabilistic_stage": "FE001_CHALLENGER_SUBSTITUTED",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "FE-001 challenger SUBSTITUTED (incorporates opponent concessions; lambda=9.6433).",
+        "Agreement between FE-001 challenger (0.6256) and V9 B1 baseline (0.7051).",
+        "Clear lambda margin vs reference (+0.87 around ref=8.77)."
+      ],
+      "fragilities_and_contradictions": [
+        "Series contradicts match total direction."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (PROP_BET) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_GKSKATOWICE_LEGIAWARSZAWA",
+      "matchup": "GKS Katowice vs Legia Warszawa",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261205_GKSKATOWICE_LEGIAWARSZAWA::TEAM_CORNERS::AWAY::4.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_CORNERS",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 4.5,
+      "probability": 0.6252547393307495,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONDITIONAL_SUPPORT",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=4.02 (median=4)."
+      ],
+      "fragilities_and_contradictions": [
+        "B1 Team sum (8.84) diverges from FE-001 Match Total (9.88); B1 side lambda ignores opponent concessions."
+      ],
+      "post_inference_explanation": "Aligned: retained in CHOIX_FINAUX (TEAM_STAT) with CONDITIONAL_SUPPORT. Pivot driven by FE-001 Total ranking while Team lambda uses B1 without opponent concessions."
+    },
+    {
+      "match_id": "20261206_GIRONAFC_REALVALLADOLID",
+      "matchup": "Girona FC vs Real Valladolid",
+      "league": "LaLiga2",
+      "prediction_key": "20261206_GIRONAFC_REALVALLADOLID::TEAM_THROWS::HOME::16.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_THROWS",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 16.5,
+      "probability": 0.6100380083056554,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=15.55 (median=15).",
+        "Verified OBSERVED_B1_AVG throws provenance (non-imputed)."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_TROMSØ_START",
+      "matchup": "Tromsø vs Start",
+      "league": "Eliteserien",
+      "prediction_key": "20261206_TROMSØ_START::TEAM_SOT::AWAY::4.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SOT",
+      "entity_or_side": "AWAY",
+      "direction": "UNDER",
+      "line": 4.5,
+      "probability": 0.6087006893721969,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=4.10 (median=4)."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_MOTHERWELLFC_KILMARNOCKFC",
+      "matchup": "Motherwell FC vs Kilmarnock FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261205_MOTHERWELLFC_KILMARNOCKFC::TEAM_CORNERS::HOME::5.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_CORNERS",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 5.5,
+      "probability": 0.604871180920989,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=5.06 (median=5)."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_PANATHINAIKOS_ARISTHESSALONIKI",
+      "matchup": "Panathinaikos vs Aris Thessaloniki",
+      "league": "SuperLeagueGreece",
+      "prediction_key": "20261206_PANATHINAIKOS_ARISTHESSALONIKI::TEAM_SHOTS::HOME::16.5::OVER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 16.5,
+      "probability": 0.5999622888719958,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "CONTRADICTED",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Historical HOME underestimation (-1.16) leans conservatively for HOME OVER."
+      ],
+      "fragilities_and_contradictions": [
+        "B1 Team sum (29.20) diverges from FE-001 Match Total (23.70); B1 side lambda ignores opponent concessions.",
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite CONTRADICTED analytical support. Pivot driven by FE-001 Total ranking while Team lambda uses B1 without opponent concessions."
+    },
+    {
+      "match_id": "20261206_BRØNDBYIF_ODENSEBOLDKLUB",
+      "matchup": "Brøndby IF vs Odense Boldklub",
+      "league": "Superligaen",
+      "prediction_key": "20261206_BRØNDBYIF_ODENSEBOLDKLUB::H2H_CORNERS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5978,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_RCSTRASBOURG_FCLORIENT",
+      "matchup": "RC Strasbourg vs FC Lorient",
+      "league": "Ligue1",
+      "prediction_key": "20261205_RCSTRASBOURG_FCLORIENT::H2H_SOT::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_SOT",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5972,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_MANCHESTERUNITED_COVENTRYCITY",
+      "matchup": "Manchester United vs Coventry City",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_MANCHESTERUNITED_COVENTRYCITY::H2H_SOT::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_SOT",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5968,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_MACHIDAZELVIA_FAGIANOOKAYAMAFC",
+      "matchup": "Machida Zelvia vs Fagiano Okayama FC",
+      "league": "J1League",
+      "prediction_key": "20261206_MACHIDAZELVIA_FAGIANOOKAYAMAFC::H2H_CORNERS::AWAY",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "AWAY",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5941,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_EINTRACHTFRANKFURT_WERDERBREMEN",
+      "matchup": "Eintracht Frankfurt vs Werder Bremen",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_EINTRACHTFRANKFURT_WERDERBREMEN::H2H_CORNERS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5936,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_FCBARCELONA_CELTAVIGO",
+      "matchup": "FC Barcelona vs Celta Vigo",
+      "league": "LaLiga",
+      "prediction_key": "20261205_FCBARCELONA_CELTAVIGO::H2H_SHOTS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5927,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_SVELVERSBERG_VFBSTUTTGART",
+      "matchup": "SV Elversberg vs VfB Stuttgart",
+      "league": "Bundesliga",
+      "prediction_key": "20261206_SVELVERSBERG_VFBSTUTTGART::H2H_CORNERS::AWAY",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "AWAY",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5914,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_CRACOVIA_WIDZEWŁÓDŹ",
+      "matchup": "Cracovia vs Widzew Łódź",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261205_CRACOVIA_WIDZEWŁÓDŹ::H2H_CORNERS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5906,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261204_BAYERNMUNICH_SCPADERBORN07",
+      "matchup": "Bayern Munich vs SC Paderborn 07",
+      "league": "Bundesliga",
+      "prediction_key": "20261204_BAYERNMUNICH_SCPADERBORN07::H2H_SHOTS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.59,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_FCTHUN_FCLUZERN",
+      "matchup": "FC Thun vs FC Luzern",
+      "league": "SwissSuperLeague",
+      "prediction_key": "20261205_FCTHUN_FCLUZERN::TEAM_SOT::HOME::4.5::UNDER",
+      "market_family": "team_statistical_markets",
+      "market": "TEAM_SOT",
+      "entity_or_side": "HOME",
+      "direction": "UNDER",
+      "line": 4.5,
+      "probability": 0.5876597831657154,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "INTERNAL_RESEARCH_ONLY"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "Central half-line close to Poisson lambda=4.21 (median=4)."
+      ],
+      "fragilities_and_contradictions": [
+        "Diagnostic Series contradicts direction on verified window."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_STAT) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_ABERDEENFC_DUNDEEUNITEDFC",
+      "matchup": "Aberdeen FC vs Dundee United FC",
+      "league": "ScottishPremiership",
+      "prediction_key": "20261205_ABERDEENFC_DUNDEEUNITEDFC::H2H_CORNERS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_CORNERS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5875,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_MANCHESTERUNITED_COVENTRYCITY",
+      "matchup": "Manchester United vs Coventry City",
+      "league": "PremierLeague",
+      "prediction_key": "20261205_MANCHESTERUNITED_COVENTRYCITY::H2H_SHOTS::HOME",
+      "market_family": "match_statistical_totals_and_h2h",
+      "market": "H2H_SHOTS",
+      "entity_or_side": "HOME",
+      "direction": "MORE",
+      "line": null,
+      "probability": 0.5867,
+      "probabilistic_stage": "V9_B1_POISSON",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Structural 2-class logistic omits Tie outcome (EVAL-001 E2 DEFERRED)."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (H2H_PROP) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_BOLTONWANDERERS_BLACKBURNROVERS",
+      "matchup": "Bolton Wanderers vs Blackburn Rovers",
+      "league": "Championship",
+      "prediction_key": "20261205_BOLTONWANDERERS_BLACKBURNROVERS::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.7086,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Elevated finishing wastefulness (max=0.407) weighs on goal conversion."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_NEWCASTLEUNITED_SUNDERLANDAFC",
+      "matchup": "Newcastle United vs Sunderland AFC",
+      "league": "PremierLeague",
+      "prediction_key": "20261206_NEWCASTLEUNITED_SUNDERLANDAFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.703,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_ESTRELADAAMADORA_GILVICENTEFC",
+      "matchup": "Estrela da Amadora vs Gil Vicente FC",
+      "league": "LigaPortugal",
+      "prediction_key": "20261206_ESTRELADAAMADORA_GILVICENTEFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6999,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_ESTORILPRAIA_VITÓRIADEGUIMARÃES",
+      "matchup": "Estoril Praia vs Vitória de Guimarães",
+      "league": "LigaPortugal",
+      "prediction_key": "20261206_ESTORILPRAIA_VITÓRIADEGUIMARÃES::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6998,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_FCALVERCA_MOREIRENSEFC",
+      "matchup": "FC Alverca vs Moreirense FC",
+      "league": "LigaPortugal",
+      "prediction_key": "20261207_FCALVERCA_MOREIRENSEFC::OVER_1.5",
+      "market_family": "classic_1x2_goals",
+      "market": "OVER_1.5",
+      "entity_or_side": "MATCH",
+      "direction": "OVER",
+      "line": 1.5,
+      "probability": 0.6878,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [
+        "Elevated finishing wastefulness (max=0.767) weighs on goal conversion."
+      ],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (CLASSIQUE_BUTS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_CÓRDOBACF_UDLASPALMAS",
+      "matchup": "Córdoba CF vs UD Las Palmas",
+      "league": "LaLiga2",
+      "prediction_key": "20261207_CÓRDOBACF_UDLASPALMAS::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6658,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_PARISFC_LEMANSFC",
+      "matchup": "Paris FC vs Le Mans FC",
+      "league": "Ligue1",
+      "prediction_key": "20261205_PARISFC_LEMANSFC::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6589,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_BRØNDBYIF_ODENSEBOLDKLUB",
+      "matchup": "Brøndby IF vs Odense Boldklub",
+      "league": "Superligaen",
+      "prediction_key": "20261206_BRØNDBYIF_ODENSEBOLDKLUB::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6571,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_MOTORLUBLIN_LECHPOZNAŃ",
+      "matchup": "Motor Lublin vs Lech Poznań",
+      "league": "Ekstraklasa",
+      "prediction_key": "20261205_MOTORLUBLIN_LECHPOZNAŃ::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6562,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261204_ALKHALEEJ_ALITTIHAD",
+      "matchup": "Al Khaleej vs Al Ittihad",
+      "league": "SaudiProLeague",
+      "prediction_key": "20261204_ALKHALEEJ_ALITTIHAD::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6553,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": false,
+      "restriction_reasons": [
+        "LIVE_ELIGIBLE_FALSE:PAST_KICKOFF"
+      ],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_AGF_RANDERS",
+      "matchup": "AGF vs Randers",
+      "league": "Superligaen",
+      "prediction_key": "20261205_AGF_RANDERS::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6533,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_BURGOSCF_CÁDIZ",
+      "matchup": "Burgos CF vs Cádiz",
+      "league": "LaLiga2",
+      "prediction_key": "20261207_BURGOSCF_CÁDIZ::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6526,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_FCAUGSBURG_1FCKÖLN",
+      "matchup": "FC Augsburg vs 1. FC Köln",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_FCAUGSBURG_1FCKÖLN::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6504,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_AKHMATGROZNY_LOKOMOTIVMOSCOW",
+      "matchup": "Akhmat Grozny vs Lokomotiv Moscow",
+      "league": "RussianPremierLeague",
+      "prediction_key": "20261205_AKHMATGROZNY_LOKOMOTIVMOSCOW::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6466,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_RBLEIPZIG_FSVMAINZ05",
+      "matchup": "RB Leipzig vs FSV Mainz 05",
+      "league": "Bundesliga",
+      "prediction_key": "20261205_RBLEIPZIG_FSVMAINZ05::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6464,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261206_KASHIWAREYSOL_AVISPAFUKUOKA",
+      "matchup": "Kashiwa Reysol vs Avispa Fukuoka",
+      "league": "J1League",
+      "prediction_key": "20261206_KASHIWAREYSOL_AVISPAFUKUOKA::1X2_HOME",
+      "market_family": "classic_1x2_goals",
+      "market": "1X2_HOME",
+      "entity_or_side": "HOME",
+      "direction": "HOME",
+      "line": null,
+      "probability": 0.646,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "STRONG_SUPPORT",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [
+        "L4 composite (+0.480) and TRG (1.183) reinforce side.",
+        "Clear goal intensity advantage for side (delta_lambda=+1.310).",
+        "Empirical Series confirmation (HOME_WIN_STREAK)."
+      ],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Post-Inference CONTRARIEN assigns fixed Prob=0.63 (justice_z<-1.5) whereas native V9 1X2 probability is 0.646."
+    },
+    {
+      "match_id": "20261207_FCALVERCA_MOREIRENSEFC",
+      "matchup": "FC Alverca vs Moreirense FC",
+      "league": "LigaPortugal",
+      "prediction_key": "20261207_FCALVERCA_MOREIRENSEFC::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.641,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261205_JUVESTABIA_BENEVENTO",
+      "matchup": "Juve Stabia vs Benevento",
+      "league": "SerieB",
+      "prediction_key": "20261205_JUVESTABIA_BENEVENTO::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "HOME",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6345,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261204_DEPORTIVOALAVES_RCDESPANYOL",
+      "matchup": "Deportivo Alaves vs RCD Espanyol",
+      "league": "LaLiga",
+      "prediction_key": "20261204_DEPORTIVOALAVES_RCDESPANYOL::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6278,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    },
+    {
+      "match_id": "20261207_VIBORG_SØNDERJYSKE",
+      "matchup": "Viborg vs Sønderjyske",
+      "league": "Superligaen",
+      "prediction_key": "20261207_VIBORG_SØNDERJYSKE::OUT_O05",
+      "market_family": "team_goals_and_handicaps",
+      "market": "OUT_O05",
+      "entity_or_side": "AWAY",
+      "direction": "OVER",
+      "line": 0.5,
+      "probability": 0.6242,
+      "probabilistic_stage": "FINAL",
+      "qualitative_tier": "MIXED_OR_FRAGILE",
+      "actionable": true,
+      "restriction_reasons": [],
+      "in_choix_finaux": true,
+      "alignment_category": "RETAINED_WITH_MECHANISTIC_FRAGILITY",
+      "supporting_mechanisms": [],
+      "fragilities_and_contradictions": [],
+      "post_inference_explanation": "Retained in CHOIX_FINAUX (TEAM_GOALS) despite MIXED_OR_FRAGILE analytical support."
+    }
+  ],
+  "informational_limits": [
+    "PIT_UNVERIFIED: sealing bytes proves snapshot integrity, not upstream pre-match availability/revision history.",
+    "Historical EVAL-001 benchmarks (Tranche C N=443, Team Stats N=534) are descriptive (FT_ASSUMED, PIT_UNVERIFIED).",
+    "Match Total statistical markets use internal league-anchor thresholds (LINE_UNVERIFIED against bookmaker lines).",
+    "L3 goal AUC breakdown is strictly factual (weight=0 is not automatic fragility; weight>0 is not automatic reliability; zero dependency on statistical markets).",
+    "Diagnostic Series status: AVAILABLE_COMPLETE; MISSING_DATA is never treated as an unfavorable signal.",
+    "FE-001 Total Match Pilot counts: {'SUBSTITUTED': 267, 'V9_FALLBACK': 324} (V9_FALLBACK omits opponent concessions)."
+  ],
+  "analysis_id": "fa0a9d5ef0925f6c62a78743e4e1a36988fff6b8a2bac449c79ae5da99ba34b3"
+}
