@@ -5,7 +5,8 @@ import {
   ChevronRight,
   Clock,
   Info,
-  Database
+  Database,
+  Radio
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
@@ -19,6 +20,7 @@ import {
   detectAnalyticalSource,
   classifyMatchTemporalStatus,
   filterMatchesByTemporalMode,
+  computeTemporalCounts,
   flattenLeaguePredictions,
   filterPredictionItems
 } from '../../utils/predictionIntelligenceLoader';
@@ -28,7 +30,12 @@ import {
 } from '../../utils/predictionIntelligencePresentation';
 import { PredictionSummaryView } from './PredictionSummaryView';
 import { PredictionSelectorsBar } from './PredictionSelectorsBar';
-import { PredictionFiltersBar } from './PredictionFiltersBar';
+import {
+  PredictionFiltersBar,
+  PredictionMobileSecondaryFilters,
+  usePredictionFilterOptions
+} from './PredictionFiltersBar';
+import { PredictionAdvancedFiltersDrawer } from './PredictionAdvancedFiltersDrawer';
 import { PredictionComparisonTable } from './PredictionComparisonTable';
 import { PredictionInspectorDrawer } from './PredictionInspectorDrawer';
 
@@ -59,6 +66,7 @@ export function PredictionIntelligenceView() {
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [showLeagueContext, setShowLeagueContext] = useState(false);
   const [showMatchContext, setShowMatchContext] = useState(false);
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [focusedPredictionKey, setFocusedPredictionKey] = useState(null);
 
   const [inspectedPredictionKey, setInspectedPredictionKey] = useState(null);
@@ -268,20 +276,36 @@ export function PredictionIntelligenceView() {
 
   const leagueMatches = useMemo(() => leaguePayload?.matches || [], [leaguePayload]);
 
+  const temporalCounts = useMemo(
+    () => computeTemporalCounts(leagueMatches, nowMs),
+    [leagueMatches, nowMs]
+  );
+
   const temporallyVisibleMatches = useMemo(
     () => filterMatchesByTemporalMode(leagueMatches, filters.temporalMode, nowMs),
     [leagueMatches, filters.temporalMode, nowMs]
   );
 
-  const upcomingMatchesCount = useMemo(
-    () => filterMatchesByTemporalMode(leagueMatches, 'upcoming', nowMs).length,
-    [leagueMatches, nowMs]
-  );
+  const upcomingMatchesCount = temporalCounts.upcoming;
 
   const flattenedLeagueItems = useMemo(
     () => flattenLeaguePredictions(leaguePayload),
     [leaguePayload]
   );
+
+  const dynamicFilterOptions = usePredictionFilterOptions(flattenedLeagueItems);
+
+  // Réinitialise uniquement matchId si le match sélectionné devient incompatible avec la ligue ou le mode temporel
+  useEffect(() => {
+    if (!leaguePayload || loadingLeague || filters.matchId === 'ALL') return;
+    const isStillCompatible = temporallyVisibleMatches.some((m) => m.match_id === filters.matchId);
+    if (!isStillCompatible) {
+      setFilters((prev) => (prev.matchId === 'ALL' ? prev : { ...prev, matchId: 'ALL' }));
+      setShowMatchContext(false);
+      setFocusedPredictionKey(null);
+      setInspectedPredictionKey(null);
+    }
+  }, [leaguePayload, loadingLeague, filters.matchId, temporallyVisibleMatches]);
 
   const filteredPredictions = useMemo(
     () => filterPredictionItems(flattenedLeagueItems, filters, nowMs),
@@ -369,13 +393,13 @@ export function PredictionIntelligenceView() {
   const selectedMatchTemporal = selectedMatchObj ? classifyMatchTemporalStatus(selectedMatchObj, nowMs) : null;
 
   return (
-    <div className="w-full max-w-[1680px] mx-auto flex flex-col gap-4 pb-10">
+    <div className="w-full max-w-[1680px] mx-auto flex flex-col gap-3 pb-10">
       {/* Niveau 0 : Barre de commande supérieure compacte */}
-      <header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 shadow-sm flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-            <Brain size={18} className="text-emerald-500 shrink-0" />
-            <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+      <header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 shadow-sm flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <Brain size={16} className="text-emerald-500 shrink-0" />
+            <h1 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
               Prediction Intelligence
             </h1>
             <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -385,7 +409,7 @@ export function PredictionIntelligenceView() {
                   setActiveSubView('summary');
                   setInspectedPredictionKey(null);
                 }}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${
+                className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${
                   activeSubView === 'summary'
                     ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -399,7 +423,7 @@ export function PredictionIntelligenceView() {
                   setActiveSubView('explore');
                   setInspectedExtractItem(null);
                 }}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${
+                className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${
                   activeSubView === 'explore'
                     ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -410,43 +434,43 @@ export function PredictionIntelligenceView() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
               <strong>{indexPayload?.match_count}</strong> matchs · <strong>{indexPayload?.leagues?.length}</strong> ligues
             </span>
             <button
               type="button"
               onClick={() => setShowProvenancePanel((prev) => !prev)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                 showProvenancePanel
                   ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
                   : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
-              <Info size={13} />
+              <Info size={12} />
               <span>Provenance &amp; Limites</span>
             </button>
           </div>
         </div>
 
-        {/* Mention permanente visible : origine déterministe + descripteur qualitatif non calibré */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1.5 border-t border-slate-200/70 dark:border-slate-800">
+        {/* Mention permanente compacte : origine déterministe + descripteur qualitatif non calibré */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-800">
           <span className="inline-flex items-center gap-1.5">
-            <Database size={12} className="text-emerald-500 shrink-0" />
+            <Database size={11} className="text-emerald-500 shrink-0" />
             <span>
               <strong className="text-slate-700 dark:text-slate-200">{analyticalSource.label}</strong>
               {' · '}Soutien qualitatif non calibré (Autorité : {indexPayload?.decision_authority || 'NONE'})
             </span>
           </span>
-          <span className="text-[11px] hidden sm:inline">
-            Les probabilités restent natives ; aucun score de confiance n&apos;est recalculé.
+          <span className="text-[10.5px] hidden md:inline">
+            Probabilités pré-match natives conservées ; aucun score recalculé.
           </span>
         </div>
 
         {/* Panneau technique Provenance & Limites à la demande (identifiants bruts déplacés ici) */}
         {showProvenancePanel && (
-          <div className="mt-1 p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex flex-col gap-2">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-400 break-all">
+          <div className="mt-1 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex flex-col gap-1.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 break-all">
               <div><strong className="text-slate-800 dark:text-slate-200">run_id:</strong> {indexPayload?.run_id}</div>
               <div><strong className="text-slate-800 dark:text-slate-200">analysis_id:</strong> {indexPayload?.analysis_id}</div>
               <div><strong className="text-slate-800 dark:text-slate-200">classification:</strong> {indexPayload?.classification} (authority: {indexPayload?.decision_authority})</div>
@@ -490,91 +514,206 @@ export function PredictionIntelligenceView() {
 
       {/* VUE 2 : EXPLORATEUR PLEINE LARGEUR */}
       {activeSubView === 'explore' && (
-        <div className="flex flex-col gap-3.5">
-          {/* Sélecteurs structurés Ligue / Match en haut */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-3.5 shadow-sm flex flex-col gap-2.5">
-            <PredictionSelectorsBar
-              leagues={indexPayload?.leagues || []}
-              selectedSlug={selectedSlug}
-              onSelectLeague={handleSelectLeague}
-              visibleMatches={temporallyVisibleMatches}
-              allMatchesCount={leagueMatches.length}
-              selectedMatchId={filters.matchId}
-              onSelectMatch={(matchId) => handleChangeFilter('matchId', matchId)}
-              predictionCountsByMatch={predictionCountsByMatch}
-              loadingLeague={loadingLeague}
-              leagueLoaded={Boolean(leaguePayload)}
-              nowMs={nowMs}
-            />
+        <div className="flex flex-col gap-3">
+          {/* Dock sticky unifié (Ligue / Match + Filtres + Temporalité + Raccourcis) ancré dans le conteneur scrollable */}
+          <div className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/95 dark:border-slate-700/80 border-b-2 border-b-emerald-500/45 dark:border-b-emerald-500/40 rounded-xl px-2.5 py-2 sm:px-3 sm:py-2 shadow-md shadow-slate-900/5 dark:shadow-black/30 flex flex-col gap-1.5">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-2">
+              <div className="flex-1 min-w-0">
+                <PredictionSelectorsBar
+                  leagues={indexPayload?.leagues || []}
+                  selectedSlug={selectedSlug}
+                  onSelectLeague={handleSelectLeague}
+                  visibleMatches={temporallyVisibleMatches}
+                  allMatchesCount={leagueMatches.length}
+                  selectedMatchId={filters.matchId}
+                  onSelectMatch={(matchId) => handleChangeFilter('matchId', matchId)}
+                  predictionCountsByMatch={predictionCountsByMatch}
+                  loadingLeague={loadingLeague}
+                  leagueLoaded={Boolean(leaguePayload)}
+                  nowMs={nowMs}
+                />
+              </div>
 
-            {leaguePayload && (
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
-                <div className="flex items-center gap-2">
-                  <LeagueLogo league={leaguePayload.league} size="sm" />
-                  <span className="font-bold text-slate-900 dark:text-white">
+              {leaguePayload && (
+                <div className="hidden lg:flex items-center gap-2 shrink-0 pl-2 border-l border-slate-200 dark:border-slate-800 text-[11px]">
+                  <span className="font-mono text-slate-500">
+                    {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowLeagueContext((prev) => !prev)}
+                    aria-expanded={showLeagueContext}
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold border transition-colors ${
+                      showLeagueContext
+                        ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:text-emerald-600 dark:hover:text-emerald-400'
+                    }`}
+                  >
+                    {showLeagueContext ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                    <span>Profil ligue</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <PredictionFiltersBar
+              filters={filters}
+              onChangeFilter={handleChangeFilter}
+              onBatchUpdateFilters={handleBatchUpdateFilters}
+              onResetFilters={handleResetFilters}
+              allLeagueItems={flattenedLeagueItems}
+              filteredCount={filteredPredictions.length}
+              totalMatchesInLeague={leagueMatches.length}
+              visibleMatchesCount={temporallyVisibleMatches.length}
+              temporalCounts={temporalCounts}
+              nowMs={nowMs}
+              embeddedInDock
+              onOpenAdvanced={() => setIsAdvancedOpen(true)}
+            />
+          </div>
+
+          {/* Barre contextuelle compacte de la ligue sur < lg + panneau dépliable (hors sticky) */}
+          {leaguePayload && (
+            <div className={`flex flex-col gap-2 ${showLeagueContext ? '' : 'lg:hidden'}`}>
+              <div className="lg:hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <LeagueLogo league={leaguePayload.league} size="xs" />
+                  <span className="font-bold text-slate-900 dark:text-white truncate">
                     {getLeagueDisplayName(leaguePayload.league)}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500">
-                    {leaguePayload.match_count} matchs · {flattenedLeagueItems.length} prédictions
+                  <span className="font-mono text-[10.5px] text-slate-500">
+                    {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowLeagueContext((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
                 >
-                  {showLeagueContext ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                  <span>Profil analytique de la ligue</span>
+                  {showLeagueContext ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                  <span>Profil ligue</span>
                 </button>
               </div>
-            )}
 
-            {showLeagueContext && leaguePayload?.league_profile_and_mechanisms && (
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex flex-col gap-2">
-                {leaguePayload.league_profile_and_mechanisms.historical_notes?.length > 0 && (
-                  <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300">
-                    {leaguePayload.league_profile_and_mechanisms.historical_notes.map((note, idx) => (
-                      <li key={idx}>{note}</li>
-                    ))}
-                  </ul>
-                )}
-                {leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage && (
-                  <div className="font-mono text-[11px] text-slate-500">
-                    Couverture Series ligue : {JSON.stringify(leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage)}
+              {showLeagueContext && leaguePayload?.league_profile_and_mechanisms && (
+                <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <span>Profil analytique — {getLeagueDisplayName(leaguePayload.league)}</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowLeagueContext(false)}
+                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-[11px] normal-case font-semibold"
+                    >
+                      Masquer
+                    </button>
                   </div>
-                )}
-              </div>
-            )}
-          </div>
+                  {leaguePayload.league_profile_and_mechanisms.historical_notes?.length > 0 && (
+                    <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300">
+                      {leaguePayload.league_profile_and_mechanisms.historical_notes.map((note, idx) => (
+                        <li key={idx}>{note}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage && (
+                    <div className="font-mono text-[11px] text-slate-500">
+                      Couverture Series ligue : {JSON.stringify(leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage)}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
-          {/* Barre de filtres primaires + tiroir avancé */}
-          <PredictionFiltersBar
+          {/* Contrôles secondaires mobile (Périmètre, Familles, Raccourcis, Chips) */}
+          <PredictionMobileSecondaryFilters
             filters={filters}
             onChangeFilter={handleChangeFilter}
             onBatchUpdateFilters={handleBatchUpdateFilters}
             onResetFilters={handleResetFilters}
-            allLeagueItems={flattenedLeagueItems}
-            filteredCount={filteredPredictions.length}
-            totalMatchesInLeague={leagueMatches.length}
-            visibleMatchesCount={temporallyVisibleMatches.length}
-            nowMs={nowMs}
           />
 
-          {/* Bannière dynamique si 0 match à venir */}
+          {/* Bannières dynamiques selon le mode temporel actif */}
           {!loadingLeague && leaguePayload && filters.temporalMode === 'upcoming' && upcomingMatchesCount === 0 && (
-            <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
               <div className="flex items-start gap-2 text-sky-900 dark:text-sky-200">
                 <Clock size={15} className="shrink-0 mt-0.5" />
                 <div>
                   <strong>Aucun match à venir à l&apos;horloge actuelle</strong> pour {getLeagueDisplayName(leaguePayload.league)}. Ce RUN peut être historique ou ses coups d&apos;envoi sont déjà passés (sans présumer qu&apos;ils sont terminés).
                 </div>
               </div>
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {temporalCounts.live > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleChangeFilter('temporalMode', 'live')}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
+                  >
+                    Live estimé ({temporalCounts.live})
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleChangeFilter('temporalMode', 'all')}
+                  className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold transition-colors"
+                >
+                  Afficher tout le RUN ({leaguePayload.match_count} matchs)
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!loadingLeague && leaguePayload && filters.temporalMode === 'live' && temporalCounts.live === 0 && (
+            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+              <div className="flex items-start gap-2 text-emerald-950 dark:text-emerald-200">
+                <Radio size={15} className="shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                <div>
+                  <strong>Aucun match dans la fenêtre Live estimé (0–115 min après coup d&apos;envoi)</strong> pour {getLeagueDisplayName(leaguePayload.league)} à l&apos;horloge actuelle. Aucun flux score temps réel n&apos;est utilisé et les probabilités restent strictement pré-match.
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {temporalCounts.upcoming > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleChangeFilter('temporalMode', 'upcoming')}
+                    className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold transition-colors"
+                  >
+                    À venir ({temporalCounts.upcoming})
+                  </button>
+                )}
+                {temporalCounts.past > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleChangeFilter('temporalMode', 'past')}
+                    className="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white font-bold transition-colors"
+                  >
+                    Passés ({temporalCounts.past})
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleChangeFilter('temporalMode', 'all')}
+                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
+                >
+                  Tout le RUN ({leaguePayload.match_count})
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!loadingLeague && leaguePayload && filters.temporalMode === 'past' && temporalCounts.past === 0 && (
+            <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+              <div className="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                <Clock size={15} className="shrink-0 mt-0.5" />
+                <div>
+                  <strong>Aucun match dont le coup d&apos;envoi est dépassé de plus de 115 min</strong> pour {getLeagueDisplayName(leaguePayload.league)} à l&apos;horloge actuelle.
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => handleChangeFilter('temporalMode', 'all')}
-                className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold shrink-0 transition-colors"
+                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900 text-white font-bold shrink-0 transition-colors"
               >
-                Afficher tout le RUN ({leaguePayload.match_count} matchs)
+                Tout le RUN ({leaguePayload.match_count})
               </button>
             </div>
           )}
@@ -684,6 +823,17 @@ export function PredictionIntelligenceView() {
               singleMatchSelected={filters.matchId !== 'ALL'}
             />
           )}
+
+          {/* Tiroir de filtres avancés (rendu hors du dock sticky pour préserver z-50) */}
+          <PredictionAdvancedFiltersDrawer
+            isOpen={isAdvancedOpen}
+            onClose={() => setIsAdvancedOpen(false)}
+            filters={filters}
+            onChangeFilter={handleChangeFilter}
+            onResetFilters={handleResetFilters}
+            dynamicOptions={dynamicFilterOptions}
+            filteredCount={filteredPredictions.length}
+          />
 
           {/* Inspecteur en superposition (préserve position de scroll et largeur tableau) */}
           <PredictionInspectorDrawer
