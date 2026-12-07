@@ -668,6 +668,12 @@ export function classifyMatchTemporalStatus(match, nowMs = Date.now()) {
 
 export function matchesTemporalMode(temporalStatus, temporalMode = 'upcoming') {
   if (temporalMode === 'all') return true;
+  if (temporalMode === 'live') {
+    return temporalStatus.code === 'ESTIMATED_LIVE';
+  }
+  if (temporalMode === 'past') {
+    return temporalStatus.code === 'PAST_KICKOFF';
+  }
   if (temporalMode === 'started_or_past') {
     return temporalStatus.code === 'ESTIMATED_LIVE' || temporalStatus.code === 'PAST_KICKOFF';
   }
@@ -680,6 +686,30 @@ export function matchesTemporalMode(temporalStatus, temporalMode = 'upcoming') {
 export function filterMatchesByTemporalMode(matches, temporalMode = 'upcoming', nowMs = Date.now()) {
   if (!Array.isArray(matches)) return [];
   return matches.filter((match) => matchesTemporalMode(classifyMatchTemporalStatus(match, nowMs), temporalMode));
+}
+
+/**
+ * Calcule les compteurs temporels sur une liste de matchs (sans altérer la sélection)
+ * en distinguant strictement UPCOMING, ESTIMATED_LIVE (0–115 min), PAST_KICKOFF et SCHEDULE_UNAVAILABLE.
+ */
+export function computeTemporalCounts(matches, nowMs = Date.now()) {
+  const counts = {
+    upcoming: 0,
+    live: 0,
+    past: 0,
+    scheduleUnavailable: 0,
+    all: Array.isArray(matches) ? matches.length : 0
+  };
+  if (!Array.isArray(matches)) return counts;
+
+  for (const match of matches) {
+    const status = classifyMatchTemporalStatus(match, nowMs);
+    if (status.code === 'UPCOMING') counts.upcoming += 1;
+    else if (status.code === 'ESTIMATED_LIVE') counts.live += 1;
+    else if (status.code === 'PAST_KICKOFF') counts.past += 1;
+    else counts.scheduleUnavailable += 1;
+  }
+  return counts;
 }
 
 export function resolveStatisticalFamily(market, marketFamily) {

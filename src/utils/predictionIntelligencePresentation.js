@@ -12,6 +12,7 @@ import {
   resolveStatisticalFamily,
   resolveMarketScope
 } from './predictionIntelligenceLoader.js';
+import { LEAGUE_GROUPS, getLeagueGroupId } from './ticketFilters.js';
 
 const MARKET_READABLE_LABELS = {
   TOTAL_CORNERS: 'Total Corners',
@@ -225,15 +226,16 @@ export function normalizeInspectorItem(item) {
     league,
     kickoffUtc,
     matchDate,
+    liveEligible: item._liveEligible ?? item.live_eligible ?? null,
     liveEligibilityReason: item._liveEligibilityReason || item.live_eligibility_reason || null,
     marketFamily: item.market_family,
     market: item.market,
     readableMarket: formatReadableMarketLabel(item.market),
     entityOrSide: item.entity_or_side,
-    teamName: item.team_name,
-    direction: item.direction,
-    line: item.line,
-    lineOrigin: item.line_origin || null,
+    teamName: item.team_name ?? null,
+    direction: item.direction ?? null,
+    line: item.line ?? null,
+    lineOrigin: item.line_origin ?? null,
     probability: item.probability,
     probabilitiesByDirection: item.probabilities_by_direction || null,
     probabilisticStage: item.probabilistic_stage || 'N/A',
@@ -662,4 +664,281 @@ export function countAdvancedActiveFilters(filters) {
 
 export function isStatisticalFamilyItem(item) {
   return STATISTICAL_MARKET_FAMILIES.includes(item?.market_family);
+}
+
+/**
+ * Ordre canonique des groupes de ligues aligné sur LEAGUE_GROUPS (WEB-014).
+ */
+export const CANONICAL_LEAGUE_GROUP_ORDER = Object.freeze([
+  'TOP_7_EUROPE',
+  'SECOND_TIERS_EUROPE',
+  'OTHER_EUROPE',
+  'AMERICAS',
+  'ASIA',
+  'AUTRES_LIGUES'
+]);
+
+/**
+ * Regroupe les ligues de l'index Prediction Intelligence selon les groupes canoniques LEAGUE_GROUPS,
+ * sans perte ni duplication, avec filtrage textuel optionnel.
+ */
+export function groupLeaguesCanonically(
+  leagues = [],
+  {
+    query = '',
+    getGroupId = getLeagueGroupId,
+    leagueGroups = LEAGUE_GROUPS,
+    getDisplayName = (league) => league,
+    getCountry = () => ''
+  } = {}
+) {
+  if (!Array.isArray(leagues) || leagues.length === 0) return [];
+  const q = String(query || '').trim().toLowerCase();
+
+  const filtered = leagues.filter((l) => {
+    if (!q) return true;
+    const displayName = getDisplayName(l.league);
+    const country = getCountry(l.league);
+    return [l.league, displayName, country, l.slug]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
+
+  const byGroup = new Map();
+  for (const l of filtered) {
+    const gid = getGroupId(l.league) || 'AUTRES_LIGUES';
+    if (!byGroup.has(gid)) byGroup.set(gid, []);
+    byGroup.get(gid).push(l);
+  }
+
+  const result = [];
+  for (const gid of CANONICAL_LEAGUE_GROUP_ORDER) {
+    const items = byGroup.get(gid);
+    if (items && items.length > 0) {
+      const meta = leagueGroups[gid] || { id: gid, label: 'Autres Ligues' };
+      result.push({ id: gid, label: meta.label, items });
+      byGroup.delete(gid);
+    }
+  }
+  for (const [gid, items] of byGroup.entries()) {
+    result.push({ id: gid, label: leagueGroups[gid]?.label || gid, items });
+  }
+  return result;
+}
+
+/**
+ * Formate une valeur scalaire en distinguant strictement 0, false, null, undefined et chaîne vide.
+ */
+export function formatNullableField(value, { nullLabel = 'Null (non fourni)', absentLabel = 'Absent' } = {}) {
+  if (value === undefined) return absentLabel;
+  if (value === null) return nullLabel;
+  if (value === '') return 'Vide';
+  if (typeof value === 'boolean') return value ? 'OUI' : 'NON';
+  return String(value);
+}
+
+export function formatMetricNum(value, decimals = 2) {
+  if (value === undefined) return 'Absent';
+  if (value === null) return 'null';
+  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
+  if (value === 0) return '0';
+  if (Number.isInteger(value)) return String(value);
+  return String(Number(value.toFixed(decimals)));
+}
+
+export function formatRecentValues(values) {
+  if (values === undefined) return 'Absent';
+  if (values === null) return 'null';
+  if (!Array.isArray(values)) return String(values);
+  if (values.length === 0) return '[]';
+  return `[${values.map((v) => formatMetricNum(v, 2)).join(', ')}]`;
+}
+
+const CONTEXT_ROLE_LABELS = {
+  TARGET_OWN_COUNTS: 'Équipe ciblée (Pour)',
+  OPPONENT_CONCESSIONS: 'Adversaire (Concédé)'
+};
+
+const CONTEXT_SCOPE_LABELS = {
+  OVERALL: 'Global',
+  VENUE_HOME: 'Domicile',
+  VENUE_AWAY: 'Extérieur'
+};
+
+/**
+ * Structure les données Diagnostic Series (`contexts`, `counts`, `unavailable_reasons`)
+ * en modèle tabulaire comparable sans altérer les valeurs natives.
+ */
+export function buildSeriesDiagnosticTableModel(seriesEvidence) {
+  if (!seriesEvidence || typeof seriesEvidence !== 'object') return null;
+
+  const rawContexts = Array.isArray(seriesEvidence.contexts) ? seriesEvidence.contexts : [];
+  const contextRows = rawContexts.map((ctx, idx) => ({
+    id: `${ctx.role || 'ROLE'}_${ctx.history_scope || 'SCOPE'}_${idx}`,
+    role: ctx.role ?? null,
+    roleLabel: CONTEXT_ROLE_LABELS[ctx.role] || ctx.role || 'N/A',
+    historyScope: ctx.history_scope ?? null,
+    scopeLabel: CONTEXT_SCOPE_LABELS[ctx.history_scope] || ctx.history_scope || 'N/A',
+    profileStatus: ctx.profile_status ?? null,
+    profileMean: formatMetricNum(ctx.profile_mean, 2),
+    profileDispersion: formatMetricNum(ctx.profile_dispersion_index, 2),
+    q20: formatMetricNum(ctx.profile_quantiles?.q20, 1),
+    q50: formatMetricNum(ctx.profile_quantiles?.q50, 1),
+    q80: formatMetricNum(ctx.profile_quantiles?.q80, 1),
+    trendStatus: ctx.trend_status ?? null,
+    trendLabel: ctx.trend_label ?? null,
+    trendDirection: ctx.trend_direction ?? null
+  }));
+
+  const counts = seriesEvidence.counts && typeof seriesEvidence.counts === 'object' ? seriesEvidence.counts : null;
+  const unavailableReasons = Array.isArray(seriesEvidence.unavailable_reasons)
+    ? seriesEvidence.unavailable_reasons
+    : [];
+
+  return {
+    signalState: seriesEvidence.signal_state || 'MISSING_DATA',
+    source: seriesEvidence.source ?? null,
+    reason: seriesEvidence.reason ?? null,
+    detail: seriesEvidence.detail ?? null,
+    tag: seriesEvidence.tag ?? null,
+    counts,
+    unavailableReasons,
+    contextRows
+  };
+}
+
+const FE_METRIC_LABELS = {
+  xg_for: 'xG Pour',
+  xg_ag: 'xG Concédés',
+  goals_for: 'Buts Pour',
+  goals_ag: 'Buts Concédés',
+  shots_total_for: 'Tirs Pour',
+  shots_total_ag: 'Tirs Concédés',
+  shots_on_target_for: 'Tirs cadrés Pour',
+  shots_on_target_ag: 'Tirs cadrés Concédés',
+  corners_for: 'Corners Pour',
+  corners_ag: 'Corners Concédés',
+  throws_for: 'Touches Pour',
+  throws_ag: 'Touches Concédées',
+  xpts: 'xPTS'
+};
+
+function getPrimaryMetricKeysForMarket(market) {
+  const m = String(market || '').toUpperCase();
+  if (m.includes('CORNERS')) return ['corners_for', 'corners_ag'];
+  if (m.includes('SOT')) return ['shots_on_target_for', 'shots_on_target_ag'];
+  if (m.includes('SHOTS')) return ['shots_total_for', 'shots_total_ag'];
+  if (m.includes('THROWS')) return ['throws_for', 'throws_ag'];
+  return ['xg_for', 'xg_ag', 'goals_for', 'goals_ag'];
+}
+
+/**
+ * Structure les deux formats réels de relais L5 (`fe_relay`) en tableaux comparatifs
+ * (`TEAM_VS_OPPONENT` pour Team Stats, `HOME_VS_AWAY` pour Match Total / H2H).
+ */
+export function buildFeRelayComparisonModel(feRelay, market = '') {
+  if (!feRelay || typeof feRelay !== 'object') return null;
+
+  // Format 1 : Team Stats (`team_l5_for` vs `opponent_l5_conceded`)
+  if ('team_l5_for' in feRelay || 'opponent_l5_conceded' in feRelay) {
+    const team = feRelay.team_l5_for || null;
+    const opp = feRelay.opponent_l5_conceded || null;
+    return {
+      mode: 'TEAM_VS_OPPONENT',
+      source: feRelay.source || 'DATASET_TEAMS_AGG_L5',
+      rows: [
+        {
+          id: 'wma',
+          label: 'WMA',
+          left: formatMetricNum(team?.wma, 2),
+          right: formatMetricNum(opp?.wma, 2)
+        },
+        {
+          id: 'wma_league',
+          label: 'WMA ligue',
+          left: formatMetricNum(team?.wma_league, 2),
+          right: formatMetricNum(opp?.wma_league, 2)
+        },
+        {
+          id: 'avg_league',
+          label: 'Moy. ligue',
+          left: formatMetricNum(team?.avg_league, 2),
+          right: formatMetricNum(opp?.avg_league, 2)
+        },
+        {
+          id: 'std',
+          label: 'Écart-type (std)',
+          left: formatMetricNum(team?.std, 2),
+          right: formatMetricNum(opp?.std, 2)
+        },
+        {
+          id: 'slope_robust',
+          label: 'Tendance (slope)',
+          left: formatMetricNum(team?.slope_robust, 3),
+          right: formatMetricNum(opp?.slope_robust, 3)
+        },
+        {
+          id: 'recent_values',
+          label: 'Série L5',
+          left: formatRecentValues(team?.recent_values),
+          right: formatRecentValues(opp?.recent_values),
+          isMonoBlock: true
+        }
+      ]
+    };
+  }
+
+  // Format 2 : Match Total / H2H (`home` vs `away` avec dictionnaire `metrics`)
+  if ('home' in feRelay || 'away' in feRelay) {
+    const homeMetrics = feRelay.home?.metrics || {};
+    const awayMetrics = feRelay.away?.metrics || {};
+    const orderedKeys = [
+      ...Object.keys(FE_METRIC_LABELS).filter((k) => k in homeMetrics || k in awayMetrics),
+      ...Object.keys(homeMetrics).filter((k) => !(k in FE_METRIC_LABELS)),
+      ...Object.keys(awayMetrics).filter((k) => !(k in FE_METRIC_LABELS) && !(k in homeMetrics))
+    ];
+    const primarySet = new Set(getPrimaryMetricKeysForMarket(market));
+
+    const allRows = orderedKeys.map((key) => {
+      const h = homeMetrics[key] || null;
+      const a = awayMetrics[key] || null;
+      return {
+        id: key,
+        label: FE_METRIC_LABELS[key] || key,
+        isPrimary: primarySet.has(key),
+        homeWma: formatMetricNum(h?.wma, 2),
+        homeAvg: formatMetricNum(h?.avg_league, 2),
+        homeStd: formatMetricNum(h?.std, 2),
+        homeSlope: formatMetricNum(h?.slope_robust, 2),
+        homeRecent: formatRecentValues(h?.recent_values),
+        awayWma: formatMetricNum(a?.wma, 2),
+        awayAvg: formatMetricNum(a?.avg_league, 2),
+        awayStd: formatMetricNum(a?.std, 2),
+        awaySlope: formatMetricNum(a?.slope_robust, 2),
+        awayRecent: formatRecentValues(a?.recent_values)
+      };
+    });
+
+    const primaryRows = allRows.filter((r) => r.isPrimary);
+    const secondaryRows = allRows.filter((r) => !r.isPrimary);
+
+    return {
+      mode: 'HOME_VS_AWAY',
+      status: feRelay.status || 'AVAILABLE',
+      homeMatchesAnalyzed: feRelay.home?.matches_analyzed ?? null,
+      awayMatchesAnalyzed: feRelay.away?.matches_analyzed ?? null,
+      homeDnaTags: Array.isArray(feRelay.home?.team_dna_tags) ? feRelay.home.team_dna_tags : [],
+      awayDnaTags: Array.isArray(feRelay.away?.team_dna_tags) ? feRelay.away.team_dna_tags : [],
+      primaryRows: primaryRows.length > 0 ? primaryRows : allRows.slice(0, 4),
+      secondaryRows: primaryRows.length > 0 ? secondaryRows : allRows.slice(4),
+      allRows
+    };
+  }
+
+  return {
+    mode: 'RAW',
+    raw: feRelay
+  };
 }

@@ -1,0 +1,675 @@
+import React, { useState } from 'react';
+import {
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  CheckCircle2,
+  AlertTriangle,
+  Activity,
+  GitCompare,
+  ShieldAlert,
+  ShieldCheck,
+  Info,
+  ArrowRight
+} from 'lucide-react';
+import { Badge } from '../ui/Badge';
+import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { getMatchDisplayDate, getMatchDisplayTime } from '../../utils/matchSchedule';
+import {
+  classifyMatchTemporalStatus,
+  detectAnalyticalSource,
+  formatNativeProbability,
+  formatEnumLabel
+} from '../../utils/predictionIntelligenceLoader';
+import {
+  normalizeInspectorItem,
+  parseMatchupTeams,
+  getTierBadgeMeta,
+  getSeriesBadgeMeta,
+  getAlignmentSummaryMeta,
+  formatNullableField,
+  buildSeriesDiagnosticTableModel,
+  buildFeRelayComparisonModel
+} from '../../utils/predictionIntelligencePresentation';
+
+const TEMPORAL_VARIANT = {
+  UPCOMING: 'info',
+  ESTIMATED_LIVE: 'success',
+  PAST_KICKOFF: 'default',
+  SCHEDULE_UNAVAILABLE: 'warning'
+};
+
+/**
+ * En-tête unifié de l'inspecteur : ligue, horaire, statut temporel et équipes avec logos.
+ */
+export function InspectorMatchHeader({ norm, nowMs }) {
+  const { homeTeam, awayTeam } = parseMatchupTeams(norm.matchup);
+  const temporal = classifyMatchTemporalStatus(
+    { kickoff_utc: norm.kickoffUtc, match_date: norm.matchDate },
+    nowMs
+  );
+  const scheduleDate = getMatchDisplayDate(
+    { kickoff_utc: norm.kickoffUtc, date: norm.matchDate },
+    { format: 'short' }
+  );
+  const scheduleTime = getMatchDisplayTime({ kickoff_utc: norm.kickoffUtc });
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <LeagueLogo league={norm.league} size="xs" className="shrink-0" />
+          <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+            {getLeagueDisplayName(norm.league)}
+          </span>
+        </div>
+
+        {!norm.isSummaryExtract && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(scheduleDate || scheduleTime) && (
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-slate-500">
+                <Clock size={10} />
+                {[scheduleDate, scheduleTime].filter(Boolean).join(' · ')}
+              </span>
+            )}
+            <Badge variant={TEMPORAL_VARIANT[temporal.code] || 'default'}>{temporal.label}</Badge>
+            {norm.liveEligibilityReason === 'PAST_KICKOFF' && (
+              <Badge variant="default">RUN: PAST_KICKOFF</Badge>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 min-w-0 text-xs">
+        {homeTeam && <TeamLogo teamName={homeTeam} league={norm.league} size="sm" className="shrink-0" />}
+        <span className="font-bold text-slate-900 dark:text-white truncate">{homeTeam || norm.matchup}</span>
+        {awayTeam && (
+          <>
+            <span className="text-[10px] text-slate-400 shrink-0">vs</span>
+            <TeamLogo teamName={awayTeam} league={norm.league} size="sm" className="shrink-0" />
+            <span className="font-bold text-slate-900 dark:text-white truncate">{awayTeam}</span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Bloc principal compact : marché, cible, direction, ligne, probabilité native (neutre),
+ * appréciation analytique et étape probabiliste.
+ */
+export function InspectorPrimaryBlock({ norm, summaryPayload = null, onInspectInExplorer = null }) {
+  const prob = formatNativeProbability(norm.probability);
+  const analyticalSource = detectAnalyticalSource(norm.raw, summaryPayload);
+  const tierMeta = getTierBadgeMeta(norm.tier);
+  const lineText = norm.line !== null && norm.line !== undefined ? ` ${norm.line}` : '';
+
+  return (
+    <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-2.5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-1.5">
+            <span className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+              {norm.readableMarket}
+            </span>
+            <span className="text-[10px] font-mono text-slate-500">({norm.market})</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cible :</span>
+            <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              {norm.entityOrSide || 'N/A'}
+            </span>
+            {norm.teamName && (
+              <span className="inline-flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
+                {(norm.entityOrSide === 'HOME' || norm.entityOrSide === 'AWAY') && (
+                  <TeamLogo teamName={norm.teamName} league={norm.league} size="xs" className="shrink-0" />
+                )}
+                <span>{norm.teamName}</span>
+              </span>
+            )}
+            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold">
+              {norm.direction || 'N/A'}
+              {lineText}
+            </span>
+            {norm.lineOrigin && (
+              <span
+                className="text-[10px] font-mono text-slate-500"
+                title={`Origine de ligne : ${formatEnumLabel(norm.lineOrigin)}`}
+              >
+                {norm.lineOrigin}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Probabilité native en couleur neutre stricte */}
+        <div className="text-right shrink-0 pl-2 border-l border-slate-200/80 dark:border-slate-800">
+          <div className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            Prob. native
+          </div>
+          <div className="text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100 leading-tight">
+            {prob.percentText}
+          </div>
+          <div className="text-[10px] font-mono text-slate-500" title="Probabilité native exacte exportée">
+            brut : {prob.rawText}
+          </div>
+        </div>
+      </div>
+
+      {/* Appréciation analytique + Étape probabiliste */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tierMeta.className}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${tierMeta.dotClass}`} />
+            {tierMeta.label}
+          </span>
+          <span
+            className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+            title="Étape probabiliste native"
+          >
+            Étape : {norm.probabilisticStage}
+          </span>
+        </div>
+        <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
+          Descripteur qualitatif non calibré · {analyticalSource.label}
+        </span>
+      </div>
+
+      {onInspectInExplorer && (
+        <button
+          type="button"
+          onClick={() => onInspectInExplorer(norm.raw)}
+          className="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+        >
+          <span>Ouvrir dans l&apos;explorateur complet</span>
+          <ArrowRight size={13} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Sections harmonisées Mécanismes de soutien & Fragilités / contradictions avec compteurs explicites.
+ */
+export function InspectorMechanismsSection({ norm, twoColumns = false }) {
+  return (
+    <div className={twoColumns ? 'grid grid-cols-1 lg:grid-cols-2 gap-3' : 'flex flex-col gap-2.5'}>
+      <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+            <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
+            Mécanismes de soutien
+          </span>
+          <span className="px-2 py-0.2 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
+            {norm.supportingMechanisms.length} constat(s)
+          </span>
+        </div>
+        {norm.supportingMechanisms.length > 0 ? (
+          <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
+            {norm.supportingMechanisms.map((m, i) => (
+              <li key={i}>{m}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-slate-500 italic">Aucun mécanisme de soutien listé.</p>
+        )}
+      </div>
+
+      <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+            <AlertTriangle size={12} className="text-amber-500 shrink-0" />
+            Fragilités &amp; contradictions
+          </span>
+          <span className="px-2 py-0.2 rounded-full bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono font-bold text-amber-700 dark:text-amber-300">
+            {norm.fragilities.length} constat(s)
+          </span>
+        </div>
+        {norm.fragilities.length > 0 ? (
+          <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
+            {norm.fragilities.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-slate-500 italic">
+            Aucune fragilité structurelle signalée dans les données disponibles (ne vaut pas garantie de fiabilité).
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Tableau comparatif Diagnostic Series + Relais L5 (formats Team Stats et Match Total / H2H).
+ */
+export function InspectorSeriesAndRelaySection({ norm }) {
+  const [showSecondaryMetrics, setShowSecondaryMetrics] = useState(false);
+
+  if (!norm.seriesEvidence) return null;
+
+  const seriesModel = buildSeriesDiagnosticTableModel(norm.seriesEvidence);
+  const seriesMeta = getSeriesBadgeMeta(seriesModel.signalState);
+  const relayModel = buildFeRelayComparisonModel(norm.seriesEvidence.fe_relay, norm.market);
+  const { homeTeam, awayTeam } = parseMatchupTeams(norm.matchup);
+
+  return (
+    <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+          <Activity size={12} className="text-slate-500 shrink-0" />
+          Diagnostic Series &amp; Relais L5
+        </span>
+        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${seriesMeta.className}`}>
+          {seriesMeta.label}
+        </span>
+      </div>
+
+      {/* Source, raison, tag, compteurs et motifs d'indisponibilité */}
+      <div className="flex flex-col gap-1 text-[11px]">
+        <div className="font-mono text-slate-600 dark:text-slate-400 break-words">
+          <span>{seriesModel.source || 'N/A'}</span>
+          {seriesModel.reason ? <span> · {seriesModel.reason}</span> : null}
+          {seriesModel.detail ? <span> · {seriesModel.detail}</span> : null}
+          {seriesModel.tag ? <span> · tag: {seriesModel.tag}</span> : null}
+        </div>
+
+        {seriesModel.counts && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 font-mono text-[10px]">
+            <span className="px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              Fav : {formatNullableField(seriesModel.counts.favorable)}
+            </span>
+            <span className="px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              Neu : {formatNullableField(seriesModel.counts.neutral)}
+            </span>
+            <span className="px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20">
+              Déf : {formatNullableField(seriesModel.counts.unfavorable)}
+            </span>
+            <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800/70 text-slate-500">
+              Abs : {formatNullableField(seriesModel.counts.missing)}
+            </span>
+          </div>
+        )}
+
+        {seriesModel.unavailableReasons.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1 pt-0.5">
+            {seriesModel.unavailableReasons.map((r) => (
+              <span
+                key={r}
+                className="px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-300"
+              >
+                {r}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Tableau comparatif Diagnostic Series contexts */}
+      {seriesModel.contextRows.length > 0 && (
+        <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                <th className="py-1.5 px-2">Rôle · Périmètre</th>
+                <th className="py-1.5 px-2 text-right">Moy.</th>
+                <th className="py-1.5 px-2 text-right">Disp.</th>
+                <th className="py-1.5 px-2 text-right">Q20 / Q50 / Q80</th>
+                <th className="py-1.5 px-2">Tendance</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono">
+              {seriesModel.contextRows.map((row) => (
+                <tr key={row.id}>
+                  <td className="py-1.5 px-2 font-sans">
+                    <div className="font-semibold text-slate-800 dark:text-slate-200">{row.roleLabel}</div>
+                    <div className="text-[10px] text-slate-500">{row.scopeLabel}</div>
+                  </td>
+                  <td className="py-1.5 px-2 text-right text-slate-800 dark:text-slate-200">{row.profileMean}</td>
+                  <td className="py-1.5 px-2 text-right text-slate-600 dark:text-slate-400">{row.profileDispersion}</td>
+                  <td className="py-1.5 px-2 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    {row.q20} / {row.q50} / {row.q80}
+                  </td>
+                  <td className="py-1.5 px-2 font-sans">
+                    {row.trendLabel ? (
+                      <span className="inline-block px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+                        {row.trendLabel}
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-slate-400 font-mono">
+                        {row.trendStatus || 'Aucun'}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Tableau comparatif Relais L5 — Format 1 : Team Stats (Équipe Pour vs Adversaire Concédé) */}
+      {relayModel?.mode === 'TEAM_VS_OPPONENT' && (
+        <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
+          <div className="px-2.5 py-1.5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            Relais {relayModel.source}
+          </div>
+          <table className="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr className="border-b border-slate-200/80 dark:border-slate-800 text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                <th className="py-1.5 px-2">Indicateur</th>
+                <th className="py-1.5 px-2 text-right">Équipe (Pour L5)</th>
+                <th className="py-1.5 px-2 text-right">Adversaire (Concédé L5)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono">
+              {relayModel.rows.map((r) => (
+                <tr key={r.id}>
+                  <td className="py-1 px-2 font-sans text-slate-600 dark:text-slate-400">{r.label}</td>
+                  <td className="py-1 px-2 text-right font-semibold text-slate-800 dark:text-slate-200">{r.left}</td>
+                  <td className="py-1 px-2 text-right font-semibold text-slate-800 dark:text-slate-200">{r.right}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Tableau comparatif Relais L5 — Format 2 : Match Total / H2H (Domicile vs Extérieur) */}
+      {relayModel?.mode === 'HOME_VS_AWAY' && (
+        <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <div className="px-2.5 py-1.5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <span>Relais L5 Domicile vs Extérieur ({relayModel.status})</span>
+            <span className="font-mono font-normal">
+              n={formatNullableField(relayModel.homeMatchesAnalyzed)} / n={formatNullableField(relayModel.awayMatchesAnalyzed)}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr className="border-b border-slate-200/80 dark:border-slate-800 text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                  <th className="py-1.5 px-2">Métrique L5</th>
+                  <th className="py-1.5 px-2 text-right">{homeTeam || 'Domicile'} (WMA / Moy)</th>
+                  <th className="py-1.5 px-2 text-right">{awayTeam || 'Extérieur'} (WMA / Moy)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono">
+                {(showSecondaryMetrics ? relayModel.allRows : relayModel.primaryRows).map((r) => (
+                  <tr key={r.id}>
+                    <td className="py-1.5 px-2 font-sans">
+                      <div className="font-semibold text-slate-700 dark:text-slate-200">{r.label}</div>
+                      <div className="text-[9.5px] font-mono text-slate-400">
+                        std {r.homeStd}/{r.awayStd} · slope {r.homeSlope}/{r.awaySlope}
+                      </div>
+                    </td>
+                    <td className="py-1.5 px-2 text-right">
+                      <div className="font-semibold text-slate-800 dark:text-slate-200">
+                        {r.homeWma} <span className="text-slate-400 font-normal">/ {r.homeAvg}</span>
+                      </div>
+                      <div className="text-[9.5px] text-slate-500">{r.homeRecent}</div>
+                    </td>
+                    <td className="py-1.5 px-2 text-right">
+                      <div className="font-semibold text-slate-800 dark:text-slate-200">
+                        {r.awayWma} <span className="text-slate-400 font-normal">/ {r.awayAvg}</span>
+                      </div>
+                      <div className="text-[9.5px] text-slate-500">{r.awayRecent}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {(relayModel.secondaryRows.length > 0 || relayModel.homeDnaTags.length > 0 || relayModel.awayDnaTags.length > 0) && (
+            <div className="px-2.5 py-1.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
+              <button
+                type="button"
+                onClick={() => setShowSecondaryMetrics((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
+              >
+                {showSecondaryMetrics ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                <span>
+                  {showSecondaryMetrics
+                    ? 'Masquer les autres métriques L5 & DNA'
+                    : `Afficher les ${relayModel.secondaryRows.length} autres métriques L5 & DNA`}
+                </span>
+              </button>
+
+              {showSecondaryMetrics && (relayModel.homeDnaTags.length > 0 || relayModel.awayDnaTags.length > 0) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5 pt-1.5 border-t border-slate-200/60 dark:border-slate-800 text-[10.5px]">
+                  <div>
+                    <span className="font-bold text-slate-500">DNA {homeTeam || 'Domicile'} : </span>
+                    <span className="text-slate-700 dark:text-slate-300">
+                      {relayModel.homeDnaTags.length > 0 ? relayModel.homeDnaTags.join(', ') : 'Aucun'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-slate-500">DNA {awayTeam || 'Extérieur'} : </span>
+                    <span className="text-slate-700 dark:text-slate-300">
+                      {relayModel.awayDnaTags.length > 0 ? relayModel.awayDnaTags.join(', ') : 'Aucun'}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Distinction explicite entre Confrontation Post-Inférence et Restrictions / Éligibilité Opérationnelle.
+ */
+export function InspectorPostInferenceAndOpsSection({ norm }) {
+  const alignMeta = getAlignmentSummaryMeta(
+    norm.postInf.alignment_category,
+    norm.postInf.in_validated_pool,
+    norm.postInf.in_choix_finaux
+  );
+  const restrictionReasons = Array.isArray(norm.ops.restriction_reasons) ? norm.ops.restriction_reasons : [];
+  const isActionable = Boolean(norm.ops.actionable_in_standard_production);
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      {/* Sous-bloc A : Confrontation Post-Inférence */}
+      <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+            <GitCompare size={12} className="text-slate-500 shrink-0" />
+            Confrontation Post-Inférence
+          </span>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${alignMeta.className}`}>
+            {alignMeta.label}
+          </span>
+        </div>
+
+        <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+          {norm.postInf.explanation || 'Aucune explication disponible.'}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-mono text-slate-500">
+          <span>Pool validé : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.in_validated_pool ? 'OUI' : 'NON'}</strong></span>
+          <span>CHOIX_FINAUX : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.in_choix_finaux ? 'OUI' : 'NON'}</strong></span>
+          {norm.postInf.bet_id && <span>Bet_ID : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.bet_id}</strong></span>}
+          {norm.postInf.post_inference_type && <span>Type : {norm.postInf.post_inference_type}</span>}
+          {norm.postInf.streak_status && <span>Streak : {norm.postInf.streak_status}</span>}
+        </div>
+      </div>
+
+      {/* Sous-bloc B : Restrictions & Éligibilité Opérationnelle (strictement distinct du soutien analytique) */}
+      <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+            {isActionable ? (
+              <ShieldCheck size={12} className="text-emerald-500 shrink-0" />
+            ) : (
+              <ShieldAlert size={12} className="text-amber-500 shrink-0" />
+            )}
+            Éligibilité &amp; Restrictions Opérationnelles
+          </span>
+          <Badge variant={isActionable ? 'success' : 'default'}>
+            {isActionable ? 'Actionable Production' : 'Restreint'}
+          </Badge>
+        </div>
+
+        <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
+          Le soutien analytique descriptif ne constitue pas une autorisation opérationnelle.
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {restrictionReasons.length > 0 ? (
+            restrictionReasons.map((reason) => (
+              <span
+                key={reason}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300"
+              >
+                <ShieldAlert size={10} />
+                {reason}
+              </span>
+            ))
+          ) : (
+            <span className="text-[11px] text-slate-500 italic">
+              Aucune restriction opérationnelle listée.
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Sections techniques secondaires dépliables (identifiants, trajectoire, probabilités par direction,
+ * éligibilité technique détaillée et traçabilité épistémique complète).
+ */
+export function InspectorTechnicalAccordion({ norm, showTechnical, onToggle }) {
+  return (
+    <div className="border-t border-slate-200 dark:border-slate-800 pt-2">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={showTechnical}
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+      >
+        {showTechnical ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+        <Info size={13} />
+        <span>
+          {showTechnical
+            ? 'Masquer les détails techniques & traçabilité épistémique'
+            : 'Détails techniques & traçabilité épistémique'}
+        </span>
+      </button>
+
+      {showTechnical && (
+        <div className="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col gap-2.5 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 break-all">
+            <div><strong className="text-slate-800 dark:text-slate-200">prediction_key:</strong> {formatNullableField(norm.predictionKey)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">market:</strong> {formatNullableField(norm.market)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">line_origin:</strong> {formatNullableField(norm.lineOrigin)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">parameter_provenance:</strong> {formatNullableField(norm.parameterProvenance)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">attempt_id:</strong> {formatNullableField(norm.postInf.attempt_id)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">alignment_category:</strong> {formatNullableField(norm.postInf.alignment_category)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">market_coverage_status:</strong> {formatNullableField(norm.ops.market_coverage_status)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">league_profile_rule_status:</strong> {formatNullableField(norm.ops.league_profile_rule_status)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">kill_switch_active:</strong> {formatNullableField(norm.ops.kill_switch_active)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">geo_blacklisted:</strong> {formatNullableField(norm.ops.geo_blacklisted)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">live_eligible (RUN):</strong> {formatNullableField(norm.ops.live_eligible ?? norm.liveEligible)}</div>
+            <div><strong className="text-slate-800 dark:text-slate-200">blocked_by_league_profile:</strong> {formatNullableField(norm.ops.blocked_by_league_profile)}</div>
+          </div>
+
+          {norm.stageTrajectory && (
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Trajectoire probabiliste (stage_trajectory)
+              </div>
+              <pre className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono overflow-x-auto text-slate-700 dark:text-slate-300">
+                {JSON.stringify(norm.stageTrajectory, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {norm.probabilitiesByDirection && (
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Probabilités par direction (probabilities_by_direction)
+              </div>
+              <pre className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono overflow-x-auto text-slate-700 dark:text-slate-300">
+                {JSON.stringify(norm.probabilitiesByDirection, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {norm.epistemic.observed_facts?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Faits observés (observed_facts)
+              </div>
+              <ul className="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+                {norm.epistemic.observed_facts.map((fact, idx) => <li key={idx}>{fact}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {norm.epistemic.historical_evidence?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Preuves historiques (historical_evidence)
+              </div>
+              <ul className="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+                {norm.epistemic.historical_evidence.map((ev, idx) => <li key={idx}>{ev}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {norm.epistemic.mechanistic_inferences?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Inférences mécanistes (mechanistic_inferences)
+              </div>
+              <ul className="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+                {norm.epistemic.mechanistic_inferences.map((inf, idx) => <li key={idx}>{inf}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {norm.supportProfile.rationale && (
+            <div className="text-[11px] text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+              <strong>Rationale qualitatif :</strong> {norm.supportProfile.rationale}
+              {norm.supportProfile.disclaimer ? ` — ${norm.supportProfile.disclaimer}` : ''}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Corps complet harmonisé de l'inspecteur, réutilisable entre Drawer et DetailCard.
+ */
+export function InspectorPersistedAiSection({ analyticalSource }) {
+  if (!analyticalSource?.hasPersistedAiJudgment) return null;
+  return (
+    <div className="p-3 rounded-xl bg-sky-500/5 border border-sky-500/20 text-xs">
+      <div className="font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wider text-[10px] mb-1">
+        Jugement Agent IA persisté
+      </div>
+      <pre className="whitespace-pre-wrap font-sans text-slate-700 dark:text-slate-300">
+        {typeof analyticalSource.aiJudgment === 'string'
+          ? analyticalSource.aiJudgment
+          : JSON.stringify(analyticalSource.aiJudgment, null, 2)}
+      </pre>
+    </div>
+  );
+}
+
+export function buildNormalizedPrediction(item) {
+  return normalizeInspectorItem(item);
+}
