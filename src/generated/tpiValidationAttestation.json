@@ -1,10 +1,10 @@
 {
   "schema_version": "tpi_attestation_v1",
-  "generated_at": "2026-12-06T04:13:51.184068+00:00",
+  "generated_at": "2026-12-07T15:02:13.454514+00:00",
   "validator": {
     "name": "data_005_python_contract",
     "script_sha256": "b0e620fe4bbba4b25d01e8c805751125f8e081251a62dc781e67c824e8a2ec76",
-    "producer_git_sha": "b2440388ed8c7a13f0e8d68110dce59dee3069d7",
+    "producer_git_sha": "84b24f86544d93afe568f472e76fbcf581863fc3",
     "producer_scripts_sha256": {
       "contracts.py": "9dd193b869398c856fe3d4459866f874826abca9076e5d1f3d7dc0f40ed94829",
       "structured_contracts.py": "c0ca20fbc402dee50cb69419db1c519b2a1d7a5f38234a00a3300d4a3fe85d43",

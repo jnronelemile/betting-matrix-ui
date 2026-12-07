@@ -1,0 +1,513 @@
+{
+  "schema_version": "prediction_analyst_index/1.0",
+  "analysis_id": "fa0a9d5ef0925f6c62a78743e4e1a36988fff6b8a2bac449c79ae5da99ba34b3",
+  "run_id": "Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s",
+  "classification": "ANALYTICAL_DECISION_SUPPORT_ONLY",
+  "decision_authority": "NONE",
+  "sources": {
+    "matrix": {
+      "file": "Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s_VALUE_BETTING_MATRIX_2026-12-04_08h08m29s.json",
+      "sha256": "2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b",
+      "size_bytes": 7455156
+    },
+    "manifest_sha256": "74416c6c6b282a29ac372e7373377f2df0c62d8656c679d05337f1f076ea7726",
+    "snapshot_sha256": "97605716bd60900be1cf7ccd74107e5a84647f051187fc259422fbfd749726b1",
+    "sidecar": {
+      "status": "VALID",
+      "schema_version": 3,
+      "source": {
+        "file": "goal_diagnostics_2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b.json",
+        "sha256": "7db13e997731911bf770a93f9ede7c34fa24396b143d78dbe15f137212796c89",
+        "size_bytes": 5001771
+      }
+    },
+    "goal_diagnostic": {
+      "origin": "PUBLISHED_PI_J2",
+      "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/analysis/prediction_intelligence/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/9595d682df54cb59d431a6f3f39b756801694a187a45f76e0690b5fde2bd81f2/diagnostic.json",
+      "sha256": "0b72100517805835947d3607e80118a671869c62c29e866095be5c766300bd9a",
+      "diagnostic_id": "9595d682df54cb59d431a6f3f39b756801694a187a45f76e0690b5fde2bd81f2"
+    },
+    "fe001_pilot": {
+      "status": "VERIFIED",
+      "schema": "FE001_TOTAL_MATCH_PILOT_V2",
+      "families": [
+        "CORNERS",
+        "SHOTS",
+        "THROWS"
+      ],
+      "publication_sha256": "15dc2888bf9b6cfa48432061d15c78d896db81047b52f1d36b61b318099b50ec",
+      "v9_reference_status": "VERIFIED"
+    },
+    "series_diagnostic": {
+      "status": "AVAILABLE_COMPLETE",
+      "reason": null,
+      "diagnostic_id": "27d8810470a00e2a4bbea925b12526063009e3eb4e6a0353adc44e8e2cec0770",
+      "sha256": "8fa0336b239c8cfd681bba7de22817f6f9b0045a81aecc03d4d65bebdba2e0ee",
+      "summary": {
+        "matrix_match_count": 197,
+        "identity_matched_count": 197,
+        "refusal_count": 0,
+        "comparison_count": 5122,
+        "unavailable_count": 30489
+      }
+    },
+    "sealed_inputs_verification": [
+      {
+        "logical_role": "LEAGUE_TACTICAL_MASTER",
+        "path": "data/analysis/league_tactical/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_LEAGUE_TACTICAL_MASTER_2026-12-04_08h01m15s.json",
+        "expected_sha256": "03c4733b98c3adb4a8f6c6f5d3f9bbf2756f86f8ffc44d39c948e21394a36262",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "03c4733b98c3adb4a8f6c6f5d3f9bbf2756f86f8ffc44d39c948e21394a36262",
+        "size_bytes": 1522814
+      },
+      {
+        "logical_role": "LEAGUE_DNA_SAISON_MASTER",
+        "path": "data/analysis/league_dna_saison/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/LEAGUE_DNA_SAISON_MASTER_2026-12-04_07h47m11s.json",
+        "expected_sha256": "1ffc916c49767b87d71be7f998ef2c2b4f339d98292e8f41985572025dd8bdac",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "1ffc916c49767b87d71be7f998ef2c2b4f339d98292e8f41985572025dd8bdac",
+        "size_bytes": 391865
+      },
+      {
+        "logical_role": "LEAGUE_DNA_FORM_L5_MASTER",
+        "path": "data/analysis/league_l5_form_dna/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/LEAGUE_DNA_FORM_L5_2026-12-04_07h43m23s.json",
+        "expected_sha256": "0d167d79098b799f2aa77a7291a0aa0910df2cab356641a48d67cba98a699082",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "0d167d79098b799f2aa77a7291a0aa0910df2cab356641a48d67cba98a699082",
+        "size_bytes": 1694077
+      },
+      {
+        "logical_role": "LEAGUE_CONTEXT_MASTER",
+        "path": "data/analysis/league_context/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_LEAGUE_CONTEXT_MASTER_2026-12-04_08h01m02s.json",
+        "expected_sha256": "ab95d14a85dc9fa95ae0006645afd83d9673a906e22ca9f48cfaa83d2ded797d",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "ab95d14a85dc9fa95ae0006645afd83d9673a906e22ca9f48cfaa83d2ded797d",
+        "size_bytes": 402518
+      },
+      {
+        "logical_role": "calibration_profiles",
+        "path": "data/databases/league_calibration_profiles.json",
+        "expected_sha256": "049c02de8334a7f12d00f0fe91d620aecabdff151172e442c3f9782afc6867bf",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "049c02de8334a7f12d00f0fe91d620aecabdff151172e442c3f9782afc6867bf",
+        "size_bytes": 83212
+      },
+      {
+        "logical_role": "match_batch",
+        "path": "/home/neldrox/IT/TITANIUM_PIPELINE_WORKSPACE/data/match_batches/active/matches_to_predict_Week-01-Decembre-2026.json",
+        "expected_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb",
+        "size_bytes": 51459
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_2.Bundesliga.json",
+        "expected_sha256": "24730864ad77080622b5065cd9c5c893b647f56d9887159723621c859f7f68f9",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "24730864ad77080622b5065cd9c5c893b647f56d9887159723621c859f7f68f9",
+        "size_bytes": 991440
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_AustrianBundesliga.json",
+        "expected_sha256": "dd60865eeac6e798bccec19815460e14e49f6b7ad09eb84d5114f96873a293cc",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "dd60865eeac6e798bccec19815460e14e49f6b7ad09eb84d5114f96873a293cc",
+        "size_bytes": 662414
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Bundesliga.json",
+        "expected_sha256": "309c74779f135ebf9ca9f161c5c8593d50b2cbce607006add8d34ab8ad83b6ac",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "309c74779f135ebf9ca9f161c5c8593d50b2cbce607006add8d34ab8ad83b6ac",
+        "size_bytes": 990707
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Championship.json",
+        "expected_sha256": "3b5ce3e499b6286fed2691b05477601c5d0b6429e1c8ace48d6adf1c04b47b10",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "3b5ce3e499b6286fed2691b05477601c5d0b6429e1c8ace48d6adf1c04b47b10",
+        "size_bytes": 1320044
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ekstraklasa.json",
+        "expected_sha256": "aeb2555c93f96e6ce8c8e1cf4b5dc084879e5bc03a9eba6f6128c129914f90a8",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "aeb2555c93f96e6ce8c8e1cf4b5dc084879e5bc03a9eba6f6128c129914f90a8",
+        "size_bytes": 991317
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Eliteserien.json",
+        "expected_sha256": "684951590ca975b34d56daa16c95d69a05e5c30c25cea737b4a599dfbdd1e934",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "684951590ca975b34d56daa16c95d69a05e5c30c25cea737b4a599dfbdd1e934",
+        "size_bytes": 881545
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Eredivisie.json",
+        "expected_sha256": "0e9a62de20fd3b5cc0e19c32cfd84cd011396d65db5cd80952a986e3ef603004",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "0e9a62de20fd3b5cc0e19c32cfd84cd011396d65db5cd80952a986e3ef603004",
+        "size_bytes": 990276
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_J1League.json",
+        "expected_sha256": "504f79d8e071f75183270cfe51f104637dd6480ae78b163dfe6a6039690b22a5",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "504f79d8e071f75183270cfe51f104637dd6480ae78b163dfe6a6039690b22a5",
+        "size_bytes": 1098190
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LaLiga.json",
+        "expected_sha256": "5e19cb6a097fb4242c33e26fe06522d692eb458ad4f544c9943b7c3a2ad8f655",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "5e19cb6a097fb4242c33e26fe06522d692eb458ad4f544c9943b7c3a2ad8f655",
+        "size_bytes": 1100195
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LaLiga2.json",
+        "expected_sha256": "8d664caf9e3388dc83c45b14c53dc288b9d26cfcd4d0e2ef6fa31a45f7b254d2",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "8d664caf9e3388dc83c45b14c53dc288b9d26cfcd4d0e2ef6fa31a45f7b254d2",
+        "size_bytes": 1210006
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_LigaPortugal.json",
+        "expected_sha256": "d249c56184f2c868596dab6621c8044b7ae55ac246ad49d0c3b4f87b58fdae49",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "d249c56184f2c868596dab6621c8044b7ae55ac246ad49d0c3b4f87b58fdae49",
+        "size_bytes": 990848
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ligue1.json",
+        "expected_sha256": "de7134d4aa1f57ec26ceb34b0a3a3a7d9e19b6a03547e74773ea2073a97ec13c",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "de7134d4aa1f57ec26ceb34b0a3a3a7d9e19b6a03547e74773ea2073a97ec13c",
+        "size_bytes": 990442
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Ligue2.json",
+        "expected_sha256": "bd7c4fa8710d8df90cb5d93a046fbde451ae4cc703750e7eed46e40e081163ee",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "bd7c4fa8710d8df90cb5d93a046fbde451ae4cc703750e7eed46e40e081163ee",
+        "size_bytes": 990513
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_PremierLeague.json",
+        "expected_sha256": "f6f3723f58104f1d10bb2335f10e857c164c78f2356506249dffce068760cd36",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "f6f3723f58104f1d10bb2335f10e857c164c78f2356506249dffce068760cd36",
+        "size_bytes": 1100914
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_RussianPremierLeague.json",
+        "expected_sha256": "02749957b51a3a0c804e4ff781f0e3c8839b1d1bd4c4497ae4a436ebdfc75f7b",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "02749957b51a3a0c804e4ff781f0e3c8839b1d1bd4c4497ae4a436ebdfc75f7b",
+        "size_bytes": 881597
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SaudiProLeague.json",
+        "expected_sha256": "e0941c147683fd299d920ff606c64b91c1762d82fa82b1b2f2f6e5792e27d85e",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "e0941c147683fd299d920ff606c64b91c1762d82fa82b1b2f2f6e5792e27d85e",
+        "size_bytes": 659573
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_ScottishPremiership.json",
+        "expected_sha256": "63d4af59f1f1ab0b58f94f7a868bcc083fbe12a590753062814ca77d2f5c7475",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "63d4af59f1f1ab0b58f94f7a868bcc083fbe12a590753062814ca77d2f5c7475",
+        "size_bytes": 663173
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SerieA.json",
+        "expected_sha256": "e2031d3bc4da8fd3f7c9e8505b472a9caea57d95866d3709ab4c05fc058681e5",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "e2031d3bc4da8fd3f7c9e8505b472a9caea57d95866d3709ab4c05fc058681e5",
+        "size_bytes": 1100489
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SerieB.json",
+        "expected_sha256": "f54c093573896d0b77d3cac9c4d0db4dde93b3162164577c64f2cc85fc6c9469",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "f54c093573896d0b77d3cac9c4d0db4dde93b3162164577c64f2cc85fc6c9469",
+        "size_bytes": 1099918
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SuperLeagueGreece.json",
+        "expected_sha256": "48848352e281d372965752c2821cd8b58713440079f0e9afb6e6241f517d6c8d",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "48848352e281d372965752c2821cd8b58713440079f0e9afb6e6241f517d6c8d",
+        "size_bytes": 662099
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_Superligaen.json",
+        "expected_sha256": "23cf82f3a869a5e93777bab4ba56e3df4c2d93673c86f96448bb9f36f8416fb3",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "23cf82f3a869a5e93777bab4ba56e3df4c2d93673c86f96448bb9f36f8416fb3",
+        "size_bytes": 662812
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SwissSuperLeague.json",
+        "expected_sha256": "458da23e0a5b32db9835d7dc75e0712ea88fe2e05e3697e12f0b4c8ca275ba48",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "458da23e0a5b32db9835d7dc75e0712ea88fe2e05e3697e12f0b4c8ca275ba48",
+        "size_bytes": 663255
+      },
+      {
+        "logical_role": "DATASET_TEAMS_AGG_L5",
+        "path": "data/analysis/teams_agg_l5/Run_matches-to-predict_Week-01_Decembre-2026___2026-12-04_07h34m07s/DATASET_TEAMS_AGG_L5_SüperLig.json",
+        "expected_sha256": "32b218eff08d1484d71b69be9135ae6d007d0c38e67daf58b2b5e5a3cda18e4a",
+        "status": "VERIFIED",
+        "reason": null,
+        "actual_sha256": "32b218eff08d1484d71b69be9135ae6d007d0c38e67daf58b2b5e5a3cda18e4a",
+        "size_bytes": 991382
+      }
+    ],
+    "optional_enrichments": {
+      "football_intelligence_files": 23,
+      "team_player_intelligence_files": 23
+    }
+  },
+  "post_inference_binding": {
+    "status": "VERIFIED",
+    "attempt_id": "risk_attempt_20261204T171259Z_dccf76a1",
+    "matrix_sha256_verified": true,
+    "matrix_provenance_sha": "2036613ff7895386745d1e5c66d5b953691156904ffea226072566f8626b135b",
+    "risk_generated_at_utc": "2026-12-04T17:13:08.858059+00:00",
+    "downstream_code_sha": "dccf76a1",
+    "team_projection": {
+      "version": "total_team_pivot/1.0",
+      "risk_pool_sha256": "e36938ead9bc6f91266e7800092f9c75d95f458d93db2d3e27ecd1d2df887ef1"
+    },
+    "choix_finaux_binding_verified": true,
+    "validated_pool_count": 956,
+    "choix_finaux_count": 756,
+    "discovered_attempts": [
+      "risk_attempt_20261204T171110Z_dccf76a1",
+      "risk_attempt_20261204T171259Z_dccf76a1"
+    ]
+  },
+  "summary": {
+    "path": "run_summary.json",
+    "sha256": "15bb593a3b86f26909b035f89d22a404eb439deb391a3edc644a6637be2d2f5c"
+  },
+  "report": {
+    "path": "report.md",
+    "sha256": "58da3d47f4f117bb4ad6d64fab8cca7306aaedd7af926d2ebf87b519659af167"
+  },
+  "match_count": 197,
+  "leagues": [
+    {
+      "league": "2.Bundesliga",
+      "slug": "2_bundesliga",
+      "path": "leagues/2_bundesliga.json",
+      "sha256": "e059dd704c95f0ee74efd4fd49ef7c112d2f006fc5c2cf0d02161d63f5a981a4",
+      "match_count": 9
+    },
+    {
+      "league": "AustrianBundesliga",
+      "slug": "austrianbundesliga",
+      "path": "leagues/austrianbundesliga.json",
+      "sha256": "44fd6b24209bf7014d07c3e0577a15172d5e02c183209e679c43521ecd3e90ba",
+      "match_count": 6
+    },
+    {
+      "league": "Bundesliga",
+      "slug": "bundesliga",
+      "path": "leagues/bundesliga.json",
+      "sha256": "6d1b4660b5be2243b302ad33e97b3fff7f2e965d9fb35c3d3c932bfdd3fbfed4",
+      "match_count": 9
+    },
+    {
+      "league": "Championship",
+      "slug": "championship",
+      "path": "leagues/championship.json",
+      "sha256": "82e5b334335bc149f39a68a1bc28db8d97e09221a96313f857cda52ec6172886",
+      "match_count": 12
+    },
+    {
+      "league": "Ekstraklasa",
+      "slug": "ekstraklasa",
+      "path": "leagues/ekstraklasa.json",
+      "sha256": "a05849c95040c2da714b1201f8e85ac589bb3ce2ddab71bd8894793b794424af",
+      "match_count": 9
+    },
+    {
+      "league": "Eliteserien",
+      "slug": "eliteserien",
+      "path": "leagues/eliteserien.json",
+      "sha256": "b3fb00b12573056a66deb8fc51855bcde7e1dde8dc929ed1f74631285655b7be",
+      "match_count": 8
+    },
+    {
+      "league": "Eredivisie",
+      "slug": "eredivisie",
+      "path": "leagues/eredivisie.json",
+      "sha256": "c7d6db8ad8ecbd6ca3ba8170fc74ec23fbc3841588f50a008f42dac154aa5d06",
+      "match_count": 9
+    },
+    {
+      "league": "J1League",
+      "slug": "j1league",
+      "path": "leagues/j1league.json",
+      "sha256": "d3e8a012e46ce41bea7bd460d4e2590f0d11792d8310e1a58ff7ab45f9fba62b",
+      "match_count": 10
+    },
+    {
+      "league": "LaLiga",
+      "slug": "laliga",
+      "path": "leagues/laliga.json",
+      "sha256": "ae7355794788c56e86aaaf1a7c932c7527370fc7d53f09e90544e7fa1dcffaba",
+      "match_count": 10
+    },
+    {
+      "league": "LaLiga2",
+      "slug": "laliga2",
+      "path": "leagues/laliga2.json",
+      "sha256": "9707bcc28ab1a94974530a94fcd053e3238c1c802bc3a7d5abe2f310b7c2533d",
+      "match_count": 11
+    },
+    {
+      "league": "LigaPortugal",
+      "slug": "ligaportugal",
+      "path": "leagues/ligaportugal.json",
+      "sha256": "21a1000ba54094dbb1d92165b97906ac37682e7b101a6ee1b552c839c4015d94",
+      "match_count": 9
+    },
+    {
+      "league": "Ligue1",
+      "slug": "ligue1",
+      "path": "leagues/ligue1.json",
+      "sha256": "2cd90c1b97938215bbd4720d103f686b75e6cd84e4ec51058ac542c5db5f6c4a",
+      "match_count": 9
+    },
+    {
+      "league": "Ligue2",
+      "slug": "ligue2",
+      "path": "leagues/ligue2.json",
+      "sha256": "19ef619e6d77022cdb1c25aadb63f082e3dc94f94d1fecb83ad363bd40eecd26",
+      "match_count": 9
+    },
+    {
+      "league": "PremierLeague",
+      "slug": "premierleague",
+      "path": "leagues/premierleague.json",
+      "sha256": "befae8543f73161586705cb8a0bf8e92f38d9e0f63cc565872b60a7134adef45",
+      "match_count": 10
+    },
+    {
+      "league": "RussianPremierLeague",
+      "slug": "russianpremierleague",
+      "path": "leagues/russianpremierleague.json",
+      "sha256": "ca16593aa6c423f28db21c1443b3ad3e56f3cee9104799f76804706fc2903233",
+      "match_count": 8
+    },
+    {
+      "league": "SaudiProLeague",
+      "slug": "saudiproleague",
+      "path": "leagues/saudiproleague.json",
+      "sha256": "f825d5d9cda4d53688506ffa435a71aff46b1e8b138c4467159c94997bd1ca19",
+      "match_count": 6
+    },
+    {
+      "league": "ScottishPremiership",
+      "slug": "scottishpremiership",
+      "path": "leagues/scottishpremiership.json",
+      "sha256": "e9c41e82a2312939ee1c7fbe7f447d42fa442d8ff700d3832f476ee490229cb4",
+      "match_count": 6
+    },
+    {
+      "league": "SerieA",
+      "slug": "seriea",
+      "path": "leagues/seriea.json",
+      "sha256": "d8f2ba7b2e56b48133ce6d3bf05436d09ce7c8ae11f22870ac44d5046189c098",
+      "match_count": 10
+    },
+    {
+      "league": "SerieB",
+      "slug": "serieb",
+      "path": "leagues/serieb.json",
+      "sha256": "920e638dba2ecddbeb6e166417d008a8c88cc3dfde47988a46eb59a698f5cbd4",
+      "match_count": 10
+    },
+    {
+      "league": "SuperLeagueGreece",
+      "slug": "superleaguegreece",
+      "path": "leagues/superleaguegreece.json",
+      "sha256": "4aa0c355fa4e90cf2969d0d29c94beeef011045cfe95d99d6c1a1c903ded577b",
+      "match_count": 6
+    },
+    {
+      "league": "SüperLig",
+      "slug": "superlig",
+      "path": "leagues/superlig.json",
+      "sha256": "8c7aa58d956037851c20a8e4c459d66384227f33f45cf76544e6d65f46e97e36",
+      "match_count": 9
+    },
+    {
+      "league": "Superligaen",
+      "slug": "superligaen",
+      "path": "leagues/superligaen.json",
+      "sha256": "67353a06c9eb1705b66986bf7073771ce5b500b05d7c7c56fd474973840d95f0",
+      "match_count": 6
+    },
+    {
+      "league": "SwissSuperLeague",
+      "slug": "swisssuperleague",
+      "path": "leagues/swisssuperleague.json",
+      "sha256": "6dec65a6b6ef2120658fc1119d321e435b395b0cc64687b514a000719676fc3f",
+      "match_count": 6
+    }
+  ]
+}
