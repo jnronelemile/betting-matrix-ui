@@ -5,11 +5,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-12-04",
+    "cutoff": "2026-12-10",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "4f17c057b730d3ed2682bdd518668bbe544e7b821e43c9ff46ae7eb06ba6abc4",
-    "historical_matches_replayed": 726,
+    "historical_dataset_sha256": "5ec03ae8bf7ad563c20d637c4fbfca056c2af90266dd2c545c3edd631819a725",
+    "historical_matches_replayed": 736,
     "history_coverage_status": "NOT_CERTIFIED_COMPLETE_CALENDAR",
     "history_identity_provenance": {
       "coverage_policy": "OBSERVED_BEFORE_CUTOFF_NOT_COMPLETE_CALENDAR_CERTIFICATION",
@@ -88,7 +88,7 @@
           "season": "2025-2026"
         },
         {
-          "count": 114,
+          "count": 124,
           "phase": "all",
           "season": "2026-2027"
         }
@@ -148,117 +148,117 @@
   },
   "all_time_tracked_standings": [
     {
-      "matches_observed_total": 80,
+      "matches_observed_total": 81,
       "rank": 1,
-      "rating": 1723.57,
+      "rating": 1727.22,
       "team_name": "Al Hilal"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 82,
       "rank": 2,
-      "rating": 1687.38,
+      "rating": 1696.08,
       "team_name": "Al Nassr FC"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 82,
       "rank": 3,
-      "rating": 1677.03,
+      "rating": 1668.32,
       "team_name": "Al Qadsiah"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 82,
       "rank": 4,
-      "rating": 1659.19,
+      "rating": 1663.62,
       "team_name": "Al Ahli"
     },
     {
-      "matches_observed_total": 80,
+      "matches_observed_total": 81,
       "rank": 5,
-      "rating": 1619.71,
+      "rating": 1616.15,
       "team_name": "Al Ittihad"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 82,
       "rank": 6,
-      "rating": 1527.62,
+      "rating": 1517.94,
       "team_name": "Al-Ettifaq"
     },
     {
-      "matches_observed_total": 47,
+      "matches_observed_total": 81,
       "rank": 7,
-      "rating": 1525.51,
-      "team_name": "NEOM SC"
-    },
-    {
-      "matches_observed_total": 80,
-      "rank": 8,
-      "rating": 1503.63,
+      "rating": 1513.31,
       "team_name": "Al Shabab"
     },
     {
-      "matches_observed_total": 13,
+      "matches_observed_total": 48,
+      "rank": 8,
+      "rating": 1512.64,
+      "team_name": "NEOM SC"
+    },
+    {
+      "matches_observed_total": 14,
       "rank": 9,
-      "rating": 1497.6,
+      "rating": 1493.96,
       "team_name": "Al Diriyah"
     },
     {
-      "matches_observed_total": 13,
+      "matches_observed_total": 14,
       "rank": 10,
-      "rating": 1475.85,
+      "rating": 1471.42,
       "team_name": "Al-Faisaly"
     },
     {
-      "matches_observed_total": 47,
+      "matches_observed_total": 82,
       "rank": 11,
-      "rating": 1459.66,
-      "team_name": "Al Hazem"
-    },
-    {
-      "matches_observed_total": 80,
-      "rank": 12,
-      "rating": 1458.15,
+      "rating": 1470.7,
       "team_name": "Al Kholood"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 48,
+      "rank": 12,
+      "rating": 1470.0,
+      "team_name": "Al Hazem"
+    },
+    {
+      "matches_observed_total": 82,
       "rank": 13,
-      "rating": 1455.35,
+      "rating": 1458.91,
       "team_name": "Al Khaleej"
     },
     {
-      "matches_observed_total": 34,
+      "matches_observed_total": 82,
       "rank": 14,
+      "rating": 1458.72,
+      "team_name": "Al-Fayha"
+    },
+    {
+      "matches_observed_total": 82,
+      "rank": 15,
+      "rating": 1456.11,
+      "team_name": "Al-Taawoun"
+    },
+    {
+      "matches_observed_total": 34,
+      "rank": 16,
       "rating": 1450.61,
       "team_name": "Al-Wehda"
     },
     {
       "matches_observed_total": 81,
-      "rank": 15,
-      "rating": 1450.16,
-      "team_name": "Al-Fayha"
-    },
-    {
-      "matches_observed_total": 81,
-      "rank": 16,
-      "rating": 1447.5,
-      "team_name": "Al-Taawoun"
-    },
-    {
-      "matches_observed_total": 80,
       "rank": 17,
-      "rating": 1436.56,
+      "rating": 1426.21,
       "team_name": "Al Riyadh"
     },
     {
-      "matches_observed_total": 81,
+      "matches_observed_total": 82,
       "rank": 18,
-      "rating": 1434.72,
+      "rating": 1426.16,
       "team_name": "Al Fateh FC"
     },
     {
-      "matches_observed_total": 12,
+      "matches_observed_total": 14,
       "rank": 19,
-      "rating": 1433.86,
+      "rating": 1425.56,
       "team_name": "Abha"
     },
     {
@@ -294,129 +294,129 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 12,
-      "matches_observed_total": 80,
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
       "rank": 1,
-      "rating": 1723.57,
+      "rating": 1727.22,
       "team_name": "Al Hilal"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 2,
-      "rating": 1687.38,
+      "rating": 1696.08,
       "team_name": "Al Nassr FC"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 3,
-      "rating": 1677.03,
+      "rating": 1668.32,
       "team_name": "Al Qadsiah"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 4,
-      "rating": 1659.19,
+      "rating": 1663.62,
       "team_name": "Al Ahli"
     },
     {
-      "matches_observed_season": 12,
-      "matches_observed_total": 80,
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
       "rank": 5,
-      "rating": 1619.71,
+      "rating": 1616.15,
       "team_name": "Al Ittihad"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 6,
-      "rating": 1527.62,
+      "rating": 1517.94,
       "team_name": "Al-Ettifaq"
     },
     {
       "matches_observed_season": 13,
-      "matches_observed_total": 47,
+      "matches_observed_total": 81,
       "rank": 7,
-      "rating": 1525.51,
-      "team_name": "NEOM SC"
-    },
-    {
-      "matches_observed_season": 12,
-      "matches_observed_total": 80,
-      "rank": 8,
-      "rating": 1503.63,
+      "rating": 1513.31,
       "team_name": "Al Shabab"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 13,
+      "matches_observed_season": 14,
+      "matches_observed_total": 48,
+      "rank": 8,
+      "rating": 1512.64,
+      "team_name": "NEOM SC"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 14,
       "rank": 9,
-      "rating": 1497.6,
+      "rating": 1493.96,
       "team_name": "Al Diriyah"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 13,
+      "matches_observed_season": 14,
+      "matches_observed_total": 14,
       "rank": 10,
-      "rating": 1475.85,
+      "rating": 1471.42,
       "team_name": "Al-Faisaly"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 47,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 11,
-      "rating": 1459.66,
-      "team_name": "Al Hazem"
-    },
-    {
-      "matches_observed_season": 12,
-      "matches_observed_total": 80,
-      "rank": 12,
-      "rating": 1458.15,
+      "rating": 1470.7,
       "team_name": "Al Kholood"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 48,
+      "rank": 12,
+      "rating": 1470.0,
+      "team_name": "Al Hazem"
+    },
+    {
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 13,
-      "rating": 1455.35,
+      "rating": 1458.91,
       "team_name": "Al Khaleej"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 14,
-      "rating": 1450.16,
+      "rating": 1458.72,
       "team_name": "Al-Fayha"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 15,
-      "rating": 1447.5,
+      "rating": 1456.11,
       "team_name": "Al-Taawoun"
     },
     {
-      "matches_observed_season": 12,
-      "matches_observed_total": 80,
+      "matches_observed_season": 13,
+      "matches_observed_total": 81,
       "rank": 16,
-      "rating": 1436.56,
+      "rating": 1426.21,
       "team_name": "Al Riyadh"
     },
     {
-      "matches_observed_season": 13,
-      "matches_observed_total": 81,
+      "matches_observed_season": 14,
+      "matches_observed_total": 82,
       "rank": 17,
-      "rating": 1434.72,
+      "rating": 1426.16,
       "team_name": "Al Fateh FC"
     },
     {
-      "matches_observed_season": 12,
-      "matches_observed_total": 12,
+      "matches_observed_season": 14,
+      "matches_observed_total": 14,
       "rank": 18,
-      "rating": 1433.86,
+      "rating": 1425.56,
       "team_name": "Abha"
     }
   ],
@@ -52498,43 +52498,41 @@
           "rating_pre_match": 1464.84
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1526.28,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Al Kholood",
-      "date": "2026-12-04",
+      "away_team": "Al Diriyah",
+      "date": "2026-12-03",
       "decision_effect": "NONE",
-      "home_team": "NEOM SC",
+      "home_team": "Al Hilal",
       "match_context": {
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-03",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": null,
         "static_tags": []
       },
-      "match_id": "20261204_NEOMSC_ALKHOLOOD",
+      "match_id": "20261203_ALHILAL_ALDIRIYAH",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1562.99,
-          "opp_strength_l5_contextualized_gap_avg": 36.71,
-          "schedule_difficulty_vs_active_mean": 36.71,
-          "schedule_difficulty_vs_nominal_anchor": 62.99
+          "opp_strength_l5_avg": 1504.06,
+          "opp_strength_l5_contextualized_gap_avg": -22.22,
+          "schedule_difficulty_vs_active_mean": -22.22,
+          "schedule_difficulty_vs_nominal_anchor": 4.06
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1556.06,
-          "opp_strength_l5_contextualized_gap_avg": 29.78,
-          "schedule_difficulty_vs_active_mean": 29.78,
-          "schedule_difficulty_vs_nominal_anchor": 56.06
+          "opp_strength_l5_avg": 1545.55,
+          "opp_strength_l5_contextualized_gap_avg": 19.27,
+          "schedule_difficulty_vs_active_mean": 19.27,
+          "schedule_difficulty_vs_nominal_anchor": 45.55
         }
       },
       "rivalry_intelligence": {
@@ -52545,67 +52543,67 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 80,
-          "matches_observed_season": 12,
-          "matches_observed_total": 80,
-          "rank_in_league": 12,
-          "rating_pre_match": 1458.15
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 9,
+          "rating_pre_match": 1497.6
         },
-        "diff_home_minus_away": 67.36,
-        "expected_score_away": 0.35681,
-        "expected_score_home": 0.64319,
+        "diff_home_minus_away": 225.97,
+        "expected_score_away": 0.182087,
+        "expected_score_home": 0.817913,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
-          "matches_observed": 47,
-          "matches_observed_season": 13,
-          "matches_observed_total": 47,
-          "rank_in_league": 7,
-          "rating_pre_match": 1525.51
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 1,
+          "rating_pre_match": 1723.57
         }
       }
     },
     {
       "active_league_mean": 1526.28,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Al Ittihad",
-      "date": "2026-12-04",
+      "away_team": "Al-Ettifaq",
+      "date": "2026-12-03",
       "decision_effect": "NONE",
-      "home_team": "Al Khaleej",
+      "home_team": "Al Shabab",
       "match_context": {
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-03",
         "decision_effect": "NONE",
         "dynamic_tags": [],
         "rivalry_level": null,
         "source": null,
         "static_tags": []
       },
-      "match_id": "20261204_ALKHALEEJ_ALITTIHAD",
+      "match_id": "20261203_ALSHABAB_ALETTIFAQ",
       "opponent_quality": {
         "away": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1543.05,
-          "opp_strength_l5_contextualized_gap_avg": 16.77,
-          "schedule_difficulty_vs_active_mean": 16.77,
-          "schedule_difficulty_vs_nominal_anchor": 43.05
+          "opp_strength_l5_avg": 1552.15,
+          "opp_strength_l5_contextualized_gap_avg": 25.87,
+          "schedule_difficulty_vs_active_mean": 25.87,
+          "schedule_difficulty_vs_nominal_anchor": 52.15
         },
         "home": {
           "flags": [],
           "n_contextualized_gaps_observed": 5,
           "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1496.65,
-          "opp_strength_l5_contextualized_gap_avg": -29.63,
-          "schedule_difficulty_vs_active_mean": -29.63,
-          "schedule_difficulty_vs_nominal_anchor": -3.35
+          "opp_strength_l5_avg": 1498.62,
+          "opp_strength_l5_contextualized_gap_avg": -27.66,
+          "schedule_difficulty_vs_active_mean": -27.66,
+          "schedule_difficulty_vs_nominal_anchor": -1.38
         }
       },
       "rivalry_intelligence": {
@@ -52616,30 +52614,101 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 6,
+          "rating_pre_match": 1527.62
+        },
+        "diff_home_minus_away": -23.99,
+        "expected_score_away": 0.484165,
+        "expected_score_home": 0.515835,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
           "matches_observed": 80,
           "matches_observed_season": 12,
           "matches_observed_total": 80,
-          "rank_in_league": 5,
-          "rating_pre_match": 1619.71
+          "rank_in_league": 8,
+          "rating_pre_match": 1503.63
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Abha",
+      "date": "2026-12-03",
+      "decision_effect": "NONE",
+      "home_team": "Al-Taawoun",
+      "match_context": {
+        "as_of": "2026-12-03",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261203_ALTAAWOUN_ABHA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1554.07,
+          "opp_strength_l5_contextualized_gap_avg": 27.79,
+          "schedule_difficulty_vs_active_mean": 27.79,
+          "schedule_difficulty_vs_nominal_anchor": 54.07
         },
-        "diff_home_minus_away": -164.35,
-        "expected_score_away": 0.678005,
-        "expected_score_home": 0.321995,
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1562.81,
+          "opp_strength_l5_contextualized_gap_avg": 36.52,
+          "schedule_difficulty_vs_active_mean": 36.53,
+          "schedule_difficulty_vs_nominal_anchor": 62.81
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 12,
+          "matches_observed_season": 12,
+          "matches_observed_total": 12,
+          "rank_in_league": 18,
+          "rating_pre_match": 1433.86
+        },
+        "diff_home_minus_away": 13.63,
+        "expected_score_away": 0.430467,
+        "expected_score_home": 0.569533,
         "home": {
           "is_new_entrant": false,
           "is_returning_after_absence": false,
           "matches_observed": 81,
           "matches_observed_season": 13,
           "matches_observed_total": 81,
-          "rank_in_league": 13,
-          "rating_pre_match": 1455.35
+          "rank_in_league": 15,
+          "rating_pre_match": 1447.5
         }
       }
     },
@@ -52687,8 +52756,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -52711,6 +52780,77 @@
           "matches_observed_total": 81,
           "rank_in_league": 4,
           "rating_pre_match": 1659.19
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Ittihad",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "Al Khaleej",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261204_ALKHALEEJ_ALITTIHAD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.05,
+          "opp_strength_l5_contextualized_gap_avg": 16.77,
+          "schedule_difficulty_vs_active_mean": 16.77,
+          "schedule_difficulty_vs_nominal_anchor": 43.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.65,
+          "opp_strength_l5_contextualized_gap_avg": -29.63,
+          "schedule_difficulty_vs_active_mean": -29.63,
+          "schedule_difficulty_vs_nominal_anchor": -3.35
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 2,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 5,
+          "rating_pre_match": 1619.71
+        },
+        "diff_home_minus_away": -164.35,
+        "expected_score_away": 0.678005,
+        "expected_score_home": 0.321995,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 14,
+          "rating_pre_match": 1455.35
         }
       }
     },
@@ -52758,8 +52898,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -52782,6 +52922,77 @@
           "matches_observed_total": 81,
           "rank_in_league": 2,
           "rating_pre_match": 1687.38
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Kholood",
+      "date": "2026-12-04",
+      "decision_effect": "NONE",
+      "home_team": "NEOM SC",
+      "match_context": {
+        "as_of": "2026-12-04",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261204_NEOMSC_ALKHOLOOD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1562.99,
+          "opp_strength_l5_contextualized_gap_avg": 36.71,
+          "schedule_difficulty_vs_active_mean": 36.71,
+          "schedule_difficulty_vs_nominal_anchor": 62.99
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.06,
+          "opp_strength_l5_contextualized_gap_avg": 29.78,
+          "schedule_difficulty_vs_active_mean": 29.78,
+          "schedule_difficulty_vs_nominal_anchor": 56.06
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 3,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 80,
+          "matches_observed_season": 12,
+          "matches_observed_total": 80,
+          "rank_in_league": 12,
+          "rating_pre_match": 1458.15
+        },
+        "diff_home_minus_away": 67.36,
+        "expected_score_away": 0.35681,
+        "expected_score_home": 0.64319,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 47,
+          "matches_observed_season": 13,
+          "matches_observed_total": 47,
+          "rank_in_league": 6,
+          "rating_pre_match": 1525.51
         }
       }
     },
@@ -52829,8 +53040,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -52851,7 +53062,7 @@
           "matches_observed": 81,
           "matches_observed_season": 13,
           "matches_observed_total": 81,
-          "rank_in_league": 14,
+          "rank_in_league": 15,
           "rating_pre_match": 1450.16
         }
       }
@@ -52900,8 +53111,8 @@
         "static_tags": [],
         "status": "NOT_EVALUATED"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 6,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -52910,7 +53121,7 @@
           "matches_observed": 47,
           "matches_observed_season": 13,
           "matches_observed_total": 47,
-          "rank_in_league": 11,
+          "rank_in_league": 12,
           "rating_pre_match": 1459.66
         },
         "diff_home_minus_away": -23.1,
@@ -52924,6 +53135,718 @@
           "matches_observed_total": 80,
           "rank_in_league": 16,
           "rating_pre_match": 1436.56
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Kholood",
+      "date": "2026-12-07",
+      "decision_effect": "NONE",
+      "home_team": "Abha",
+      "match_context": {
+        "as_of": "2026-12-07",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261207_ABHA_ALKHOLOOD",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1535.48,
+          "opp_strength_l5_contextualized_gap_avg": 9.2,
+          "schedule_difficulty_vs_active_mean": 9.2,
+          "schedule_difficulty_vs_nominal_anchor": 35.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.78,
+          "opp_strength_l5_contextualized_gap_avg": -16.5,
+          "schedule_difficulty_vs_active_mean": -16.5,
+          "schedule_difficulty_vs_nominal_anchor": 9.78
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 11,
+          "rating_pre_match": 1471.01
+        },
+        "diff_home_minus_away": -45.75,
+        "expected_score_away": 0.515472,
+        "expected_score_home": 0.484528,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 13,
+          "matches_observed_season": 13,
+          "matches_observed_total": 13,
+          "rank_in_league": 18,
+          "rating_pre_match": 1425.26
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Riyadh",
+      "date": "2026-12-10",
+      "decision_effect": "NONE",
+      "home_team": "Abha",
+      "match_context": {
+        "as_of": "2026-12-10",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261210_ABHA_ALRIYADH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1503.85,
+          "opp_strength_l5_contextualized_gap_avg": -22.43,
+          "schedule_difficulty_vs_active_mean": -22.43,
+          "schedule_difficulty_vs_nominal_anchor": 3.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.12,
+          "opp_strength_l5_contextualized_gap_avg": -25.15,
+          "schedule_difficulty_vs_active_mean": -25.16,
+          "schedule_difficulty_vs_nominal_anchor": 1.12
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 16,
+          "rating_pre_match": 1426.21
+        },
+        "diff_home_minus_away": -0.65,
+        "expected_score_away": 0.450725,
+        "expected_score_home": 0.549275,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 18,
+          "rating_pre_match": 1425.56
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Khaleej",
+      "date": "2026-12-10",
+      "decision_effect": "NONE",
+      "home_team": "Al-Faisaly",
+      "match_context": {
+        "as_of": "2026-12-10",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261210_ALFAISALY_ALKHALEEJ",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1529.24,
+          "opp_strength_l5_contextualized_gap_avg": 2.96,
+          "schedule_difficulty_vs_active_mean": 2.96,
+          "schedule_difficulty_vs_nominal_anchor": 29.24
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.69,
+          "opp_strength_l5_contextualized_gap_avg": 20.41,
+          "schedule_difficulty_vs_active_mean": 20.41,
+          "schedule_difficulty_vs_nominal_anchor": 46.69
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 13,
+          "rating_pre_match": 1458.91
+        },
+        "diff_home_minus_away": 12.51,
+        "expected_score_away": 0.43205,
+        "expected_score_home": 0.56795,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 10,
+          "rating_pre_match": 1471.42
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al-Fayha",
+      "date": "2026-12-10",
+      "decision_effect": "NONE",
+      "home_team": "Al Diriyah",
+      "match_context": {
+        "as_of": "2026-12-10",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261210_ALDIRIYAH_ALFAYHA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.96,
+          "opp_strength_l5_contextualized_gap_avg": 17.68,
+          "schedule_difficulty_vs_active_mean": 17.68,
+          "schedule_difficulty_vs_nominal_anchor": 43.96
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1556.23,
+          "opp_strength_l5_contextualized_gap_avg": 29.95,
+          "schedule_difficulty_vs_active_mean": 29.95,
+          "schedule_difficulty_vs_nominal_anchor": 56.23
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 14,
+          "rating_pre_match": 1458.72
+        },
+        "diff_home_minus_away": 35.24,
+        "expected_score_away": 0.400268,
+        "expected_score_home": 0.599732,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 9,
+          "rating_pre_match": 1493.96
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Fateh FC",
+      "date": "2026-12-11",
+      "decision_effect": "NONE",
+      "home_team": "Al Qadsiah",
+      "match_context": {
+        "as_of": "2026-12-11",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261211_ALQADSIAH_ALFATEHFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1505.95,
+          "opp_strength_l5_contextualized_gap_avg": -20.33,
+          "schedule_difficulty_vs_active_mean": -20.33,
+          "schedule_difficulty_vs_nominal_anchor": 5.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1552.46,
+          "opp_strength_l5_contextualized_gap_avg": 26.18,
+          "schedule_difficulty_vs_active_mean": 26.18,
+          "schedule_difficulty_vs_nominal_anchor": 52.46
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 17,
+          "rating_pre_match": 1426.16
+        },
+        "diff_home_minus_away": 242.16,
+        "expected_score_away": 0.168613,
+        "expected_score_home": 0.831387,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 3,
+          "rating_pre_match": 1668.32
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Hilal",
+      "date": "2026-12-11",
+      "decision_effect": "NONE",
+      "home_team": "Al Kholood",
+      "match_context": {
+        "as_of": "2026-12-11",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261211_ALKHOLOOD_ALHILAL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1523.48,
+          "opp_strength_l5_contextualized_gap_avg": -2.8,
+          "schedule_difficulty_vs_active_mean": -2.8,
+          "schedule_difficulty_vs_nominal_anchor": 23.48
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1526.11,
+          "opp_strength_l5_contextualized_gap_avg": -0.17,
+          "schedule_difficulty_vs_active_mean": -0.17,
+          "schedule_difficulty_vs_nominal_anchor": 26.11
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 1,
+          "rating_pre_match": 1727.22
+        },
+        "diff_home_minus_away": -256.52,
+        "expected_score_away": 0.781623,
+        "expected_score_home": 0.218377,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 11,
+          "rating_pre_match": 1470.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Ahli",
+      "date": "2026-12-11",
+      "decision_effect": "NONE",
+      "home_team": "Al Ittihad",
+      "match_context": {
+        "as_of": "2026-12-11",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261211_ALITTIHAD_ALAHLI",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1511.92,
+          "opp_strength_l5_contextualized_gap_avg": -14.36,
+          "schedule_difficulty_vs_active_mean": -14.36,
+          "schedule_difficulty_vs_nominal_anchor": 11.92
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.27,
+          "opp_strength_l5_contextualized_gap_avg": -31.01,
+          "schedule_difficulty_vs_active_mean": -31.01,
+          "schedule_difficulty_vs_nominal_anchor": -4.73
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 4,
+          "rating_pre_match": 1663.62
+        },
+        "diff_home_minus_away": -47.48,
+        "expected_score_away": 0.517946,
+        "expected_score_home": 0.482054,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 5,
+          "rating_pre_match": 1616.15
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al-Taawoun",
+      "date": "2026-12-12",
+      "decision_effect": "NONE",
+      "home_team": "NEOM SC",
+      "match_context": {
+        "as_of": "2026-12-12",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261212_NEOMSC_ALTAAWOUN",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1547.76,
+          "opp_strength_l5_contextualized_gap_avg": 21.48,
+          "schedule_difficulty_vs_active_mean": 21.48,
+          "schedule_difficulty_vs_nominal_anchor": 47.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1542.94,
+          "opp_strength_l5_contextualized_gap_avg": 16.66,
+          "schedule_difficulty_vs_active_mean": 16.66,
+          "schedule_difficulty_vs_nominal_anchor": 42.94
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 15,
+          "rating_pre_match": 1456.11
+        },
+        "diff_home_minus_away": 56.54,
+        "expected_score_away": 0.371232,
+        "expected_score_home": 0.628768,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 14,
+          "matches_observed_total": 48,
+          "rank_in_league": 8,
+          "rating_pre_match": 1512.64
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Hazem",
+      "date": "2026-12-12",
+      "decision_effect": "NONE",
+      "home_team": "Al-Ettifaq",
+      "match_context": {
+        "as_of": "2026-12-12",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261212_ALETTIFAQ_ALHAZEM",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1543.33,
+          "opp_strength_l5_contextualized_gap_avg": 17.05,
+          "schedule_difficulty_vs_active_mean": 17.05,
+          "schedule_difficulty_vs_nominal_anchor": 43.33
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1546.79,
+          "opp_strength_l5_contextualized_gap_avg": 20.51,
+          "schedule_difficulty_vs_active_mean": 20.51,
+          "schedule_difficulty_vs_nominal_anchor": 46.79
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 48,
+          "matches_observed_season": 14,
+          "matches_observed_total": 48,
+          "rank_in_league": 12,
+          "rating_pre_match": 1470.0
+        },
+        "diff_home_minus_away": 47.94,
+        "expected_score_away": 0.382856,
+        "expected_score_home": 0.617144,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 6,
+          "rating_pre_match": 1517.94
+        }
+      }
+    },
+    {
+      "active_league_mean": 1526.28,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Al Shabab",
+      "date": "2026-12-12",
+      "decision_effect": "NONE",
+      "home_team": "Al Nassr FC",
+      "match_context": {
+        "as_of": "2026-12-12",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": null,
+        "static_tags": []
+      },
+      "match_id": "20261212_ALNASSRFC_ALSHABAB",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.74,
+          "opp_strength_l5_contextualized_gap_avg": -16.54,
+          "schedule_difficulty_vs_active_mean": -16.54,
+          "schedule_difficulty_vs_nominal_anchor": 9.74
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1544.11,
+          "opp_strength_l5_contextualized_gap_avg": 17.83,
+          "schedule_difficulty_vs_active_mean": 17.83,
+          "schedule_difficulty_vs_nominal_anchor": 44.11
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "is_rivalry": null,
+        "source": null,
+        "static_tags": [],
+        "status": "NOT_EVALUATED"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 81,
+          "matches_observed_season": 13,
+          "matches_observed_total": 81,
+          "rank_in_league": 7,
+          "rating_pre_match": 1513.31
+        },
+        "diff_home_minus_away": 182.77,
+        "expected_score_away": 0.222083,
+        "expected_score_home": 0.777917,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 82,
+          "matches_observed_season": 14,
+          "matches_observed_total": 82,
+          "rank_in_league": 2,
+          "rating_pre_match": 1696.08
         }
       }
     }

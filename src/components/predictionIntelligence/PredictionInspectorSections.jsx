@@ -500,6 +500,9 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
           {norm.postInf.bet_id && <span>Bet_ID : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.bet_id}</strong></span>}
           {norm.postInf.post_inference_type && <span>Type : {norm.postInf.post_inference_type}</span>}
           {norm.postInf.streak_status && <span>Streak : {norm.postInf.streak_status}</span>}
+          {norm.postInf.exclusion_rule_source && (
+            <span>exclusion_rule_source : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.exclusion_rule_source}</strong></span>
+          )}
         </div>
       </div>
 
