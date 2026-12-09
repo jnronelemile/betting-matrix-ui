@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-12-04",
+    "cutoff": "2026-12-08",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "b5f5984345a8e85874ac6e1fcd7fec52bc7bc155633891bc4f5c97b46e1815d7",
-    "historical_matches_replayed": 1872,
+    "historical_dataset_sha256": "7cc91de9709b3074df369e03bde7f9f81d35ff066794df14213e52e39044dde7",
+    "historical_matches_replayed": 1884,
     "history_identity_provenance": {
       "exclusions": [
         {
@@ -16966,11 +16966,119 @@
           "raw_home": "Swansea City",
           "season_key": "2026-2027",
           "source_match_id": null
+        },
+        {
+          "match_id": "20261204_SHEFFIELDUNITED_WESTHAMUNITED",
+          "normalized_away": "West Ham United",
+          "normalized_home": "Sheffield United",
+          "raw_away": "West Ham United",
+          "raw_home": "Sheffield United",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_BOLTONWANDERERS_BLACKBURNROVERS",
+          "normalized_away": "Blackburn Rovers",
+          "normalized_home": "Bolton Wanderers",
+          "raw_away": "Blackburn Rovers",
+          "raw_home": "Bolton Wanderers",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_BRISTOLCITY_SWANSEACITY",
+          "normalized_away": "Swansea City",
+          "normalized_home": "Bristol City",
+          "raw_away": "Swansea City",
+          "raw_home": "Bristol City",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_CARDIFFCITY_LINCOLNCITY",
+          "normalized_away": "Lincoln City",
+          "normalized_home": "Cardiff City",
+          "raw_away": "Lincoln City",
+          "raw_home": "Cardiff City",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_CHARLTONATHLETIC_BIRMINGHAMCITY",
+          "normalized_away": "Birmingham City",
+          "normalized_home": "Charlton Athletic",
+          "raw_away": "Birmingham City",
+          "raw_home": "Charlton Athletic",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_MIDDLESBROUGH_DERBYCOUNTY",
+          "normalized_away": "Derby County",
+          "normalized_home": "Middlesbrough",
+          "raw_away": "Derby County",
+          "raw_home": "Middlesbrough",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_NORWICHCITY_WREXHAM",
+          "normalized_away": "Wrexham",
+          "normalized_home": "Norwich City",
+          "raw_away": "Wrexham",
+          "raw_home": "Norwich City",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_PORTSMOUTHFC_WESTBROMWICHALBION",
+          "normalized_away": "West Bromwich Albion",
+          "normalized_home": "Portsmouth FC",
+          "raw_away": "West Bromwich Albion",
+          "raw_home": "Portsmouth FC",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_STOKECITY_QUEENSPARKRANGERS",
+          "normalized_away": "Queens Park Rangers",
+          "normalized_home": "Stoke City",
+          "raw_away": "Queens Park Rangers",
+          "raw_home": "Stoke City",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_WATFORDFC_MILLWALLFC",
+          "normalized_away": "Millwall FC",
+          "normalized_home": "Watford FC",
+          "raw_away": "Millwall FC",
+          "raw_home": "Watford FC",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_WOLVERHAMPTONWANDERERS_SOUTHAMPTONFC",
+          "normalized_away": "Southampton FC",
+          "normalized_home": "Wolverhampton Wanderers",
+          "raw_away": "Southampton FC",
+          "raw_home": "Wolverhampton Wanderers",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261206_BURNLEY_PRESTONNORTHEND",
+          "normalized_away": "Preston North End",
+          "normalized_home": "Burnley",
+          "raw_away": "Preston North End",
+          "raw_home": "Burnley",
+          "season_key": "2026-2027",
+          "source_match_id": null
         }
       ],
-      "normalized_sha256": "b5f5984345a8e85874ac6e1fcd7fec52bc7bc155633891bc4f5c97b46e1815d7",
-      "observed_count": 1885,
-      "observed_sha256": "5458d622723eedc65db6319bb2ae1377882ed632cfca01996cef705ce293e836",
+      "normalized_sha256": "7cc91de9709b3074df369e03bde7f9f81d35ff066794df14213e52e39044dde7",
+      "observed_count": 1897,
+      "observed_sha256": "e0987401918577f8e2829a136e0ca909172045a71fb1b2fec4f7122958bd9146",
       "phase_policy": {
         "Championship": "regular",
         "Championship Playoff - 1/2": "semifinal",
@@ -16979,8 +17087,8 @@
       "phase_policy_sha256": "446ba9c654db4223890da69fed31a9f5f1971796b3160f680859fda0da8195a0",
       "rules": {},
       "rules_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "selected_count": 1872,
-      "selected_raw_sha256": "b5f5984345a8e85874ac6e1fcd7fec52bc7bc155633891bc4f5c97b46e1815d7",
+      "selected_count": 1884,
+      "selected_raw_sha256": "7cc91de9709b3074df369e03bde7f9f81d35ff066794df14213e52e39044dde7",
       "substitutions": 0,
       "version": "1.0.0"
     },
@@ -17029,9 +17137,9 @@
       "team_name": "Coventry City"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 111,
       "rank": 3,
-      "rating": 1603.57,
+      "rating": 1593.02,
       "team_name": "Southampton FC"
     },
     {
@@ -17041,111 +17149,111 @@
       "team_name": "Ipswich Town"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 157,
       "rank": 5,
-      "rating": 1576.37,
+      "rating": 1571.59,
       "team_name": "Middlesbrough"
     },
     {
-      "matches_observed_total": 18,
+      "matches_observed_total": 19,
       "rank": 6,
-      "rating": 1549.41,
+      "rating": 1559.97,
       "team_name": "Wolverhampton Wanderers"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 157,
       "rank": 7,
-      "rating": 1543.67,
+      "rating": 1553.34,
       "team_name": "West Bromwich Albion"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 157,
       "rank": 8,
-      "rating": 1540.35,
-      "team_name": "Birmingham City"
-    },
-    {
-      "matches_observed_total": 64,
-      "rank": 9,
-      "rating": 1529.95,
-      "team_name": "Wrexham"
-    },
-    {
-      "matches_observed_total": 156,
-      "rank": 10,
-      "rating": 1527.22,
+      "rating": 1536.22,
       "team_name": "Swansea City"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 65,
+      "rank": 9,
+      "rating": 1530.47,
+      "team_name": "Wrexham"
+    },
+    {
+      "matches_observed_total": 111,
+      "rank": 10,
+      "rating": 1528.43,
+      "team_name": "Birmingham City"
+    },
+    {
+      "matches_observed_total": 157,
       "rank": 11,
-      "rating": 1514.12,
+      "rating": 1522.95,
       "team_name": "Stoke City"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 19,
       "rank": 12,
-      "rating": 1512.92,
-      "team_name": "Norwich City"
-    },
-    {
-      "matches_observed_total": 18,
-      "rank": 13,
-      "rating": 1512.22,
+      "rating": 1513.2,
       "team_name": "West Ham United"
     },
     {
-      "matches_observed_total": 110,
-      "rank": 14,
-      "rating": 1511.24,
-      "team_name": "Sheffield United"
+      "matches_observed_total": 157,
+      "rank": 13,
+      "rating": 1512.41,
+      "team_name": "Norwich City"
     },
     {
       "matches_observed_total": 138,
-      "rank": 15,
+      "rank": 14,
       "rating": 1510.67,
       "team_name": "Hull City"
     },
     {
-      "matches_observed_total": 156,
-      "rank": 16,
-      "rating": 1508.18,
-      "team_name": "Queens Park Rangers"
+      "matches_observed_total": 111,
+      "rank": 15,
+      "rating": 1510.26,
+      "team_name": "Sheffield United"
     },
     {
       "matches_observed_total": 92,
-      "rank": 17,
+      "rank": 16,
       "rating": 1506.27,
       "team_name": "Sunderland AFC"
     },
     {
-      "matches_observed_total": 110,
-      "rank": 18,
-      "rating": 1497.24,
-      "team_name": "Portsmouth FC"
-    },
-    {
-      "matches_observed_total": 156,
-      "rank": 19,
-      "rating": 1496.49,
-      "team_name": "Blackburn Rovers"
-    },
-    {
-      "matches_observed_total": 156,
-      "rank": 20,
-      "rating": 1493.83,
+      "matches_observed_total": 157,
+      "rank": 17,
+      "rating": 1502.6,
       "team_name": "Millwall FC"
     },
     {
-      "matches_observed_total": 18,
-      "rank": 21,
-      "rating": 1478.33,
+      "matches_observed_total": 157,
+      "rank": 18,
+      "rating": 1499.35,
+      "team_name": "Queens Park Rangers"
+    },
+    {
+      "matches_observed_total": 19,
+      "rank": 19,
+      "rating": 1487.85,
       "team_name": "Bolton Wanderers"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 111,
+      "rank": 20,
+      "rating": 1487.57,
+      "team_name": "Portsmouth FC"
+    },
+    {
+      "matches_observed_total": 157,
+      "rank": 21,
+      "rating": 1486.97,
+      "team_name": "Blackburn Rovers"
+    },
+    {
+      "matches_observed_total": 111,
       "rank": 22,
-      "rating": 1462.14,
+      "rating": 1470.72,
       "team_name": "Cardiff City"
     },
     {
@@ -17155,16 +17263,16 @@
       "team_name": "Luton Town"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 65,
       "rank": 24,
-      "rating": 1457.54,
-      "team_name": "Bristol City"
+      "rating": 1452.12,
+      "team_name": "Burnley"
     },
     {
-      "matches_observed_total": 64,
+      "matches_observed_total": 65,
       "rank": 25,
-      "rating": 1453.92,
-      "team_name": "Burnley"
+      "rating": 1449.83,
+      "team_name": "Charlton Athletic"
     },
     {
       "matches_observed_total": 92,
@@ -17173,10 +17281,10 @@
       "team_name": "Leicester City"
     },
     {
-      "matches_observed_total": 18,
+      "matches_observed_total": 157,
       "rank": 27,
-      "rating": 1447.27,
-      "team_name": "Lincoln City"
+      "rating": 1448.53,
+      "team_name": "Bristol City"
     },
     {
       "matches_observed_total": 92,
@@ -17191,10 +17299,10 @@
       "team_name": "Oxford United"
     },
     {
-      "matches_observed_total": 64,
+      "matches_observed_total": 19,
       "rank": 30,
-      "rating": 1437.91,
-      "team_name": "Charlton Athletic"
+      "rating": 1438.7,
+      "team_name": "Lincoln City"
     },
     {
       "matches_observed_total": 46,
@@ -17203,21 +17311,21 @@
       "team_name": "Huddersfield Town"
     },
     {
-      "matches_observed_total": 110,
+      "matches_observed_total": 111,
       "rank": 32,
-      "rating": 1430.59,
+      "rating": 1435.37,
       "team_name": "Derby County"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 157,
       "rank": 33,
-      "rating": 1425.68,
+      "rating": 1427.48,
       "team_name": "Preston North End"
     },
     {
-      "matches_observed_total": 156,
+      "matches_observed_total": 157,
       "rank": 34,
-      "rating": 1416.09,
+      "rating": 1407.31,
       "team_name": "Watford FC"
     },
     {
@@ -17235,171 +17343,171 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
       "rank": 1,
-      "rating": 1603.57,
+      "rating": 1593.02,
       "team_name": "Southampton FC"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 2,
-      "rating": 1576.37,
+      "rating": 1571.59,
       "team_name": "Middlesbrough"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 18,
+      "matches_observed_season": 19,
+      "matches_observed_total": 19,
       "rank": 3,
-      "rating": 1549.41,
+      "rating": 1559.97,
       "team_name": "Wolverhampton Wanderers"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 4,
-      "rating": 1543.67,
+      "rating": 1553.34,
       "team_name": "West Bromwich Albion"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 5,
-      "rating": 1540.35,
-      "team_name": "Birmingham City"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 64,
-      "rank": 6,
-      "rating": 1529.95,
-      "team_name": "Wrexham"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
-      "rank": 7,
-      "rating": 1527.22,
+      "rating": 1536.22,
       "team_name": "Swansea City"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 65,
+      "rank": 6,
+      "rating": 1530.47,
+      "team_name": "Wrexham"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
+      "rank": 7,
+      "rating": 1528.43,
+      "team_name": "Birmingham City"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 8,
-      "rating": 1514.12,
+      "rating": 1522.95,
       "team_name": "Stoke City"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 19,
       "rank": 9,
-      "rating": 1512.92,
-      "team_name": "Norwich City"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 18,
-      "rank": 10,
-      "rating": 1512.22,
+      "rating": 1513.2,
       "team_name": "West Ham United"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
+      "rank": 10,
+      "rating": 1512.41,
+      "team_name": "Norwich City"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
       "rank": 11,
-      "rating": 1511.24,
+      "rating": 1510.26,
       "team_name": "Sheffield United"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 12,
-      "rating": 1508.18,
-      "team_name": "Queens Park Rangers"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
-      "rank": 13,
-      "rating": 1497.24,
-      "team_name": "Portsmouth FC"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
-      "rank": 14,
-      "rating": 1496.49,
-      "team_name": "Blackburn Rovers"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
-      "rank": 15,
-      "rating": 1493.83,
+      "rating": 1502.6,
       "team_name": "Millwall FC"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 18,
-      "rank": 16,
-      "rating": 1478.33,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
+      "rank": 13,
+      "rating": 1499.35,
+      "team_name": "Queens Park Rangers"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 19,
+      "rank": 14,
+      "rating": 1487.85,
       "team_name": "Bolton Wanderers"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
+      "rank": 15,
+      "rating": 1487.57,
+      "team_name": "Portsmouth FC"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
+      "rank": 16,
+      "rating": 1486.97,
+      "team_name": "Blackburn Rovers"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
       "rank": 17,
-      "rating": 1462.14,
+      "rating": 1470.72,
       "team_name": "Cardiff City"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 65,
       "rank": 18,
-      "rating": 1457.54,
-      "team_name": "Bristol City"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 64,
-      "rank": 19,
-      "rating": 1453.92,
+      "rating": 1452.12,
       "team_name": "Burnley"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 18,
-      "rank": 20,
-      "rating": 1447.27,
-      "team_name": "Lincoln City"
-    },
-    {
-      "matches_observed_season": 18,
-      "matches_observed_total": 64,
-      "rank": 21,
-      "rating": 1437.91,
+      "matches_observed_season": 19,
+      "matches_observed_total": 65,
+      "rank": 19,
+      "rating": 1449.83,
       "team_name": "Charlton Athletic"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 110,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
+      "rank": 20,
+      "rating": 1448.53,
+      "team_name": "Bristol City"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 19,
+      "rank": 21,
+      "rating": 1438.7,
+      "team_name": "Lincoln City"
+    },
+    {
+      "matches_observed_season": 19,
+      "matches_observed_total": 111,
       "rank": 22,
-      "rating": 1430.59,
+      "rating": 1435.37,
       "team_name": "Derby County"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 23,
-      "rating": 1425.68,
+      "rating": 1427.48,
       "team_name": "Preston North End"
     },
     {
-      "matches_observed_season": 18,
-      "matches_observed_total": 156,
+      "matches_observed_season": 19,
+      "matches_observed_total": 157,
       "rank": 24,
-      "rating": 1416.09,
+      "rating": 1407.31,
       "team_name": "Watford FC"
     }
   ],
@@ -160373,9 +160481,7 @@
           "rating_pre_match": 1519.61
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1496.93,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -160425,8 +160531,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160501,8 +160607,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160577,8 +160683,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 4,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160601,158 +160707,6 @@
           "matches_observed_total": 156,
           "rank_in_league": 18,
           "rating_pre_match": 1457.54
-        }
-      }
-    },
-    {
-      "active_league_mean": 1496.93,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Derby County",
-      "date": "2026-12-05",
-      "decision_effect": "NONE",
-      "home_team": "Middlesbrough",
-      "match_context": {
-        "as_of": "2026-12-05",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_championship.json",
-        "static_tags": []
-      },
-      "match_id": "20261205_MIDDLESBROUGH_DERBYCOUNTY",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1504.66,
-          "opp_strength_l5_contextualized_gap_avg": 7.73,
-          "schedule_difficulty_vs_active_mean": 7.73,
-          "schedule_difficulty_vs_nominal_anchor": 4.66
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1504.29,
-          "opp_strength_l5_contextualized_gap_avg": 7.36,
-          "schedule_difficulty_vs_active_mean": 7.36,
-          "schedule_difficulty_vs_nominal_anchor": 4.29
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_championship.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 110,
-          "matches_observed_season": 18,
-          "matches_observed_total": 110,
-          "rank_in_league": 22,
-          "rating_pre_match": 1430.59
-        },
-        "diff_home_minus_away": 145.78,
-        "expected_score_away": 0.261019,
-        "expected_score_home": 0.738981,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 156,
-          "matches_observed_season": 18,
-          "matches_observed_total": 156,
-          "rank_in_league": 2,
-          "rating_pre_match": 1576.37
-        }
-      }
-    },
-    {
-      "active_league_mean": 1496.93,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Millwall FC",
-      "date": "2026-12-05",
-      "decision_effect": "NONE",
-      "home_team": "Watford FC",
-      "match_context": {
-        "as_of": "2026-12-05",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_championship.json",
-        "static_tags": []
-      },
-      "match_id": "20261205_WATFORDFC_MILLWALLFC",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1501.28,
-          "opp_strength_l5_contextualized_gap_avg": 4.35,
-          "schedule_difficulty_vs_active_mean": 4.35,
-          "schedule_difficulty_vs_nominal_anchor": 1.28
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1494.26,
-          "opp_strength_l5_contextualized_gap_avg": -2.67,
-          "schedule_difficulty_vs_active_mean": -2.67,
-          "schedule_difficulty_vs_nominal_anchor": -5.74
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_championship.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 156,
-          "matches_observed_season": 18,
-          "matches_observed_total": 156,
-          "rank_in_league": 15,
-          "rating_pre_match": 1493.83
-        },
-        "diff_home_minus_away": -77.74,
-        "expected_score_away": 0.561196,
-        "expected_score_home": 0.438804,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 156,
-          "matches_observed_season": 18,
-          "matches_observed_total": 156,
-          "rank_in_league": 24,
-          "rating_pre_match": 1416.09
         }
       }
     },
@@ -160805,8 +160759,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160881,8 +160835,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160905,6 +160859,82 @@
           "matches_observed_total": 64,
           "rank_in_league": 21,
           "rating_pre_match": 1437.91
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Derby County",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "Middlesbrough",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_MIDDLESBROUGH_DERBYCOUNTY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.66,
+          "opp_strength_l5_contextualized_gap_avg": 7.73,
+          "schedule_difficulty_vs_active_mean": 7.73,
+          "schedule_difficulty_vs_nominal_anchor": 4.66
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1504.29,
+          "opp_strength_l5_contextualized_gap_avg": 7.36,
+          "schedule_difficulty_vs_active_mean": 7.36,
+          "schedule_difficulty_vs_nominal_anchor": 4.29
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 110,
+          "matches_observed_season": 18,
+          "matches_observed_total": 110,
+          "rank_in_league": 22,
+          "rating_pre_match": 1430.59
+        },
+        "diff_home_minus_away": 145.78,
+        "expected_score_away": 0.261019,
+        "expected_score_home": 0.738981,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 156,
+          "matches_observed_season": 18,
+          "matches_observed_total": 156,
+          "rank_in_league": 2,
+          "rating_pre_match": 1576.37
         }
       }
     },
@@ -160957,8 +160987,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -160979,7 +161009,7 @@
           "matches_observed": 156,
           "matches_observed_season": 18,
           "matches_observed_total": 156,
-          "rank_in_league": 9,
+          "rank_in_league": 10,
           "rating_pre_match": 1512.92
         }
       }
@@ -161033,8 +161063,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -161109,8 +161139,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -161133,6 +161163,82 @@
           "matches_observed_total": 156,
           "rank_in_league": 8,
           "rating_pre_match": 1514.12
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Millwall FC",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "Watford FC",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_WATFORDFC_MILLWALLFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.28,
+          "opp_strength_l5_contextualized_gap_avg": 4.35,
+          "schedule_difficulty_vs_active_mean": 4.35,
+          "schedule_difficulty_vs_nominal_anchor": 1.28
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.26,
+          "opp_strength_l5_contextualized_gap_avg": -2.67,
+          "schedule_difficulty_vs_active_mean": -2.67,
+          "schedule_difficulty_vs_nominal_anchor": -5.74
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 2,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 156,
+          "matches_observed_season": 18,
+          "matches_observed_total": 156,
+          "rank_in_league": 15,
+          "rating_pre_match": 1493.83
+        },
+        "diff_home_minus_away": -77.74,
+        "expected_score_away": 0.561196,
+        "expected_score_home": 0.438804,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 156,
+          "matches_observed_season": 18,
+          "matches_observed_total": 156,
+          "rank_in_league": 24,
+          "rating_pre_match": 1416.09
         }
       }
     },
@@ -161185,8 +161291,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 4,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -161261,8 +161367,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -161283,8 +161389,922 @@
           "matches_observed": 64,
           "matches_observed_season": 18,
           "matches_observed_total": 64,
-          "rank_in_league": 19,
+          "rank_in_league": 18,
           "rating_pre_match": 1453.92
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Norwich City",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Blackburn Rovers",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_BLACKBURNROVERS_NORWICHCITY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1486.79,
+          "opp_strength_l5_contextualized_gap_avg": -10.14,
+          "schedule_difficulty_vs_active_mean": -10.14,
+          "schedule_difficulty_vs_nominal_anchor": -13.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1464.84,
+          "opp_strength_l5_contextualized_gap_avg": -32.09,
+          "schedule_difficulty_vs_active_mean": -32.09,
+          "schedule_difficulty_vs_nominal_anchor": -35.16
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 10,
+          "rating_pre_match": 1512.41
+        },
+        "diff_home_minus_away": -25.43,
+        "expected_score_away": 0.486235,
+        "expected_score_home": 0.513765,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 16,
+          "rating_pre_match": 1486.97
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Sheffield United",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Millwall FC",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_MILLWALLFC_SHEFFIELDUNITED",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.0,
+          "opp_strength_l5_contextualized_gap_avg": -0.93,
+          "schedule_difficulty_vs_active_mean": -0.93,
+          "schedule_difficulty_vs_nominal_anchor": -4.0
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1476.89,
+          "opp_strength_l5_contextualized_gap_avg": -20.04,
+          "schedule_difficulty_vs_active_mean": -20.04,
+          "schedule_difficulty_vs_nominal_anchor": -23.11
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 11,
+          "rating_pre_match": 1510.26
+        },
+        "diff_home_minus_away": -7.66,
+        "expected_score_away": 0.460736,
+        "expected_score_home": 0.539264,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 12,
+          "rating_pre_match": 1502.6
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Wolverhampton Wanderers",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Queens Park Rangers",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_QUEENSPARKRANGERS_WOLVERHAMPTONWANDERERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1488.46,
+          "opp_strength_l5_contextualized_gap_avg": -8.47,
+          "schedule_difficulty_vs_active_mean": -8.47,
+          "schedule_difficulty_vs_nominal_anchor": -11.54
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.13,
+          "opp_strength_l5_contextualized_gap_avg": 11.2,
+          "schedule_difficulty_vs_active_mean": 11.2,
+          "schedule_difficulty_vs_nominal_anchor": 8.13
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 19,
+          "matches_observed_season": 19,
+          "matches_observed_total": 19,
+          "rank_in_league": 3,
+          "rating_pre_match": 1559.97
+        },
+        "diff_home_minus_away": -60.62,
+        "expected_score_away": 0.536797,
+        "expected_score_home": 0.463203,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 13,
+          "rating_pre_match": 1499.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bolton Wanderers",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Swansea City",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_SWANSEACITY_BOLTONWANDERERS",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1501.25,
+          "opp_strength_l5_contextualized_gap_avg": 4.32,
+          "schedule_difficulty_vs_active_mean": 4.32,
+          "schedule_difficulty_vs_nominal_anchor": 1.25
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1515.63,
+          "opp_strength_l5_contextualized_gap_avg": 18.71,
+          "schedule_difficulty_vs_active_mean": 18.7,
+          "schedule_difficulty_vs_nominal_anchor": 15.63
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 19,
+          "matches_observed_season": 19,
+          "matches_observed_total": 19,
+          "rank_in_league": 14,
+          "rating_pre_match": 1487.85
+        },
+        "diff_home_minus_away": 48.38,
+        "expected_score_away": 0.382262,
+        "expected_score_home": 0.617738,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 5,
+          "rating_pre_match": 1536.22
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cardiff City",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "West Bromwich Albion",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_WESTBROMWICHALBION_CARDIFFCITY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1468.6,
+          "opp_strength_l5_contextualized_gap_avg": -28.33,
+          "schedule_difficulty_vs_active_mean": -28.33,
+          "schedule_difficulty_vs_nominal_anchor": -31.4
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1500.32,
+          "opp_strength_l5_contextualized_gap_avg": 3.39,
+          "schedule_difficulty_vs_active_mean": 3.39,
+          "schedule_difficulty_vs_nominal_anchor": 0.32
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 17,
+          "rating_pre_match": 1470.72
+        },
+        "diff_home_minus_away": 82.63,
+        "expected_score_away": 0.336906,
+        "expected_score_home": 0.663094,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 4,
+          "rating_pre_match": 1553.34
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Charlton Athletic",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Wrexham",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_WREXHAM_CHARLTONATHLETIC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1507.16,
+          "opp_strength_l5_contextualized_gap_avg": 10.23,
+          "schedule_difficulty_vs_active_mean": 10.23,
+          "schedule_difficulty_vs_nominal_anchor": 7.16
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1497.13,
+          "opp_strength_l5_contextualized_gap_avg": 0.2,
+          "schedule_difficulty_vs_active_mean": 0.2,
+          "schedule_difficulty_vs_nominal_anchor": -2.87
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 65,
+          "matches_observed_season": 19,
+          "matches_observed_total": 65,
+          "rank_in_league": 19,
+          "rating_pre_match": 1449.83
+        },
+        "diff_home_minus_away": 80.64,
+        "expected_score_away": 0.339461,
+        "expected_score_home": 0.660539,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 65,
+          "matches_observed_season": 19,
+          "matches_observed_total": 65,
+          "rank_in_league": 6,
+          "rating_pre_match": 1530.47
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Watford FC",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Birmingham City",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_BIRMINGHAMCITY_WATFORDFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.25,
+          "opp_strength_l5_contextualized_gap_avg": -0.68,
+          "schedule_difficulty_vs_active_mean": -0.68,
+          "schedule_difficulty_vs_nominal_anchor": -3.75
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1478.67,
+          "opp_strength_l5_contextualized_gap_avg": -18.26,
+          "schedule_difficulty_vs_active_mean": -18.26,
+          "schedule_difficulty_vs_nominal_anchor": -21.33
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 24,
+          "rating_pre_match": 1407.31
+        },
+        "diff_home_minus_away": 121.12,
+        "expected_score_away": 0.289322,
+        "expected_score_home": 0.710678,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 7,
+          "rating_pre_match": 1528.43
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Middlesbrough",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "West Ham United",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_WESTHAMUNITED_MIDDLESBROUGH",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.15,
+          "opp_strength_l5_contextualized_gap_avg": -6.78,
+          "schedule_difficulty_vs_active_mean": -6.78,
+          "schedule_difficulty_vs_nominal_anchor": -9.85
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1481.4,
+          "opp_strength_l5_contextualized_gap_avg": -15.53,
+          "schedule_difficulty_vs_active_mean": -15.53,
+          "schedule_difficulty_vs_nominal_anchor": -18.6
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 2,
+          "rating_pre_match": 1571.59
+        },
+        "diff_home_minus_away": -58.39,
+        "expected_score_away": 0.533615,
+        "expected_score_home": 0.466385,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 19,
+          "matches_observed_season": 19,
+          "matches_observed_total": 19,
+          "rank_in_league": 9,
+          "rating_pre_match": 1513.2
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Bristol City",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Derby County",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_DERBYCOUNTY_BRISTOLCITY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1530.76,
+          "opp_strength_l5_contextualized_gap_avg": 33.83,
+          "schedule_difficulty_vs_active_mean": 33.83,
+          "schedule_difficulty_vs_nominal_anchor": 30.76
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.55,
+          "opp_strength_l5_contextualized_gap_avg": 25.62,
+          "schedule_difficulty_vs_active_mean": 25.62,
+          "schedule_difficulty_vs_nominal_anchor": 22.55
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 20,
+          "rating_pre_match": 1448.53
+        },
+        "diff_home_minus_away": -13.17,
+        "expected_score_away": 0.468621,
+        "expected_score_home": 0.531379,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 22,
+          "rating_pre_match": 1435.37
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Stoke City",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Lincoln City",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_LINCOLNCITY_STOKECITY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1517.97,
+          "opp_strength_l5_contextualized_gap_avg": 21.04,
+          "schedule_difficulty_vs_active_mean": 21.04,
+          "schedule_difficulty_vs_nominal_anchor": 17.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.93,
+          "opp_strength_l5_contextualized_gap_avg": -7.0,
+          "schedule_difficulty_vs_active_mean": -7.0,
+          "schedule_difficulty_vs_nominal_anchor": -10.07
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 8,
+          "rating_pre_match": 1522.95
+        },
+        "diff_home_minus_away": -84.25,
+        "expected_score_away": 0.570412,
+        "expected_score_home": 0.429588,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 19,
+          "matches_observed_season": 19,
+          "matches_observed_total": 19,
+          "rank_in_league": 21,
+          "rating_pre_match": 1438.7
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Portsmouth FC",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Preston North End",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_PRESTONNORTHEND_PORTSMOUTHFC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1508.95,
+          "opp_strength_l5_contextualized_gap_avg": 12.02,
+          "schedule_difficulty_vs_active_mean": 12.02,
+          "schedule_difficulty_vs_nominal_anchor": 8.95
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1514.61,
+          "opp_strength_l5_contextualized_gap_avg": 17.68,
+          "schedule_difficulty_vs_active_mean": 17.68,
+          "schedule_difficulty_vs_nominal_anchor": 14.61
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 15,
+          "rating_pre_match": 1487.57
+        },
+        "diff_home_minus_away": -60.09,
+        "expected_score_away": 0.536047,
+        "expected_score_home": 0.463953,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 157,
+          "matches_observed_season": 19,
+          "matches_observed_total": 157,
+          "rank_in_league": 23,
+          "rating_pre_match": 1427.48
+        }
+      }
+    },
+    {
+      "active_league_mean": 1496.93,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Burnley",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Southampton FC",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_SOUTHAMPTONFC_BURNLEY",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.99,
+          "opp_strength_l5_contextualized_gap_avg": -8.94,
+          "schedule_difficulty_vs_active_mean": -8.94,
+          "schedule_difficulty_vs_nominal_anchor": -12.01
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1495.83,
+          "opp_strength_l5_contextualized_gap_avg": -1.1,
+          "schedule_difficulty_vs_active_mean": -1.1,
+          "schedule_difficulty_vs_nominal_anchor": -4.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_championship.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 65,
+          "matches_observed_season": 19,
+          "matches_observed_total": 65,
+          "rank_in_league": 18,
+          "rating_pre_match": 1452.12
+        },
+        "diff_home_minus_away": 140.91,
+        "expected_score_away": 0.266471,
+        "expected_score_home": 0.733529,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 111,
+          "matches_observed_season": 19,
+          "matches_observed_total": 111,
+          "rank_in_league": 1,
+          "rating_pre_match": 1593.02
         }
       }
     }

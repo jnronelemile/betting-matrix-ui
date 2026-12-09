@@ -4,11 +4,11 @@
       "team_strength_elo_baseline",
       "opponent_quality_l5_contextualized"
     ],
-    "cutoff": "2026-12-04",
+    "cutoff": "2026-12-08",
     "cutoff_contract": "date_strictly_before_cutoff_day_batch",
     "decision_effect": "NONE",
-    "historical_dataset_sha256": "970360228e1873b4dff47bbb446ed4ac58e4e2aea29e0d2cb24277416a13bb9e",
-    "historical_matches_replayed": 1280,
+    "historical_dataset_sha256": "fa207e087d0eb8acd4cde98dcd19b3dca9f8688be4099c80867c5d43942bd672",
+    "historical_matches_replayed": 1290,
     "history_identity_provenance": {
       "exclusions": [
         {
@@ -11766,11 +11766,101 @@
           "raw_home": "Catanzaro",
           "season_key": "2026-2027",
           "source_match_id": null
+        },
+        {
+          "match_id": "20261204_PISASC_SAMPDORIA",
+          "normalized_away": "Sampdoria",
+          "normalized_home": "Pisa SC",
+          "raw_away": "Sampdoria",
+          "raw_home": "Pisa SC",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_CESENA_CARRARESE",
+          "normalized_away": "Carrarese",
+          "normalized_home": "Cesena",
+          "raw_away": "Carrarese",
+          "raw_home": "Cesena",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_JUVESTABIA_BENEVENTO",
+          "normalized_away": "Benevento",
+          "normalized_home": "Juve Stabia",
+          "raw_away": "Benevento",
+          "raw_home": "Juve Stabia",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_MANTOVA_ASCOLI",
+          "normalized_away": "Ascoli",
+          "normalized_home": "Mantova",
+          "raw_away": "Ascoli",
+          "raw_home": "Mantova",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_MODENA_AREZZO",
+          "normalized_away": "Arezzo",
+          "normalized_home": "Modena",
+          "raw_away": "Arezzo",
+          "raw_home": "Modena",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261205_PADOVA_LRVICENZA",
+          "normalized_away": "LR Vicenza",
+          "normalized_home": "Padova",
+          "raw_away": "LR Vicenza",
+          "raw_home": "Padova",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261206_AVELLINO_FCSÜDTIROL",
+          "normalized_away": "FC Südtirol",
+          "normalized_home": "Avellino",
+          "raw_away": "FC Südtirol",
+          "raw_home": "Avellino",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261206_HELLASVERONA_PALERMO",
+          "normalized_away": "Palermo",
+          "normalized_home": "Hellas Verona",
+          "raw_away": "Palermo",
+          "raw_home": "Hellas Verona",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261206_USCREMONESE_CATANZARO",
+          "normalized_away": "Catanzaro",
+          "normalized_home": "US Cremonese",
+          "raw_away": "Catanzaro",
+          "raw_home": "US Cremonese",
+          "season_key": "2026-2027",
+          "source_match_id": null
+        },
+        {
+          "match_id": "20261206_VIRTUSENTELLA_EMPOLIFC",
+          "normalized_away": "Empoli FC",
+          "normalized_home": "Virtus Entella",
+          "raw_away": "Empoli FC",
+          "raw_home": "Virtus Entella",
+          "season_key": "2026-2027",
+          "source_match_id": null
         }
       ],
-      "normalized_sha256": "970360228e1873b4dff47bbb446ed4ac58e4e2aea29e0d2cb24277416a13bb9e",
-      "observed_count": 1309,
-      "observed_sha256": "7d5ab8fc39597d5e49ab230faef68cb368155381b344f8982accddf612208cd0",
+      "normalized_sha256": "fa207e087d0eb8acd4cde98dcd19b3dca9f8688be4099c80867c5d43942bd672",
+      "observed_count": 1319,
+      "observed_sha256": "96a3f87fd029229f377e4f7630d8ac096e6aee0b70d093fafca6fbdd78944f10",
       "phase_policy": {
         "Serie B Relegation Playoff - final": "relegation",
         "all": "regular",
@@ -11781,8 +11871,8 @@
         "Union Brescia": "FeralpiSalo"
       },
       "rules_sha256": "f5cc754593c5507c276f2906f5438932a0d8ca387ac8f3a8ff499f11bbed7290",
-      "selected_count": 1280,
-      "selected_raw_sha256": "813e572f78437a29931c2f5c98b67e63b4bbee6a582ac38a30552dccc4f95dfa",
+      "selected_count": 1290,
+      "selected_raw_sha256": "7690ce369495a173c4df68916c20e769201ec7eab98d74d4053c65cdaed9e372",
       "substitutions": 26,
       "version": "1.0.0"
     },
@@ -11831,9 +11921,9 @@
       "team_name": "Frosinone Calcio"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 3,
-      "rating": 1620.8,
+      "rating": 1618.01,
       "team_name": "Palermo"
     },
     {
@@ -11861,106 +11951,106 @@
       "team_name": "Como 1907"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 8,
-      "rating": 1549.11,
+      "rating": 1556.02,
       "team_name": "Modena"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 53,
       "rank": 9,
-      "rating": 1525.86,
+      "rating": 1526.66,
       "team_name": "Ascoli"
     },
     {
-      "matches_observed_total": 90,
+      "matches_observed_total": 91,
       "rank": 10,
-      "rating": 1518.68,
+      "rating": 1517.88,
       "team_name": "Mantova"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 91,
       "rank": 11,
-      "rating": 1511.79,
-      "team_name": "Avellino"
-    },
-    {
-      "matches_observed_total": 90,
-      "rank": 12,
-      "rating": 1506.04,
+      "rating": 1514.09,
       "team_name": "Pisa SC"
     },
     {
-      "matches_observed_total": 128,
+      "matches_observed_total": 53,
+      "rank": 12,
+      "rating": 1509.55,
+      "team_name": "Avellino"
+    },
+    {
+      "matches_observed_total": 129,
       "rank": 13,
-      "rating": 1505.68,
+      "rating": 1506.33,
       "team_name": "Catanzaro"
     },
     {
-      "matches_observed_total": 90,
+      "matches_observed_total": 91,
       "rank": 14,
-      "rating": 1499.81,
-      "team_name": "Cesena"
-    },
-    {
-      "matches_observed_total": 14,
-      "rank": 15,
-      "rating": 1493.67,
-      "team_name": "Benevento"
-    },
-    {
-      "matches_observed_total": 90,
-      "rank": 16,
-      "rating": 1493.53,
+      "rating": 1492.87,
       "team_name": "US Cremonese"
     },
     {
-      "matches_observed_total": 14,
-      "rank": 17,
-      "rating": 1486.35,
-      "team_name": "Hellas Verona"
-    },
-    {
-      "matches_observed_total": 90,
-      "rank": 18,
-      "rating": 1482.84,
+      "matches_observed_total": 91,
+      "rank": 15,
+      "rating": 1492.14,
       "team_name": "Juve Stabia"
     },
     {
-      "matches_observed_total": 38,
+      "matches_observed_total": 15,
+      "rank": 16,
+      "rating": 1489.14,
+      "team_name": "Hellas Verona"
+    },
+    {
+      "matches_observed_total": 91,
+      "rank": 17,
+      "rating": 1487.99,
+      "team_name": "Cesena"
+    },
+    {
+      "matches_observed_total": 15,
+      "rank": 18,
+      "rating": 1484.37,
+      "team_name": "Benevento"
+    },
+    {
+      "matches_observed_total": 91,
       "rank": 19,
+      "rating": 1482.9,
+      "team_name": "Carrarese"
+    },
+    {
+      "matches_observed_total": 38,
+      "rank": 20,
       "rating": 1480.56,
       "team_name": "Ternana"
     },
     {
       "matches_observed_total": 76,
-      "rank": 20,
+      "rank": 21,
       "rating": 1479.31,
       "team_name": "Brescia"
     },
     {
-      "matches_observed_total": 14,
-      "rank": 21,
-      "rating": 1473.07,
+      "matches_observed_total": 129,
+      "rank": 22,
+      "rating": 1469.69,
+      "team_name": "FC Südtirol"
+    },
+    {
+      "matches_observed_total": 15,
+      "rank": 23,
+      "rating": 1466.16,
       "team_name": "Arezzo"
     },
     {
-      "matches_observed_total": 128,
-      "rank": 22,
-      "rating": 1472.75,
-      "team_name": "Sampdoria"
-    },
-    {
-      "matches_observed_total": 90,
-      "rank": 23,
-      "rating": 1471.08,
-      "team_name": "Carrarese"
-    },
-    {
-      "matches_observed_total": 128,
+      "matches_observed_total": 129,
       "rank": 24,
-      "rating": 1467.45,
-      "team_name": "FC Südtirol"
+      "rating": 1464.69,
+      "team_name": "Sampdoria"
     },
     {
       "matches_observed_total": 38,
@@ -11969,15 +12059,15 @@
       "team_name": "US Salernitana"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 53,
       "rank": 26,
-      "rating": 1462.48,
+      "rating": 1461.3,
       "team_name": "Padova"
     },
     {
-      "matches_observed_total": 14,
+      "matches_observed_total": 15,
       "rank": 27,
-      "rating": 1456.14,
+      "rating": 1457.33,
       "team_name": "LR Vicenza"
     },
     {
@@ -11999,9 +12089,9 @@
       "team_name": "Pescara"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 53,
       "rank": 31,
-      "rating": 1442.58,
+      "rating": 1441.03,
       "team_name": "Virtus Entella"
     },
     {
@@ -12023,9 +12113,9 @@
       "team_name": "Reggiana"
     },
     {
-      "matches_observed_total": 52,
+      "matches_observed_total": 53,
       "rank": 35,
-      "rating": 1423.32,
+      "rating": 1424.87,
       "team_name": "Empoli FC"
     },
     {
@@ -12043,143 +12133,143 @@
   ],
   "current_season_active_standings": [
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 1,
-      "rating": 1620.8,
+      "rating": 1618.01,
       "team_name": "Palermo"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 2,
-      "rating": 1549.11,
+      "rating": 1556.02,
       "team_name": "Modena"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
       "rank": 3,
-      "rating": 1525.86,
+      "rating": 1526.66,
       "team_name": "Ascoli"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 4,
-      "rating": 1518.68,
+      "rating": 1517.88,
       "team_name": "Mantova"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 5,
-      "rating": 1511.79,
-      "team_name": "Avellino"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
-      "rank": 6,
-      "rating": 1506.04,
+      "rating": 1514.09,
       "team_name": "Pisa SC"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
+      "rank": 6,
+      "rating": 1509.55,
+      "team_name": "Avellino"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
       "rank": 7,
-      "rating": 1505.68,
+      "rating": 1506.33,
       "team_name": "Catanzaro"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 8,
-      "rating": 1499.81,
-      "team_name": "Cesena"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 14,
-      "rank": 9,
-      "rating": 1493.67,
-      "team_name": "Benevento"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
-      "rank": 10,
-      "rating": 1493.53,
+      "rating": 1492.87,
       "team_name": "US Cremonese"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 14,
-      "rank": 11,
-      "rating": 1486.35,
-      "team_name": "Hellas Verona"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
-      "rank": 12,
-      "rating": 1482.84,
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 9,
+      "rating": 1492.14,
       "team_name": "Juve Stabia"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 14,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 10,
+      "rating": 1489.14,
+      "team_name": "Hellas Verona"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
+      "rank": 11,
+      "rating": 1487.99,
+      "team_name": "Cesena"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 12,
+      "rating": 1484.37,
+      "team_name": "Benevento"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 91,
       "rank": 13,
-      "rating": 1473.07,
-      "team_name": "Arezzo"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
-      "rank": 14,
-      "rating": 1472.75,
-      "team_name": "Sampdoria"
-    },
-    {
-      "matches_observed_season": 14,
-      "matches_observed_total": 90,
-      "rank": 15,
-      "rating": 1471.08,
+      "rating": 1482.9,
       "team_name": "Carrarese"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 128,
-      "rank": 16,
-      "rating": 1467.45,
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
+      "rank": 14,
+      "rating": 1469.69,
       "team_name": "FC Südtirol"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
+      "rank": 15,
+      "rating": 1466.16,
+      "team_name": "Arezzo"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 129,
+      "rank": 16,
+      "rating": 1464.69,
+      "team_name": "Sampdoria"
+    },
+    {
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
       "rank": 17,
-      "rating": 1462.48,
+      "rating": 1461.3,
       "team_name": "Padova"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 14,
+      "matches_observed_season": 15,
+      "matches_observed_total": 15,
       "rank": 18,
-      "rating": 1456.14,
+      "rating": 1457.33,
       "team_name": "LR Vicenza"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
       "rank": 19,
-      "rating": 1442.58,
+      "rating": 1441.03,
       "team_name": "Virtus Entella"
     },
     {
-      "matches_observed_season": 14,
-      "matches_observed_total": 52,
+      "matches_observed_season": 15,
+      "matches_observed_total": 53,
       "rank": 20,
-      "rating": 1423.32,
+      "rating": 1424.87,
       "team_name": "Empoli FC"
     }
   ],
@@ -109539,9 +109629,7 @@
           "rating_pre_match": 1495.95
         }
       }
-    }
-  ],
-  "target_matches": [
+    },
     {
       "active_league_mean": 1493.15,
       "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
@@ -109591,8 +109679,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -109667,8 +109755,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 0,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -109677,7 +109765,7 @@
           "matches_observed": 90,
           "matches_observed_season": 14,
           "matches_observed_total": 90,
-          "rank_in_league": 15,
+          "rank_in_league": 14,
           "rating_pre_match": 1471.08
         },
         "diff_home_minus_away": 28.73,
@@ -109691,6 +109779,82 @@
           "matches_observed_total": 90,
           "rank_in_league": 8,
           "rating_pre_match": 1499.81
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Benevento",
+      "date": "2026-12-05",
+      "decision_effect": "NONE",
+      "home_team": "Juve Stabia",
+      "match_context": {
+        "as_of": "2026-12-05",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261205_JUVESTABIA_BENEVENTO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1498.03,
+          "opp_strength_l5_contextualized_gap_avg": 4.88,
+          "schedule_difficulty_vs_active_mean": 4.88,
+          "schedule_difficulty_vs_nominal_anchor": -1.97
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1478.83,
+          "opp_strength_l5_contextualized_gap_avg": -14.31,
+          "schedule_difficulty_vs_active_mean": -14.32,
+          "schedule_difficulty_vs_nominal_anchor": -21.17
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 2,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 14,
+          "matches_observed_season": 14,
+          "matches_observed_total": 14,
+          "rank_in_league": 9,
+          "rating_pre_match": 1493.67
+        },
+        "diff_home_minus_away": -10.84,
+        "expected_score_away": 0.465284,
+        "expected_score_home": 0.534716,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 12,
+          "rating_pre_match": 1482.84
         }
       }
     },
@@ -109743,8 +109907,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -109819,8 +109983,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 0,
+      "score_home": 3,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -109895,8 +110059,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -109919,82 +110083,6 @@
           "matches_observed_total": 52,
           "rank_in_league": 17,
           "rating_pre_match": 1462.48
-        }
-      }
-    },
-    {
-      "active_league_mean": 1493.15,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Benevento",
-      "date": "2026-12-05",
-      "decision_effect": "NONE",
-      "home_team": "Juve Stabia",
-      "match_context": {
-        "as_of": "2026-12-05",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_serie_b.json",
-        "static_tags": []
-      },
-      "match_id": "20261205_JUVESTABIA_BENEVENTO",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1498.03,
-          "opp_strength_l5_contextualized_gap_avg": 4.88,
-          "schedule_difficulty_vs_active_mean": 4.88,
-          "schedule_difficulty_vs_nominal_anchor": -1.97
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1478.83,
-          "opp_strength_l5_contextualized_gap_avg": -14.31,
-          "schedule_difficulty_vs_active_mean": -14.32,
-          "schedule_difficulty_vs_nominal_anchor": -21.17
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_serie_b.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 14,
-          "matches_observed_season": 14,
-          "matches_observed_total": 14,
-          "rank_in_league": 9,
-          "rating_pre_match": 1493.67
-        },
-        "diff_home_minus_away": -10.84,
-        "expected_score_away": 0.465284,
-        "expected_score_home": 0.534716,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 90,
-          "matches_observed_season": 14,
-          "matches_observed_total": 90,
-          "rank_in_league": 12,
-          "rating_pre_match": 1482.84
         }
       }
     },
@@ -110047,8 +110135,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -110057,7 +110145,7 @@
           "matches_observed": 128,
           "matches_observed_season": 14,
           "matches_observed_total": 128,
-          "rank_in_league": 16,
+          "rank_in_league": 14,
           "rating_pre_match": 1467.45
         },
         "diff_home_minus_away": 44.34,
@@ -110069,84 +110157,8 @@
           "matches_observed": 52,
           "matches_observed_season": 14,
           "matches_observed_total": 52,
-          "rank_in_league": 5,
+          "rank_in_league": 6,
           "rating_pre_match": 1511.79
-        }
-      }
-    },
-    {
-      "active_league_mean": 1493.15,
-      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
-      "away_team": "Catanzaro",
-      "date": "2026-12-06",
-      "decision_effect": "NONE",
-      "home_team": "US Cremonese",
-      "match_context": {
-        "as_of": "2026-12-06",
-        "decision_effect": "NONE",
-        "dynamic_tags": [],
-        "rivalry_level": null,
-        "source": "rivalry_registry_serie_b.json",
-        "static_tags": []
-      },
-      "match_id": "20261206_USCREMONESE_CATANZARO",
-      "opponent_quality": {
-        "away": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1519.64,
-          "opp_strength_l5_contextualized_gap_avg": 26.49,
-          "schedule_difficulty_vs_active_mean": 26.49,
-          "schedule_difficulty_vs_nominal_anchor": 19.64
-        },
-        "home": {
-          "flags": [],
-          "n_contextualized_gaps_observed": 5,
-          "n_opponents_observed": 5,
-          "opp_strength_l5_avg": 1491.34,
-          "opp_strength_l5_contextualized_gap_avg": -1.81,
-          "schedule_difficulty_vs_active_mean": -1.81,
-          "schedule_difficulty_vs_nominal_anchor": -8.66
-        }
-      },
-      "rivalry_intelligence": {
-        "category": null,
-        "decision_effect": "NONE",
-        "established_since": null,
-        "geographic_scope": null,
-        "is_rivalry": null,
-        "provenance_count": 0,
-        "rivalry_id": null,
-        "rivalry_name": null,
-        "source": "rivalry_registry_serie_b.json",
-        "static_tags": [],
-        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
-      },
-      "score_away": null,
-      "score_home": null,
-      "season_key": "2026-2027",
-      "team_strength": {
-        "away": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 128,
-          "matches_observed_season": 14,
-          "matches_observed_total": 128,
-          "rank_in_league": 7,
-          "rating_pre_match": 1505.68
-        },
-        "diff_home_minus_away": -12.15,
-        "expected_score_away": 0.467163,
-        "expected_score_home": 0.532837,
-        "home": {
-          "is_new_entrant": false,
-          "is_returning_after_absence": false,
-          "matches_observed": 90,
-          "matches_observed_season": 14,
-          "matches_observed_total": 90,
-          "rank_in_league": 10,
-          "rating_pre_match": 1493.53
         }
       }
     },
@@ -110199,8 +110211,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 2,
+      "score_home": 2,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -110223,6 +110235,82 @@
           "matches_observed_total": 14,
           "rank_in_league": 11,
           "rating_pre_match": 1486.35
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Catanzaro",
+      "date": "2026-12-06",
+      "decision_effect": "NONE",
+      "home_team": "US Cremonese",
+      "match_context": {
+        "as_of": "2026-12-06",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261206_USCREMONESE_CATANZARO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1519.64,
+          "opp_strength_l5_contextualized_gap_avg": 26.49,
+          "schedule_difficulty_vs_active_mean": 26.49,
+          "schedule_difficulty_vs_nominal_anchor": 19.64
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1491.34,
+          "opp_strength_l5_contextualized_gap_avg": -1.81,
+          "schedule_difficulty_vs_active_mean": -1.81,
+          "schedule_difficulty_vs_nominal_anchor": -8.66
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": 1,
+      "score_home": 1,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 128,
+          "matches_observed_season": 14,
+          "matches_observed_total": 128,
+          "rank_in_league": 7,
+          "rating_pre_match": 1505.68
+        },
+        "diff_home_minus_away": -12.15,
+        "expected_score_away": 0.467163,
+        "expected_score_home": 0.532837,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 90,
+          "matches_observed_season": 14,
+          "matches_observed_total": 90,
+          "rank_in_league": 8,
+          "rating_pre_match": 1493.53
         }
       }
     },
@@ -110275,8 +110363,8 @@
         "static_tags": [],
         "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
       },
-      "score_away": null,
-      "score_home": null,
+      "score_away": 1,
+      "score_home": 1,
       "season_key": "2026-2027",
       "team_strength": {
         "away": {
@@ -110299,6 +110387,692 @@
           "matches_observed_total": 52,
           "rank_in_league": 19,
           "rating_pre_match": 1442.58
+        }
+      }
+    }
+  ],
+  "target_matches": [
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Pisa SC",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Carrarese",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_CARRARESE_PISASC",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1477.43,
+          "opp_strength_l5_contextualized_gap_avg": -15.72,
+          "schedule_difficulty_vs_active_mean": -15.72,
+          "schedule_difficulty_vs_nominal_anchor": -22.57
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1471.91,
+          "opp_strength_l5_contextualized_gap_avg": -21.24,
+          "schedule_difficulty_vs_active_mean": -21.24,
+          "schedule_difficulty_vs_nominal_anchor": -28.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 5,
+          "rating_pre_match": 1514.09
+        },
+        "diff_home_minus_away": -31.2,
+        "expected_score_away": 0.494528,
+        "expected_score_home": 0.505472,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 13,
+          "rating_pre_match": 1482.9
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Mantova",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "LR Vicenza",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_LRVICENZA_MANTOVA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1496.93,
+          "opp_strength_l5_contextualized_gap_avg": 3.78,
+          "schedule_difficulty_vs_active_mean": 3.78,
+          "schedule_difficulty_vs_nominal_anchor": -3.07
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1487.25,
+          "opp_strength_l5_contextualized_gap_avg": -5.9,
+          "schedule_difficulty_vs_active_mean": -5.9,
+          "schedule_difficulty_vs_nominal_anchor": -12.75
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 4,
+          "rating_pre_match": 1517.88
+        },
+        "diff_home_minus_away": -60.56,
+        "expected_score_away": 0.536713,
+        "expected_score_home": 0.463287,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 18,
+          "rating_pre_match": 1457.33
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Juve Stabia",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Ascoli",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_ASCOLI_JUVESTABIA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1490.48,
+          "opp_strength_l5_contextualized_gap_avg": -2.67,
+          "schedule_difficulty_vs_active_mean": -2.67,
+          "schedule_difficulty_vs_nominal_anchor": -9.52
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1509.39,
+          "opp_strength_l5_contextualized_gap_avg": 16.24,
+          "schedule_difficulty_vs_active_mean": 16.24,
+          "schedule_difficulty_vs_nominal_anchor": 9.39
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 9,
+          "rating_pre_match": 1492.14
+        },
+        "diff_home_minus_away": 34.51,
+        "expected_score_away": 0.401274,
+        "expected_score_home": 0.598726,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 3,
+          "rating_pre_match": 1526.66
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Modena",
+      "date": "2026-12-08",
+      "decision_effect": "NONE",
+      "home_team": "Sampdoria",
+      "match_context": {
+        "as_of": "2026-12-08",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261208_SAMPDORIA_MODENA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1485.88,
+          "opp_strength_l5_contextualized_gap_avg": -7.27,
+          "schedule_difficulty_vs_active_mean": -7.27,
+          "schedule_difficulty_vs_nominal_anchor": -14.12
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1484.64,
+          "opp_strength_l5_contextualized_gap_avg": -8.51,
+          "schedule_difficulty_vs_active_mean": -8.51,
+          "schedule_difficulty_vs_nominal_anchor": -15.36
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 2,
+          "rating_pre_match": 1556.02
+        },
+        "diff_home_minus_away": -91.33,
+        "expected_score_away": 0.580362,
+        "expected_score_home": 0.419638,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 16,
+          "rating_pre_match": 1464.69
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Avellino",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Hellas Verona",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_HELLASVERONA_AVELLINO",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1493.91,
+          "opp_strength_l5_contextualized_gap_avg": 0.76,
+          "schedule_difficulty_vs_active_mean": 0.76,
+          "schedule_difficulty_vs_nominal_anchor": -6.09
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.2,
+          "opp_strength_l5_contextualized_gap_avg": 1.05,
+          "schedule_difficulty_vs_active_mean": 1.05,
+          "schedule_difficulty_vs_nominal_anchor": -5.8
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 6,
+          "rating_pre_match": 1509.55
+        },
+        "diff_home_minus_away": -20.41,
+        "expected_score_away": 0.479019,
+        "expected_score_home": 0.520981,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 10,
+          "rating_pre_match": 1489.14
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Cesena",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Arezzo",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_AREZZO_CESENA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.22,
+          "opp_strength_l5_contextualized_gap_avg": -3.93,
+          "schedule_difficulty_vs_active_mean": -3.93,
+          "schedule_difficulty_vs_nominal_anchor": -10.78
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1510.09,
+          "opp_strength_l5_contextualized_gap_avg": 16.94,
+          "schedule_difficulty_vs_active_mean": 16.94,
+          "schedule_difficulty_vs_nominal_anchor": 10.09
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 11,
+          "rating_pre_match": 1487.99
+        },
+        "diff_home_minus_away": -21.84,
+        "expected_score_away": 0.481065,
+        "expected_score_home": 0.518935,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 15,
+          "matches_observed_season": 15,
+          "matches_observed_total": 15,
+          "rank_in_league": 15,
+          "rating_pre_match": 1466.16
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "Virtus Entella",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Catanzaro",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_CATANZARO_VIRTUSENTELLA",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1480.95,
+          "opp_strength_l5_contextualized_gap_avg": -12.2,
+          "schedule_difficulty_vs_active_mean": -12.2,
+          "schedule_difficulty_vs_nominal_anchor": -19.05
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1522.1,
+          "opp_strength_l5_contextualized_gap_avg": 28.95,
+          "schedule_difficulty_vs_active_mean": 28.95,
+          "schedule_difficulty_vs_nominal_anchor": 22.1
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 19,
+          "rating_pre_match": 1441.03
+        },
+        "diff_home_minus_away": 65.3,
+        "expected_score_away": 0.359539,
+        "expected_score_home": 0.640461,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 7,
+          "rating_pre_match": 1506.33
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "FC Südtirol",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Empoli FC",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_EMPOLIFC_FCSÜDTIROL",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1528.46,
+          "opp_strength_l5_contextualized_gap_avg": 35.31,
+          "schedule_difficulty_vs_active_mean": 35.31,
+          "schedule_difficulty_vs_nominal_anchor": 28.46
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1482.44,
+          "opp_strength_l5_contextualized_gap_avg": -10.71,
+          "schedule_difficulty_vs_active_mean": -10.71,
+          "schedule_difficulty_vs_nominal_anchor": -17.56
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 14,
+          "rating_pre_match": 1469.69
+        },
+        "diff_home_minus_away": -44.82,
+        "expected_score_away": 0.514133,
+        "expected_score_home": 0.485867,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 53,
+          "matches_observed_season": 15,
+          "matches_observed_total": 53,
+          "rank_in_league": 20,
+          "rating_pre_match": 1424.87
+        }
+      }
+    },
+    {
+      "active_league_mean": 1493.15,
+      "active_league_mean_status": "ESTABLISHED_FULL_PARTICIPANTS",
+      "away_team": "US Cremonese",
+      "date": "2026-12-09",
+      "decision_effect": "NONE",
+      "home_team": "Palermo",
+      "match_context": {
+        "as_of": "2026-12-09",
+        "decision_effect": "NONE",
+        "dynamic_tags": [],
+        "rivalry_level": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": []
+      },
+      "match_id": "20261209_PALERMO_USCREMONESE",
+      "opponent_quality": {
+        "away": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1489.79,
+          "opp_strength_l5_contextualized_gap_avg": -3.36,
+          "schedule_difficulty_vs_active_mean": -3.36,
+          "schedule_difficulty_vs_nominal_anchor": -10.21
+        },
+        "home": {
+          "flags": [],
+          "n_contextualized_gaps_observed": 5,
+          "n_opponents_observed": 5,
+          "opp_strength_l5_avg": 1494.08,
+          "opp_strength_l5_contextualized_gap_avg": 0.93,
+          "schedule_difficulty_vs_active_mean": 0.93,
+          "schedule_difficulty_vs_nominal_anchor": -5.92
+        }
+      },
+      "rivalry_intelligence": {
+        "category": null,
+        "decision_effect": "NONE",
+        "established_since": null,
+        "geographic_scope": null,
+        "is_rivalry": null,
+        "provenance_count": 0,
+        "rivalry_id": null,
+        "rivalry_name": null,
+        "source": "rivalry_registry_serie_b.json",
+        "static_tags": [],
+        "status": "NOT_RECORDED_IN_PILOT_REGISTRY"
+      },
+      "score_away": null,
+      "score_home": null,
+      "season_key": "2026-2027",
+      "team_strength": {
+        "away": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 91,
+          "matches_observed_season": 15,
+          "matches_observed_total": 91,
+          "rank_in_league": 8,
+          "rating_pre_match": 1492.87
+        },
+        "diff_home_minus_away": 125.14,
+        "expected_score_away": 0.284584,
+        "expected_score_home": 0.715416,
+        "home": {
+          "is_new_entrant": false,
+          "is_returning_after_absence": false,
+          "matches_observed": 129,
+          "matches_observed_season": 15,
+          "matches_observed_total": 129,
+          "rank_in_league": 1,
+          "rating_pre_match": 1618.01
         }
       }
     }
