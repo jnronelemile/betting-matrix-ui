@@ -157,13 +157,23 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
       };
     case 'EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT':
       return {
-        label: inValidatedPool ? 'Pool · Exclu règle PI' : 'Exclu règle PI',
+        label: inValidatedPool ? 'Pool · Exclu par règle Post-Inférence' : 'Exclu par règle Post-Inférence',
         className: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30'
       };
     case 'EXCLUDED_BY_OPERATIONAL_RESTRICTION':
       return {
         label: 'Restreint (Ops)',
         className: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+      };
+    case 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX':
+      return {
+        label: 'Pool · Hors CHOIX_FINAUX',
+        className: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25'
+      };
+    case 'NOT_SELECTED_REASON_UNESTABLISHED':
+      return {
+        label: 'Non retenu (motif non établi)',
+        className: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
       };
     case 'NOT_SELECTED_CONSISTENT':
       return {
@@ -203,11 +213,12 @@ export function normalizeInspectorItem(item) {
 
   const postInf = item.post_inference_confrontation || {
     attempt_id: item.attempt_id ?? null,
-    in_validated_pool: Boolean(item.in_validated_pool),
+    in_validated_pool: item.in_validated_pool ?? (item.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'),
     in_choix_finaux: Boolean(item.in_choix_finaux),
     bet_id: item.bet_id ?? null,
     post_inference_type: item.post_inference_type ?? null,
     streak_status: item.streak_status ?? null,
+    exclusion_rule_source: item.exclusion_rule_source ?? null,
     alignment_category: item.alignment_category || 'POST_INFERENCE_NOT_AVAILABLE',
     explanation: item.post_inference_explanation || ''
   };

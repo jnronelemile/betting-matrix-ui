@@ -31,7 +31,8 @@ import {
   formatRecentValues,
   buildSeriesDiagnosticTableModel,
   buildFeRelayComparisonModel,
-  normalizeInspectorItem
+  normalizeInspectorItem,
+  getAlignmentSummaryMeta
 } from '../src/utils/predictionIntelligencePresentation.js';
 
 const DATA_DIR = path.resolve(process.cwd(), 'public/data/titanium_v2/prediction_intelligence');
@@ -66,6 +67,30 @@ function makeDiskFetch({ delayByUrl = {}, compact = false } = {}) {
   return { fetchFn, calls };
 }
 
+// Les effectifs ne sont jamais figés : ils sont dérivés du dataset publié courant (compatibilité futurs RUN).
+const INDEX = readJson('index.json');
+const PRIMARY_ENTRY = [...INDEX.leagues].sort((a, b) => b.match_count - a.match_count)[0];
+const PRIMARY_SLUG = PRIMARY_ENTRY.slug;
+const OTHER_SLUG = INDEX.leagues.find((l) => l.slug !== PRIMARY_SLUG).slug;
+const ALL_KICKOFFS = INDEX.leagues
+  .flatMap((e) => readJson(e.path).matches)
+  .map((m) => Date.parse(m.kickoff_utc))
+  .filter((t) => Number.isFinite(t))
+  .sort((a, b) => a - b);
+const MIN_KICKOFF = ALL_KICKOFFS[0];
+const MAX_KICKOFF = ALL_KICKOFFS[ALL_KICKOFFS.length - 1];
+const HOUR = 3600000;
+
+function walkPredictions(leaguePayload) {
+  const out = [];
+  for (const m of leaguePayload.matches) {
+    for (const fam of Object.values(m.market_families || {})) {
+      for (const p of fam.predictions || []) out.push(p);
+    }
+  }
+  return out;
+}
+
 async function runTests() {
   let passed = 0;
   const check = (name, fn) => {
@@ -78,7 +103,7 @@ async function runTests() {
   };
 
   // 1. Validation contractuelle par type d'artefact
-  await check('1. Validation contractuelle index, summary et 23 ligues réelles', () => {
+  await check('1. Validation contractuelle index, summary et ligues réelles du RUN publié', () => {
     const index = readJson('index.json');
     const summary = readJson('run_summary.json');
     assert.equal(validatePredictionIntelligenceIndex(index).valid, true);
@@ -98,28 +123,26 @@ async function runTests() {
       assert.equal(res.valid, true, `League ${entry.slug} should be valid: ${res.reason}`);
     }
 
-    const plEntry = index.leagues.find((l) => l.slug === 'premierleague');
+    const plEntry = index.leagues.find((l) => l.slug === PRIMARY_SLUG);
     const plData = readJson(plEntry.path);
     assert.equal(
       validatePredictionIntelligenceLeague({ ...plData, run_id: 'wrong_run' }, index, plEntry).valid,
       false
     );
     assert.equal(
-      validatePredictionIntelligenceLeague({ ...plData, league_slug: 'ligue1' }, index, plEntry).valid,
+      validatePredictionIntelligenceLeague({ ...plData, league_slug: OTHER_SLUG }, index, plEntry).valid,
       false
     );
 
     const badPredLeague = structuredClone(plData);
-    badPredLeague.matches[0].market_families.match_statistical_totals_and_h2h.predictions[0].post_inference_confrontation.attempt_id =
-      'risk_attempt_other';
+    walkPredictions(badPredLeague)[0].post_inference_confrontation.attempt_id = 'risk_attempt_other';
     assert.equal(validatePredictionIntelligenceLeague(badPredLeague, index, plEntry).valid, false);
   });
 
-  // 2. Couverture intégrale (23 ligues, 197 matchs, 16 229 prédictions) & zéro recalcul
+  // 2. Couverture intégrale (effectifs dérivés du RUN) & zéro recalcul
   await check('2. Couverture intégrale réelle et préservation exacte des probabilités natives', () => {
     const index = readJson('index.json');
-    assert.equal(index.leagues.length, 23);
-    assert.equal(index.match_count, 197);
+    assert.ok(index.leagues.length > 0);
 
     let totalMatches = 0;
     let totalPreds = 0;
@@ -136,17 +159,21 @@ async function runTests() {
       }
 
       // Vérifier l'identité exacte de la première probabilité native
-      const rawFirst = leagueData.matches[0].market_families.match_statistical_totals_and_h2h.predictions[0];
-      assert.equal(flat[0].probability, rawFirst.probability);
-      assert.equal(flat[0].prediction_key, rawFirst.prediction_key);
+      // Exhaustivité : aucune troncature, comptage indépendant du loader
+      const raw = walkPredictions(leagueData);
+      assert.equal(flat.length, raw.length, `${entry.slug}: flatten exhaustif`);
+      assert.equal(leagueData.match_count, leagueData.matches.length);
+      assert.equal(entry.match_count, leagueData.matches.length);
+      const rawByKey = new Map(raw.map((p) => [p.prediction_key, p]));
+      assert.equal(rawByKey.size, raw.length, 'prediction_key uniques');
+      for (const item of flat) {
+        assert.equal(item.probability, rawByKey.get(item.prediction_key).probability);
+      }
     }
 
-    assert.equal(totalMatches, 197);
-    assert.equal(totalPreds, 16229);
-    assert.equal(byFamily.match_statistical_totals_and_h2h, 2758);
-    assert.equal(byFamily.team_statistical_markets, 10713);
-    assert.equal(byFamily.classic_1x2_goals, 1576);
-    assert.equal(byFamily.team_goals_and_handicaps, 1182);
+    assert.equal(totalMatches, index.match_count);
+    assert.equal(Object.values(byFamily).reduce((a, b) => a + b, 0), totalPreds);
+    assert.ok(totalPreds > 0);
   });
 
   // 3. Chargement paresseux, cache par identité de publication et annulation/race
@@ -159,17 +186,17 @@ async function runTests() {
     assert.equal(sum.run_id, idx.run_id);
     assert.equal(calls.length, 2, 'Only index.json and run_summary.json fetched initially');
 
-    await loadPredictionIntelligenceLeague(idx, 'premierleague', { fetchFn });
-    assert.equal(calls.length, 3, 'Only premierleague.json fetched on selection');
+    await loadPredictionIntelligenceLeague(idx, PRIMARY_SLUG, { fetchFn });
+    assert.equal(calls.length, 3, 'Only the selected league file fetched on selection');
 
     // Second appel servi par cache
-    await loadPredictionIntelligenceLeague(idx, 'premierleague', { fetchFn });
+    await loadPredictionIntelligenceLeague(idx, PRIMARY_SLUG, { fetchFn });
     assert.equal(calls.length, 3, 'Second call served from memory cache');
 
     // Publication différente => entrée de cache distincte
     const idxAlt = { ...idx, analysis_id: 'alt_analysis_id' };
     await assert.rejects(
-      () => loadPredictionIntelligenceLeague(idxAlt, 'ligue1', { fetchFn }),
+      () => loadPredictionIntelligenceLeague(idxAlt, OTHER_SLUG, { fetchFn }),
       (err) => err.code === 'ANALYSIS_ID_MISMATCH'
     );
 
@@ -177,12 +204,12 @@ async function runTests() {
     clearPredictionIntelligenceCache();
     const slowFetch = makeDiskFetch({
       delayByUrl: {
-        '/data/titanium_v2/prediction_intelligence/leagues/premierleague.json': 80
+        [`/data/titanium_v2/prediction_intelligence/leagues/${PRIMARY_SLUG}.json`]: 80
       }
     });
     const idx2 = await loadPredictionIntelligenceIndex({ fetchFn: slowFetch.fetchFn });
     const ac = new AbortController();
-    const pSlow = loadPredictionIntelligenceLeague(idx2, 'premierleague', {
+    const pSlow = loadPredictionIntelligenceLeague(idx2, PRIMARY_SLUG, {
       fetchFn: slowFetch.fetchFn,
       signal: ac.signal
     });
@@ -196,13 +223,13 @@ async function runTests() {
     const indented = makeDiskFetch({ compact: false });
     const idxA = await loadPredictionIntelligenceIndex({ fetchFn: indented.fetchFn });
     const sumA = await loadPredictionIntelligenceSummary(idxA, { fetchFn: indented.fetchFn });
-    const plA = await loadPredictionIntelligenceLeague(idxA, 'premierleague', { fetchFn: indented.fetchFn });
+    const plA = await loadPredictionIntelligenceLeague(idxA, PRIMARY_SLUG, { fetchFn: indented.fetchFn });
 
     clearPredictionIntelligenceCache();
     const compact = makeDiskFetch({ compact: true });
     const idxB = await loadPredictionIntelligenceIndex({ fetchFn: compact.fetchFn });
     const sumB = await loadPredictionIntelligenceSummary(idxB, { fetchFn: compact.fetchFn });
-    const plB = await loadPredictionIntelligenceLeague(idxB, 'premierleague', { fetchFn: compact.fetchFn });
+    const plB = await loadPredictionIntelligenceLeague(idxB, PRIMARY_SLUG, { fetchFn: compact.fetchFn });
 
     assert.equal(JSON.stringify(idxA), JSON.stringify(idxB));
     assert.equal(JSON.stringify(sumA), JSON.stringify(sumB));
@@ -212,7 +239,7 @@ async function runTests() {
   // 5. Compatibilité contractuelle étendue (INSUFFICIENT_EVIDENCE, PRE_KILL, POST_INFERENCE_NOT_AVAILABLE)
   await check('5. Support complet des énumérations étendues du contrat producteur', () => {
     const index = readJson('index.json');
-    const plEntry = index.leagues.find((l) => l.slug === 'premierleague');
+    const plEntry = index.leagues.find((l) => l.slug === PRIMARY_SLUG);
     const plClone = structuredClone(readJson(plEntry.path));
 
     const targetPred = plClone.matches[0].market_families.classic_1x2_goals.predictions[0];
@@ -235,7 +262,7 @@ async function runTests() {
         qualitativeTier: 'INSUFFICIENT_EVIDENCE',
         alignmentCategory: 'POST_INFERENCE_NOT_AVAILABLE'
       },
-      Date.parse('2026-12-01T00:00:00Z')
+      MIN_KICKOFF - 24 * HOUR
     );
     assert.equal(filtered.length, 1);
     assert.equal(filtered[0].probabilistic_stage, 'PRE_KILL');
@@ -246,20 +273,22 @@ async function runTests() {
     const index = readJson('index.json');
     const allMatches = index.leagues.flatMap((e) => readJson(e.path).matches);
 
-    const beforeAll = Date.parse('2026-12-04T08:00:00Z');
-    assert.equal(filterMatchesByTemporalMode(allMatches, 'upcoming', beforeAll).length, 197);
+    const N = allMatches.length;
+    assert.equal(N, INDEX.match_count);
+    const beforeAll = MIN_KICKOFF - HOUR;
+    assert.equal(filterMatchesByTemporalMode(allMatches, 'upcoming', beforeAll).length, N);
 
-    const duringKickoff = Date.parse('2026-12-05T15:30:00Z');
+    const duringKickoff = ALL_KICKOFFS[Math.floor(ALL_KICKOFFS.length / 2)] + 30 * 60000;
     const statusesDuring = allMatches.map((m) => classifyMatchTemporalStatus(m, duringKickoff));
     assert.ok(statusesDuring.some((s) => s.code === 'UPCOMING'));
     assert.ok(statusesDuring.some((s) => s.code === 'ESTIMATED_LIVE'));
     assert.ok(statusesDuring.some((s) => s.code === 'PAST_KICKOFF'));
     assert.equal(statusesDuring.some((s) => /termin/i.test(s.label)), false);
 
-    const afterAll = Date.parse('2026-12-08T00:00:00Z');
+    const afterAll = MAX_KICKOFF + 3 * HOUR;
     assert.equal(filterMatchesByTemporalMode(allMatches, 'upcoming', afterAll).length, 0);
-    assert.equal(filterMatchesByTemporalMode(allMatches, 'started_or_past', afterAll).length, 197);
-    assert.equal(filterMatchesByTemporalMode(allMatches, 'all', afterAll).length, 197);
+    assert.equal(filterMatchesByTemporalMode(allMatches, 'started_or_past', afterAll).length, N);
+    assert.equal(filterMatchesByTemporalMode(allMatches, 'all', afterAll).length, N);
 
     assert.equal(classifyMatchTemporalStatus({ kickoff_utc: null }, afterAll).code, 'SCHEDULE_UNAVAILABLE');
     assert.equal(classifyMatchTemporalStatus({ kickoff_utc: 'invalid-date' }, afterAll).code, 'SCHEDULE_UNAVAILABLE');
@@ -268,7 +297,7 @@ async function runTests() {
   // 7. Provenance analytique (consolidateur vs agent IA)
   await check('7. Distinction consolidateur Python vs jugement agent IA persisté', () => {
     const summary = readJson('run_summary.json');
-    const pl = readJson('leagues/premierleague.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
     const firstPred = pl.matches[0].market_families.match_statistical_totals_and_h2h.predictions[0];
 
     const realSrc = detectAnalyticalSource(firstPred, summary);
@@ -282,9 +311,9 @@ async function runTests() {
 
   // 8. Filtres multi-critères sur dataset réel
   await check('8. Filtres multi-critères (priorité statistiques, scope, côté, direction, ligne, tier, statut, Post-Inférence)', () => {
-    const pl = readJson('leagues/premierleague.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
     const items = flattenLeaguePredictions(pl);
-    const nowBefore = Date.parse('2026-12-04T08:00:00Z');
+    const nowBefore = MIN_KICKOFF - HOUR;
 
     const statDefault = filterPredictionItems(items, INITIAL_PI_FILTERS, nowBefore);
     assert.ok(statDefault.length > 0);
@@ -309,7 +338,11 @@ async function runTests() {
       },
       nowBefore
     );
-    assert.equal(h2hCorners.length, 10);
+    assert.ok(h2hCorners.length > 0);
+    assert.equal(
+      h2hCorners.every((i) => i.entity_or_side === 'HOME' && i.direction === 'MORE' && /CORNERS/.test(i.market)),
+      true
+    );
 
     const validatedPool = filterPredictionItems(
       items,
@@ -340,13 +373,13 @@ async function runTests() {
 
   // 9. Présentation comparative, regroupement par match/section/équipe et chips
   await check('9. Regroupement comparatif, libellés lisibles et pastilles de filtres', () => {
-    const pl = readJson('leagues/premierleague.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
     const items = flattenLeaguePredictions(pl);
     const firstMatchId = pl.matches[0].match_id;
     const matchItems = filterPredictionItems(
       items,
       { ...INITIAL_PI_FILTERS, matchId: firstMatchId, temporalMode: 'all', marketScopeGroup: 'ALL' },
-      Date.parse('2026-12-08T00:00:00Z')
+      MAX_KICKOFF + 3 * HOUR
     );
     const groups = groupPredictionsForComparison(matchItems);
     assert.equal(groups.length, 1);
@@ -368,9 +401,9 @@ async function runTests() {
 
   // 10. Filtres analytiques enrichis, valeurs nulles/N/A/0, combinaisons AND/OR et préréglages
   await check('10. Filtres analytiques enrichis (AND/OR, null/N/A/0, préréglages et réinitialisation)', () => {
-    const pl = readJson('leagues/premierleague.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
     const items = flattenLeaguePredictions(pl);
-    const nowAll = Date.parse('2026-12-08T00:00:00Z');
+    const nowAll = MAX_KICKOFF + 3 * HOUR;
     const baseAll = { ...INITIAL_PI_FILTERS, temporalMode: 'all', marketScopeGroup: 'ALL' };
 
     // Intervalle de probabilité native (y compris borne 0.0 et exclusion de probability: null)
@@ -434,22 +467,30 @@ async function runTests() {
     assert.equal(feAbsent.every((i) => i.stage_trajectory?.fe001_status == null), true);
 
     // Provenance, origine de ligne, couverture opérationnelle, kill switch, geo blacklist, recherche analytique
+    // Combinaison dérivée d'une prédiction réelle du RUN (aucun effectif figé)
+    const sample = items.find(
+      (i) =>
+        i.probabilistic_stage &&
+        i.parameter_provenance &&
+        i.line_origin &&
+        i.operational_eligibility?.market_coverage_status &&
+        i.operational_eligibility?.league_profile_rule_status
+    );
+    assert.ok(sample, 'Real prediction with full provenance/ops metadata exists');
     const feSub = filterPredictionItems(
       items,
       {
         ...baseAll,
-        probabilisticStages: ['FE001_CHALLENGER_SUBSTITUTED'],
-        parameterProvenances: ['NATIVE_CAPTURE_V3'],
-        lineOrigins: ['ANCHOR_DERIVED_COUNT_BOUNDARY'],
-        marketCoverageStatuses: ['ACTIONABLE_PRODUCTION'],
-        leagueProfileRuleStatuses: ['BLOCKED'],
-        killSwitchFilter: 'INACTIVE',
-        geoBlacklistedFilter: 'NOT_BLACKLISTED',
-        analyticalTextQuery: 'opponent concessions'
+        probabilisticStages: [sample.probabilistic_stage],
+        parameterProvenances: [sample.parameter_provenance],
+        lineOrigins: [sample.line_origin],
+        marketCoverageStatuses: [sample.operational_eligibility.market_coverage_status],
+        leagueProfileRuleStatuses: [sample.operational_eligibility.league_profile_rule_status]
       },
       nowAll
     );
-    assert.ok(feSub.length > 0);
+    assert.ok(feSub.some((i) => i.prediction_key === sample.prediction_key));
+    assert.equal(feSub.every((i) => i.probabilistic_stage === sample.probabilistic_stage), true);
 
     // Tous les 8 préréglages analytiques fonctionnent et restent réinitialisables
     for (const preset of ANALYTICAL_FILTER_PRESETS) {
@@ -496,22 +537,22 @@ async function runTests() {
     assert.deepEqual(countsAt115, { upcoming: 0, live: 1, past: 0, scheduleUnavailable: 1, all: 2 });
   });
 
-  // 12. WEB-014 : Persistance Live au changement de ligue, incompatibilité dynamique & sélecteur 23 ligues sans doublon
-  await check('12. WEB-014 Persistance Live, incompatibilité dynamique et 23 ligues canoniques sans doublon', () => {
+  // 12. WEB-014 : Persistance Live au changement de ligue, incompatibilité dynamique & sélecteur ligues sans doublon
+  await check('12. WEB-014 Persistance Live, incompatibilité dynamique et ligues canoniques du RUN sans doublon', () => {
     const index = readJson('index.json');
     const groups = groupLeaguesCanonically(index.leagues);
-    assert.ok(groups.length >= 4);
+    assert.ok(groups.length >= 1);
     const seenSlugs = groups.flatMap((g) => g.items.map((l) => l.slug));
-    assert.equal(seenSlugs.length, 23);
-    assert.equal(new Set(seenSlugs).size, 23);
+    assert.equal(seenSlugs.length, index.leagues.length);
+    assert.equal(new Set(seenSlugs).size, index.leagues.length);
     const groupOrderIndices = groups.map((g) => CANONICAL_LEAGUE_GROUP_ORDER.indexOf(g.id));
     for (let i = 1; i < groupOrderIndices.length; i++) {
       assert.ok(groupOrderIndices[i] > groupOrderIndices[i - 1], 'Canonical league group order preserved');
     }
 
     // Changement de ligue en mode live : temporalMode='live' et filtres analytiques conservés, matchId réinitialisé si absent
-    const pl = readJson('leagues/premierleague.json');
-    const l1 = readJson('leagues/ligue1.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
+    const l1 = readJson(`leagues/${OTHER_SLUG}.json`);
     const plItems = flattenLeaguePredictions(pl);
     const l1Items = flattenLeaguePredictions(l1);
     const firstPlKickoffMs = Date.parse(pl.matches[0].kickoff_utc);
@@ -551,7 +592,7 @@ async function runTests() {
     assert.equal(formatRecentValues(null), 'null');
     assert.equal(formatRecentValues([0, 2, null]), '[0, 2, null]');
 
-    const pl = readJson('leagues/premierleague.json');
+    const pl = readJson(`leagues/${PRIMARY_SLUG}.json`);
     const matchTotalPred = pl.matches
       .flatMap((m) => m.market_families.match_statistical_totals_and_h2h.predictions)
       .find((p) => p.series_evidence?.fe_relay);
@@ -590,6 +631,118 @@ async function runTests() {
     assert.equal(zeroNorm.probability, 0);
     assert.equal(zeroNorm.line, null);
     assert.equal(zeroNorm.ops.kill_switch_active, false);
+  });
+
+  // 14. WEB-015 : nouvelles catégories Post-Inférence, exclusion_rule_source, libellé « Exclu par règle Post-Inférence »
+  await check('14. WEB-015 IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX, NOT_SELECTED_REASON_UNESTABLISHED (fixture synthétique) et exclusion_rule_source', () => {
+    const entry = PRIMARY_ENTRY;
+    const real = readJson(entry.path);
+    const realItems = flattenLeaguePredictions(real);
+    const baseAll = { ...INITIAL_PI_FILTERS, temporalMode: 'all', marketScopeGroup: 'ALL' };
+    const now = MAX_KICKOFF + 3 * HOUR;
+
+    // Catégorie réelle : le filtre renvoie exactement le comptage brut, sans reclassement
+    const rawPool = walkPredictions(real).filter(
+      (p) => p.post_inference_confrontation.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'
+    );
+    const poolFiltered = filterPredictionItems(
+      realItems,
+      { ...baseAll, alignmentCategory: 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX' },
+      now
+    );
+    assert.equal(poolFiltered.length, rawPool.length);
+    // Ni convergente ni divergente (aucune interprétation de fiabilité côté React)
+    for (const mode of ['CONVERGENT', 'DIVERGENT']) {
+      const res = filterPredictionItems(realItems, { ...baseAll, alignmentCategory: mode }, now);
+      assert.equal(res.some((i) => i.post_inference_confrontation.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'), false);
+      assert.equal(res.some((i) => i.post_inference_confrontation.alignment_category === 'NOT_SELECTED_REASON_UNESTABLISHED'), false);
+    }
+
+    // Fixture synthétique NOT_SELECTED_REASON_UNESTABLISHED (aucune occurrence dans le RUN courant)
+    const clone = structuredClone(real);
+    const target = walkPredictions(clone).find(
+      (p) => p.post_inference_confrontation.alignment_category === 'NOT_SELECTED_CONSISTENT'
+    );
+    assert.ok(target, 'prediction to mutate exists');
+    target.post_inference_confrontation.alignment_category = 'NOT_SELECTED_REASON_UNESTABLISHED';
+    target.post_inference_confrontation.exclusion_rule_source = null;
+    assert.equal(validatePredictionIntelligenceLeague(clone, INDEX, entry).valid, true);
+    const synth = filterPredictionItems(
+      flattenLeaguePredictions(clone),
+      { ...baseAll, alignmentCategory: 'NOT_SELECTED_REASON_UNESTABLISHED' },
+      now
+    );
+    assert.equal(synth.length, 1);
+    assert.equal(synth[0].prediction_key, target.prediction_key);
+    const synthNorm = normalizeInspectorItem(synth[0]);
+    assert.equal(synthNorm.postInf.alignment_category, 'NOT_SELECTED_REASON_UNESTABLISHED');
+    assert.equal(synthNorm.postInf.exclusion_rule_source, null);
+    assert.equal(formatEnumLabel('NOT_SELECTED_REASON_UNESTABLISHED'), 'Non retenu (motif non établi)');
+    assert.equal(formatEnumLabel('IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'), 'Pool validé · hors CHOIX_FINAUX');
+    assert.equal(getAlignmentSummaryMeta('NOT_SELECTED_REASON_UNESTABLISHED').label, 'Non retenu (motif non établi)');
+    assert.equal(getAlignmentSummaryMeta('IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX').label, 'Pool · Hors CHOIX_FINAUX');
+
+    // Catégorie future inconnue : jamais rejetée, libellé lisible de repli
+    const futureClone = structuredClone(real);
+    walkPredictions(futureClone)[0].post_inference_confrontation.alignment_category = 'SOME_FUTURE_CATEGORY';
+    assert.equal(validatePredictionIntelligenceLeague(futureClone, INDEX, entry).valid, true);
+    assert.equal(formatEnumLabel('SOME_FUTURE_CATEGORY'), 'SOME FUTURE CATEGORY');
+
+    // exclusion_rule_source réel transmis tel quel à l'inspecteur
+    const withRule = realItems.find((i) => i.post_inference_confrontation.exclusion_rule_source);
+    assert.ok(withRule);
+    assert.equal(
+      normalizeInspectorItem(withRule).postInf.exclusion_rule_source,
+      withRule.post_inference_confrontation.exclusion_rule_source
+    );
+
+    // Libellé WEB-015
+    assert.equal(
+      getAlignmentSummaryMeta('EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT', false, false).label,
+      'Exclu par règle Post-Inférence'
+    );
+    assert.equal(
+      getAlignmentSummaryMeta('EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT', true, false).label,
+      'Pool · Exclu par règle Post-Inférence'
+    );
+
+    // Extraits run_summary : in_validated_pool déduit uniquement de la catégorie du contrat
+    const summary = readJson('run_summary.json');
+    const extract = [
+      ...summary.well_supported_candidates,
+      ...summary.fragile_or_contradicted_high_nominal,
+      ...summary.post_inference_divergences
+    ].find((i) => i.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX');
+    if (extract) {
+      const n = normalizeInspectorItem(extract);
+      assert.equal(n.postInf.in_validated_pool, true);
+      assert.equal(n.postInf.in_choix_finaux, false);
+    }
+  });
+
+  // 15. WEB-015 : cohérence du run_summary avec les fichiers de ligue (listes exhaustives, sans plafond)
+  await check('15. WEB-015 Cohérence run_summary / ligues / index (listes exhaustives sans plafond)', () => {
+    const summary = readJson('run_summary.json');
+    assert.equal(summary.run_id, INDEX.run_id);
+    assert.equal(summary.analysis_id, INDEX.analysis_id);
+    assert.equal(summary.match_count, INDEX.match_count);
+    assert.equal(summary.league_count, INDEX.leagues.length);
+    const allPreds = INDEX.leagues.flatMap((e) => walkPredictions(readJson(e.path)));
+    const byKey = new Map(allPreds.map((p) => [p.prediction_key, p]));
+    for (const listName of ['well_supported_candidates', 'fragile_or_contradicted_high_nominal', 'post_inference_divergences']) {
+      for (const ex of summary[listName]) {
+        const full = byKey.get(ex.prediction_key);
+        assert.ok(full, `${listName}: ${ex.prediction_key} présent dans les ligues`);
+        assert.equal(ex.probability, full.probability);
+        assert.equal(ex.alignment_category, full.post_inference_confrontation.alignment_category);
+      }
+    }
+    const strong = allPreds.filter(
+      (p) => p.epistemic_breakdown.analytical_support_profile.qualitative_tier === 'STRONG_SUPPORT' && p.probability >= 0.6
+    );
+    assert.equal(summary.well_supported_candidates.length, strong.length);
+    const attempt = INDEX.post_inference_binding.attempt_id;
+    assert.equal(allPreds.every((p) => p.post_inference_confrontation.attempt_id === attempt), true);
   });
 
   console.log(`\nAll ${passed} Prediction Intelligence tests passed.`);

@@ -209,7 +209,7 @@ export function PredictionSummaryView({
                 Extraits partiels du rapport (non exhaustifs)
               </h2>
               <p className="text-[11px] text-slate-500">
-                Sélection synthétique du consolidateur (statistiques en tête). Pour consulter l&apos;analyse exhaustive des 23 ligues, utilisez l&apos;Explorateur.
+                Sélection synthétique du consolidateur (statistiques en tête). Pour consulter l&apos;analyse exhaustive des {indexPayload?.leagues?.length ?? 0} ligues, utilisez l&apos;Explorateur.
               </p>
             </div>
             <div className="relative w-full md:w-64">
