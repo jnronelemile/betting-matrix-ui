@@ -176,11 +176,26 @@ export function PiExternalButton({ children, className = '', ...props }) {
   );
 }
 
-export function PiDisclosureButton({ expanded = false, children, className = '', ...props }) {
+export function PiDisclosureButton({
+  expanded = false,
+  disabled = false,
+  onClick,
+  children,
+  className = '',
+  ...props
+}) {
   return (
     <button
       type="button"
+      disabled={disabled}
       aria-expanded={expanded}
+      onClick={(e) => {
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
       className={`pi-btn-disclosure inline-flex items-center gap-1 px-2 py-1 text-[11.5px] whitespace-nowrap ${className}`.trim()}
       {...props}
     >
@@ -194,11 +209,26 @@ export function PiDisclosureButton({ expanded = false, children, className = '',
   );
 }
 
-export function PiTechnicalButton({ expanded = false, children, className = '', ...props }) {
+export function PiTechnicalButton({
+  expanded = false,
+  disabled = false,
+  onClick,
+  children,
+  className = '',
+  ...props
+}) {
   return (
     <button
       type="button"
+      disabled={disabled}
       aria-expanded={expanded}
+      onClick={(e) => {
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
       className={`pi-btn-tech inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] whitespace-nowrap ${className}`.trim()}
       {...props}
     >

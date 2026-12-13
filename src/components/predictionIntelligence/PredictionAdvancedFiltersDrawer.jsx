@@ -23,31 +23,42 @@ import {
   LEAGUE_PROFILE_RULE_STATUSES,
   formatEnumLabel
 } from '../../utils/predictionIntelligenceLoader';
+import { PiFilterChip, PiPrimaryButton, PiSecondaryButton } from './piPrimitives';
 
 function CollapsibleFilterGroup({ title, icon = null, activeCount = 0, isOpen, onToggle, children }) {
   return (
-    <div className="shrink-0 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/60 dark:bg-slate-950/40">
+    <div className="shrink-0 border border-[var(--pi-border-subtle)] rounded-xl overflow-hidden bg-[var(--pi-bg-panel)]">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left bg-slate-100/80 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left bg-[var(--pi-bg-well)] hover:bg-[var(--pi-bg-control-hover)] transition-colors"
       >
         <div className="flex items-center gap-2 min-w-0">
-          {isOpen ? <ChevronDown size={14} className="text-slate-500 shrink-0" /> : <ChevronRight size={14} className="text-slate-500 shrink-0" />}
-          {icon && <span className="text-slate-500 dark:text-slate-400 shrink-0">{icon}</span>}
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 truncate">
+          {isOpen ? (
+            <ChevronDown size={14} className="text-[var(--pi-text-muted)] shrink-0" />
+          ) : (
+            <ChevronRight size={14} className="text-[var(--pi-text-muted)] shrink-0" />
+          )}
+          {icon && <span className="text-[var(--pi-text-muted)] shrink-0">{icon}</span>}
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--pi-text-primary)] truncate">
             {title}
           </span>
         </div>
         {activeCount > 0 && (
-          <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold shrink-0">
+          <span
+            className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0"
+            style={{
+              backgroundColor: 'var(--pi-filter-active-bg)',
+              color: 'var(--pi-filter-active-text)'
+            }}
+          >
             {activeCount}
           </span>
         )}
       </button>
       {isOpen && (
-        <div className="p-3.5 space-y-3.5 border-t border-slate-200/80 dark:border-slate-800">
+        <div className="p-3.5 space-y-3.5 border-t border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)]">
           {children}
         </div>
       )}
@@ -58,23 +69,19 @@ function CollapsibleFilterGroup({ title, icon = null, activeCount = 0, isOpen, o
 function MultiTogglePills({ label, options, selected = [], onToggle, formatLabel = formatEnumLabel }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{label} (OR)</span>
+      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">{label} (OR)</span>
       <div className="flex flex-wrap gap-1.5">
         {options.map((opt) => {
           const active = selected.includes(opt);
           return (
-            <button
+            <PiFilterChip
               key={opt}
-              type="button"
+              selected={active}
               onClick={() => onToggle(opt)}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
-                active
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
+              className="px-2.5 py-1 text-[11px]"
             >
               {formatLabel(opt)}
-            </button>
+            </PiFilterChip>
           );
         })}
       </div>
@@ -191,32 +198,31 @@ export function PredictionAdvancedFiltersDrawer({
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 w-full sm:w-[460px] max-w-full max-h-[90vh] sm:max-h-full sm:h-full bg-white dark:bg-slate-900 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-none shadow-2xl flex flex-col overflow-hidden">
+      <aside className="pi-inspector-surface relative z-10 w-full sm:w-[460px] max-w-full max-h-[90vh] sm:max-h-full sm:h-full rounded-t-2xl sm:rounded-none flex flex-col overflow-hidden">
         <div className="sm:hidden flex justify-center pt-2 pb-1">
-          <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+          <span className="w-10 h-1 rounded-full bg-[var(--pi-border-strong)]" />
         </div>
 
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3 border-b border-[var(--pi-border-subtle)] bg-[var(--pi-bg-shell)] flex items-center justify-between gap-2 shrink-0">
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal size={15} className="text-emerald-500" />
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+              <SlidersHorizontal size={15} style={{ color: 'var(--pi-tab-active)' }} />
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--pi-text-primary)]">
                 Filtres analytiques avancés
               </h2>
-              <span className="text-[11px] font-mono text-slate-500">({filteredCount} résultats)</span>
+              <span className="text-[11px] font-mono text-[var(--pi-text-muted)]">({filteredCount} résultats)</span>
             </div>
-            <span className="text-[10px] text-slate-500">
+            <span className="text-[10px] text-[var(--pi-text-muted)]">
               Combinaison AND entre dimensions · OR au sein des sélections multiples
             </span>
           </div>
-          <button
-            type="button"
+          <PiSecondaryButton
             onClick={onClose}
             aria-label="Fermer les filtres avancés"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5"
           >
             <X size={15} />
-          </button>
+          </PiSecondaryButton>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 custom-scrollbar">
@@ -474,23 +480,23 @@ export function PredictionAdvancedFiltersDrawer({
             </label>
 
             <div className="flex flex-col gap-2 text-xs">
-              <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 font-medium">
+              <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--pi-text-secondary)] font-medium">
                 <input
                   type="checkbox"
                   aria-label="Filtrer dans Pool validé uniquement"
                   checked={Boolean(filters.inValidatedPoolOnly)}
                   onChange={(e) => onChangeFilter('inValidatedPoolOnly', e.target.checked)}
-                  className="rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-[var(--pi-border-strong)] accent-[var(--pi-filter-active-bg)] focus-visible:outline-[var(--pi-focus-ring)]"
                 />
                 <span>Dans Pool validé uniquement</span>
               </label>
 
-              <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 font-medium">
+              <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--pi-text-secondary)] font-medium">
                 <input
                   type="checkbox"
                   checked={Boolean(filters.inChoixFinauxOnly)}
                   onChange={(e) => onChangeFilter('inChoixFinauxOnly', e.target.checked)}
-                  className="rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-[var(--pi-border-strong)] accent-[var(--pi-filter-active-bg)] focus-visible:outline-[var(--pi-focus-ring)]"
                 />
                 <span>Dans CHOIX_FINAUX uniquement</span>
               </label>
@@ -582,22 +588,14 @@ export function PredictionAdvancedFiltersDrawer({
           </CollapsibleFilterGroup>
         </div>
 
-        <div className="sticky bottom-0 px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur flex items-center justify-between gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
-          >
+        <div className="sticky bottom-0 px-4 py-3 border-t border-[var(--pi-border-subtle)] bg-[var(--pi-bg-shell)] flex items-center justify-between gap-2 shrink-0">
+          <PiSecondaryButton onClick={onResetFilters} className="px-3 py-2 text-xs">
             <RotateCcw size={13} />
             Réinitialiser
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
-          >
+          </PiSecondaryButton>
+          <PiPrimaryButton onClick={onClose} className="px-4 py-2 text-xs">
             Voir {filteredCount} résultat(s)
-          </button>
+          </PiPrimaryButton>
         </div>
       </aside>
     </div>

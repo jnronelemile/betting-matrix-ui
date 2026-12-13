@@ -36,9 +36,11 @@
   --pi-tab-active-bg: #FFFFFF;
   --pi-tab-count-active-bg: rgba(2, 132, 199, 0.14);
 
-  --pi-filter-active-bg: #0F766E;
-  --pi-filter-active-hover: #115E59;
-  --pi-filter-active-text: #FFFFFF;
+  --pi-filter-active-bg: #E6F7F4;
+  --pi-filter-active-hover: #CCFBF1;
+  --pi-filter-active-text: #0F766E;
+  --pi-filter-active-bd: #14B8A6;
+  --pi-filter-active-bd-hover: #0F766E;
   --pi-filter-inactive-bg: #E7EFF8;
   --pi-filter-inactive-hover: #DCE7F5;
   --pi-filter-inactive-bd: #C4D4E6;
@@ -51,6 +53,7 @@
   --pi-inspect-hover: #6D28D9;
   --pi-inspect-bd: #6D28D9;
   --pi-inspect-text: #FFFFFF;
+  --pi-inspect-focus: #6D28D9;
 
   --pi-ext-bg: #334155;
   --pi-ext-hover: #1E293B;
@@ -137,10 +140,12 @@
   --pi-tab-active-bg: #1B2D4A;
   --pi-tab-count-active-bg: rgba(56, 189, 248, 0.22);
 
-  /* Amendement : Turquoise lumineux #2DD4BF conservé en Dark Mode */
-  --pi-filter-active-bg: #2DD4BF;
-  --pi-filter-active-hover: #5EEAD4;
-  --pi-filter-active-text: #042F2E;
+  /* Politique chromatique sobre & professionnelle (référence Master Hub) */
+  --pi-filter-active-bg: #103431;
+  --pi-filter-active-hover: #16453F;
+  --pi-filter-active-text: #5EEAD4;
+  --pi-filter-active-bd: #23776B;
+  --pi-filter-active-bd-hover: #2DD4BF;
   --pi-filter-inactive-bg: #1B2840;
   --pi-filter-inactive-hover: #243554;
   --pi-filter-inactive-bd: #2E4264;
@@ -154,6 +159,7 @@
   --pi-inspect-hover: #6D28D9;
   --pi-inspect-bd: #A78BFA;
   --pi-inspect-text: #FFFFFF;
+  --pi-inspect-focus: #C4B5FD;
 
   --pi-ext-bg: #475569;
   --pi-ext-hover: #64748B;
@@ -310,7 +316,7 @@
   font-weight: 600;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
-.pi-terminal .pi-filter-chip:hover:not(:disabled) {
+.pi-terminal .pi-filter-chip:hover:not(:disabled):not([aria-pressed="true"]):not([data-selected="true"]) {
   background-color: var(--pi-filter-inactive-hover);
   border-color: var(--pi-border-strong);
   color: var(--pi-text-primary);
@@ -319,13 +325,14 @@
 .pi-terminal .pi-filter-chip[data-selected="true"] {
   background-color: var(--pi-filter-active-bg);
   color: var(--pi-filter-active-text);
-  border-color: transparent;
-  font-weight: 800;
-  box-shadow: 0 2px 8px rgba(45, 212, 191, 0.26);
+  border-color: var(--pi-filter-active-bd);
+  font-weight: 700;
 }
 .pi-terminal .pi-filter-chip[aria-pressed="true"]:hover:not(:disabled),
 .pi-terminal .pi-filter-chip[data-selected="true"]:hover:not(:disabled) {
   background-color: var(--pi-filter-active-hover);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd-hover);
 }
 .pi-terminal .pi-filter-chip:focus-visible {
   outline: 2px solid var(--pi-focus-ring);
@@ -400,7 +407,7 @@
   transform: translateY(0.5px);
 }
 .pi-terminal .pi-btn-inspect:focus-visible {
-  outline: 2px solid #C4B5FD;
+  outline: 2px solid var(--pi-inspect-focus);
   outline-offset: 2px;
 }
 .pi-terminal .pi-btn-inspect:disabled {
@@ -445,6 +452,10 @@
   outline: 2px solid var(--pi-focus-ring);
   outline-offset: 1px;
 }
+.pi-terminal .pi-btn-disclosure:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
 
 /* Contrôle technique Niveau 4 (discret, pointillé, monospace) */
 .pi-terminal .pi-btn-tech {
@@ -461,7 +472,7 @@
   color: var(--pi-text-primary);
   border-color: var(--pi-text-muted);
 }
-.pi-terminal .pi-btn-tech[aria-expanded="true"] {
+.pi-terminal .pi-btn-tech[aria-expanded="true"]:not(:disabled) {
   background-color: var(--pi-bg-control);
   color: var(--pi-text-primary);
   border-style: solid;
@@ -470,6 +481,10 @@
 .pi-terminal .pi-btn-tech:focus-visible {
   outline: 2px solid var(--pi-focus-ring);
   outline-offset: 1px;
+}
+.pi-terminal .pi-btn-tech:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -521,4 +536,107 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
   font-weight: 800;
+}
+
+/* ==========================================================================
+ * WEB-017 Phase B1 — Contrôles Explorateur, Popovers & Collapsible Control Dock
+ * ========================================================================== */
+.pi-terminal .pi-control-field {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 8px;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.pi-terminal .pi-control-field:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+}
+.pi-terminal .pi-control-field:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-control-field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pi-terminal .pi-control-field[data-active="true"] {
+  border-color: var(--pi-filter-active-bd);
+  box-shadow: 0 0 0 1px var(--pi-filter-active-bd);
+}
+
+.pi-terminal .pi-popover-surface {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-inspector);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+}
+
+.pi-terminal .pi-dock-surface {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-strong);
+  border-bottom: 2px solid var(--pi-tab-active);
+  border-radius: 12px;
+  box-shadow: var(--pi-shadow-panel);
+}
+
+.pi-terminal .pi-dock-mode-group {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.pi-terminal .pi-dock-mode-btn {
+  color: var(--pi-text-muted);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.pi-terminal .pi-dock-mode-btn:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-dock-mode-btn[aria-checked="true"],
+.pi-terminal .pi-dock-mode-btn[data-active="true"] {
+  background-color: var(--pi-tab-active-bg);
+  color: var(--pi-tab-active);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+.pi-terminal .pi-dock-mode-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+@keyframes piDockReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pi-terminal .pi-dock-animate-in {
+  animation: piDockReveal 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-terminal .pi-dock-animate-in {
+    animation: none;
+  }
+  .pi-terminal .pi-tab-btn,
+  .pi-terminal .pi-filter-chip,
+  .pi-terminal .pi-btn-primary,
+  .pi-terminal .pi-btn-secondary,
+  .pi-terminal .pi-btn-inspect,
+  .pi-terminal .pi-btn-external,
+  .pi-terminal .pi-btn-disclosure,
+  .pi-terminal .pi-btn-tech,
+  .pi-terminal .pi-control-field,
+  .pi-terminal .pi-dock-mode-btn {
+    transition: none;
+  }
 }

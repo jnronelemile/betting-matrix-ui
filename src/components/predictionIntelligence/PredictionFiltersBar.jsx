@@ -25,6 +25,7 @@ import {
   countAdvancedActiveFilters
 } from '../../utils/predictionIntelligencePresentation';
 import { PredictionAdvancedFiltersDrawer } from './PredictionAdvancedFiltersDrawer';
+import { PiFilterChip, PiSecondaryButton } from './piPrimitives';
 
 export function usePredictionFilterOptions(allLeagueItems = []) {
   return useMemo(() => {
@@ -202,72 +203,74 @@ export function PredictionFiltersBar({
   return (
     <>
       {/* Barre compacte mobile intégrée au dock sticky (< md) : temporalité + compteur + filtres avancés */}
-      <div className="md:hidden flex flex-col gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800/80 text-xs">
+      <div className="md:hidden flex flex-col gap-1.5 pt-1 border-t border-[var(--pi-border-subtle)] text-xs">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold font-mono text-slate-500 shrink-0 mr-0.5">
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold font-mono text-[var(--pi-text-muted)] shrink-0 mr-0.5">
             <Clock size={10} />
             {localClockLabel || ''}
           </span>
           {temporalOptions.map((opt) => {
             const active = filters.temporalMode === opt.id;
             return (
-              <button
+              <PiFilterChip
                 key={opt.id}
-                type="button"
+                selected={active}
                 title={opt.title}
                 onClick={() => onChangeFilter('temporalMode', opt.id)}
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold border whitespace-nowrap shrink-0 transition-colors ${
-                  active
-                    ? opt.isLive
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                      : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                }`}
+                className="px-2 py-0.5 text-[10.5px] shrink-0"
               >
                 {opt.isLive && (
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      counts.live > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
+                    className={`inline-block w-1.5 h-1.5 rounded-full mr-1 align-middle ${
+                      active
+                        ? 'bg-current'
+                        : counts.live > 0
+                          ? 'bg-emerald-500 animate-pulse'
+                          : 'bg-slate-400'
                     }`}
                   />
                 )}
                 <span>{opt.shortLabel}</span>
-              </button>
+              </PiFilterChip>
             );
           })}
         </div>
 
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="font-mono font-bold text-[11px] text-slate-800 dark:text-slate-100 shrink-0">
+            <span className="font-mono font-bold text-[11px] text-[var(--pi-text-primary)] shrink-0">
               {filteredCount} préd.
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold truncate">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)] text-[10px] font-semibold truncate">
               {filters.marketScopeGroup === 'CLASSIC' ? 'Classiques' : filters.marketScopeGroup === 'ALL' ? 'Tous' : 'Statistiques'}
             </span>
             {filters.temporalMode === 'live' && (
-              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 truncate">
+              <span className="text-[10px] text-[var(--pi-tab-active)] truncate">
                 · Pré-match
               </span>
             )}
           </div>
-          <button
-            type="button"
+          <PiSecondaryButton
             onClick={openAdvancedDrawer}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${
-              advancedActiveCount > 0
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+            data-active={advancedActiveCount > 0 ? 'true' : 'false'}
+            className={`px-2 py-0.5 text-[11px] shrink-0 ${
+              advancedActiveCount > 0 ? 'border-[var(--pi-filter-active-bg)]' : ''
             }`}
           >
             <SlidersHorizontal size={11} />
             <span>Filtres</span>
             {advancedActiveCount > 0 && (
-              <span className="px-1 rounded-full bg-emerald-600 text-white text-[10px] font-mono">
+              <span
+                className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold leading-none"
+                style={{
+                  backgroundColor: 'var(--pi-filter-active-bg)',
+                  color: 'var(--pi-filter-active-text)'
+                }}
+              >
                 {advancedActiveCount}
               </span>
             )}
-          </button>
+          </PiSecondaryButton>
         </div>
       </div>
 
@@ -275,8 +278,8 @@ export function PredictionFiltersBar({
       <div
         className={
           embeddedInDock
-            ? 'hidden md:flex flex-col gap-1.5 pt-1.5 border-t border-slate-200/80 dark:border-slate-800'
-            : 'hidden md:flex md:sticky md:top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 border-b-2 border-b-emerald-500/45 dark:border-b-emerald-500/40 rounded-xl px-3 py-2 shadow-md shadow-slate-900/5 dark:shadow-black/30 flex-col gap-1.5'
+            ? 'hidden md:flex flex-col gap-1.5 pt-1.5 border-t border-[var(--pi-border-subtle)]'
+            : 'hidden md:flex md:sticky md:top-0 z-20 pi-dock-surface px-3 py-2 flex-col gap-1.5'
         }
       >
         {/* Rangée 1 : Périmètre prioritaire + Temporalité dynamique (À venir / Live estimé / Passés / Tout le RUN) */}
@@ -287,24 +290,20 @@ export function PredictionFiltersBar({
               { id: 'CLASSIC', label: 'Classiques (secondaire)' },
               { id: 'ALL', label: 'Tous' }
             ].map((opt) => (
-              <button
+              <PiFilterChip
                 key={opt.id}
-                type="button"
+                selected={filters.marketScopeGroup === opt.id}
                 onClick={() => handleScopeGroupClick(opt.id)}
-                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors ${
-                  filters.marketScopeGroup === opt.id
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
+                className="px-2.5 py-0.5 text-[11px]"
               >
                 {opt.label}
-              </button>
+              </PiFilterChip>
             ))}
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
             <span
-              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-0.5"
+              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] mr-0.5"
               title="Classification horaire dynamique (Live estimé = 0–115 min après coup d’envoi, probabilités pré-match)"
             >
               <Clock size={11} />
@@ -313,32 +312,32 @@ export function PredictionFiltersBar({
             {temporalOptions.map((opt) => {
               const active = filters.temporalMode === opt.id;
               return (
-                <button
+                <PiFilterChip
                   key={opt.id}
-                  type="button"
+                  selected={active}
                   title={opt.title}
                   onClick={() => onChangeFilter('temporalMode', opt.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors ${
-                    active
-                      ? opt.isLive
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                        : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
-                      : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
+                  className="px-2 py-0.5 text-[11px]"
                 >
                   {opt.isLive && (
                     <Radio
                       size={11}
-                      className={counts.live > 0 ? 'text-emerald-500 animate-pulse' : 'text-slate-400'}
+                      className={`inline mr-1 align-text-bottom ${
+                        active
+                          ? 'text-current'
+                          : counts.live > 0
+                            ? 'text-emerald-500 animate-pulse'
+                            : 'text-[var(--pi-text-dim)]'
+                      }`}
                     />
                   )}
                   <span>{opt.label}</span>
-                </button>
+                </PiFilterChip>
               );
             })}
             {filters.temporalMode === 'live' && (
               <span
-                className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium pl-1 hidden xl:inline"
+                className="text-[10px] text-[var(--pi-tab-active)] font-medium pl-1 hidden xl:inline"
                 title="Aucune donnée temps réel : fenêtre estimée 0–115 min, probabilités pré-match."
               >
                 · Fenêtre 0–115 min (pré-match)
@@ -348,39 +347,33 @@ export function PredictionFiltersBar({
         </div>
 
         {/* Rangée 2 : Familles stat, Catégorie marché, Compteur, Bouton Filtres avancés */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--pi-border-subtle)]">
           <div className="flex flex-wrap items-center gap-1.5">
             <div
               className={`flex flex-wrap items-center gap-1 ${isClassicOnly ? 'opacity-45 pointer-events-none' : ''}`}
               title={isClassicOnly ? 'Désactivé en mode Classiques uniquement' : 'Filtrer par famille statistique'}
             >
-              <button
-                type="button"
+              <PiFilterChip
+                selected={filters.statFamily === 'ALL'}
                 disabled={isClassicOnly}
                 onClick={() => onChangeFilter('statFamily', 'ALL')}
-                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-                  filters.statFamily === 'ALL'
-                    ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                }`}
+                className="px-2 py-0.5 text-[11px]"
               >
                 Toutes fam.
-              </button>
+              </PiFilterChip>
               {STATISTICAL_FAMILIES.map((fam) => (
-                <button
+                <PiFilterChip
                   key={fam}
-                  type="button"
+                  selected={filters.statFamily === fam}
                   disabled={isClassicOnly}
                   onClick={() => onChangeFilter('statFamily', filters.statFamily === fam ? 'ALL' : fam)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-                    filters.statFamily === fam
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-                  }`}
+                  className="px-2 py-0.5 text-[11px]"
                 >
-                  {renderFamilyPillIcon(fam)}
-                  <span>{formatEnumLabel(fam)}</span>
-                </button>
+                  <span className="inline-flex items-center gap-1">
+                    {renderFamilyPillIcon(fam)}
+                    <span>{formatEnumLabel(fam)}</span>
+                  </span>
+                </PiFilterChip>
               ))}
             </div>
 
@@ -388,8 +381,9 @@ export function PredictionFiltersBar({
               aria-label="Filtrer par catégorie de marché"
               value={filters.marketScope}
               disabled={isClassicOnly}
+              data-active={!isClassicOnly && filters.marketScope !== 'ALL' ? 'true' : 'false'}
               onChange={(e) => onChangeFilter('marketScope', e.target.value)}
-              className="h-6 px-2 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-800 dark:text-slate-200 disabled:opacity-45"
+              className="pi-control-field h-6 px-2 text-[11px] font-semibold"
             >
               <option value="ALL">Toutes catégories</option>
               <option value="MATCH_TOTAL">Match Total</option>
@@ -402,35 +396,39 @@ export function PredictionFiltersBar({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] font-mono text-[var(--pi-text-muted)]">
               <Filter size={11} className="inline mr-1" />
-              {filteredCount} préd. · {visibleMatchesCount}/{totalMatchesInLeague} match(s)
+              <strong className="text-[var(--pi-text-primary)]">{filteredCount}</strong> préd. · {visibleMatchesCount}/{totalMatchesInLeague} match(s)
             </span>
 
-            <button
-              type="button"
+            <PiSecondaryButton
               onClick={openAdvancedDrawer}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold border transition-colors ${
-                advancedActiveCount > 0
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+              data-active={advancedActiveCount > 0 ? 'true' : 'false'}
+              className={`px-2.5 py-0.5 text-[11px] ${
+                advancedActiveCount > 0 ? 'border-[var(--pi-filter-active-bg)]' : ''
               }`}
             >
               <SlidersHorizontal size={12} />
               <span>Filtres avancés</span>
               {advancedActiveCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono">
+                <span
+                  className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold leading-none"
+                  style={{
+                    backgroundColor: 'var(--pi-filter-active-bg)',
+                    color: 'var(--pi-filter-active-text)'
+                  }}
+                >
                   {advancedActiveCount}
                 </span>
               )}
-            </button>
+            </PiSecondaryButton>
           </div>
         </div>
 
         {/* Rangée 3 : Raccourcis analytiques modifiables (jamais masquée sur desktop) */}
-        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center gap-1 pt-1.5 border-t border-[var(--pi-border-subtle)]">
           <span
-            className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1"
+            className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] mr-1"
             title="Préréglages de filtrage modifiables — ni score de confiance ni décision opérationnelle"
           >
             Raccourcis :
@@ -438,45 +436,43 @@ export function PredictionFiltersBar({
           {ANALYTICAL_FILTER_PRESETS.map((preset) => {
             const active = isPresetActive(preset);
             return (
-              <button
+              <PiFilterChip
                 key={preset.id}
-                type="button"
+                selected={active}
                 title={`${preset.description} (modifiable, non décisionnel)`}
                 onClick={() => handlePresetClick(preset)}
-                className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold border transition-colors ${
-                  active
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
+                className="px-2 py-0.5 text-[10.5px]"
               >
                 {preset.label}
-              </button>
+              </PiFilterChip>
             );
           })}
         </div>
 
         {/* Ruban de chips actifs si présents */}
         {activeChips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+          <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-[var(--pi-border-subtle)]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] mr-0.5">
+              Restrictions :
+            </span>
             {activeChips.map((chip) => (
-              <button
+              <PiFilterChip
                 key={chip.key}
-                type="button"
+                selected
+                removable
                 onClick={() => onChangeFilter(chip.key, chip.resetValue)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="px-2 py-0.5 text-[10.5px]"
               >
-                <span>{chip.label}</span>
-                <X size={10} />
-              </button>
+                {chip.label}
+              </PiFilterChip>
             ))}
-            <button
-              type="button"
+            <PiSecondaryButton
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              className="px-2 py-0.5 text-[10.5px]"
             >
               <RotateCcw size={10} />
               Tout réinitialiser
-            </button>
+            </PiSecondaryButton>
           </div>
         )}
       </div>
@@ -553,33 +549,30 @@ export function PredictionMobileSecondaryFilters({
   };
 
   return (
-    <div className="md:hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 shadow-sm flex flex-col gap-1.5 text-xs">
+    <div className="md:hidden pi-panel px-2.5 py-2 flex flex-col gap-1.5 text-xs">
       <div className="flex flex-wrap items-center gap-1">
         {[
           { id: 'STATISTICAL', label: 'Statistiques' },
           { id: 'CLASSIC', label: 'Classiques' },
           { id: 'ALL', label: 'Tous' }
         ].map((opt) => (
-          <button
+          <PiFilterChip
             key={opt.id}
-            type="button"
+            selected={filters.marketScopeGroup === opt.id}
             onClick={() => handleScopeGroupClick(opt.id)}
-            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-              filters.marketScopeGroup === opt.id
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-            }`}
+            className="px-2 py-0.5 text-[11px]"
           >
             {opt.label}
-          </button>
+          </PiFilterChip>
         ))}
 
         <select
           aria-label="Catégorie marché mobile"
           value={filters.marketScope}
           disabled={isClassicOnly}
+          data-active={!isClassicOnly && filters.marketScope !== 'ALL' ? 'true' : 'false'}
           onChange={(e) => onChangeFilter('marketScope', e.target.value)}
-          className="h-6 px-1.5 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 disabled:opacity-45 ml-auto"
+          className="pi-control-field h-6 px-1.5 text-[11px] font-semibold ml-auto"
         >
           <option value="ALL">Toutes catégories</option>
           <option value="MATCH_TOTAL">Match Total</option>
@@ -591,78 +584,65 @@ export function PredictionMobileSecondaryFilters({
 
       {!isClassicOnly && (
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-          <button
-            type="button"
+          <PiFilterChip
+            selected={filters.statFamily === 'ALL'}
             onClick={() => onChangeFilter('statFamily', 'ALL')}
-            className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold border shrink-0 ${
-              filters.statFamily === 'ALL'
-                ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-            }`}
+            className="px-2 py-0.5 text-[10.5px] shrink-0"
           >
             Toutes fam.
-          </button>
+          </PiFilterChip>
           {STATISTICAL_FAMILIES.map((fam) => (
-            <button
+            <PiFilterChip
               key={fam}
-              type="button"
+              selected={filters.statFamily === fam}
               onClick={() => onChangeFilter('statFamily', filters.statFamily === fam ? 'ALL' : fam)}
-              className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold border shrink-0 ${
-                filters.statFamily === fam
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
+              className="px-2 py-0.5 text-[10.5px] shrink-0"
             >
               {formatEnumLabel(fam)}
-            </button>
+            </PiFilterChip>
           ))}
         </div>
       )}
 
-      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-slate-200/70 dark:border-slate-800">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-0.5">
+      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--pi-border-subtle)]">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] shrink-0 mr-0.5">
           Raccourcis :
         </span>
         {ANALYTICAL_FILTER_PRESETS.map((preset) => {
           const active = isPresetActive(preset);
           return (
-            <button
+            <PiFilterChip
               key={preset.id}
-              type="button"
+              selected={active}
               onClick={() => handlePresetClick(preset)}
-              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${
-                active
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
+              className="px-2 py-0.5 text-[10px] shrink-0"
             >
               {preset.label}
-            </button>
+            </PiFilterChip>
           );
         })}
       </div>
 
       {activeChips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--pi-border-subtle)]">
           {activeChips.map((chip) => (
-            <button
+            <PiFilterChip
               key={chip.key}
-              type="button"
+              selected
+              removable
               onClick={() => onChangeFilter(chip.key, chip.resetValue)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] text-slate-700 dark:text-slate-300"
+              className="px-2 py-0.5 text-[10px]"
             >
-              <span>{chip.label}</span>
-              <X size={10} />
-            </button>
+              {chip.label}
+            </PiFilterChip>
           ))}
-          <button
-            type="button"
+          <PiSecondaryButton
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-600 dark:text-slate-400"
+            className="px-2 py-0.5 text-[10px]"
           >
             <RotateCcw size={10} />
             Réinit.
-          </button>
+          </PiSecondaryButton>
         </div>
       )}
     </div>

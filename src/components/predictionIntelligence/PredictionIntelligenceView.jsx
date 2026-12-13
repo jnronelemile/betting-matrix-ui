@@ -3,10 +3,13 @@ import {
   Brain,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
   Clock,
   Info,
   Database,
-  Radio
+  Pin,
+  Radio,
+  SlidersHorizontal
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
@@ -29,6 +32,7 @@ import {
   filterPredictionItems
 } from '../../utils/predictionIntelligenceLoader';
 import {
+  buildActiveFilterChips,
   groupPredictionsForComparison,
   parseMatchupTeams
 } from '../../utils/predictionIntelligencePresentation';
@@ -66,7 +70,9 @@ import { TicketIntelligenceView } from './TicketIntelligenceView';
 import { PortfolioIntelligenceView } from './PortfolioIntelligenceView';
 import './piTheme.css';
 import {
+  PiDisclosureButton,
   PiDomainCard,
+  PiSecondaryButton,
   PiTabButton,
   PiTechnicalButton,
   PiWarningBadge,
@@ -74,6 +80,48 @@ import {
 } from './piPrimitives';
 
 const PAGE_SIZE = 40;
+const PI_DOCK_MODE_STORAGE_KEY = 'titanium_pi_explorer_dock_mode_v1';
+const VALID_DOCK_MODES = ['pinned', 'auto', 'manual'];
+
+function readStoredDockMode() {
+  if (typeof window === 'undefined') return 'pinned';
+  try {
+    const raw = window.localStorage.getItem(PI_DOCK_MODE_STORAGE_KEY);
+    return VALID_DOCK_MODES.includes(raw) ? raw : 'pinned';
+  } catch {
+    return 'pinned';
+  }
+}
+
+function writeStoredDockMode(mode) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PI_DOCK_MODE_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage quota / privacy errors
+  }
+}
+
+function resolveScrollContainer(el) {
+  if (typeof window === 'undefined') return null;
+  let curr = el?.parentElement || null;
+  while (curr && curr !== document.body && curr !== document.documentElement) {
+    const style = window.getComputedStyle(curr);
+    if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
+      return curr;
+    }
+    curr = curr.parentElement;
+  }
+  return window;
+}
+
+function getScrollTopForTarget(target) {
+  if (!target) return 0;
+  if (target === window) {
+    return window.scrollY || document.documentElement.scrollTop || 0;
+  }
+  return target.scrollTop || 0;
+}
 
 const TEMPORAL_VARIANT = {
   UPCOMING: 'info',
@@ -110,6 +158,10 @@ export function PredictionIntelligenceView({
   const [focusedLineFamily, setFocusedLineFamily] = useState(null);
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [focusedPredictionKey, setFocusedPredictionKey] = useState(null);
+  const [dockMode, setDockMode] = useState(() => readStoredDockMode());
+  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [selectorDropdownOpen, setSelectorDropdownOpen] = useState(false);
+  const [keyboardDockActive, setKeyboardDockActive] = useState(false);
 
   const [inspectedPredictionKey, setInspectedPredictionKey] = useState(null);
   const [inspectedDirectTarget, setInspectedDirectTarget] = useState(null); // { item, inFiltered, inDisplayed }
@@ -118,6 +170,12 @@ export function PredictionIntelligenceView({
 
   const [nowMs, setNowMs] = useState(() => Date.now());
 
+  const piRootRef = useRef(null);
+  const dockRef = useRef(null);
+  const lastPointerDownInDockRef = useRef(0);
+  const lastScrollTopRef = useRef(0);
+  const scrollDeltaAccumRef = useRef(0);
+  const dockTransitionCooldownUntilRef = useRef(0);
   const indexReqIdRef = useRef(0);
   const leagueReqIdRef = useRef(0);
   const leagueAbortRef = useRef(null);
@@ -730,6 +788,125 @@ export function PredictionIntelligenceView({
     [selectedMatchObj]
   );
 
+  const activeRestrictionChips = useMemo(() => buildActiveFilterChips(filters), [filters]);
+  const selectedLeagueMeta = useMemo(
+    () => (indexPayload?.leagues || []).find((l) => l.slug === selectedSlug) || null,
+    [indexPayload?.leagues, selectedSlug]
+  );
+
+  const handleSelectDockMode = useCallback((nextMode) => {
+    if (!VALID_DOCK_MODES.includes(nextMode)) return;
+    setDockMode(nextMode);
+    writeStoredDockMode(nextMode);
+    scrollDeltaAccumRef.current = 0;
+    dockTransitionCooldownUntilRef.current = Date.now() + 200;
+    if (nextMode === 'pinned') {
+      setDockCollapsed(false);
+    } else if (nextMode === 'auto') {
+      const target = resolveScrollContainer(piRootRef.current);
+      lastScrollTopRef.current = getScrollTopForTarget(target);
+    }
+  }, []);
+
+  const handleToggleDockCollapsed = useCallback(() => {
+    scrollDeltaAccumRef.current = 0;
+    dockTransitionCooldownUntilRef.current = Date.now() + 280;
+    if (dockMode === 'pinned') {
+      // Un repli explicite bascule en mode Manuel pour respecter le contrat Épinglé
+      setDockMode('manual');
+      writeStoredDockMode('manual');
+      setDockCollapsed(true);
+      setSelectorDropdownOpen(false);
+      return;
+    }
+    setDockCollapsed((prev) => {
+      const next = !prev;
+      if (next) setSelectorDropdownOpen(false);
+      return next;
+    });
+  }, [dockMode]);
+
+  useEffect(() => {
+    if (activeSubView !== 'explore' || dockMode !== 'auto') return undefined;
+    const scrollTarget = resolveScrollContainer(piRootRef.current);
+    if (!scrollTarget) return undefined;
+
+    const initialTop = getScrollTopForTarget(scrollTarget);
+    lastScrollTopRef.current = initialTop;
+    scrollDeltaAccumRef.current = 0;
+    if (initialTop <= 24 && dockCollapsed) {
+      setDockCollapsed(false);
+    }
+
+    const handleScroll = () => {
+      const currentTop = getScrollTopForTarget(scrollTarget);
+      const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+      const formFieldFocusedInDock = Boolean(
+        activeEl &&
+          dockRef.current?.contains(activeEl) &&
+          (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT')
+      );
+
+      if (
+        selectorDropdownOpen ||
+        isAdvancedOpen ||
+        inspectedPredictionKey !== null ||
+        reviewedMatchTarget !== null ||
+        keyboardDockActive ||
+        formFieldFocusedInDock
+      ) {
+        lastScrollTopRef.current = currentTop;
+        scrollDeltaAccumRef.current = 0;
+        return;
+      }
+
+      if (Date.now() < dockTransitionCooldownUntilRef.current) {
+        lastScrollTopRef.current = currentTop;
+        scrollDeltaAccumRef.current = 0;
+        return;
+      }
+
+      const delta = currentTop - lastScrollTopRef.current;
+      if (Math.abs(delta) < 1) return;
+      lastScrollTopRef.current = currentTop;
+
+      if (
+        (delta > 0 && scrollDeltaAccumRef.current < 0) ||
+        (delta < 0 && scrollDeltaAccumRef.current > 0)
+      ) {
+        scrollDeltaAccumRef.current = delta;
+      } else {
+        scrollDeltaAccumRef.current += delta;
+      }
+
+      if (!dockCollapsed) {
+        if (currentTop > 140 && scrollDeltaAccumRef.current >= 36) {
+          dockTransitionCooldownUntilRef.current = Date.now() + 280;
+          scrollDeltaAccumRef.current = 0;
+          setDockCollapsed(true);
+        }
+      } else if (currentTop <= 24 || scrollDeltaAccumRef.current <= -28) {
+        dockTransitionCooldownUntilRef.current = Date.now() + 280;
+        scrollDeltaAccumRef.current = 0;
+        setDockCollapsed(false);
+      }
+    };
+
+    scrollTarget.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      scrollTarget.removeEventListener('scroll', handleScroll);
+    };
+  }, [
+    activeSubView,
+    dockMode,
+    dockCollapsed,
+    selectorDropdownOpen,
+    isAdvancedOpen,
+    inspectedPredictionKey,
+    reviewedMatchTarget,
+    keyboardDockActive
+  ]);
+
   // Indexation O(1) à la demande des artefacts Lot 3 chargés
   const sealedReviewsIndex = useMemo(
     () => (artifactsState.sealed_reviews?.data ? indexSealedReviews(artifactsState.sealed_reviews.data) : null),
@@ -876,7 +1053,7 @@ export function PredictionIntelligenceView({
   const decisionAuthorityLabel = indexPayload?.decision_authority || normalizedIndex?.decisionAuthority || 'NONE';
 
   return (
-    <div className="pi-terminal w-full max-w-[1680px] mx-auto flex flex-col gap-3 pb-8">
+    <div ref={piRootRef} className="pi-terminal w-full max-w-[1680px] mx-auto flex flex-col gap-3 pb-8">
       {/* Niveau 0 : Barre supérieure interne PI compacte (Obsidian & Cobalt Quant V2) */}
       <header className="pi-shell px-3 py-2 flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1099,10 +1276,196 @@ export function PredictionIntelligenceView({
       {/* VUE 2 : EXPLORATEUR PLEINE LARGEUR */}
       {activeSubView === 'explore' && (
         <div className="flex flex-col gap-3">
-          {/* Dock sticky unifié (Ligue / Match + Filtres + Temporalité + Raccourcis) ancré dans le conteneur scrollable */}
-          <div className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/95 dark:border-slate-700/80 border-b-2 border-b-emerald-500/45 dark:border-b-emerald-500/40 rounded-xl px-2.5 py-2 sm:px-3 sm:py-2 shadow-md shadow-slate-900/5 dark:shadow-black/30 flex flex-col gap-1.5">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-2">
-              <div className="flex-1 min-w-0">
+          {/* Collapsible Control Dock complet (Ligue / Match + Statistiques + Temporalité + Familles + Catégories + Raccourcis + Filtres avancés + Restrictions) */}
+          <div
+            ref={dockRef}
+            onPointerDownCapture={() => {
+              lastPointerDownInDockRef.current = Date.now();
+              setKeyboardDockActive(false);
+            }}
+            onKeyDownCapture={(e) => {
+              if (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                setKeyboardDockActive(true);
+              }
+            }}
+            onFocusCapture={() => {
+              if (Date.now() - lastPointerDownInDockRef.current > 250) {
+                setKeyboardDockActive(true);
+              }
+            }}
+            onBlurCapture={(e) => {
+              if (!dockRef.current?.contains(e.relatedTarget)) {
+                setKeyboardDockActive(false);
+              }
+            }}
+            className="sticky top-0 z-30 pi-dock-surface px-2.5 py-2 sm:px-3 sm:py-2 flex flex-col gap-1.5"
+          >
+            {dockCollapsed ? (
+              <div className="pi-dock-animate-in flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 min-w-0">
+                    {selectedLeagueMeta ? (
+                      <>
+                        <LeagueLogo league={selectedLeagueMeta.league} size="xs" className="shrink-0" />
+                        <span className="font-bold text-[var(--pi-text-primary)] truncate max-w-[150px] sm:max-w-[220px]">
+                          {getLeagueDisplayName(selectedLeagueMeta.league)}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-semibold text-[var(--pi-text-muted)]">Aucune ligue</span>
+                    )}
+                  </div>
+
+                  <span className="text-[var(--pi-border-strong)]" aria-hidden="true">/</span>
+
+                  <div className="inline-flex items-center gap-1.5 min-w-0">
+                    {selectedMatchObj && selectedMatchTeams ? (
+                      <>
+                        <TeamLogo teamName={selectedMatchTeams.homeTeam} league={selectedMatchObj.league} size="xs" className="shrink-0" />
+                        <span className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[180px] sm:max-w-[260px]">
+                          {selectedMatchTeams.homeTeam} vs {selectedMatchTeams.awayTeam}
+                        </span>
+                        <TeamLogo teamName={selectedMatchTeams.awayTeam} league={selectedMatchObj.league} size="xs" className="shrink-0 hidden sm:inline-flex" />
+                      </>
+                    ) : (
+                      <span className="text-[11.5px] font-medium text-[var(--pi-text-secondary)] truncate">
+                        Tous ({temporallyVisibleMatches.length}/{leagueMatches.length} m.)
+                      </span>
+                    )}
+                  </div>
+
+                  <span
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-mono font-bold shrink-0"
+                    style={
+                      activeRestrictionChips.length > 0
+                        ? {
+                            backgroundColor: 'var(--pi-filter-active-bg)',
+                            color: 'var(--pi-filter-active-text)'
+                          }
+                        : {
+                            backgroundColor: 'var(--pi-bg-well)',
+                            color: 'var(--pi-text-muted)',
+                            border: '1px solid var(--pi-border-subtle)'
+                          }
+                    }
+                  >
+                    <SlidersHorizontal size={10} />
+                    <span>
+                      {activeRestrictionChips.length} restriction{activeRestrictionChips.length > 1 ? 's' : ''}
+                    </span>
+                  </span>
+
+                  <span className="hidden xl:inline text-[11px] font-mono text-[var(--pi-text-muted)] shrink-0">
+                    · <strong className="text-[var(--pi-text-primary)]">{filteredPredictions.length}</strong> préd.
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                  <div
+                    role="radiogroup"
+                    aria-label="Mode du panneau de contrôle"
+                    className="pi-dock-mode-group hidden sm:inline-flex items-center gap-0.5"
+                  >
+                    {[
+                      { id: 'pinned', label: 'Épinglé' },
+                      { id: 'auto', label: 'Auto' },
+                      { id: 'manual', label: 'Manuel' }
+                    ].map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={dockMode === m.id}
+                        data-active={dockMode === m.id ? 'true' : 'false'}
+                        onClick={() => handleSelectDockMode(m.id)}
+                        className="pi-dock-mode-btn px-2 py-0.5 text-[10.5px] whitespace-nowrap"
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <PiSecondaryButton
+                    onClick={handleToggleDockCollapsed}
+                    aria-expanded={false}
+                    aria-label="Déployer le panneau de contrôle Explorateur"
+                    className="px-2.5 py-1 text-[11px]"
+                  >
+                    <ChevronDown size={13} />
+                    <span>Déployer</span>
+                  </PiSecondaryButton>
+                </div>
+              </div>
+            ) : (
+              <div className="pi-dock-animate-in flex flex-col gap-1.5">
+                {/* En-tête compact du dock : mode Épinglé / Automatique / Manuel + repli + contexte ligue */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[var(--pi-border-subtle)] text-[11px]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--pi-text-muted)]">
+                      <Pin size={11} style={{ color: 'var(--pi-tab-active)' }} />
+                      <span>Contrôles Explorateur</span>
+                    </span>
+                    {leaguePayload && (
+                      <span className="hidden sm:inline font-mono text-[11px] text-[var(--pi-text-muted)]">
+                        · {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
+                      </span>
+                    )}
+                    {leaguePayload && hasLeagueProfile && (
+                      <PiDisclosureButton
+                        expanded={showLeagueContext}
+                        onClick={() => setShowLeagueContext((prev) => !prev)}
+                        className="hidden lg:inline-flex px-2 py-0.5 text-[11px]"
+                      >
+                        Profil ligue
+                      </PiDisclosureButton>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                    <div
+                      role="radiogroup"
+                      aria-label="Mode du panneau de contrôle"
+                      className="pi-dock-mode-group inline-flex items-center gap-0.5"
+                    >
+                      {[
+                        { id: 'pinned', label: 'Épinglé', title: 'Le panneau reste toujours visible pendant le défilement' },
+                        { id: 'auto', label: 'Automatique', shortLabel: 'Auto', title: 'Se replie au défilement descendant et réapparaît au défilement ascendant' },
+                        { id: 'manual', label: 'Manuel', title: 'Repli et déploiement uniquement sur action manuelle' }
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          role="radio"
+                          title={m.title}
+                          aria-checked={dockMode === m.id}
+                          data-active={dockMode === m.id ? 'true' : 'false'}
+                          onClick={() => handleSelectDockMode(m.id)}
+                          className="pi-dock-mode-btn px-2 py-0.5 text-[10.5px] whitespace-nowrap"
+                        >
+                          {m.shortLabel ? (
+                            <>
+                              <span className="hidden sm:inline">{m.label}</span>
+                              <span className="sm:hidden">{m.shortLabel}</span>
+                            </>
+                          ) : (
+                            m.label
+                          )}
+                        </button>
+                      ))}
+                    </div>
+
+                    <PiSecondaryButton
+                      onClick={handleToggleDockCollapsed}
+                      aria-expanded
+                      aria-label="Replier le panneau de contrôle Explorateur"
+                      className="px-2 py-0.5 text-[11px]"
+                    >
+                      <ChevronUp size={13} />
+                      <span className="hidden sm:inline">Replier</span>
+                    </PiSecondaryButton>
+                  </div>
+                </div>
+
                 <PredictionSelectorsBar
                   leagues={indexPayload?.leagues || []}
                   selectedSlug={selectedSlug}
@@ -1116,95 +1479,72 @@ export function PredictionIntelligenceView({
                   loadingLeague={loadingLeague}
                   leagueLoaded={Boolean(leaguePayload)}
                   nowMs={nowMs}
+                  onOpenChange={setSelectorDropdownOpen}
+                />
+
+                <PredictionFiltersBar
+                  filters={filters}
+                  onChangeFilter={handleChangeFilter}
+                  onBatchUpdateFilters={handleBatchUpdateFilters}
+                  onResetFilters={handleResetFilters}
+                  allLeagueItems={flattenedLeagueItems}
+                  filteredCount={filteredPredictions.length}
+                  totalMatchesInLeague={leagueMatches.length}
+                  visibleMatchesCount={temporallyVisibleMatches.length}
+                  temporalCounts={temporalCounts}
+                  nowMs={nowMs}
+                  embeddedInDock
+                  onOpenAdvanced={() => setIsAdvancedOpen(true)}
                 />
               </div>
-
-              {leaguePayload && (
-                <div className="hidden lg:flex items-center gap-2 shrink-0 pl-2 border-l border-slate-200 dark:border-slate-800 text-[11px]">
-                  <span className="font-mono text-slate-500">
-                    {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
-                  </span>
-                  {hasLeagueProfile && (
-                    <button
-                      type="button"
-                      onClick={() => setShowLeagueContext((prev) => !prev)}
-                      aria-expanded={showLeagueContext}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold border transition-colors ${
-                        showLeagueContext
-                          ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:text-emerald-600 dark:hover:text-emerald-400'
-                      }`}
-                    >
-                      {showLeagueContext ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-                      <span>Profil ligue</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <PredictionFiltersBar
-              filters={filters}
-              onChangeFilter={handleChangeFilter}
-              onBatchUpdateFilters={handleBatchUpdateFilters}
-              onResetFilters={handleResetFilters}
-              allLeagueItems={flattenedLeagueItems}
-              filteredCount={filteredPredictions.length}
-              totalMatchesInLeague={leagueMatches.length}
-              visibleMatchesCount={temporallyVisibleMatches.length}
-              temporalCounts={temporalCounts}
-              nowMs={nowMs}
-              embeddedInDock
-              onOpenAdvanced={() => setIsAdvancedOpen(true)}
-            />
+            )}
           </div>
 
           {/* Barre contextuelle compacte de la ligue sur < lg + panneau dépliable (hors sticky) */}
-          {leaguePayload && (
+          {!dockCollapsed && leaguePayload && (
             <div className={`flex flex-col gap-2 ${showLeagueContext ? '' : 'lg:hidden'}`}>
-              <div className="lg:hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="lg:hidden pi-panel px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <LeagueLogo league={leaguePayload.league} size="xs" />
-                  <span className="font-bold text-slate-900 dark:text-white truncate">
+                  <span className="font-bold text-[var(--pi-text-primary)] truncate">
                     {getLeagueDisplayName(leaguePayload.league)}
                   </span>
-                  <span className="font-mono text-[10.5px] text-slate-500">
+                  <span className="font-mono text-[10.5px] text-[var(--pi-text-muted)]">
                     {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
                   </span>
                 </div>
                 {hasLeagueProfile && (
-                  <button
-                    type="button"
+                  <PiDisclosureButton
+                    expanded={showLeagueContext}
                     onClick={() => setShowLeagueContext((prev) => !prev)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
+                    className="text-[11px]"
                   >
-                    {showLeagueContext ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                    <span>Profil ligue</span>
-                  </button>
+                    Profil ligue
+                  </PiDisclosureButton>
                 )}
               </div>
 
               {showLeagueContext && leaguePayload?.league_profile_and_mechanisms && (
-                <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="pi-card p-3 text-xs flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
                     <span>Profil analytique — {getLeagueDisplayName(leaguePayload.league)}</span>
-                    <button
-                      type="button"
+                    <PiDisclosureButton
+                      expanded
                       onClick={() => setShowLeagueContext(false)}
-                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-[11px] normal-case font-semibold"
+                      className="text-[11px] normal-case"
                     >
                       Masquer
-                    </button>
+                    </PiDisclosureButton>
                   </div>
                   {leaguePayload.league_profile_and_mechanisms.historical_notes?.length > 0 && (
-                    <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300">
+                    <ul className="list-disc pl-4 space-y-1 text-[var(--pi-text-secondary)]">
                       {leaguePayload.league_profile_and_mechanisms.historical_notes.map((note, idx) => (
                         <li key={idx}>{note}</li>
                       ))}
                     </ul>
                   )}
                   {leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage && (
-                    <div className="font-mono text-[11px] text-slate-500">
+                    <div className="font-mono text-[11px] text-[var(--pi-text-muted)]">
                       Couverture Series ligue : {JSON.stringify(leaguePayload.league_profile_and_mechanisms.series_diagnostic_coverage)}
                     </div>
                   )}
@@ -1214,12 +1554,14 @@ export function PredictionIntelligenceView({
           )}
 
           {/* Contrôles secondaires mobile (Périmètre, Familles, Raccourcis, Chips) */}
-          <PredictionMobileSecondaryFilters
-            filters={filters}
-            onChangeFilter={handleChangeFilter}
-            onBatchUpdateFilters={handleBatchUpdateFilters}
-            onResetFilters={handleResetFilters}
-          />
+          {!dockCollapsed && (
+            <PredictionMobileSecondaryFilters
+              filters={filters}
+              onChangeFilter={handleChangeFilter}
+              onBatchUpdateFilters={handleBatchUpdateFilters}
+              onResetFilters={handleResetFilters}
+            />
+          )}
 
           {/* Bannières dynamiques selon le mode temporel actif */}
           {!loadingLeague && leaguePayload && filters.temporalMode === 'upcoming' && upcomingMatchesCount === 0 && (
