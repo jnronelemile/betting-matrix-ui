@@ -130,8 +130,8 @@ export function getSeriesBadgeMeta(signalState) {
   }
 }
 
-export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = false, inChoixFinaux = false) {
-  if (inChoixFinaux) {
+export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = undefined, inChoixFinaux = undefined) {
+  if (inChoixFinaux === true) {
     if (alignmentCategory === 'RETAINED_WITH_MECHANISTIC_FRAGILITY') {
       return {
         label: 'CHOIX_FINAUX · Fragile',
@@ -157,7 +157,7 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
       };
     case 'EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT':
       return {
-        label: inValidatedPool ? 'Pool · Exclu par règle Post-Inférence' : 'Exclu par règle Post-Inférence',
+        label: inValidatedPool === true ? 'Pool · Exclu par règle Post-Inférence' : 'Exclu par règle Post-Inférence',
         className: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30'
       };
     case 'EXCLUDED_BY_OPERATIONAL_RESTRICTION':
@@ -177,7 +177,7 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
       };
     case 'NOT_SELECTED_CONSISTENT':
       return {
-        label: inValidatedPool ? 'Pool · Non retenu' : 'Non retenu',
+        label: inValidatedPool === true ? 'Pool · Non retenu' : 'Non retenu',
         className: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
       };
     case 'POST_INFERENCE_NOT_AVAILABLE':
@@ -212,19 +212,24 @@ export function normalizeInspectorItem(item) {
   const tier = supportProfile.qualitative_tier || item.qualitative_tier || 'INSUFFICIENT_EVIDENCE';
 
   const postInf = item.post_inference_confrontation || {
-    attempt_id: item.attempt_id ?? null,
-    in_validated_pool: item.in_validated_pool ?? (item.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'),
-    in_choix_finaux: Boolean(item.in_choix_finaux),
-    bet_id: item.bet_id ?? null,
-    post_inference_type: item.post_inference_type ?? null,
-    streak_status: item.streak_status ?? null,
-    exclusion_rule_source: item.exclusion_rule_source ?? null,
+    attempt_id: item.attempt_id !== undefined ? item.attempt_id : undefined,
+    in_validated_pool:
+      item.in_validated_pool !== undefined
+        ? item.in_validated_pool
+        : item.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'
+          ? true
+          : undefined,
+    in_choix_finaux: item.in_choix_finaux !== undefined ? item.in_choix_finaux : undefined,
+    bet_id: item.bet_id !== undefined ? item.bet_id : undefined,
+    post_inference_type: item.post_inference_type !== undefined ? item.post_inference_type : undefined,
+    streak_status: item.streak_status !== undefined ? item.streak_status : undefined,
+    exclusion_rule_source: item.exclusion_rule_source !== undefined ? item.exclusion_rule_source : undefined,
     alignment_category: item.alignment_category || 'POST_INFERENCE_NOT_AVAILABLE',
     explanation: item.post_inference_explanation || ''
   };
 
   const ops = item.operational_eligibility || {
-    actionable_in_standard_production: Boolean(item.actionable),
+    actionable_in_standard_production: item.actionable !== undefined ? item.actionable : undefined,
     restriction_reasons: Array.isArray(item.restriction_reasons) ? item.restriction_reasons : []
   };
 

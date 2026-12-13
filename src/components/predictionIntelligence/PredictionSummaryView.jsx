@@ -9,7 +9,9 @@ import {
 import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import {
   STATISTICAL_MARKET_FAMILIES,
-  formatNativeProbability
+  formatNativeProbability,
+  normalizePredictionIntelligenceIndex,
+  normalizePredictionIntelligenceSummary
 } from '../../utils/predictionIntelligenceLoader';
 import {
   formatReadableMarketLabel,
@@ -30,8 +32,14 @@ export function PredictionSummaryView({
   const [summaryQuery, setSummaryQuery] = useState('');
   const [showRunTech, setShowRunTech] = useState(false);
 
-  const binding = indexPayload?.post_inference_binding || {};
-  const coverage = summaryPayload?.coverage_and_mechanisms || {};
+  const normIndex = useMemo(() => normalizePredictionIntelligenceIndex(indexPayload), [indexPayload]);
+  const normSummary = useMemo(
+    () => normalizePredictionIntelligenceSummary(summaryPayload, indexPayload),
+    [summaryPayload, indexPayload]
+  );
+
+  const binding = normSummary?.postInferenceBinding || normIndex?.postInferenceBinding || {};
+  const coverage = normSummary?.coverageAndMechanisms || {};
   const seriesCounts = coverage.series_signal_state_counts || {};
   const feCounts = coverage.fe001_decision_counts || {};
   const provCounts = coverage.parameter_provenance_counts || {};
@@ -56,11 +64,11 @@ export function PredictionSummaryView({
   }, [seriesCounts]);
 
   const summaryItems = useMemo(() => {
-    if (!summaryPayload) return [];
+    if (!normSummary) return [];
     let raw = [];
-    if (summaryListTab === 'well_supported') raw = summaryPayload.well_supported_candidates || [];
-    else if (summaryListTab === 'fragile') raw = summaryPayload.fragile_or_contradicted_high_nominal || [];
-    else raw = summaryPayload.post_inference_divergences || [];
+    if (summaryListTab === 'well_supported') raw = normSummary.wellSupportedCandidates || [];
+    else if (summaryListTab === 'fragile') raw = normSummary.fragileOrContradictedHighNominal || [];
+    else raw = normSummary.postInferenceDivergences || [];
 
     const q = summaryQuery.trim().toLowerCase();
     return raw.filter((item) => {
@@ -79,7 +87,7 @@ export function PredictionSummaryView({
       }
       return true;
     });
-  }, [summaryPayload, summaryListTab, summaryScopeFilter, summaryQuery]);
+  }, [normSummary, summaryListTab, summaryScopeFilter, summaryQuery]);
 
   const poolCount = binding.validated_pool_count ?? 0;
   const choixCount = binding.choix_finaux_count ?? 0;
@@ -93,10 +101,10 @@ export function PredictionSummaryView({
           <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Couverture du RUN</div>
           <div className="flex items-baseline gap-2">
             <span className="text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white">
-              {indexPayload?.match_count ?? 0}
+              {normIndex?.matchCount ?? 0}
             </span>
             <span className="text-xs text-slate-600 dark:text-slate-400">
-              matchs · <strong>{indexPayload?.leagues?.length ?? 0}</strong> ligues
+              matchs · <strong>{normIndex?.leagues?.length ?? 0}</strong> ligues
             </span>
           </div>
           <button
@@ -166,7 +174,7 @@ export function PredictionSummaryView({
           {showRunTech ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           <Info size={13} />
           <span>
-            Détails techniques du RUN : opérandes L3 AUC (buts) &amp; limites épistémiques ({summaryPayload?.informational_limits?.length || 0})
+            Détails techniques du RUN : opérandes L3 AUC (buts) &amp; limites épistémiques ({normSummary?.informationalLimits?.length || 0})
           </span>
         </button>
 
@@ -191,7 +199,7 @@ export function PredictionSummaryView({
                 Limites informationnelles du RUN
               </div>
               <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300">
-                {(summaryPayload?.informational_limits || []).map((lim, idx) => (
+                {(normSummary?.informationalLimits || []).map((lim, idx) => (
                   <li key={idx}>{lim}</li>
                 ))}
               </ul>
@@ -228,9 +236,9 @@ export function PredictionSummaryView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {[
-                { id: 'well_supported', label: `Bien soutenus (${summaryPayload?.well_supported_candidates?.length || 0})` },
-                { id: 'fragile', label: `Nominaux fragiles (${summaryPayload?.fragile_or_contradicted_high_nominal?.length || 0})` },
-                { id: 'divergences', label: `Divergences Post-Inférence (${summaryPayload?.post_inference_divergences?.length || 0})` }
+                { id: 'well_supported', label: `Bien soutenus (${normSummary?.wellSupportedCandidates?.length || 0})` },
+                { id: 'fragile', label: `Nominaux fragiles (${normSummary?.fragileOrContradictedHighNominal?.length || 0})` },
+                { id: 'divergences', label: `Divergences Post-Inférence (${normSummary?.postInferenceDivergences?.length || 0})` }
               ].map((tab) => (
                 <button
                   key={tab.id}

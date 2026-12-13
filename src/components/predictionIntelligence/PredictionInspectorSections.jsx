@@ -474,7 +474,15 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
     norm.postInf.in_choix_finaux
   );
   const restrictionReasons = Array.isArray(norm.ops.restriction_reasons) ? norm.ops.restriction_reasons : [];
-  const isActionable = Boolean(norm.ops.actionable_in_standard_production);
+  const actionableState = norm.ops.actionable_in_standard_production;
+  const actionableBadgeVariant =
+    actionableState === true ? 'success' : actionableState === false ? 'default' : 'default';
+  const actionableBadgeLabel =
+    actionableState === true
+      ? 'Actionable Production'
+      : actionableState === false
+        ? 'Restreint'
+        : formatNullableField(actionableState, { nullLabel: 'Non établi (null)', absentLabel: 'Non établi (absent)' });
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -495,8 +503,8 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
         </p>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-mono text-slate-500">
-          <span>Pool validé : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.in_validated_pool ? 'OUI' : 'NON'}</strong></span>
-          <span>CHOIX_FINAUX : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.in_choix_finaux ? 'OUI' : 'NON'}</strong></span>
+          <span>Pool validé : <strong className="text-slate-700 dark:text-slate-200">{formatNullableField(norm.postInf.in_validated_pool)}</strong></span>
+          <span>CHOIX_FINAUX : <strong className="text-slate-700 dark:text-slate-200">{formatNullableField(norm.postInf.in_choix_finaux)}</strong></span>
           {norm.postInf.bet_id && <span>Bet_ID : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.bet_id}</strong></span>}
           {norm.postInf.post_inference_type && <span>Type : {norm.postInf.post_inference_type}</span>}
           {norm.postInf.streak_status && <span>Streak : {norm.postInf.streak_status}</span>}
@@ -510,15 +518,17 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
       <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
-            {isActionable ? (
+            {actionableState === true ? (
               <ShieldCheck size={12} className="text-emerald-500 shrink-0" />
-            ) : (
+            ) : actionableState === false ? (
               <ShieldAlert size={12} className="text-amber-500 shrink-0" />
+            ) : (
+              <Info size={12} className="text-slate-400 shrink-0" />
             )}
             Éligibilité &amp; Restrictions Opérationnelles
           </span>
-          <Badge variant={isActionable ? 'success' : 'default'}>
-            {isActionable ? 'Actionable Production' : 'Restreint'}
+          <Badge variant={actionableBadgeVariant}>
+            {actionableBadgeLabel}
           </Badge>
         </div>
 

@@ -1547,7 +1547,17 @@ export default function App() {
             </>
           ) : currentMainView === 'prediction_intelligence' ? (
             <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-4 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
-              <PredictionIntelligenceView />
+              <PredictionIntelligenceView
+                coreSession={{
+                  loading,
+                  sessionId: sessionMetadata?.sessionId || null,
+                  runId: sessionMetadata?.runId || null,
+                  sourceMatrix: sessionMetadata?.sourceMatrix || null,
+                  sourceMatrixSha256: sessionMetadata?.sourceMatrixSha256 || null,
+                  attemptId: sessionMetadata?.attemptId || null,
+                  attemptIdProvenance: sessionMetadata?.attemptIdProvenance || 'UNAVAILABLE'
+                }}
+              />
             </div>
           ) : currentMainView === 'hub' || selectedLeague.id === 'TICKETS' ? (
              <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-3 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
