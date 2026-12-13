@@ -97,6 +97,7 @@ export function PredictionComparisonTable({
   selectedPredictionKey = null,
   focusedPredictionKey = null,
   onSelectPrediction,
+  onFocusMatch = null,
   singleMatchSelected = false
 }) {
   const groupedMatches = useMemo(
@@ -166,9 +167,20 @@ export function PredictionComparisonTable({
                     <Badge variant="default">RUN: PAST_KICKOFF</Badge>
                   )}
                 </div>
-                <span className="text-[11px] font-mono text-slate-500 shrink-0">
-                  {matchGroup.totalCount} affichée(s)
-                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  {onFocusMatch && (
+                    <button
+                      type="button"
+                      onClick={() => onFocusMatch(matchGroup.matchId)}
+                      className="text-[10.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      Analyser le match
+                    </button>
+                  )}
+                  <span className="text-[11px] font-mono text-slate-500">
+                    {matchGroup.totalCount} affichée(s)
+                  </span>
+                </div>
               </div>
             )}
 
@@ -297,10 +309,47 @@ export function PredictionComparisonTable({
                               )}
                             </div>
 
-                            <div className="flex items-center gap-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-1 min-w-0">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border truncate ${alignMeta.className}`}>
                                 {alignMeta.label}
                               </span>
+                              {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-300"
+                                  title="ADMITTED_BY_RISK (distinct de l'autorisation opérationnelle globale)"
+                                >
+                                  RISK:OK
+                                </span>
+                              )}
+                              {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-rose-500/10 border border-rose-500/25 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300"
+                                  title="REFUSED_BY_RISK"
+                                >
+                                  RISK:REFUS
+                                </span>
+                              )}
+                              {postInf.ks_admission?.mode === 'OPERATIONAL' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9px] font-bold text-sky-700 dark:text-sky-300"
+                                  title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                >
+                                  KS:OP
+                                </span>
+                              )}
+                              {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-700 dark:text-amber-300"
+                                  title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                >
+                                  KS:VAL
+                                </span>
+                              )}
+                              {postInf.event_link_status === 'AMBIGUOUS' && (
+                                <span className="px-1.5 py-0.2 rounded bg-rose-500/12 border border-rose-500/30 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300">
+                                  AMBIGU
+                                </span>
+                              )}
                             </div>
 
                             <div className="flex justify-end text-slate-400">
@@ -351,6 +400,43 @@ export function PredictionComparisonTable({
                               <span className={`px-2 py-0.5 rounded-full font-bold border ${alignMeta.className}`}>
                                 {alignMeta.label}
                               </span>
+                              {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-300"
+                                  title="ADMITTED_BY_RISK"
+                                >
+                                  RISK:OK
+                                </span>
+                              )}
+                              {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-rose-500/10 border border-rose-500/25 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300"
+                                  title="REFUSED_BY_RISK"
+                                >
+                                  RISK:REFUS
+                                </span>
+                              )}
+                              {postInf.ks_admission?.mode === 'OPERATIONAL' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9px] font-bold text-sky-700 dark:text-sky-300"
+                                  title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                >
+                                  KS:OP
+                                </span>
+                              )}
+                              {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
+                                <span
+                                  className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-700 dark:text-amber-300"
+                                  title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                >
+                                  KS:VAL
+                                </span>
+                              )}
+                              {postInf.event_link_status === 'AMBIGUOUS' && (
+                                <span className="px-1.5 py-0.2 rounded bg-rose-500/12 border border-rose-500/30 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300">
+                                  AMBIGU
+                                </span>
+                              )}
                             </div>
                           </button>
                         </div>

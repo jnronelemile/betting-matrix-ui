@@ -5,6 +5,7 @@ import {
   buildNormalizedPrediction,
   InspectorMatchHeader,
   InspectorPrimaryBlock,
+  InspectorTeamVolumeSection,
   InspectorMechanismsSection,
   InspectorSeriesAndRelaySection,
   InspectorPostInferenceAndOpsSection,
@@ -23,7 +24,9 @@ export function PredictionInspectorDrawer({
   hasNext = false,
   currentIndex = -1,
   totalCount = 0,
-  onInspectInExplorer = null
+  onInspectInExplorer = null,
+  onJumpToPrediction = null,
+  targetOutOfScopeNote = null
 }) {
   const [showTechnical, setShowTechnical] = useState(false);
 
@@ -126,6 +129,12 @@ export function PredictionInspectorDrawer({
 
         {/* Contenu scrollable harmonisé */}
         <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3 custom-scrollbar text-xs">
+          {targetOutOfScopeNote && (
+            <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/25 text-[11px] text-sky-900 dark:text-sky-200">
+              {targetOutOfScopeNote}
+            </div>
+          )}
+
           <InspectorMatchHeader norm={norm} nowMs={nowMs} />
 
           <InspectorPrimaryBlock
@@ -133,6 +142,8 @@ export function PredictionInspectorDrawer({
             summaryPayload={summaryPayload}
             onInspectInExplorer={onInspectInExplorer}
           />
+
+          <InspectorTeamVolumeSection norm={norm} onJumpToPrediction={onJumpToPrediction} />
 
           <InspectorMechanismsSection norm={norm} />
 

@@ -42,6 +42,13 @@ import {
 import { PredictionAdvancedFiltersDrawer } from './PredictionAdvancedFiltersDrawer';
 import { PredictionComparisonTable } from './PredictionComparisonTable';
 import { PredictionInspectorDrawer } from './PredictionInspectorDrawer';
+import { MatchIntelligenceHeader } from './MatchIntelligenceHeader';
+import { MatchTotalLinePolicyPanel } from './MatchTotalLinePolicyPanel';
+import {
+  resolvePredictionTargetInLeague,
+  isDirectTargetValidForContext,
+  buildMatchTotalLinePolicyModel
+} from '../../utils/predictionIntelligencePostInference';
 
 const PAGE_SIZE = 40;
 
@@ -70,10 +77,14 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [showLeagueContext, setShowLeagueContext] = useState(false);
   const [showMatchContext, setShowMatchContext] = useState(false);
+  const [showLinePolicy, setShowLinePolicy] = useState(false);
+  const [focusedLineFamily, setFocusedLineFamily] = useState(null);
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [focusedPredictionKey, setFocusedPredictionKey] = useState(null);
 
   const [inspectedPredictionKey, setInspectedPredictionKey] = useState(null);
+  const [inspectedDirectTarget, setInspectedDirectTarget] = useState(null); // { item, inFiltered, inDisplayed }
+  const [targetResolutionNotice, setTargetResolutionNotice] = useState(null);
   const [inspectedExtractItem, setInspectedExtractItem] = useState(null);
 
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -111,6 +122,14 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     setLeaguePayload(null);
     setLeagueError(null);
     setLoadingLeague(false);
+    setShowMatchContext(false);
+    setShowLinePolicy(false);
+    setFocusedLineFamily(null);
+    setFocusedPredictionKey(null);
+    setInspectedPredictionKey(null);
+    setInspectedDirectTarget(null);
+    setTargetResolutionNotice(null);
+    setInspectedExtractItem(null);
 
     async function init() {
       setLoadingInitial(true);
@@ -233,6 +252,13 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
       if (isCoreBlocked) {
         loadedLeagueMetaRef.current = { slug: null, runId: null, publicationId: null };
         setLeaguePayload(null);
+        setShowMatchContext(false);
+        setShowLinePolicy(false);
+        setFocusedLineFamily(null);
+        setInspectedPredictionKey(null);
+        setInspectedDirectTarget(null);
+        setTargetResolutionNotice(null);
+        setInspectedExtractItem(null);
       }
       return;
     }
@@ -271,25 +297,48 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     setFilters((prev) => ({ ...prev, matchId: 'ALL' }));
     setVisibleLimit(PAGE_SIZE);
     setShowMatchContext(false);
+    setShowLinePolicy(false);
+    setFocusedLineFamily(null);
     setFocusedPredictionKey(null);
     setInspectedPredictionKey(null);
+    setInspectedDirectTarget(null);
+    setTargetResolutionNotice(null);
   };
 
   const handleChangeFilter = (key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
     setVisibleLimit(PAGE_SIZE);
     setFocusedPredictionKey(null);
+    if (key === 'matchId') {
+      setShowLinePolicy(false);
+      setFocusedLineFamily(null);
+      setTargetResolutionNotice(null);
+      setInspectedDirectTarget(null);
+      setInspectedPredictionKey(null);
+    }
   };
 
   const handleBatchUpdateFilters = (patch) => {
     setFilters((prev) => ({ ...prev, ...patch }));
     setVisibleLimit(PAGE_SIZE);
     setFocusedPredictionKey(null);
+    if (patch && Object.prototype.hasOwnProperty.call(patch, 'matchId')) {
+      setShowLinePolicy(false);
+      setFocusedLineFamily(null);
+      setTargetResolutionNotice(null);
+      setInspectedDirectTarget(null);
+      setInspectedPredictionKey(null);
+    }
   };
 
   const handleResetFilters = () => {
     setFilters(INITIAL_PI_FILTERS);
     setVisibleLimit(PAGE_SIZE);
+    setShowLinePolicy(false);
+    setFocusedLineFamily(null);
+    setTargetResolutionNotice(null);
+    setInspectedDirectTarget(null);
+    setInspectedPredictionKey(null);
     setFocusedPredictionKey(null);
   };
 
@@ -304,8 +353,12 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
       setLeagueError(null);
     }
     setShowMatchContext(false);
+    setShowLinePolicy(false);
+    setFocusedLineFamily(null);
     setInspectedExtractItem(null);
     setInspectedPredictionKey(null);
+    setInspectedDirectTarget(null);
+    setTargetResolutionNotice(null);
     setSelectedSlug(entry.slug);
     setActiveSubView('explore');
     setVisibleLimit(PAGE_SIZE);
@@ -351,8 +404,12 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     if (!isStillCompatible) {
       setFilters((prev) => (prev.matchId === 'ALL' ? prev : { ...prev, matchId: 'ALL' }));
       setShowMatchContext(false);
+      setShowLinePolicy(false);
+      setFocusedLineFamily(null);
       setFocusedPredictionKey(null);
       setInspectedPredictionKey(null);
+      setInspectedDirectTarget(null);
+      setTargetResolutionNotice(null);
     }
   }, [leaguePayload, loadingLeague, filters.matchId, temporallyVisibleMatches]);
 
@@ -408,12 +465,77 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     return orderedDisplayedItems.findIndex((p) => p.prediction_key === inspectedPredictionKey);
   }, [orderedDisplayedItems, inspectedPredictionKey]);
 
-  const inspectedExplorerItem = inspectedIndex >= 0 ? orderedDisplayedItems[inspectedIndex] : null;
+  const validDirectTarget = isDirectTargetValidForContext(inspectedDirectTarget, {
+    activeRunId: normalizedIndex?.runId ?? activePubRef.current.runId,
+    activePublicationId: normalizedIndex?.publicationId ?? activePubRef.current.publicationId,
+    activeLeagueSlug: selectedSlug,
+    activeMatchId: filters.matchId,
+    inspectedPredictionKey,
+    leagueLoaded: Boolean(leaguePayload)
+  })
+    ? inspectedDirectTarget
+    : null;
+
+  const inspectedExplorerItem =
+    inspectedIndex >= 0
+      ? orderedDisplayedItems[inspectedIndex]
+      : validDirectTarget
+        ? validDirectTarget.item
+        : null;
+
+  const targetOutOfScopeNote = useMemo(() => {
+    if (!inspectedExplorerItem || inspectedIndex >= 0 || !validDirectTarget) return null;
+    const inFilteredNow = filteredPredictions.some(
+      (p) =>
+        p.prediction_key === validDirectTarget.item.prediction_key &&
+        (p._matchId || p.match_id || '') === (validDirectTarget.item._matchId || validDirectTarget.item.match_id || '')
+    );
+    if (!inFilteredNow) {
+      return 'Cible inspectée hors des filtres courants (vos filtres actifs ont été conservés intacts).';
+    }
+    return 'Cible inspectée au-delà de la pagination affichée (vos filtres actifs ont été conservés intacts).';
+  }, [inspectedExplorerItem, inspectedIndex, validDirectTarget, filteredPredictions]);
+
+  const handleJumpToPrediction = useCallback(
+    (matchId, predictionKey) => {
+      const resolution = resolvePredictionTargetInLeague({
+        allLeagueItems: flattenedLeagueItems,
+        filteredItems: filteredPredictions,
+        displayedItems: orderedDisplayedItems,
+        matchId,
+        predictionKey
+      });
+      if (resolution.status !== 'FOUND') {
+        setTargetResolutionNotice(resolution.reason || 'Cible de prédiction introuvable ou ambiguë.');
+        return;
+      }
+      setTargetResolutionNotice(null);
+      setInspectedPredictionKey(resolution.item.prediction_key);
+      setInspectedDirectTarget(
+        resolution.inDisplayed
+          ? null
+          : {
+              item: resolution.item,
+              inFiltered: resolution.inFiltered,
+              inDisplayed: resolution.inDisplayed,
+              runId: normalizedIndex?.runId ?? activePubRef.current.runId,
+              publicationId: normalizedIndex?.publicationId ?? activePubRef.current.publicationId,
+              leagueSlug: selectedSlug
+            }
+      );
+    },
+    [flattenedLeagueItems, filteredPredictions, orderedDisplayedItems, normalizedIndex, selectedSlug]
+  );
 
   const selectedMatchObj = useMemo(() => {
     if (filters.matchId === 'ALL') return null;
     return leagueMatches.find((m) => m.match_id === filters.matchId) || null;
   }, [leagueMatches, filters.matchId]);
+
+  const selectedMatchHasLinePolicy = useMemo(
+    () => Boolean(selectedMatchObj && buildMatchTotalLinePolicyModel(selectedMatchObj).available),
+    [selectedMatchObj]
+  );
 
   const selectedMatchTeams = useMemo(
     () => (selectedMatchObj ? parseMatchupTeams(selectedMatchObj.matchup) : null),
@@ -476,6 +598,8 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
                 onClick={() => {
                   setActiveSubView('summary');
                   setInspectedPredictionKey(null);
+                  setInspectedDirectTarget(null);
+                  setTargetResolutionNotice(null);
                 }}
                 className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${
                   activeSubView === 'summary'
@@ -828,77 +952,47 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             </div>
           )}
 
-          {/* En-tête du match sélectionné (paramètres buts & L3 AUC déplacés dans l'accordéon technique) */}
-          {selectedMatchObj && (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 shadow-sm flex flex-col gap-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  <LeagueLogo league={selectedMatchObj.league} size="xs" />
-                  <div className="flex items-center gap-1.5">
-                    {selectedMatchTeams?.homeTeam && (
-                      <TeamLogo teamName={selectedMatchTeams.homeTeam} league={selectedMatchObj.league} size="sm" className="shrink-0" />
-                    )}
-                    <span className="font-bold text-slate-900 dark:text-white">
-                      {selectedMatchTeams?.homeTeam || selectedMatchObj.matchup}
-                    </span>
-                    {selectedMatchTeams?.awayTeam && (
-                      <>
-                        <span className="text-[10px] text-slate-400">vs</span>
-                        <TeamLogo teamName={selectedMatchTeams.awayTeam} league={selectedMatchObj.league} size="sm" className="shrink-0" />
-                        <span className="font-bold text-slate-900 dark:text-white">
-                          {selectedMatchTeams.awayTeam}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  {selectedMatchTemporal && (
-                    <Badge variant={TEMPORAL_VARIANT[selectedMatchTemporal.code] || 'default'}>
-                      {selectedMatchTemporal.label}
-                    </Badge>
-                  )}
-                  {selectedMatchObj.live_eligibility_reason === 'PAST_KICKOFF' && (
-                    <Badge variant="default">RUN: PAST_KICKOFF</Badge>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowMatchContext((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
-                >
-                  {showMatchContext ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                  <span>Contexte technique match &amp; L3 AUC</span>
-                </button>
-              </div>
-
-              {showMatchContext && (
-                <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg border border-slate-200/70 dark:border-slate-800">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      Paramètres distribution buts &amp; restrictions
-                    </div>
-                    <pre className="text-[11px] font-mono overflow-x-auto text-slate-700 dark:text-slate-300">
-                      {JSON.stringify({
-                        lambda_home: selectedMatchObj.goal_distribution_summary?.lambda_home,
-                        lambda_away: selectedMatchObj.goal_distribution_summary?.lambda_away,
-                        live_eligible: selectedMatchObj.live_eligible,
-                        live_eligibility_reason: selectedMatchObj.live_eligibility_reason,
-                        operational_restrictions: selectedMatchObj.match_context_and_dynamics?.operational_restrictions,
-                        kill_switch_diagnostics: selectedMatchObj.match_context_and_dynamics?.kill_switch_diagnostics
-                      }, null, 2)}
-                    </pre>
-                  </div>
-                  <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg border border-slate-200/70 dark:border-slate-800">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                      L3 AUC Breakdown (factuel · stat_dependency: {selectedMatchObj.goal_distribution_summary?.l3_auc_breakdown?.statistical_markets_dependency || 'NONE'})
-                    </div>
-                    <pre className="text-[11px] font-mono overflow-x-auto text-slate-700 dark:text-slate-300">
-                      {JSON.stringify(selectedMatchObj.goal_distribution_summary?.l3_auc_breakdown, null, 2)}
-                    </pre>
-                  </div>
-                </div>
-              )}
+          {/* Notification explicite si une cible de navigation est absente ou ambiguë */}
+          {targetResolutionNotice && (
+            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-2">
+              <span>{targetResolutionNotice}</span>
+              <button
+                type="button"
+                onClick={() => setTargetResolutionNotice(null)}
+                className="text-[11px] font-bold underline shrink-0"
+              >
+                Fermer
+              </button>
             </div>
+          )}
+
+          {/* Niveau A : Intelligence globale du match sélectionné + Niveau B : Match Total Line Policy */}
+          {selectedMatchObj && (
+            <>
+              <MatchIntelligenceHeader
+                match={selectedMatchObj}
+                teams={selectedMatchTeams}
+                temporal={selectedMatchTemporal}
+                hasLinePolicy={selectedMatchHasLinePolicy}
+                showLinePolicy={showLinePolicy}
+                onToggleLinePolicy={() => setShowLinePolicy((prev) => !prev)}
+                focusedFamily={focusedLineFamily}
+                onSelectFamily={(fam) => {
+                  setFocusedLineFamily((prev) => (prev === fam ? null : fam));
+                  if (selectedMatchHasLinePolicy) setShowLinePolicy(true);
+                }}
+                onJumpToPrediction={handleJumpToPrediction}
+                showMatchContext={showMatchContext}
+                onToggleMatchContext={() => setShowMatchContext((prev) => !prev)}
+              />
+
+              {showLinePolicy && selectedMatchHasLinePolicy && (
+                <MatchTotalLinePolicyPanel
+                  match={selectedMatchObj}
+                  focusedFamily={focusedLineFamily}
+                />
+              )}
+            </>
           )}
 
           {/* Tableau comparatif pleine largeur */}
@@ -929,7 +1023,16 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
               nowMs={nowMs}
               selectedPredictionKey={inspectedPredictionKey}
               focusedPredictionKey={focusedPredictionKey}
-              onSelectPrediction={(pred) => setInspectedPredictionKey(pred.prediction_key)}
+              onSelectPrediction={(pred) => {
+                setInspectedDirectTarget(null);
+                setTargetResolutionNotice(null);
+                setInspectedPredictionKey(pred.prediction_key);
+              }}
+              onFocusMatch={(matchId) => {
+                handleChangeFilter('matchId', matchId);
+                setShowLinePolicy(false);
+                setFocusedLineFamily(null);
+              }}
               singleMatchSelected={filters.matchId !== 'ALL'}
             />
           )}
@@ -950,18 +1053,25 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             item={inspectedExplorerItem}
             summaryPayload={summaryPayload}
             nowMs={nowMs}
-            onClose={() => setInspectedPredictionKey(null)}
+            onClose={() => {
+              setInspectedPredictionKey(null);
+              setInspectedDirectTarget(null);
+            }}
+            onJumpToPrediction={handleJumpToPrediction}
+            targetOutOfScopeNote={targetOutOfScopeNote}
             hasPrev={inspectedIndex > 0}
             hasNext={inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1}
             currentIndex={inspectedIndex}
             totalCount={orderedDisplayedItems.length}
             onPrev={() => {
               if (inspectedIndex > 0) {
+                setInspectedDirectTarget(null);
                 setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex - 1].prediction_key);
               }
             }}
             onNext={() => {
               if (inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1) {
+                setInspectedDirectTarget(null);
                 setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex + 1].prediction_key);
               }
             }}

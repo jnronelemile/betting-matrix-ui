@@ -10,7 +10,9 @@ import {
   ShieldAlert,
   ShieldCheck,
   Info,
-  ArrowRight
+  ArrowRight,
+  ArrowUpRight,
+  Layers
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
@@ -28,9 +30,16 @@ import {
   getSeriesBadgeMeta,
   getAlignmentSummaryMeta,
   formatNullableField,
+  formatMetricNum,
+  formatRecentValues,
   buildSeriesDiagnosticTableModel,
   buildFeRelayComparisonModel
 } from '../../utils/predictionIntelligencePresentation';
+import {
+  buildTeamVolumeContextModel,
+  buildPostInferenceTraceabilityModel,
+  formatReplayProvenance
+} from '../../utils/predictionIntelligencePostInference';
 
 const TEMPORAL_VARIANT = {
   UPCOMING: 'info',
@@ -465,14 +474,127 @@ export function InspectorSeriesAndRelaySection({ norm }) {
 }
 
 /**
- * Distinction explicite entre Confrontation Post-Inférence et Restrictions / Éligibilité Opérationnelle.
+ * Niveau C — Team Volume Context (marchés Team Stats uniquement).
+ * Relie la prédiction au Match Total natif et au contexte L5 production / concessions.
+ */
+export function InspectorTeamVolumeSection({ norm, onJumpToPrediction = null }) {
+  const model = buildTeamVolumeContextModel(norm?.raw);
+  if (!model.available) return null;
+
+  const nmt = model.nativeMatchTotal;
+  const nmtProb = nmt ? formatNativeProbability(nmt.pOver) : null;
+  const canJump = Boolean(nmt?.predictionKey && onJumpToPrediction);
+
+  return (
+    <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+          <Layers size={12} className="text-cyan-500 shrink-0" />
+          Team Volume Context ({formatNullableField(model.fixtureSide)})
+        </span>
+        {model.l5?.source && (
+          <span className="font-mono text-[9.5px] text-slate-500">{model.l5.source}</span>
+        )}
+      </div>
+
+      {nmt && (
+        <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="font-mono text-slate-700 dark:text-slate-300">
+            <span className="text-slate-500">Match Total natif : </span>
+            <strong>{formatNullableField(nmt.line)}</strong>
+            {' · P(Over) '}
+            <strong>{nmtProb?.percentText}</strong>
+            {nmt.stage ? <span className="text-[10px] text-slate-500"> · {nmt.stage}</span> : null}
+          </div>
+          {canJump && (
+            <button
+              type="button"
+              onClick={() => onJumpToPrediction(norm.matchId, nmt.predictionKey)}
+              className="inline-flex items-center gap-1 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
+            >
+              <span>Inspecter Match Total</span>
+              <ArrowUpRight size={11} />
+            </button>
+          )}
+        </div>
+      )}
+
+      {model.l5 && (model.l5.teamFor || model.l5.opponentConceded) && (
+        <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[10.5px]">
+            <thead>
+              <tr className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                <th className="py-1 px-2">Indicateur L5</th>
+                <th className="py-1 px-2 text-right">Production Équipe</th>
+                <th className="py-1 px-2 text-right">Concessions Adv.</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono">
+              <tr>
+                <td className="py-1 px-2 font-sans text-slate-600 dark:text-slate-400">WMA / Moyenne</td>
+                <td className="py-1 px-2 text-right text-slate-800 dark:text-slate-200">
+                  {formatMetricNum(model.l5.teamFor?.wma)} /{' '}
+                  {formatMetricNum(
+                    model.l5.teamFor?.avg !== undefined ? model.l5.teamFor.avg : model.l5.teamFor?.avgLeague
+                  )}
+                </td>
+                <td className="py-1 px-2 text-right text-slate-800 dark:text-slate-200">
+                  {formatMetricNum(model.l5.opponentConceded?.wma)} /{' '}
+                  {formatMetricNum(
+                    model.l5.opponentConceded?.avg !== undefined
+                      ? model.l5.opponentConceded.avg
+                      : model.l5.opponentConceded?.avgLeague
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-1 px-2 font-sans text-slate-600 dark:text-slate-400">Dispersion (std) · Pente</td>
+                <td className="py-1 px-2 text-right text-slate-600 dark:text-slate-400">
+                  {formatMetricNum(model.l5.teamFor?.std)} · {formatMetricNum(model.l5.teamFor?.slope, 3)}
+                </td>
+                <td className="py-1 px-2 text-right text-slate-600 dark:text-slate-400">
+                  {formatMetricNum(model.l5.opponentConceded?.std)} · {formatMetricNum(model.l5.opponentConceded?.slope, 3)}
+                </td>
+              </tr>
+              {(model.l5.teamFor?.recent !== undefined || model.l5.opponentConceded?.recent !== undefined) && (
+                <tr>
+                  <td className="py-1 px-2 font-sans text-slate-600 dark:text-slate-400">Séquence récente</td>
+                  <td className="py-1 px-2 text-right text-slate-600 dark:text-slate-400">
+                    {formatRecentValues(model.l5.teamFor?.recent)}
+                  </td>
+                  <td className="py-1 px-2 text-right text-slate-600 dark:text-slate-400">
+                    {formatRecentValues(model.l5.opponentConceded?.recent)}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {model.mayOverlapWithModelInputs === true && (
+        <div className="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-500/8 border border-amber-500/20 rounded-md px-2 py-1">
+          Contexte descriptif : les observations L5 et Series peuvent recouper les entrées du modèle (<code>l5_and_series_may_overlap_with_model_inputs: true</code>).
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Distinction explicite entre Confrontation Post-Inférence, Admissions Risk / KS,
+ * Traçabilité trivalente, Droits produits et Éligibilité Opérationnelle.
  */
 export function InspectorPostInferenceAndOpsSection({ norm }) {
+  const [showTraceGrid, setShowTraceGrid] = useState(false);
+
   const alignMeta = getAlignmentSummaryMeta(
     norm.postInf.alignment_category,
     norm.postInf.in_validated_pool,
     norm.postInf.in_choix_finaux
   );
+  const trace = buildPostInferenceTraceabilityModel(norm.raw);
+  const formattedReplay = formatReplayProvenance(trace.replayProvenance);
   const restrictionReasons = Array.isArray(norm.ops.restriction_reasons) ? norm.ops.restriction_reasons : [];
   const actionableState = norm.ops.actionable_in_standard_production;
   const actionableBadgeVariant =
@@ -486,16 +608,23 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
 
   return (
     <div className="flex flex-col gap-2.5">
-      {/* Sous-bloc A : Confrontation Post-Inférence */}
+      {/* Sous-bloc A : Confrontation Post-Inférence & Admissions Risk / KS */}
       <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
             <GitCompare size={12} className="text-slate-500 shrink-0" />
             Confrontation Post-Inférence
           </span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${alignMeta.className}`}>
-            {alignMeta.label}
-          </span>
+          <div className="flex flex-wrap items-center gap-1">
+            {trace.available && trace.eventLinkStatus === 'AMBIGUOUS' && (
+              <span className="px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/30">
+                LIEN AMBIGU
+              </span>
+            )}
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${alignMeta.className}`}>
+              {alignMeta.label}
+            </span>
+          </div>
         </div>
 
         <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -512,9 +641,103 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
             <span>exclusion_rule_source : <strong className="text-slate-700 dark:text-slate-200">{norm.postInf.exclusion_rule_source}</strong></span>
           )}
         </div>
+
+        {/* Lot 2 : Admissions Risk, selection_reason et ks_admission */}
+        {trace.available && (trace.riskAdmission || trace.selectionReason || trace.ksAdmission) && (
+          <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex flex-col gap-1.5 text-[10.5px] font-mono">
+            {trace.riskAdmission && (
+              <div className="flex flex-wrap items-center gap-1.5 text-slate-700 dark:text-slate-300">
+                <span className="font-sans text-[10px] font-bold uppercase text-slate-500">Risk Admission :</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded border text-[10px] font-bold ${
+                    trace.riskAdmission.verdict === 'ADMITTED_BY_RISK'
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
+                      : trace.riskAdmission.verdict === 'REFUSED_BY_RISK'
+                        ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  {formatNullableField(trace.riskAdmission.verdict)}
+                </span>
+                {trace.riskAdmission.source && <span className="text-slate-500">via {trace.riskAdmission.source}</span>}
+                {trace.riskAdmission.reason && <span className="text-slate-500">· {trace.riskAdmission.reason}</span>}
+              </div>
+            )}
+
+            {trace.selectionReason && (
+              <div className="flex flex-wrap items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                <span className="font-sans text-[10px] font-bold uppercase text-slate-500">Motif sélection :</span>
+                <span className="px-1.5 py-0.2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold">
+                  {formatNullableField(trace.selectionReason.status)}
+                </span>
+                {trace.selectionReason.source && <span>{trace.selectionReason.source}</span>}
+                {trace.selectionReason.detail && <span className="break-words">· {trace.selectionReason.detail}</span>}
+              </div>
+            )}
+
+            {trace.ksAdmission && (
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                <span className="font-sans text-[10px] font-bold uppercase text-slate-500">KS Statistique :</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded border text-[10px] font-bold ${
+                    trace.ksAdmission.isOperational
+                      ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30'
+                      : trace.ksAdmission.isConfinedValidationOnly
+                        ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                  title="Mode d'exécution KS (distinct du verdict d'admission)"
+                >
+                  mode: {trace.ksAdmission.isConfinedValidationOnly ? 'VALIDATION_ONLY (confiné)' : formatNullableField(trace.ksAdmission.mode)}
+                </span>
+                <span
+                  className={`px-1.5 py-0.2 rounded border text-[10px] font-bold ${
+                    trace.ksAdmission.verdict === 'ADMITTED_BY_RISK'
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
+                      : trace.ksAdmission.verdict === 'REFUSED_BY_RISK'
+                        ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                  title="Verdict KS (distinct du mode d'exécution)"
+                >
+                  verdict: {formatNullableField(trace.ksAdmission.verdict)}
+                </span>
+                {trace.ksAdmission.reason && <span className="text-slate-500">{trace.ksAdmission.reason}</span>}
+                {trace.ksAdmission.betId && <span className="text-slate-700 dark:text-slate-300">· {trace.ksAdmission.betId}</span>}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Grille de traçabilité trivalente 4 états (dépliable) */}
+        {trace.available && trace.hasTraceability && (
+          <div className="pt-1 border-t border-slate-200/70 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setShowTraceGrid((prev) => !prev)}
+              aria-expanded={showTraceGrid}
+              className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              {showTraceGrid ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+              <span>
+                Traçabilité Risk / Series / Elite / Catalogue (lien: {formatNullableField(trace.eventLinkStatus)})
+              </span>
+            </button>
+            {showTraceGrid && (
+              <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono text-[10px] bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+                <div>in_verified_risk_pool : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.inVerifiedRiskPool)}</strong></div>
+                <div>in_validated_pool_observed : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.inValidatedPoolObserved)}</strong></div>
+                <div>in_choix_finaux_observed : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.inChoixFinauxObserved)}</strong></div>
+                <div>in_verified_catalogue : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.inVerifiedCatalogue)}</strong></div>
+                <div>catalogue_linked_pool_elite : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.catalogueLinkedToPoolAndElite)}</strong></div>
+                <div>in_linked_profile_tickets : <strong className="text-slate-800 dark:text-slate-200">{formatNullableField(trace.traceability.inLinkedProfileTickets)}</strong></div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Sous-bloc B : Restrictions & Éligibilité Opérationnelle (strictement distinct du soutien analytique) */}
+      {/* Sous-bloc B : Restrictions, Droits Produits & Temporalité (strictement distinct du soutien et de Risk) */}
       <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
@@ -525,7 +748,7 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
             ) : (
               <Info size={12} className="text-slate-400 shrink-0" />
             )}
-            Éligibilité &amp; Restrictions Opérationnelles
+            Éligibilité, Droits &amp; Temporalité
           </span>
           <Badge variant={actionableBadgeVariant}>
             {actionableBadgeLabel}
@@ -533,8 +756,42 @@ export function InspectorPostInferenceAndOpsSection({ norm }) {
         </div>
 
         <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
-          Le soutien analytique descriptif ne constitue pas une autorisation opérationnelle.
+          Le soutien analytique et l&apos;admission Risk restent distincts de l&apos;autorisation opérationnelle globale.
         </div>
+
+        {trace.available && trace.productRights && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              route : <strong>{formatNullableField(trace.productRights.marketRoute)}</strong>
+            </span>
+            {Array.isArray(trace.productRights.allowedProductsAtAttempt) && trace.productRights.allowedProductsAtAttempt.length > 0 && (
+              <span className="text-slate-500">
+                produits : {trace.productRights.allowedProductsAtAttempt.join(', ')}
+              </span>
+            )}
+          </div>
+        )}
+
+        {trace.available && (trace.predictionTemporality || trace.attemptTemporality || formattedReplay) && (
+          <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-400 flex flex-col gap-0.5">
+            {trace.predictionTemporality && (
+              <div>
+                V9 : live_eligible=<strong>{formatNullableField(trace.predictionTemporality.liveEligible)}</strong>
+                {trace.predictionTemporality.reason ? ` (${trace.predictionTemporality.reason})` : ''}
+              </div>
+            )}
+            {trace.attemptTemporality && (
+              <div>
+                Tentative : cutoff={formatNullableField(trace.attemptTemporality.cutoffUtc)} · live_eligible=<strong>{formatNullableField(trace.attemptTemporality.liveEligible)}</strong>
+              </div>
+            )}
+            {formattedReplay && (
+              <div className="text-amber-700 dark:text-amber-300 font-bold break-words">
+                Replay détecté : {formattedReplay} (non actionnable en production standard)
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-1.5">
           {restrictionReasons.length > 0 ? (
