@@ -958,3 +958,57 @@ export function buildFeRelayComparisonModel(feRelay, market = '') {
     raw: feRelay
   };
 }
+
+/**
+ * WEB-017 Phase A — Registre sémantique pur des domaines analytiques PI.
+ * Aucun calcul métier : libellés et codes d'identification visuelle uniquement.
+ */
+export const PI_DOMAIN_META = Object.freeze({
+  det: { id: 'det', code: 'D', label: 'Analyse déterministe' },
+  pi: { id: 'pi', code: 'PI', label: 'Prediction Intelligence' },
+  fi: { id: 'fi', code: 'F', label: 'Football Intelligence' },
+  expert: { id: 'expert', code: 'E', label: 'Intelligence experte' },
+  postinf: { id: 'postinf', code: 'P', label: 'Post-Inférence' },
+  tickets: { id: 'tickets', code: 'T', label: 'Tickets & Découvertes' },
+  risk: { id: 'risk', code: 'R', label: 'Risk Manager' },
+  portfolio: { id: 'portfolio', code: 'W', label: 'Portefeuille & Expositions' },
+  diag: { id: 'diag', code: 'Q', label: 'Diagnostics quantitatifs' },
+  audit: { id: 'audit', code: 'A', label: 'Provenance & Audit' }
+});
+
+/**
+ * Mappe un palier épistémique natif vers le ton sémantique de `PiAnalyticalBadge`.
+ */
+export function mapTierToAnalyticalTone(tier) {
+  switch (tier) {
+    case 'STRONG_SUPPORT':
+    case 'SUPPORTED':
+      return 'strong';
+    case 'CONDITIONAL_SUPPORT':
+      return 'conditional';
+    case 'MIXED_OR_FRAGILE':
+      return 'fragile';
+    case 'CONTRADICTED':
+      return 'contradicted';
+    case 'INSUFFICIENT_EVIDENCE':
+    default:
+      return 'insufficient';
+  }
+}
+
+/**
+ * Mappe une décision opérationnelle native (hors propositions locales B/C) vers le ton de `PiOperationalBadge`.
+ */
+export function mapAlignmentToOperationalTone(alignmentCategory, inChoixFinaux = undefined) {
+  if (inChoixFinaux === true) return 'retain';
+  switch (alignmentCategory) {
+    case 'RETAINED_WITH_CONVERGENT_SUPPORT':
+    case 'RETAINED_WITH_MECHANISTIC_FRAGILITY':
+      return 'retain';
+    case 'EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT':
+    case 'EXCLUDED_BY_OPERATIONAL_RESTRICTION':
+      return 'refuse';
+    default:
+      return 'none';
+  }
+}

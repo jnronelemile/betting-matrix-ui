@@ -1,0 +1,524 @@
+/* ==========================================================================
+ * WEB-017 Phase A — Design System Prediction Intelligence (PI)
+ * Palette : Obsidian & Cobalt Quant V2 (avec amendements chromatiques)
+ * Isolation stricte : 100 % scopé sous .pi-terminal (Light) et .dark .pi-terminal (Dark)
+ * Aucune règle globale — aucun impact hors Prediction Intelligence.
+ * ========================================================================== */
+
+.pi-terminal {
+  /* 9 niveaux de surfaces — Light Mode (Panneau #F4F7FC != Carte #FFFFFF != Well #EBF1F8) */
+  --pi-bg-canvas: #DCE5F0;
+  --pi-bg-shell: #E8EFF8;
+  --pi-bg-panel: #F4F7FC;
+  --pi-bg-card: #FFFFFF;
+  --pi-bg-well: #EBF1F8;
+  --pi-bg-table-head: #E6EEF8;
+  --pi-bg-row-alt: #F9FBFE;
+  --pi-bg-row-hover: #E5F1FE;
+  --pi-bg-row-selected: #D5ECFF;
+  --pi-bg-inspector: #F7FAFE;
+  --pi-bg-control: #FFFFFF;
+  --pi-bg-control-hover: #EDF2FA;
+
+  /* Bordures sélectives */
+  --pi-border-subtle: #CFDCEB;
+  --pi-border-strong: #B0C3DA;
+  --pi-border-inspector: #9BB4D1;
+
+  /* Textes (contraste WCAG AA vérifié) */
+  --pi-text-primary: #0F172A;
+  --pi-text-secondary: #29384D;
+  --pi-text-muted: #50647F;
+  --pi-text-dim: #64748B;
+
+  /* Rôles interactifs différenciés (Light Mode + amendements obligatoires) */
+  --pi-tab-active: #0284C7;
+  --pi-tab-active-bg: #FFFFFF;
+  --pi-tab-count-active-bg: rgba(2, 132, 199, 0.14);
+
+  --pi-filter-active-bg: #0F766E;
+  --pi-filter-active-hover: #115E59;
+  --pi-filter-active-text: #FFFFFF;
+  --pi-filter-inactive-bg: #E7EFF8;
+  --pi-filter-inactive-hover: #DCE7F5;
+  --pi-filter-inactive-bd: #C4D4E6;
+
+  --pi-cta-bg: #2563EB;
+  --pi-cta-hover: #1D4ED8;
+  --pi-cta-text: #FFFFFF;
+
+  --pi-inspect-bg: #7C3AED;
+  --pi-inspect-hover: #6D28D9;
+  --pi-inspect-bd: #6D28D9;
+  --pi-inspect-text: #FFFFFF;
+
+  --pi-ext-bg: #334155;
+  --pi-ext-hover: #1E293B;
+  --pi-ext-text: #FFFFFF;
+
+  --pi-tech-bg: #E8EFF8;
+  --pi-tech-hover: #DCE6F4;
+  --pi-tech-bd: #B6C7DC;
+  --pi-tech-text: #475569;
+
+  /* Identification des 10 domaines analytiques (accent + lavis léger) */
+  --pi-dom-det: #2563EB;       --pi-dom-det-wash: rgba(37, 99, 235, 0.07);
+  --pi-dom-pi: #0284C7;        --pi-dom-pi-wash: rgba(2, 132, 199, 0.07);
+  --pi-dom-fi: #0D9488;        --pi-dom-fi-wash: rgba(13, 148, 136, 0.08);
+  --pi-dom-expert: #7C3AED;    --pi-dom-expert-wash: rgba(124, 58, 237, 0.08);
+  --pi-dom-postinf: #4F46E5;   --pi-dom-postinf-wash: rgba(79, 70, 229, 0.08);
+  --pi-dom-tickets: #4338CA;   --pi-dom-tickets-wash: rgba(67, 56, 202, 0.08);
+  --pi-dom-risk: #E11D48;      --pi-dom-risk-wash: rgba(225, 29, 72, 0.07);
+  --pi-dom-portfolio: #D97706; --pi-dom-portfolio-wash: rgba(217, 119, 6, 0.08);
+  --pi-dom-diag: #0891B2;      --pi-dom-diag-wash: rgba(8, 145, 178, 0.08);
+  --pi-dom-audit: #64748B;     --pi-dom-audit-wash: rgba(100, 116, 139, 0.07);
+
+  /* Statuts analytiques (pilules non opérationnelles) */
+  --pi-st-strong-text: #047857; --pi-st-strong-bg: #D1FAE5; --pi-st-strong-bd: #6EE7B7;
+  --pi-st-cond-text: #0E7490;   --pi-st-cond-bg: #CFFAFE;   --pi-st-cond-bd: #67E8F9;
+  --pi-st-frag-text: #B45309;   --pi-st-frag-bg: #FEF3C7;   --pi-st-frag-bd: #FCD34D;
+  --pi-st-contra-text: #BE123C; --pi-st-contra-bg: #FFE4E6; --pi-st-contra-bd: #FDA4AF;
+  --pi-st-insuff-text: #475569; --pi-st-insuff-bg: #E2E8F0; --pi-st-insuff-bd: #CBD5E1;
+
+  /* Avertissements scientifiques & épistémiques */
+  --pi-warn-text: #92400E;
+  --pi-warn-bg: #FEF3C7;
+  --pi-warn-bd: #F59E0B;
+
+  /* Décisions opérationnelles natives (strictement distinctes du soutien analytique) */
+  --pi-op-retain-text: #065F46; --pi-op-retain-bg: #A7F3D0; --pi-op-retain-bd: #059669;
+  --pi-op-refuse-text: #991B1B; --pi-op-refuse-bg: #FECACA; --pi-op-refuse-bd: #DC2626;
+  --pi-op-none-text: #334155;   --pi-op-none-bg: #E2E8F0;   --pi-op-none-bd: #94A3B8;
+
+  /* Propositions locales B/C (strictement distinctes des décisions opérationnelles natives) */
+  --pi-prop-text: #3730A3;
+  --pi-prop-bg: #E0E7FF;
+  --pi-prop-bd: #6366F1;
+
+  /* Élévations discrètes */
+  --pi-shadow-panel: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --pi-shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --pi-shadow-inspector: -8px 0 24px rgba(15, 23, 42, 0.10);
+  --pi-focus-ring: #0284C7;
+
+  background-color: var(--pi-bg-canvas);
+  color: var(--pi-text-primary);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* ==========================================================================
+ * Dark Mode — Obsidian & Cobalt Quant V2 (.dark sur <html>)
+ * ========================================================================== */
+.dark .pi-terminal {
+  --pi-bg-canvas: #05080F;
+  --pi-bg-shell: #0B111E;
+  --pi-bg-panel: #121C2E;
+  --pi-bg-card: #1A263C;
+  --pi-bg-well: #0C1322;
+  --pi-bg-table-head: #0E1626;
+  --pi-bg-row-alt: #152136;
+  --pi-bg-row-hover: #1E2E4A;
+  --pi-bg-row-selected: #162E50;
+  --pi-bg-inspector: #162238;
+  --pi-bg-control: #1E2C45;
+  --pi-bg-control-hover: #273959;
+
+  --pi-border-subtle: #20304B;
+  --pi-border-strong: #32486D;
+  --pi-border-inspector: #3B5580;
+
+  --pi-text-primary: #F8FAFC;
+  --pi-text-secondary: #D4DFEE;
+  --pi-text-muted: #93A8C4;
+  --pi-text-dim: #647B9A;
+
+  --pi-tab-active: #38BDF8;
+  --pi-tab-active-bg: #1B2D4A;
+  --pi-tab-count-active-bg: rgba(56, 189, 248, 0.22);
+
+  /* Amendement : Turquoise lumineux #2DD4BF conservé en Dark Mode */
+  --pi-filter-active-bg: #2DD4BF;
+  --pi-filter-active-hover: #5EEAD4;
+  --pi-filter-active-text: #042F2E;
+  --pi-filter-inactive-bg: #1B2840;
+  --pi-filter-inactive-hover: #243554;
+  --pi-filter-inactive-bd: #2E4264;
+
+  --pi-cta-bg: #2563EB;
+  --pi-cta-hover: #1D4ED8;
+  --pi-cta-text: #FFFFFF;
+
+  /* Amendement : Inspection violette Hover #6D28D9 / texte #FFFFFF */
+  --pi-inspect-bg: #7C3AED;
+  --pi-inspect-hover: #6D28D9;
+  --pi-inspect-bd: #A78BFA;
+  --pi-inspect-text: #FFFFFF;
+
+  --pi-ext-bg: #475569;
+  --pi-ext-hover: #64748B;
+  --pi-ext-text: #F8FAFC;
+
+  --pi-tech-bg: #172133;
+  --pi-tech-hover: #1E2C45;
+  --pi-tech-bd: #334563;
+  --pi-tech-text: #94A3B8;
+
+  --pi-dom-det: #60A5FA;       --pi-dom-det-wash: rgba(96, 165, 250, 0.08);
+  --pi-dom-pi: #38BDF8;        --pi-dom-pi-wash: rgba(56, 189, 248, 0.08);
+  --pi-dom-fi: #2DD4BF;        --pi-dom-fi-wash: rgba(45, 212, 191, 0.09);
+  --pi-dom-expert: #A78BFA;    --pi-dom-expert-wash: rgba(167, 139, 250, 0.10);
+  --pi-dom-postinf: #818CF8;   --pi-dom-postinf-wash: rgba(129, 140, 248, 0.09);
+  --pi-dom-tickets: #6366F1;   --pi-dom-tickets-wash: rgba(99, 102, 241, 0.09);
+  --pi-dom-risk: #FB7185;      --pi-dom-risk-wash: rgba(251, 113, 133, 0.09);
+  --pi-dom-portfolio: #F59E0B; --pi-dom-portfolio-wash: rgba(245, 158, 11, 0.09);
+  --pi-dom-diag: #22D3EE;      --pi-dom-diag-wash: rgba(34, 211, 238, 0.09);
+  --pi-dom-audit: #94A3B8;     --pi-dom-audit-wash: rgba(148, 163, 184, 0.07);
+
+  --pi-st-strong-text: #34D399; --pi-st-strong-bg: rgba(16, 185, 129, 0.16); --pi-st-strong-bd: rgba(52, 211, 153, 0.38);
+  --pi-st-cond-text: #22D3EE;   --pi-st-cond-bg: rgba(6, 182, 212, 0.16);    --pi-st-cond-bd: rgba(34, 211, 238, 0.38);
+  --pi-st-frag-text: #FBBF24;   --pi-st-frag-bg: rgba(245, 158, 11, 0.16);   --pi-st-frag-bd: rgba(251, 191, 36, 0.40);
+  --pi-st-contra-text: #FB7185; --pi-st-contra-bg: rgba(244, 63, 94, 0.17);  --pi-st-contra-bd: rgba(251, 113, 133, 0.42);
+  --pi-st-insuff-text: #CBD5E1; --pi-st-insuff-bg: rgba(148, 163, 184, 0.15);--pi-st-insuff-bd: rgba(148, 163, 184, 0.30);
+
+  --pi-warn-text: #FDE68A;
+  --pi-warn-bg: rgba(245, 158, 11, 0.15);
+  --pi-warn-bd: rgba(245, 158, 11, 0.44);
+
+  --pi-op-retain-text: #34D399; --pi-op-retain-bg: rgba(16, 185, 129, 0.18); --pi-op-retain-bd: #10B981;
+  --pi-op-refuse-text: #FCA5A5; --pi-op-refuse-bg: rgba(239, 68, 68, 0.20);  --pi-op-refuse-bd: #EF4444;
+  --pi-op-none-text: #CBD5E1;   --pi-op-none-bg: rgba(100, 116, 139, 0.18);  --pi-op-none-bd: #64748B;
+
+  --pi-prop-text: #C7D2FE;
+  --pi-prop-bg: rgba(99, 102, 241, 0.22);
+  --pi-prop-bd: #6366F1;
+
+  --pi-shadow-panel: 0 3px 14px rgba(0, 0, 0, 0.38);
+  --pi-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --pi-shadow-inspector: -12px 0 34px rgba(0, 0, 0, 0.55);
+  --pi-focus-ring: #38BDF8;
+}
+
+/* ==========================================================================
+ * Surfaces PI (séparation perceptuelle sans empilement de bordures)
+ * ========================================================================== */
+.pi-terminal .pi-shell {
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--pi-shadow-panel);
+}
+
+.pi-terminal .pi-panel {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--pi-shadow-panel);
+}
+
+.pi-terminal .pi-card {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 10px;
+  box-shadow: var(--pi-shadow-card);
+}
+
+.pi-terminal .pi-well {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.pi-terminal .pi-inspector-surface {
+  background-color: var(--pi-bg-inspector);
+  border: 1px solid var(--pi-border-inspector);
+  box-shadow: var(--pi-shadow-inspector);
+}
+
+.pi-terminal .pi-row-selected {
+  background-color: var(--pi-bg-row-selected) !important;
+  box-shadow: inset 4px 0 0 var(--pi-tab-active);
+}
+
+/* ==========================================================================
+ * Cartes de domaines teintées (lavis subtil haut + filet 2.5px)
+ * ========================================================================== */
+.pi-terminal .pi-domain-det { background: linear-gradient(180deg, var(--pi-dom-det-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-det); }
+.pi-terminal .pi-domain-pi { background: linear-gradient(180deg, var(--pi-dom-pi-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-pi); }
+.pi-terminal .pi-domain-fi { background: linear-gradient(180deg, var(--pi-dom-fi-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-fi); }
+.pi-terminal .pi-domain-expert { background: linear-gradient(180deg, var(--pi-dom-expert-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-expert); }
+.pi-terminal .pi-domain-postinf { background: linear-gradient(180deg, var(--pi-dom-postinf-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-postinf); }
+.pi-terminal .pi-domain-tickets { background: linear-gradient(180deg, var(--pi-dom-tickets-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-tickets); }
+.pi-terminal .pi-domain-risk { background: linear-gradient(180deg, var(--pi-dom-risk-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-risk); }
+.pi-terminal .pi-domain-portfolio { background: linear-gradient(180deg, var(--pi-dom-portfolio-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-portfolio); }
+.pi-terminal .pi-domain-diag { background: linear-gradient(180deg, var(--pi-dom-diag-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-diag); }
+.pi-terminal .pi-domain-audit { background: linear-gradient(180deg, var(--pi-dom-audit-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-audit); }
+
+/* ==========================================================================
+ * Composants interactifs PI (6 états : default, hover, active, selected, focus, disabled)
+ * ========================================================================== */
+.pi-terminal .pi-tab-list {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.pi-terminal .pi-tab-btn {
+  color: var(--pi-text-muted);
+  border-radius: 7px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.pi-terminal .pi-tab-btn:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-tab-btn[aria-selected="true"],
+.pi-terminal .pi-tab-btn[data-active="true"] {
+  background-color: var(--pi-tab-active-bg);
+  color: var(--pi-text-primary);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 -2.5px 0 var(--pi-tab-active);
+}
+.pi-terminal .pi-tab-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-tab-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pi-terminal .pi-tab-count {
+  font-variant-numeric: tabular-nums;
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-muted);
+}
+.pi-terminal .pi-tab-btn[aria-selected="true"] .pi-tab-count,
+.pi-terminal .pi-tab-btn[data-active="true"] .pi-tab-count {
+  background-color: var(--pi-tab-count-active-bg);
+  color: var(--pi-tab-active);
+}
+
+/* Filtre sélectionné / non sélectionné */
+.pi-terminal .pi-filter-chip {
+  background-color: var(--pi-filter-inactive-bg);
+  color: var(--pi-text-secondary);
+  border: 1px solid var(--pi-filter-inactive-bd);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.pi-terminal .pi-filter-chip:hover:not(:disabled) {
+  background-color: var(--pi-filter-inactive-hover);
+  border-color: var(--pi-border-strong);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-filter-chip[aria-pressed="true"],
+.pi-terminal .pi-filter-chip[data-selected="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: transparent;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(45, 212, 191, 0.26);
+}
+.pi-terminal .pi-filter-chip[aria-pressed="true"]:hover:not(:disabled),
+.pi-terminal .pi-filter-chip[data-selected="true"]:hover:not(:disabled) {
+  background-color: var(--pi-filter-active-hover);
+}
+.pi-terminal .pi-filter-chip:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-filter-chip:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Action principale (CTA Cobalt) */
+.pi-terminal .pi-btn-primary {
+  background-color: var(--pi-cta-bg);
+  color: var(--pi-cta-text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.30);
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.pi-terminal .pi-btn-primary:hover:not(:disabled) {
+  background-color: var(--pi-cta-hover);
+}
+.pi-terminal .pi-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.pi-terminal .pi-btn-primary:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-primary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Action secondaire */
+.pi-terminal .pi-btn-secondary {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.pi-terminal .pi-btn-secondary:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+}
+.pi-terminal .pi-btn-secondary:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-btn-secondary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Inspection analytique (Violet #7C3AED, Hover #6D28D9 / #FFFFFF) */
+.pi-terminal .pi-btn-inspect {
+  background-color: var(--pi-inspect-bg);
+  color: var(--pi-inspect-text);
+  border: 1px solid var(--pi-inspect-bd);
+  border-radius: 7px;
+  font-weight: 700;
+  box-shadow: 0 2px 7px rgba(124, 58, 237, 0.28);
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.pi-terminal .pi-btn-inspect:hover:not(:disabled) {
+  background-color: var(--pi-inspect-hover);
+  color: #FFFFFF;
+}
+.pi-terminal .pi-btn-inspect:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.pi-terminal .pi-btn-inspect:focus-visible {
+  outline: 2px solid #C4B5FD;
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-inspect:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Navigation externe (Ardoise contrastée + flèche) */
+.pi-terminal .pi-btn-external {
+  background-color: var(--pi-ext-bg);
+  color: var(--pi-ext-text);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 7px;
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+.pi-terminal .pi-btn-external:hover:not(:disabled) {
+  background-color: var(--pi-ext-hover);
+}
+.pi-terminal .pi-btn-external:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-external:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Contrôle de dépliage */
+.pi-terminal .pi-btn-disclosure {
+  background-color: transparent;
+  color: var(--pi-text-secondary);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.pi-terminal .pi-btn-disclosure:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-btn-disclosure:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+/* Contrôle technique Niveau 4 (discret, pointillé, monospace) */
+.pi-terminal .pi-btn-tech {
+  background-color: var(--pi-tech-bg);
+  color: var(--pi-tech-text);
+  border: 1px dashed var(--pi-tech-bd);
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.pi-terminal .pi-btn-tech:hover:not(:disabled) {
+  background-color: var(--pi-tech-hover);
+  color: var(--pi-text-primary);
+  border-color: var(--pi-text-muted);
+}
+.pi-terminal .pi-btn-tech[aria-expanded="true"] {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border-style: solid;
+  border-color: var(--pi-border-strong);
+}
+.pi-terminal .pi-btn-tech:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+ * Badges : séparation stricte Analytique / Opérationnel / Proposition B-C / Alerte
+ * ========================================================================== */
+.pi-terminal .pi-badge-analytical {
+  border-radius: 9999px;
+  border-width: 1px;
+  border-style: solid;
+  font-weight: 700;
+}
+.pi-terminal .pi-badge-analytical[data-tone="strong"] { color: var(--pi-st-strong-text); background-color: var(--pi-st-strong-bg); border-color: var(--pi-st-strong-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="conditional"] { color: var(--pi-st-cond-text); background-color: var(--pi-st-cond-bg); border-color: var(--pi-st-cond-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="fragile"] { color: var(--pi-st-frag-text); background-color: var(--pi-st-frag-bg); border-color: var(--pi-st-frag-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="contradicted"] { color: var(--pi-st-contra-text); background-color: var(--pi-st-contra-bg); border-color: var(--pi-st-contra-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="insufficient"] { color: var(--pi-st-insuff-text); background-color: var(--pi-st-insuff-bg); border-color: var(--pi-st-insuff-bd); }
+
+.pi-terminal .pi-badge-op {
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pi-terminal .pi-badge-op[data-tone="retain"] { color: var(--pi-op-retain-text); background-color: var(--pi-op-retain-bg); border-color: var(--pi-op-retain-bd); }
+.pi-terminal .pi-badge-op[data-tone="refuse"] { color: var(--pi-op-refuse-text); background-color: var(--pi-op-refuse-bg); border-color: var(--pi-op-refuse-bd); }
+.pi-terminal .pi-badge-op[data-tone="none"] { color: var(--pi-op-none-text); background-color: var(--pi-op-none-bg); border-color: var(--pi-op-none-bd); }
+
+/* Proposition locale B/C — jamais assimilée à une décision opérationnelle native */
+.pi-terminal .pi-badge-proposal {
+  border-radius: 5px;
+  border: 1px dashed var(--pi-prop-bd);
+  background-color: var(--pi-prop-bg);
+  color: var(--pi-prop-text);
+  font-weight: 700;
+}
+
+.pi-terminal .pi-badge-warning {
+  border-radius: 6px;
+  border: 1px solid var(--pi-warn-bd);
+  background-color: var(--pi-warn-bg);
+  color: var(--pi-warn-text);
+  font-weight: 700;
+}
+
+/* Probabilité native : toujours neutre, jamais colorée automatiquement en vert */
+.pi-terminal .pi-prob-value {
+  color: var(--pi-text-primary);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}

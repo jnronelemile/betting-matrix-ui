@@ -64,6 +64,14 @@ import { ExpertCampaignView } from './ExpertCampaignView';
 import { ExpertReviewDrawer } from './ExpertReviewDrawer';
 import { TicketIntelligenceView } from './TicketIntelligenceView';
 import { PortfolioIntelligenceView } from './PortfolioIntelligenceView';
+import './piTheme.css';
+import {
+  PiDomainCard,
+  PiTabButton,
+  PiTechnicalButton,
+  PiWarningBadge,
+  PiWell
+} from './piPrimitives';
 
 const PAGE_SIZE = 40;
 
@@ -789,35 +797,41 @@ export function PredictionIntelligenceView({
 
   if (loadingInitial || coreCompatibility?.status === 'PENDING') {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-3 text-slate-500">
-        <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs font-mono uppercase tracking-widest">Chargement Prediction Intelligence...</span>
+      <div className="pi-terminal w-full max-w-[1680px] mx-auto">
+        <div className="pi-panel flex flex-col items-center justify-center py-16 gap-3 text-[var(--pi-text-muted)]">
+          <div className="w-6 h-6 border-2 border-[var(--pi-tab-active)] border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-mono uppercase tracking-widest">Chargement Prediction Intelligence...</span>
+        </div>
       </div>
     );
   }
 
   if (initialError) {
     return (
-      <div className="p-5 border border-rose-500/30 bg-rose-500/10 rounded-xl text-rose-700 dark:text-rose-300 text-sm flex flex-col gap-2">
-        <span className="font-bold uppercase tracking-wider text-xs">Erreur Prediction Intelligence</span>
-        <span>{initialError}</span>
+      <div className="pi-terminal w-full max-w-[1680px] mx-auto">
+        <div className="p-4 border border-rose-500/35 bg-rose-500/10 rounded-xl text-rose-700 dark:text-rose-300 text-sm flex flex-col gap-2">
+          <span className="font-bold uppercase tracking-wider text-xs">Erreur Prediction Intelligence</span>
+          <span>{initialError}</span>
+        </div>
       </div>
     );
   }
 
   if (coreCompatibility?.status === 'MISMATCH') {
     return (
-      <div className="p-5 border border-rose-500/30 bg-rose-500/10 rounded-xl text-rose-700 dark:text-rose-300 text-sm flex flex-col gap-2">
-        <span className="font-bold uppercase tracking-wider text-xs">
-          Incompatibilité Core ↔ Prediction Intelligence ({coreCompatibility.code})
-        </span>
-        <ul className="list-disc pl-5 text-xs space-y-1">
-          {coreCompatibility.reasons.map((reason, idx) => (
-            <li key={idx}>{reason}</li>
-          ))}
-        </ul>
-        <div className="text-[11px] font-mono opacity-80 pt-1 border-t border-rose-500/20">
-          Affichage bloqué (fail-closed) : aucune ligue Prediction Intelligence n&apos;est chargée tant que les identités RUN / matrice / tentative ne concordent pas.
+      <div className="pi-terminal w-full max-w-[1680px] mx-auto">
+        <div className="p-4 border border-rose-500/35 bg-rose-500/10 rounded-xl text-rose-700 dark:text-rose-300 text-sm flex flex-col gap-2">
+          <span className="font-bold uppercase tracking-wider text-xs">
+            Incompatibilité Core ↔ Prediction Intelligence ({coreCompatibility.code})
+          </span>
+          <ul className="list-disc pl-5 text-xs space-y-1">
+            {coreCompatibility.reasons.map((reason, idx) => (
+              <li key={idx}>{reason}</li>
+            ))}
+          </ul>
+          <div className="text-[11px] font-mono opacity-80 pt-1 border-t border-rose-500/20">
+            Affichage bloqué (fail-closed) : aucune ligue Prediction Intelligence n&apos;est chargée tant que les identités RUN / matrice / tentative ne concordent pas.
+          </div>
         </div>
       </div>
     );
@@ -827,39 +841,126 @@ export function PredictionIntelligenceView({
   const selectedMatchTemporal = selectedMatchObj ? classifyMatchTemporalStatus(selectedMatchObj, nowMs) : null;
   const hasLeagueProfile = Boolean(leaguePayload?.league_profile_and_mechanisms);
 
+  const navTabs = [
+    { id: 'summary', label: 'Synthèse', shortLabel: 'Synthèse', count: null },
+    {
+      id: 'explore',
+      label: 'Explorateur',
+      shortLabel: 'Explor.',
+      count: normalizedIndex?.leagues?.length ?? null
+    },
+    ...(isConsolidated
+      ? [
+          {
+            id: 'expert',
+            label: 'Campagne Experte',
+            shortLabel: 'Expert',
+            count: `${normalizedIndex?.counts?.expert_sealed ?? 0}/${normalizedIndex?.counts?.in_campaign_scope ?? 0}`
+          },
+          {
+            id: 'tickets',
+            label: 'Tickets A/B/C',
+            shortLabel: 'Tickets',
+            count: `${normalizedIndex?.counts?.unique_bc_tickets ?? 0} B/C`
+          },
+          {
+            id: 'portfolio',
+            label: 'Portefeuille',
+            shortLabel: 'Portef.',
+            count: null
+          }
+        ]
+      : [])
+  ];
+
+  const decisionAuthorityLabel = indexPayload?.decision_authority || normalizedIndex?.decisionAuthority || 'NONE';
+
   return (
-    <div className="w-full max-w-[1680px] mx-auto flex flex-col gap-3 pb-10">
-      {/* Niveau 0 : Barre de commande supérieure compacte */}
-      <header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 shadow-sm flex flex-col gap-1.5">
+    <div className="pi-terminal w-full max-w-[1680px] mx-auto flex flex-col gap-3 pb-8">
+      {/* Niveau 0 : Barre supérieure interne PI compacte (Obsidian & Cobalt Quant V2) */}
+      <header className="pi-shell px-3 py-2 flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <Brain size={16} className="text-emerald-500 shrink-0" />
-            <h1 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Prediction Intelligence
-            </h1>
-            <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-x-auto no-scrollbar max-w-full">
-              {[
-                { id: 'summary', label: 'Synthèse', shortLabel: 'Synthèse' },
-                { id: 'explore', label: 'Explorateur', shortLabel: 'Explorateur' },
-                ...(isConsolidated
-                  ? [
-                      {
-                        id: 'expert',
-                        label: `Campagne Experte (${normalizedIndex?.counts?.expert_sealed ?? 0}/${normalizedIndex?.counts?.in_campaign_scope ?? 0})`,
-                        shortLabel: `Expert (${normalizedIndex?.counts?.expert_sealed ?? 0})`
-                      },
-                      {
-                        id: 'tickets',
-                        label: `Tickets A/B/C (${normalizedIndex?.counts?.unique_bc_tickets ?? 0} B/C)`,
-                        shortLabel: `Tickets (${normalizedIndex?.counts?.unique_bc_tickets ?? 0})`
-                      },
-                      { id: 'portfolio', label: 'Portefeuille', shortLabel: 'Portefeuille' }
-                    ]
-                  : [])
-              ].map((tab) => (
-                <button
+          {/* Identité & Compteurs RUN (sans compression ni chevauchement sur mobile et desktop) */}
+          <div className="order-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 w-full sm:w-auto min-w-0">
+            <div className="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg shrink-0 border"
+                  style={{
+                    backgroundColor: 'var(--pi-dom-pi-wash)',
+                    borderColor: 'var(--pi-tab-active)',
+                    color: 'var(--pi-tab-active)'
+                  }}
+                  aria-hidden="true"
+                >
+                  <Brain size={15} />
+                </span>
+                <h1 className="text-sm font-extrabold tracking-tight text-[var(--pi-text-primary)] whitespace-nowrap">
+                  Prediction Intelligence
+                </h1>
+              </div>
+
+              {/* Bouton Audit compact sur mobile uniquement (< sm) */}
+              <div className="sm:hidden shrink-0">
+                <PiTechnicalButton
+                  expanded={showProvenancePanel}
+                  onClick={() => setShowProvenancePanel((prev) => !prev)}
+                  aria-label="Afficher ou masquer la provenance et les limites"
+                  className="px-2 py-1"
+                >
+                  <span>Audit</span>
+                </PiTechnicalButton>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+              <span className="text-[11px] font-mono text-[var(--pi-text-muted)] whitespace-nowrap">
+                <strong className="text-[var(--pi-text-primary)]">{normalizedIndex?.matchCount ?? 0}</strong> matchs ·{' '}
+                <strong className="text-[var(--pi-text-primary)]">{normalizedIndex?.leagues?.length ?? 0}</strong> ligues
+              </span>
+
+              {/* Badge d'autorité complet sur mobile (< sm) sans collision */}
+              <div className="sm:hidden shrink-0">
+                <PiWarningBadge
+                  title={`${analyticalSource.label} · Soutien qualitatif non calibré (Autorité : ${decisionAuthorityLabel})`}
+                >
+                  <span>Autorité : {decisionAuthorityLabel}</span>
+                </PiWarningBadge>
+              </div>
+            </div>
+          </div>
+
+          {/* Gouvernance compacte & contrôle technique Niveau 4 sur >= sm */}
+          <div className="order-2 2xl:order-3 hidden sm:flex items-center gap-2 shrink-0">
+            <PiWarningBadge
+              title="Soutien analytique qualitatif non calibré : ne modifie jamais les probabilités pré-match natives ni les décisions opérationnelles."
+            >
+              <span>Autorité : {decisionAuthorityLabel}</span>
+            </PiWarningBadge>
+            <PiTechnicalButton
+              expanded={showProvenancePanel}
+              onClick={() => setShowProvenancePanel((prev) => !prev)}
+            >
+              <span>Provenance &amp; Audit</span>
+            </PiTechnicalButton>
+          </div>
+
+          {/* Navigation 5 sous-vues : ligne dédiée jusqu'à xl (1280/1440px), inline sur 2xl (1920px), grille 5 col. sur mobile */}
+          <div className="order-3 2xl:order-2 w-full 2xl:w-auto min-w-0">
+            <nav
+              role="tablist"
+              aria-label="Sous-vues Prediction Intelligence"
+              className={`pi-tab-list w-full sm:w-fit ${
+                isConsolidated ? 'grid grid-cols-5 sm:inline-flex' : 'grid grid-cols-2 sm:inline-flex'
+              } items-center gap-0.5`}
+            >
+              {navTabs.map((tab) => (
+                <PiTabButton
                   key={tab.id}
-                  type="button"
+                  active={activeSubView === tab.id}
+                  count={tab.count}
+                  shortLabel={tab.shortLabel}
+                  className="px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs"
                   onClick={() => {
                     setActiveSubView(tab.id);
                     if (tab.id !== 'explore') {
@@ -871,110 +972,102 @@ export function PredictionIntelligenceView({
                       setInspectedExtractItem(null);
                     }
                   }}
-                  className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors shrink-0 ${
-                    activeSubView === tab.id
-                      ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                  }`}
                 >
-                  <span className="hidden sm:inline">{tab.label}</span>
-                  <span className="sm:hidden">{tab.shortLabel}</span>
-                </button>
+                  {tab.label}
+                </PiTabButton>
               ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
-              <strong>{normalizedIndex?.matchCount ?? 0}</strong> matchs · <strong>{normalizedIndex?.leagues?.length ?? 0}</strong> ligues
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowProvenancePanel((prev) => !prev)}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
-                showProvenancePanel
-                  ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-              }`}
-            >
-              <Info size={12} />
-              <span>Provenance &amp; Limites</span>
-            </button>
+            </nav>
           </div>
         </div>
 
-        {/* Mention permanente compacte : origine déterministe + descripteur qualitatif non calibré */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-          <span className="inline-flex items-center gap-1.5">
-            <Database size={11} className="text-emerald-500 shrink-0" />
-            <span>
-              <strong className="text-slate-700 dark:text-slate-200">{analyticalSource.label}</strong>
-              {' · '}Soutien qualitatif non calibré (Autorité : {indexPayload?.decision_authority || 'NONE'})
+        {/* Mention permanente compacte : origine déterministe + non-recalcul (préservée sans surcharge) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--pi-text-muted)] pt-1.5 border-t border-[var(--pi-border-subtle)]">
+          <span className="inline-flex items-center gap-1.5 min-w-0">
+            <Database size={12} style={{ color: 'var(--pi-dom-pi)' }} className="shrink-0" />
+            <span className="truncate">
+              <strong className="text-[var(--pi-text-secondary)]">{analyticalSource.label}</strong>
+              {' · '}Soutien qualitatif non calibré (Autorité : {decisionAuthorityLabel})
             </span>
           </span>
-          <span className="text-[10.5px] hidden md:inline">
-            Probabilités pré-match natives conservées ; aucun score recalculé.
+          <span className="hidden md:inline text-[11px] text-[var(--pi-text-muted)] shrink-0">
+            Probabilités pré-match natives conservées · Aucun recalcul client.
           </span>
         </div>
 
-        {/* Panneau technique Provenance & Limites à la demande (identifiants bruts déplacés ici) */}
+        {/* Niveau 4 : Panneau centralisé Provenance, Intégrité & Limites scientifiques */}
         {showProvenancePanel && (
-          <div className="mt-1 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex flex-col gap-1.5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 break-all">
-              <div><strong className="text-slate-800 dark:text-slate-200">schema_version:</strong> {normalizedIndex?.schemaVersion || 'N/A'}</div>
-              <div><strong className="text-slate-800 dark:text-slate-200">run_id:</strong> {normalizedIndex?.runId || 'N/A'}</div>
-              {normalizedIndex?.isConsolidated ? (
-                <>
-                  <div><strong className="text-slate-800 dark:text-slate-200">consolidation_id:</strong> {normalizedIndex.consolidationId}</div>
-                  <div><strong className="text-slate-800 dark:text-slate-200">source_analysis_id:</strong> {normalizedIndex.sourceAnalysisId}</div>
-                </>
-              ) : (
-                <div><strong className="text-slate-800 dark:text-slate-200">analysis_id:</strong> {normalizedIndex?.analysisId || 'N/A'}</div>
-              )}
-              <div><strong className="text-slate-800 dark:text-slate-200">classification:</strong> {normalizedIndex?.classification} (authority: {normalizedIndex?.decisionAuthority})</div>
-              <div>
-                <strong className="text-slate-800 dark:text-slate-200">attempt_id:</strong> {normalizedIndex?.attemptId || binding.attempt_id || 'N/A'}
-                {binding.validated_pool_count !== undefined && binding.choix_finaux_count !== undefined
-                  ? ` (Pool ${binding.validated_pool_count} / CF ${binding.choix_finaux_count})`
-                  : ''}
-              </div>
-              {normalizedIndex?.matrixSha256 && (
-                <div><strong className="text-slate-800 dark:text-slate-200">matrix_sha256:</strong> {normalizedIndex.matrixSha256}</div>
-              )}
-              {normalizedIndex?.consultationUtc && (
-                <div><strong className="text-slate-800 dark:text-slate-200">consultation_utc:</strong> {normalizedIndex.consultationUtc}</div>
-              )}
-              {coreCompatibility && (
+          <PiDomainCard
+            domain="audit"
+            title="Provenance technique, intégrité & limites scientifiques (Niveau 4)"
+            headerRight={
+              coreCompatibility ? (
+                <span className="text-[10.5px] font-mono font-bold text-[var(--pi-text-secondary)]">
+                  Core ↔ PI : {coreCompatibility.status}
+                </span>
+              ) : null
+            }
+            className="mt-0.5 overflow-hidden"
+          >
+            <div className="p-3 flex flex-col gap-2.5 text-xs">
+              <PiWell className="p-2.5 grid grid-cols-1 md:grid-cols-2 gap-1.5 font-mono text-[11px] text-[var(--pi-text-muted)] break-all">
+                <div><strong className="text-[var(--pi-text-primary)]">schema_version:</strong> {normalizedIndex?.schemaVersion || 'N/A'}</div>
+                <div><strong className="text-[var(--pi-text-primary)]">run_id:</strong> {normalizedIndex?.runId || 'N/A'}</div>
+                {normalizedIndex?.isConsolidated ? (
+                  <>
+                    <div><strong className="text-[var(--pi-text-primary)]">consolidation_id:</strong> {normalizedIndex.consolidationId}</div>
+                    <div><strong className="text-[var(--pi-text-primary)]">source_analysis_id:</strong> {normalizedIndex.sourceAnalysisId}</div>
+                  </>
+                ) : (
+                  <div><strong className="text-[var(--pi-text-primary)]">analysis_id:</strong> {normalizedIndex?.analysisId || 'N/A'}</div>
+                )}
+                <div><strong className="text-[var(--pi-text-primary)]">classification:</strong> {normalizedIndex?.classification} (authority: {normalizedIndex?.decisionAuthority})</div>
                 <div>
-                  <strong className="text-slate-800 dark:text-slate-200">Core ↔ PI:</strong>{' '}
-                  {coreCompatibility.status}
-                  {coreCompatibility.matrixSha256Verified
-                    ? ' (SHA-256 matrice vérifié)'
-                    : coreCompatibility.matrixNameMatched
-                      ? ' (nom matrice concordant ; SHA-256 non vérifié)'
-                      : ''}
-                  {coreCompatibility.unverifiableFields.length > 0
-                    ? ` · non vérifiable: ${coreCompatibility.unverifiableFields.join(', ')}`
+                  <strong className="text-[var(--pi-text-primary)]">attempt_id:</strong> {normalizedIndex?.attemptId || binding.attempt_id || 'N/A'}
+                  {binding.validated_pool_count !== undefined && binding.choix_finaux_count !== undefined
+                    ? ` (Pool ${binding.validated_pool_count} / CF ${binding.choix_finaux_count})`
                     : ''}
                 </div>
+                {normalizedIndex?.matrixSha256 && (
+                  <div><strong className="text-[var(--pi-text-primary)]">matrix_sha256:</strong> {normalizedIndex.matrixSha256}</div>
+                )}
+                {normalizedIndex?.consultationUtc && (
+                  <div><strong className="text-[var(--pi-text-primary)]">consultation_utc:</strong> {normalizedIndex.consultationUtc}</div>
+                )}
+                {coreCompatibility && (
+                  <div>
+                    <strong className="text-[var(--pi-text-primary)]">Core ↔ PI:</strong>{' '}
+                    {coreCompatibility.status}
+                    {coreCompatibility.matrixSha256Verified
+                      ? ' (SHA-256 matrice vérifié)'
+                      : coreCompatibility.matrixNameMatched
+                        ? ' (nom matrice concordant ; SHA-256 non vérifié)'
+                        : ''}
+                    {coreCompatibility.unverifiableFields.length > 0
+                      ? ` · non vérifiable: ${coreCompatibility.unverifiableFields.join(', ')}`
+                      : ''}
+                  </div>
+                )}
+              </PiWell>
+
+              {normalizedIndex?.isConsolidated && (
+                <div className="text-[11px] text-[var(--pi-text-muted)]">
+                  <strong className="text-[var(--pi-text-secondary)]">Note contrat consolidé :</strong> le bloc descriptif <code>league_profile_and_mechanisms</code> n&apos;est pas fourni par <code>pi_run_consolidated_league/1.0</code> (non reconstruit côté client).
+                </div>
+              )}
+
+              <div className="text-[11px] text-[var(--pi-text-secondary)]">
+                <strong>Disclaimer :</strong> {normalizedSummary?.disclaimer || 'N/A'}
+              </div>
+
+              {normalizedSummary?.informationalLimits?.length > 0 && (
+                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[var(--pi-text-muted)]">
+                  {normalizedSummary.informationalLimits.map((lim, idx) => (
+                    <li key={idx}>{lim}</li>
+                  ))}
+                </ul>
               )}
             </div>
-            {normalizedIndex?.isConsolidated && (
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                <strong>Note contrat consolidé :</strong> le bloc descriptif <code>league_profile_and_mechanisms</code> n&apos;est pas fourni par <code>pi_run_consolidated_league/1.0</code> (non reconstruit côté client).
-              </div>
-            )}
-            <div className="text-[11px] text-slate-600 dark:text-slate-400">
-              <strong>Disclaimer :</strong> {normalizedSummary?.disclaimer || 'N/A'}
-            </div>
-            {normalizedSummary?.informationalLimits?.length > 0 && (
-              <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-600 dark:text-slate-400">
-                {normalizedSummary.informationalLimits.map((lim, idx) => (
-                  <li key={idx}>{lim}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          </PiDomainCard>
         )}
       </header>
 
