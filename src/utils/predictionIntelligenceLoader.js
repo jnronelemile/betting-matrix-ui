@@ -178,6 +178,19 @@ const memoryCache = {
   inFlight: new Map()
 };
 
+const cacheInvalidationListeners = new Set();
+
+/**
+ * Enregistre un hook d'invalidation de cache secondaire (sans import circulaire).
+ */
+export function registerPredictionIntelligenceCacheInvalidator(listener) {
+  if (typeof listener !== 'function') return () => {};
+  cacheInvalidationListeners.add(listener);
+  return () => {
+    cacheInvalidationListeners.delete(listener);
+  };
+}
+
 /**
  * Réinitialise les caches mémoire (utile en test ou lors d'un rafraîchissement).
  */
@@ -186,6 +199,13 @@ export function clearPredictionIntelligenceCache() {
   memoryCache.summaryByKey.clear();
   memoryCache.leagueByKey.clear();
   memoryCache.inFlight.clear();
+  for (const listener of cacheInvalidationListeners) {
+    try {
+      listener(null);
+    } catch {
+      // Ne pas interrompre la réinitialisation du cache principal
+    }
+  }
 }
 
 /**
@@ -215,6 +235,13 @@ export function invalidatePredictionIntelligenceCache(baseUrl = null) {
   for (const key of Array.from(memoryCache.inFlight.keys())) {
     if (key.includes(`::${cleanBase}`)) {
       memoryCache.inFlight.delete(key);
+    }
+  }
+  for (const listener of cacheInvalidationListeners) {
+    try {
+      listener(cleanBase);
+    } catch {
+      // Ne pas interrompre l'invalidation du cache principal
     }
   }
 }

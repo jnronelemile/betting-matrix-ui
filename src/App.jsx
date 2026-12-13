@@ -1557,6 +1557,10 @@ export default function App() {
                   attemptId: sessionMetadata?.attemptId || null,
                   attemptIdProvenance: sessionMetadata?.attemptIdProvenance || 'UNAVAILABLE'
                 }}
+                onNavigateToCoreTickets={() => {
+                  setCurrentMainView('hub');
+                  setSelectedLeague(MASTER_HUB_LEAGUE);
+                }}
               />
             </div>
           ) : currentMainView === 'hub' || selectedLeague.id === 'TICKETS' ? (

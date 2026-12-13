@@ -9,6 +9,7 @@ import {
   InspectorMechanismsSection,
   InspectorSeriesAndRelaySection,
   InspectorPostInferenceAndOpsSection,
+  InspectorExpertJudgmentSection,
   InspectorPersistedAiSection,
   InspectorTechnicalAccordion
 } from './PredictionInspectorSections';
@@ -26,7 +27,12 @@ export function PredictionInspectorDrawer({
   totalCount = 0,
   onInspectInExplorer = null,
   onJumpToPrediction = null,
-  targetOutOfScopeNote = null
+  targetOutOfScopeNote = null,
+  isConsolidated = false,
+  expertContext = null,
+  expertOverlayLoaded = false,
+  expertOverlayLoading = false,
+  onRequestExpertOverlay = null
 }) {
   const [showTechnical, setShowTechnical] = useState(false);
 
@@ -150,6 +156,14 @@ export function PredictionInspectorDrawer({
           <InspectorSeriesAndRelaySection norm={norm} />
 
           <InspectorPostInferenceAndOpsSection norm={norm} />
+
+          <InspectorExpertJudgmentSection
+            expertContext={expertContext}
+            isConsolidated={isConsolidated}
+            expertOverlayLoaded={expertOverlayLoaded}
+            expertOverlayLoading={expertOverlayLoading}
+            onRequestExpertOverlay={onRequestExpertOverlay}
+          />
 
           <InspectorPersistedAiSection analyticalSource={analyticalSource} />
 

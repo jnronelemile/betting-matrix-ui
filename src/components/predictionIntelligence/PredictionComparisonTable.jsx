@@ -86,6 +86,13 @@ function renderMarketIcon(item) {
   return <Trophy size={13} className="text-slate-400 shrink-0" />;
 }
 
+const COVERAGE_VARIANT = {
+  COMPOSED: 'success',
+  SEALED_NOT_COMPOSED: 'warning',
+  PENDING_IN_SCOPE: 'info',
+  OUTSIDE_SCOPE: 'default'
+};
+
 export function PredictionComparisonTable({
   displayedItems = [],
   totalFilteredCount = 0,
@@ -98,7 +105,8 @@ export function PredictionComparisonTable({
   focusedPredictionKey = null,
   onSelectPrediction,
   onFocusMatch = null,
-  singleMatchSelected = false
+  singleMatchSelected = false,
+  matchOverlaysByMatchId = null
 }) {
   const groupedMatches = useMemo(
     () => groupPredictionsForComparison(displayedItems),
@@ -165,6 +173,11 @@ export function PredictionComparisonTable({
                   <Badge variant={TEMPORAL_VARIANT[temporal.code] || 'default'}>{temporal.label}</Badge>
                   {matchGroup.liveEligibilityReason === 'PAST_KICKOFF' && (
                     <Badge variant="default">RUN: PAST_KICKOFF</Badge>
+                  )}
+                  {matchOverlaysByMatchId?.[matchGroup.matchId]?.coverage_status && (
+                    <Badge variant={COVERAGE_VARIANT[matchOverlaysByMatchId[matchGroup.matchId].coverage_status] || 'default'}>
+                      Expert: {matchOverlaysByMatchId[matchGroup.matchId].coverage_status}
+                    </Badge>
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">

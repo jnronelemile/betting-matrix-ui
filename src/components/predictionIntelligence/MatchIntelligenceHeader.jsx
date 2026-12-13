@@ -24,6 +24,13 @@ const TEMPORAL_VARIANT = {
   SCHEDULE_UNAVAILABLE: 'warning'
 };
 
+const COVERAGE_VARIANT = {
+  COMPOSED: 'success',
+  SEALED_NOT_COMPOSED: 'warning',
+  PENDING_IN_SCOPE: 'info',
+  OUTSIDE_SCOPE: 'default'
+};
+
 export function MatchIntelligenceHeader({
   match,
   teams,
@@ -35,7 +42,13 @@ export function MatchIntelligenceHeader({
   onSelectFamily,
   onJumpToPrediction,
   showMatchContext = false,
-  onToggleMatchContext
+  onToggleMatchContext,
+  campaignOverlay = null,
+  expertOverlayLoaded = false,
+  expertOverlayLoading = false,
+  onRequestExpertOverlay = null,
+  onOpenMatchReview = null,
+  onGoToTickets = null
 }) {
   const [rankingMode, setRankingMode] = useState('global'); // 'global' | 'OVER' | 'UNDER'
   const [showFiDetails, setShowFiDetails] = useState(false);
@@ -90,6 +103,11 @@ export function MatchIntelligenceHeader({
           {match.live_eligibility_reason === 'PAST_KICKOFF' && (
             <Badge variant="default">RUN: PAST_KICKOFF</Badge>
           )}
+          {campaignOverlay?.coverage_status && (
+            <Badge variant={COVERAGE_VARIANT[campaignOverlay.coverage_status] || 'default'}>
+              Expert: {campaignOverlay.coverage_status}
+            </Badge>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -120,6 +138,64 @@ export function MatchIntelligenceHeader({
           </button>
         </div>
       </div>
+
+      {/* Niveau A.0 — Overlay Campagne Experte du match (0 octet supplémentaire via pi_campaign_overlay_by_match_id) */}
+      {campaignOverlay && (
+        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-slate-600 dark:text-slate-400 font-mono">
+            <span>
+              Campagne:{' '}
+              <strong className="text-slate-800 dark:text-slate-200">{campaignOverlay.coverage_status}</strong>
+            </span>
+            {campaignOverlay.bc_ticket_ids?.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onGoToTickets?.()}
+                className="px-1.5 py-0.5 rounded bg-indigo-500/12 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-bold hover:underline"
+              >
+                {campaignOverlay.bc_ticket_ids.length} ticket(s) B/C lié(s)
+              </button>
+            )}
+            {campaignOverlay.c_discovery_decision_counts &&
+              Object.keys(campaignOverlay.c_discovery_decision_counts).length > 0 && (
+                <span>
+                  Découv. C:{' '}
+                  {Object.entries(campaignOverlay.c_discovery_decision_counts)
+                    .map(([k, v]) => `${k}:${v}`)
+                    .join(' · ')}
+                </span>
+              )}
+          </div>
+
+          {(campaignOverlay.coverage_status === 'COMPOSED' ||
+            campaignOverlay.coverage_status === 'SEALED_NOT_COMPOSED') && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {onRequestExpertOverlay && !expertOverlayLoaded && (
+                <button
+                  type="button"
+                  disabled={expertOverlayLoading}
+                  onClick={() => onRequestExpertOverlay(match.match_id)}
+                  className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[11px] font-semibold transition-colors"
+                >
+                  {expertOverlayLoading ? 'Chargement expert...' : 'Charger overlay expert'}
+                </button>
+              )}
+              {expertOverlayLoaded && (
+                <Badge variant="success">Overlay expert actif</Badge>
+              )}
+              {onOpenMatchReview && (
+                <button
+                  type="button"
+                  onClick={() => onOpenMatchReview({ match_id: match.match_id, league_slug: match.league_slug || null, status: campaignOverlay.coverage_status })}
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold border border-slate-200 dark:border-slate-700"
+                >
+                  Ouvrir revue scellée
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Niveau A.1 — Total Ranking 2.0 & Classements directionnels Over/Under */}
       {rankingModel.available && (

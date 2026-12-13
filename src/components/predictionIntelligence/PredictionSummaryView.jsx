@@ -25,7 +25,10 @@ export function PredictionSummaryView({
   selectedPredictionKey,
   onSelectExtract,
   onInspectInExplorer,
-  onGoToExplorer
+  onGoToExplorer,
+  onGoToExpert = null,
+  onGoToTickets = null,
+  onGoToPortfolio = null
 }) {
   const [summaryListTab, setSummaryListTab] = useState('well_supported'); // 'well_supported' | 'fragile' | 'divergences'
   const [summaryScopeFilter, setSummaryScopeFilter] = useState('ALL'); // 'ALL' | 'STATISTICAL' | 'CLASSIC'
@@ -92,9 +95,97 @@ export function PredictionSummaryView({
   const poolCount = binding.validated_pool_count ?? 0;
   const choixCount = binding.choix_finaux_count ?? 0;
   const filteredOutCount = Math.max(0, poolCount - choixCount);
+  const campaignSummary = normIndex?.isConsolidated ? summaryPayload?.pi_campaign_summary || null : null;
+  const campaignCounts = campaignSummary?.counts || normIndex?.counts || null;
+  const campaignWarnings = Array.isArray(campaignSummary?.warnings) ? campaignSummary.warnings : [];
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Bandeau synthétique Campagne Experte / A-B-C / Portefeuille (contrat consolidé uniquement, 0 octet réseau supplémentaire) */}
+      {campaignSummary && campaignCounts && (
+        <div className="bg-white dark:bg-slate-900 border border-indigo-500/30 rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                Campagne Consolidée — Expert, Tickets A/B/C &amp; Portefeuille
+              </span>
+              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-300">
+                decision_authority: NONE
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1">
+              {campaignWarnings.map((w) => (
+                <span
+                  key={w}
+                  className="px-1.5 py-0.5 rounded bg-amber-500/12 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-mono text-[9.5px] font-bold"
+                >
+                  {w}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-1.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Couverture Experte</div>
+              <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 flex flex-wrap gap-x-2 gap-y-0.5">
+                <span><strong className="text-emerald-600 dark:text-emerald-400">{campaignCounts.composed_in_generations ?? 0}</strong> composés</span>
+                <span><strong className="text-amber-600 dark:text-amber-400">{campaignCounts.sealed_not_composed ?? 0}</strong> scellés non comp.</span>
+                <span><strong>{campaignCounts.pending_in_scope ?? 0}</strong> en attente</span>
+                <span><strong>{campaignCounts.outside_scope ?? 0}</strong> hors scope</span>
+              </div>
+              {onGoToExpert && (
+                <button
+                  type="button"
+                  onClick={onGoToExpert}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline self-start"
+                >
+                  <span>Ouvrir Campagne Experte</span>
+                  <ArrowRight size={12} />
+                </button>
+              )}
+            </div>
+
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-1.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Voies A / B / C &amp; Découvertes</div>
+              <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 flex flex-wrap gap-x-2.5 gap-y-0.5">
+                <span>Baseline A: <strong>{campaignCounts.baseline_a_operational_tickets ?? '—'}</strong></span>
+                <span>B/C uniques: <strong className="text-indigo-600 dark:text-indigo-400">{campaignCounts.unique_bc_tickets ?? 0}</strong></span>
+                <span>Découv. C: <strong>{campaignCounts.discoveries_selected ?? 0}</strong> sel. / <strong>{campaignCounts.discoveries_qualified ?? 0}</strong> qual.</span>
+              </div>
+              {onGoToTickets && (
+                <button
+                  type="button"
+                  onClick={onGoToTickets}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline self-start"
+                >
+                  <span>Ouvrir Tickets A/B/C &amp; Découvertes</span>
+                  <ArrowRight size={12} />
+                </button>
+              )}
+            </div>
+
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-1.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Portefeuille Consultatif</div>
+              <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 flex flex-wrap gap-x-2.5 gap-y-0.5">
+                <span>Générations: <strong>{campaignCounts.verified_generations ?? 0}</strong></span>
+                <span>Inter-vagues: <strong className="text-amber-600 dark:text-amber-400">{campaignSummary.cross_wave_portfolio_status || 'NOT_CHAINED'}</strong></span>
+                <span>Hist.: <strong>{campaignCounts.historical_singles ?? 0}</strong></span>
+              </div>
+              {onGoToPortfolio && (
+                <button
+                  type="button"
+                  onClick={onGoToPortfolio}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline self-start"
+                >
+                  <span>Ouvrir Portefeuille</span>
+                  <ArrowRight size={12} />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       {/* 4 tuiles KPI analytiques compactes */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col justify-between gap-2">

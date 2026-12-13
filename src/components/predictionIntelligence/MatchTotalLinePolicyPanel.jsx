@@ -13,6 +13,7 @@ import {
   getTierBadgeMeta
 } from '../../utils/predictionIntelligencePresentation';
 import { buildMatchTotalLinePolicyModel } from '../../utils/predictionIntelligencePostInference';
+import { parseStrictCanonicalLine } from '../../utils/predictionIntelligenceExpertModels';
 
 /**
  * Restitue le badge de jugement déterministe PI-J3 sans confondre `SUPPORTED`
@@ -28,11 +29,19 @@ function getLineProposalJudgmentMeta(judgment) {
   return getTierBadgeMeta(judgment);
 }
 
-function MarketLinePolicyCard({ market, isFocused = false }) {
+function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null }) {
   const [showConfrontations, setShowConfrontations] = useState(false);
   const [showAbstentions, setShowAbstentions] = useState(false);
 
   const nativeProb = formatNativeProbability(market.nativeProbability);
+
+  const lookupExpertForLine = (direction, line) => {
+    if (!expertOverlay?.available || !market.family || !direction) return null;
+    const parsed = parseStrictCanonicalLine(line);
+    if (!parsed.valid) return null;
+    const key = `${market.family}::${direction}::${parsed.normalized}`;
+    return expertOverlay.byFamilyLineDir?.get(key) || null;
+  };
 
   return (
     <div
@@ -160,6 +169,70 @@ function MarketLinePolicyCard({ market, isFocused = false }) {
                     ))}
                   </div>
                 )}
+
+                {/* Overlay Expert séparé du jugement déterministe (chargé à la demande) */}
+                {(() => {
+                  const expBucket = lookupExpertForLine(prop.direction, prop.line);
+                  if (!expBucket) return null;
+                  if (expBucket.status === 'AMBIGUOUS_COLLISION') {
+                    return (
+                      <div className="mt-1 p-1.5 rounded bg-rose-500/10 border border-rose-500/30 text-[10px] text-rose-700 dark:text-rose-300 font-mono">
+                        Collision d&apos;overlay expert ({expBucket.entries.length} entrées pour {market.family} {prop.direction} {prop.line}).
+                      </div>
+                    );
+                  }
+                  const exp = expBucket.primary;
+                  if (!exp) return null;
+                  const expTier = exp.expertJudgment?.support ? getTierBadgeMeta(exp.expertJudgment.support) : null;
+                  return (
+                    <div className="mt-1 pt-1.5 border-t border-indigo-500/20 flex flex-col gap-1 text-[10.5px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono text-[9.5px] font-bold uppercase text-indigo-700 dark:text-indigo-300">
+                          Expert ({exp.expertStatus || 'N/A'})
+                        </span>
+                        {expTier && (
+                          <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${expTier.className}`}>
+                            {exp.expertJudgment.support}
+                          </span>
+                        )}
+                        {exp.expertJudgment?.model_comparison && (
+                          <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[9.5px] text-slate-600 dark:text-slate-300">
+                            Modèle: {exp.expertJudgment.model_comparison}
+                          </span>
+                        )}
+                        {exp.nativeAdmission && (
+                          <span className="font-mono text-[9.5px] text-slate-500">
+                            Adm. HUB: {exp.nativeAdmission}
+                          </span>
+                        )}
+                        {exp.discoveryAdmission?.decision && (
+                          <span className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9.5px] font-bold text-sky-700 dark:text-sky-300">
+                            Découv. C: {exp.discoveryAdmission.decision}
+                          </span>
+                        )}
+                      </div>
+                      {exp.expertJudgment?.verdict && (
+                        <div className="text-slate-600 dark:text-slate-300 leading-snug">
+                          {exp.expertJudgment.verdict}
+                        </div>
+                      )}
+                      {exp.expertPreferences?.length > 0 && (
+                        <div className="flex flex-col gap-0.5">
+                          {exp.expertPreferences.map((pref, pIdx) => (
+                            <div
+                              key={`pref_${pIdx}`}
+                              className="p-1.5 rounded bg-indigo-500/8 border border-indigo-500/20 text-[10px] text-indigo-900 dark:text-indigo-200"
+                            >
+                              <strong className="font-mono">{pref.preference}</strong>
+                              {pref.target_event ? ` (${pref.target_event.direction} ${pref.target_event.line})` : ''}
+                              {pref.claim ? ` — ${pref.claim}` : ''}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             );
           })}
@@ -277,7 +350,14 @@ function MarketLinePolicyCard({ market, isFocused = false }) {
   );
 }
 
-export function MatchTotalLinePolicyPanel({ match, focusedFamily = null }) {
+export function MatchTotalLinePolicyPanel({
+  match,
+  focusedFamily = null,
+  expertOverlay = null,
+  expertOverlayLoading = false,
+  canLoadExpertOverlay = false,
+  onRequestExpertOverlay = null
+}) {
   const model = useMemo(() => buildMatchTotalLinePolicyModel(match), [match]);
   if (!model.available) return null;
 
@@ -289,8 +369,23 @@ export function MatchTotalLinePolicyPanel({ match, focusedFamily = null }) {
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
             Match Total Line Policy — Comparaison Lignes Natives &amp; Dérivées
           </h3>
+          {expertOverlay?.available && (
+            <span className="px-1.5 py-0.5 rounded bg-indigo-500/12 border border-indigo-500/30 font-mono text-[9.5px] font-bold text-indigo-700 dark:text-indigo-300">
+              Overlay Expert: {expertOverlay.awaitingComposition ? 'SEALED_NOT_COMPOSED' : 'COMPOSED'}
+            </span>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-slate-500">
+          {canLoadExpertOverlay && !expertOverlay?.available && onRequestExpertOverlay && (
+            <button
+              type="button"
+              disabled={expertOverlayLoading}
+              onClick={() => onRequestExpertOverlay(match.match_id)}
+              className="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-sans font-semibold text-[10.5px]"
+            >
+              {expertOverlayLoading ? 'Chargement expert...' : 'Afficher jugements & préférences experts'}
+            </button>
+          )}
           <span className="px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300">
             LINE_UNVERIFIED (dérivées)
           </span>
@@ -308,6 +403,7 @@ export function MatchTotalLinePolicyPanel({ match, focusedFamily = null }) {
             key={`${market.family || 'mkt'}_${idx}`}
             market={market}
             isFocused={Boolean(focusedFamily && focusedFamily === market.family)}
+            expertOverlay={expertOverlay}
           />
         ))}
       </div>

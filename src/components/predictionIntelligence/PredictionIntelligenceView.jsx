@@ -49,6 +49,21 @@ import {
   isDirectTargetValidForContext,
   buildMatchTotalLinePolicyModel
 } from '../../utils/predictionIntelligencePostInference';
+import {
+  loadConsolidatedArtifact
+} from '../../utils/predictionIntelligenceConsolidatedLoader';
+import {
+  indexSealedReviews,
+  indexCatalogueB,
+  indexCatalogueC,
+  indexDiscoveries,
+  resolvePredictionExpertContext,
+  resolveMatchTotalExpertOverlay
+} from '../../utils/predictionIntelligenceExpertModels';
+import { ExpertCampaignView } from './ExpertCampaignView';
+import { ExpertReviewDrawer } from './ExpertReviewDrawer';
+import { TicketIntelligenceView } from './TicketIntelligenceView';
+import { PortfolioIntelligenceView } from './PortfolioIntelligenceView';
 
 const PAGE_SIZE = 40;
 
@@ -59,8 +74,11 @@ const TEMPORAL_VARIANT = {
   SCHEDULE_UNAVAILABLE: 'warning'
 };
 
-export function PredictionIntelligenceView({ coreSession = null } = {}) {
-  const [activeSubView, setActiveSubView] = useState('summary'); // 'summary' | 'explore'
+export function PredictionIntelligenceView({
+  coreSession = null,
+  onNavigateToCoreTickets = null
+} = {}) {
+  const [activeSubView, setActiveSubView] = useState('summary'); // 'summary' | 'explore' | 'expert' | 'tickets' | 'portfolio'
   const [showProvenancePanel, setShowProvenancePanel] = useState(false);
 
   const [indexPayload, setIndexPayload] = useState(null);
@@ -72,6 +90,9 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
   const [leaguePayload, setLeaguePayload] = useState(null);
   const [loadingLeague, setLoadingLeague] = useState(false);
   const [leagueError, setLeagueError] = useState(null);
+
+  const [artifactsState, setArtifactsState] = useState({});
+  const [reviewedMatchTarget, setReviewedMatchTarget] = useState(null);
 
   const [filters, setFilters] = useState(INITIAL_PI_FILTERS);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
@@ -92,6 +113,8 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
   const indexReqIdRef = useRef(0);
   const leagueReqIdRef = useRef(0);
   const leagueAbortRef = useRef(null);
+  const artifactAbortsRef = useRef({});
+  const artifactReqIdsRef = useRef({});
   const activePubRef = useRef({ runId: null, publicationId: null });
   const loadedLeagueMetaRef = useRef({ slug: null, runId: null, publicationId: null });
 
@@ -117,6 +140,13 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
       leagueAbortRef.current.abort();
       leagueAbortRef.current = null;
     }
+    for (const ctrl of Object.values(artifactAbortsRef.current)) {
+      ctrl?.abort?.();
+    }
+    artifactAbortsRef.current = {};
+    artifactReqIdsRef.current = {};
+    setArtifactsState({});
+    setReviewedMatchTarget(null);
     leagueReqIdRef.current += 1;
     loadedLeagueMetaRef.current = { slug: null, runId: null, publicationId: null };
     setLeaguePayload(null);
@@ -195,6 +225,153 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
   const isCoreBlocked =
     Boolean(coreCompatibility) &&
     (coreCompatibility.status === 'MISMATCH' || coreCompatibility.status === 'PENDING');
+
+  const isConsolidated = Boolean(normalizedIndex?.isConsolidated);
+
+  // Chargeur paresseux sécurisé (fail-closed + anti-race) pour les 8 artefacts consolidés Lot 3
+  const loadArtifact = useCallback(
+    async (artifactKey, { forceReload = false } = {}) => {
+      if (!indexPayload || !isConsolidated || isCoreBlocked) return null;
+      const existing = artifactsState[artifactKey];
+      if (!forceReload && (existing?.loading || existing?.data || existing?.error)) {
+        return existing?.data || null;
+      }
+
+      if (artifactAbortsRef.current[artifactKey]) {
+        artifactAbortsRef.current[artifactKey].abort();
+      }
+      const controller = new AbortController();
+      artifactAbortsRef.current[artifactKey] = controller;
+      const reqId = (artifactReqIdsRef.current[artifactKey] || 0) + 1;
+      artifactReqIdsRef.current[artifactKey] = reqId;
+
+      const expectedRunId = activePubRef.current.runId;
+      const expectedPubId = activePubRef.current.publicationId;
+
+      setArtifactsState((prev) => ({
+        ...prev,
+        [artifactKey]: {
+          loading: true,
+          error: null,
+          data: forceReload ? null : prev[artifactKey]?.data || null,
+          integrity: forceReload ? null : prev[artifactKey]?.integrity || null
+        }
+      }));
+
+      try {
+        const res = await loadConsolidatedArtifact(indexPayload, artifactKey, {
+          signal: controller.signal,
+          forceReload
+        });
+        if (
+          artifactReqIdsRef.current[artifactKey] !== reqId ||
+          activePubRef.current.runId !== expectedRunId ||
+          activePubRef.current.publicationId !== expectedPubId
+        ) {
+          return null;
+        }
+        setArtifactsState((prev) => ({
+          ...prev,
+          [artifactKey]: {
+            loading: false,
+            error: null,
+            data: res.data,
+            integrity: res.integrity
+          }
+        }));
+        return res.data;
+      } catch (err) {
+        if (err?.name === 'AbortError') return null;
+        if (artifactReqIdsRef.current[artifactKey] === reqId) {
+          setArtifactsState((prev) => ({
+            ...prev,
+            [artifactKey]: {
+              loading: false,
+              error: err?.message || `Impossible de charger ${artifactKey}.`,
+              data: null,
+              integrity: err?.details || null
+            }
+          }));
+        }
+        return null;
+      }
+    },
+    [indexPayload, isConsolidated, isCoreBlocked, artifactsState]
+  );
+
+  // Bloque et annule les artefacts Lot 3 en cas de divergence Core ↔ PI ou contrat historique
+  useEffect(() => {
+    if (isCoreBlocked || !isConsolidated) {
+      for (const ctrl of Object.values(artifactAbortsRef.current)) {
+        ctrl?.abort?.();
+      }
+      artifactAbortsRef.current = {};
+      setArtifactsState({});
+      setReviewedMatchTarget(null);
+      if (!isConsolidated && activeSubView !== 'summary' && activeSubView !== 'explore') {
+        setActiveSubView('summary');
+      }
+    }
+  }, [isCoreBlocked, isConsolidated, activeSubView]);
+
+  // Chargement paresseux Palier 1 à l'ouverture des sous-vues dédiées (jamais catalogue_c)
+  useEffect(() => {
+    if (!indexPayload || !isConsolidated || isCoreBlocked) return;
+    if (activeSubView === 'expert') {
+      loadArtifact('coverage');
+    } else if (activeSubView === 'tickets') {
+      loadArtifact('tickets');
+      loadArtifact('discoveries');
+      loadArtifact('portfolio');
+    } else if (activeSubView === 'portfolio') {
+      loadArtifact('portfolio');
+    }
+  }, [activeSubView, indexPayload, isConsolidated, isCoreBlocked, loadArtifact]);
+
+  const handleRequestExpertOverlay = useCallback(() => {
+    if (!isConsolidated || isCoreBlocked) return;
+    loadArtifact('sealed_reviews');
+    loadArtifact('match_total_overview');
+    loadArtifact('catalogue_b');
+    loadArtifact('discoveries');
+  }, [isConsolidated, isCoreBlocked, loadArtifact]);
+
+  const handleOpenMatchReview = useCallback(
+    (matchTarget) => {
+      if (!matchTarget?.match_id || !isConsolidated || isCoreBlocked) return;
+      setReviewedMatchTarget(matchTarget);
+      loadArtifact('sealed_reviews');
+      if (matchTarget.status === 'COMPOSED') {
+        loadArtifact('match_total_overview');
+      }
+    },
+    [isConsolidated, isCoreBlocked, loadArtifact]
+  );
+
+  const handleOpenMatchInExplorer = useCallback(
+    (leagueSlug, matchId) => {
+      if (!indexPayload || !leagueSlug) return;
+      const entry = resolveLeagueEntry(indexPayload, leagueSlug);
+      if (!entry) return;
+      if (entry.slug !== selectedSlug) {
+        loadedLeagueMetaRef.current = { slug: null, runId: null, publicationId: null };
+        setLeaguePayload(null);
+        setLeagueError(null);
+        setSelectedSlug(entry.slug);
+      }
+      setActiveSubView('explore');
+      setShowLinePolicy(false);
+      setFocusedLineFamily(null);
+      setInspectedPredictionKey(null);
+      setInspectedDirectTarget(null);
+      setFilters({
+        ...INITIAL_PI_FILTERS,
+        matchId: matchId || 'ALL',
+        temporalMode: 'all'
+      });
+    },
+    [indexPayload, selectedSlug]
+  );
 
   // Chargement paresseux d'une seule ligue uniquement lorsque l'onglet Exploration est actif
   const loadLeagueBySlug = useCallback(async (slug, idx) => {
@@ -283,6 +460,9 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     return () => {
       if (leagueAbortRef.current) {
         leagueAbortRef.current.abort();
+      }
+      for (const ctrl of Object.values(artifactAbortsRef.current)) {
+        ctrl?.abort?.();
       }
     };
   }, []);
@@ -542,6 +722,71 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
     [selectedMatchObj]
   );
 
+  // Indexation O(1) à la demande des artefacts Lot 3 chargés
+  const sealedReviewsIndex = useMemo(
+    () => (artifactsState.sealed_reviews?.data ? indexSealedReviews(artifactsState.sealed_reviews.data) : null),
+    [artifactsState.sealed_reviews?.data]
+  );
+
+  const catalogueBIndex = useMemo(
+    () => (artifactsState.catalogue_b?.data ? indexCatalogueB(artifactsState.catalogue_b.data) : null),
+    [artifactsState.catalogue_b?.data]
+  );
+
+  const catalogueCIndex = useMemo(
+    () => (artifactsState.catalogue_c?.data ? indexCatalogueC(artifactsState.catalogue_c.data) : null),
+    [artifactsState.catalogue_c?.data]
+  );
+
+  const discoveriesIndex = useMemo(
+    () => (artifactsState.discoveries?.data ? indexDiscoveries(artifactsState.discoveries.data) : null),
+    [artifactsState.discoveries?.data]
+  );
+
+  const matchOverlaysByMatchId = useMemo(
+    () => (isConsolidated ? leaguePayload?.pi_campaign_overlay_by_match_id || null : null),
+    [isConsolidated, leaguePayload]
+  );
+
+  const selectedMatchCampaignOverlay = useMemo(() => {
+    if (!selectedMatchObj || !matchOverlaysByMatchId) return null;
+    return matchOverlaysByMatchId[selectedMatchObj.match_id] || null;
+  }, [selectedMatchObj, matchOverlaysByMatchId]);
+
+  const expertOverlayLoaded = Boolean(artifactsState.sealed_reviews?.data);
+  const expertOverlayLoading = Boolean(
+    artifactsState.sealed_reviews?.loading || artifactsState.match_total_overview?.loading
+  );
+
+  const selectedMatchTotalExpertOverlay = useMemo(() => {
+    if (!selectedMatchObj || !isConsolidated) return null;
+    if (!artifactsState.match_total_overview?.data && !sealedReviewsIndex) return null;
+    return resolveMatchTotalExpertOverlay(selectedMatchObj.match_id, {
+      mtoDoc: artifactsState.match_total_overview?.data || null,
+      sealedReviewsIndex
+    });
+  }, [selectedMatchObj, isConsolidated, artifactsState.match_total_overview?.data, sealedReviewsIndex]);
+
+  const inspectedExpertContext = useMemo(() => {
+    if (!isConsolidated || !inspectedExplorerItem) return null;
+    const matchId = inspectedExplorerItem._matchId || inspectedExplorerItem.match_id || null;
+    return resolvePredictionExpertContext(inspectedExplorerItem, {
+      matchOverlay: matchId ? matchOverlaysByMatchId?.[matchId] || null : null,
+      sealedReviewsIndex,
+      catalogueBIndex,
+      discoveriesIndex,
+      catalogueCIndex
+    });
+  }, [
+    isConsolidated,
+    inspectedExplorerItem,
+    matchOverlaysByMatchId,
+    sealedReviewsIndex,
+    catalogueBIndex,
+    discoveriesIndex,
+    catalogueCIndex
+  ]);
+
   if (loadingInitial || coreCompatibility?.status === 'PENDING') {
     return (
       <div className="flex flex-col items-center justify-center py-20 gap-3 text-slate-500">
@@ -592,37 +837,50 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             <h1 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
               Prediction Intelligence
             </h1>
-            <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSubView('summary');
-                  setInspectedPredictionKey(null);
-                  setInspectedDirectTarget(null);
-                  setTargetResolutionNotice(null);
-                }}
-                className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${
-                  activeSubView === 'summary'
-                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Synthèse
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSubView('explore');
-                  setInspectedExtractItem(null);
-                }}
-                className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${
-                  activeSubView === 'explore'
-                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Explorateur
-              </button>
+            <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-x-auto no-scrollbar max-w-full">
+              {[
+                { id: 'summary', label: 'Synthèse', shortLabel: 'Synthèse' },
+                { id: 'explore', label: 'Explorateur', shortLabel: 'Explorateur' },
+                ...(isConsolidated
+                  ? [
+                      {
+                        id: 'expert',
+                        label: `Campagne Experte (${normalizedIndex?.counts?.expert_sealed ?? 0}/${normalizedIndex?.counts?.in_campaign_scope ?? 0})`,
+                        shortLabel: `Expert (${normalizedIndex?.counts?.expert_sealed ?? 0})`
+                      },
+                      {
+                        id: 'tickets',
+                        label: `Tickets A/B/C (${normalizedIndex?.counts?.unique_bc_tickets ?? 0} B/C)`,
+                        shortLabel: `Tickets (${normalizedIndex?.counts?.unique_bc_tickets ?? 0})`
+                      },
+                      { id: 'portfolio', label: 'Portefeuille', shortLabel: 'Portefeuille' }
+                    ]
+                  : [])
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveSubView(tab.id);
+                    if (tab.id !== 'explore') {
+                      setInspectedPredictionKey(null);
+                      setInspectedDirectTarget(null);
+                      setTargetResolutionNotice(null);
+                    }
+                    if (tab.id !== 'summary') {
+                      setInspectedExtractItem(null);
+                    }
+                  }}
+                  className={`px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors shrink-0 ${
+                    activeSubView === tab.id
+                      ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="hidden sm:inline">{tab.label}</span>
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -730,6 +988,9 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             onSelectExtract={(item) => setInspectedExtractItem(item)}
             onInspectInExplorer={handleInspectFromSummary}
             onGoToExplorer={() => setActiveSubView('explore')}
+            onGoToExpert={isConsolidated ? () => setActiveSubView('expert') : null}
+            onGoToTickets={isConsolidated ? () => setActiveSubView('tickets') : null}
+            onGoToPortfolio={isConsolidated ? () => setActiveSubView('portfolio') : null}
           />
 
           <PredictionInspectorDrawer
@@ -758,6 +1019,7 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
                   selectedMatchId={filters.matchId}
                   onSelectMatch={(matchId) => handleChangeFilter('matchId', matchId)}
                   predictionCountsByMatch={predictionCountsByMatch}
+                  matchOverlaysByMatchId={matchOverlaysByMatchId}
                   loadingLeague={loadingLeague}
                   leagueLoaded={Boolean(leaguePayload)}
                   nowMs={nowMs}
@@ -984,12 +1246,30 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
                 onJumpToPrediction={handleJumpToPrediction}
                 showMatchContext={showMatchContext}
                 onToggleMatchContext={() => setShowMatchContext((prev) => !prev)}
+                campaignOverlay={selectedMatchCampaignOverlay}
+                expertOverlayLoaded={expertOverlayLoaded}
+                expertOverlayLoading={expertOverlayLoading}
+                onRequestExpertOverlay={handleRequestExpertOverlay}
+                onOpenMatchReview={(m) =>
+                  handleOpenMatchReview({
+                    ...m,
+                    league_slug: selectedSlug
+                  })
+                }
+                onGoToTickets={isConsolidated ? () => setActiveSubView('tickets') : null}
               />
 
               {showLinePolicy && selectedMatchHasLinePolicy && (
                 <MatchTotalLinePolicyPanel
                   match={selectedMatchObj}
                   focusedFamily={focusedLineFamily}
+                  expertOverlay={selectedMatchTotalExpertOverlay}
+                  expertOverlayLoading={expertOverlayLoading}
+                  canLoadExpertOverlay={
+                    selectedMatchCampaignOverlay?.coverage_status === 'COMPOSED' ||
+                    selectedMatchCampaignOverlay?.coverage_status === 'SEALED_NOT_COMPOSED'
+                  }
+                  onRequestExpertOverlay={handleRequestExpertOverlay}
                 />
               )}
             </>
@@ -1034,6 +1314,7 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
                 setFocusedLineFamily(null);
               }}
               singleMatchSelected={filters.matchId !== 'ALL'}
+              matchOverlaysByMatchId={matchOverlaysByMatchId}
             />
           )}
 
@@ -1059,6 +1340,11 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             }}
             onJumpToPrediction={handleJumpToPrediction}
             targetOutOfScopeNote={targetOutOfScopeNote}
+            isConsolidated={isConsolidated}
+            expertContext={inspectedExpertContext}
+            expertOverlayLoaded={expertOverlayLoaded}
+            expertOverlayLoading={expertOverlayLoading}
+            onRequestExpertOverlay={handleRequestExpertOverlay}
             hasPrev={inspectedIndex > 0}
             hasNext={inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1}
             currentIndex={inspectedIndex}
@@ -1077,6 +1363,53 @@ export function PredictionIntelligenceView({ coreSession = null } = {}) {
             }}
           />
         </div>
+      )}
+
+      {/* VUE 3 : CAMPAGNE EXPERTE (LOT 3) */}
+      {isConsolidated && activeSubView === 'expert' && (
+        <ExpertCampaignView
+          coverageState={artifactsState.coverage}
+          campaignWarnings={normalizedSummary?.campaignWarnings || []}
+          onRetryCoverage={() => loadArtifact('coverage', { forceReload: true })}
+          onOpenMatchReview={handleOpenMatchReview}
+          onOpenMatchInExplorer={handleOpenMatchInExplorer}
+        />
+      )}
+
+      {/* VUE 4 : TICKETS A/B/C & DÉCOUVERTES (LOT 3) */}
+      {isConsolidated && activeSubView === 'tickets' && (
+        <TicketIntelligenceView
+          ticketsState={artifactsState.tickets}
+          discoveriesState={artifactsState.discoveries}
+          portfolioState={artifactsState.portfolio}
+          catalogueBState={artifactsState.catalogue_b}
+          catalogueCState={artifactsState.catalogue_c}
+          onRetryTickets={() => loadArtifact('tickets', { forceReload: true })}
+          onRetryDiscoveries={() => loadArtifact('discoveries', { forceReload: true })}
+          onLoadCatalogueB={() => loadArtifact('catalogue_b')}
+          onLoadCatalogueC={() => loadArtifact('catalogue_c')}
+          onNavigateToCoreTickets={onNavigateToCoreTickets}
+        />
+      )}
+
+      {/* VUE 5 : PORTEFEUILLE CONSULTATIF (LOT 3) */}
+      {isConsolidated && activeSubView === 'portfolio' && (
+        <PortfolioIntelligenceView
+          portfolioState={artifactsState.portfolio}
+          onRetryPortfolio={() => loadArtifact('portfolio', { forceReload: true })}
+        />
+      )}
+
+      {/* Tiroir d'inspection de revue experte scellée (accessible depuis Campagne & Explorateur) */}
+      {isConsolidated && (
+        <ExpertReviewDrawer
+          targetMatch={reviewedMatchTarget}
+          sealedReviewsState={artifactsState.sealed_reviews}
+          mtoState={artifactsState.match_total_overview}
+          sealedReviewsIndex={sealedReviewsIndex}
+          onClose={() => setReviewedMatchTarget(null)}
+          onOpenMatchInExplorer={handleOpenMatchInExplorer}
+        />
       )}
     </div>
   );

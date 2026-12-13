@@ -21,6 +21,13 @@ const TEMPORAL_VARIANT = {
   SCHEDULE_UNAVAILABLE: 'warning'
 };
 
+const COVERAGE_BADGE_VARIANT = {
+  COMPOSED: 'success',
+  SEALED_NOT_COMPOSED: 'warning',
+  PENDING_IN_SCOPE: 'info',
+  OUTSIDE_SCOPE: 'default'
+};
+
 export function PredictionSelectorsBar({
   leagues = [],
   selectedSlug = '',
@@ -30,6 +37,7 @@ export function PredictionSelectorsBar({
   selectedMatchId = 'ALL',
   onSelectMatch,
   predictionCountsByMatch = new Map(),
+  matchOverlaysByMatchId = null,
   loadingLeague = false,
   leagueLoaded = false,
   nowMs
@@ -338,6 +346,7 @@ export function PredictionSelectorsBar({
                   const dateStr = getMatchDisplayDate({ kickoff_utc: m.kickoff_utc, date: m.match_date }, { format: 'short' });
                   const timeStr = getMatchDisplayTime({ kickoff_utc: m.kickoff_utc });
                   const counts = predictionCountsByMatch.get(m.match_id) || { filtered: 0, total: 0 };
+                  const overlay = matchOverlaysByMatchId?.[m.match_id] || null;
 
                   return (
                     <button
@@ -374,6 +383,11 @@ export function PredictionSelectorsBar({
                             </span>
                           )}
                           <Badge variant={TEMPORAL_VARIANT[st.code] || 'default'}>{st.label}</Badge>
+                          {overlay?.coverage_status && (
+                            <Badge variant={COVERAGE_BADGE_VARIANT[overlay.coverage_status] || 'default'}>
+                              {overlay.coverage_status}
+                            </Badge>
+                          )}
                         </div>
                         <span className="font-mono text-slate-600 dark:text-slate-400">
                           {counts.filtered}/{counts.total} préd.

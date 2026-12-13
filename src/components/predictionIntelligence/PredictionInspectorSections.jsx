@@ -922,6 +922,198 @@ export function InspectorTechnicalAccordion({ norm, showTechnical, onToggle }) {
 }
 
 /**
+ * Section Jugement Expert consolidé (Lot 3) — strictement séparée de l'analyse déterministe.
+ */
+export function InspectorExpertJudgmentSection({
+  expertContext = null,
+  isConsolidated = false,
+  expertOverlayLoaded = false,
+  expertOverlayLoading = false,
+  onRequestExpertOverlay = null
+}) {
+  if (!isConsolidated || !expertContext) return null;
+
+  const cov = expertContext.coverage || {};
+  const det = expertContext.deterministic || {};
+  const exp = expertContext.expert || {};
+  const hub = expertContext.hubConfrontation || {};
+  const disc = expertContext.discovery || {};
+
+  const isSealedMatch = cov.status === 'COMPOSED' || cov.status === 'SEALED_NOT_COMPOSED';
+  const expertTierMeta = exp.judgment?.support ? getTierBadgeMeta(exp.judgment.support) : null;
+  const detTierMeta = det.qualitativeTier ? getTierBadgeMeta(det.qualitativeTier) : null;
+
+  return (
+    <div className="p-3 rounded-xl bg-indigo-500/[0.04] dark:bg-indigo-500/[0.07] border border-indigo-500/25 flex flex-col gap-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <span className="font-extrabold uppercase tracking-wider text-[10px] text-indigo-700 dark:text-indigo-300">
+          Jugement Expert &amp; Comparaison (Autorité: NONE)
+        </span>
+        {cov.status && (
+          <span className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[9.5px] font-bold text-slate-700 dark:text-slate-300">
+            {cov.status}
+          </span>
+        )}
+      </div>
+
+      {/* Comparaison explicite Déterministe vs Expert (registres strictement séparés) */}
+      <div className="grid grid-cols-2 gap-2 text-[11px]">
+        <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div className="text-[9.5px] font-bold uppercase text-slate-400">Analyse Déterministe</div>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {detTierMeta ? (
+              <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${detTierMeta.className}`}>
+                {det.qualitativeTier}
+              </span>
+            ) : (
+              <span className="font-mono text-slate-500">—</span>
+            )}
+          </div>
+          {det.alignmentCategory && (
+            <div className="font-mono text-[9.5px] text-slate-500 mt-1 break-all">{det.alignmentCategory}</div>
+          )}
+        </div>
+
+        <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div className="text-[9.5px] font-bold uppercase text-indigo-500">Jugement Expert</div>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {exp.status === 'MATCHED' && expertTierMeta ? (
+              <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${expertTierMeta.className}`}>
+                {exp.judgment.support}
+              </span>
+            ) : (
+              <span className="font-mono text-[10px] text-slate-500">
+                {exp.status === 'UNLOADED'
+                  ? 'Non chargé'
+                  : exp.status === 'AMBIGUOUS_COLLISION'
+                    ? 'COLLISION AMBIGUË'
+                    : exp.status || 'Indisponible'}
+              </span>
+            )}
+          </div>
+          {exp.judgment?.model_comparison && (
+            <div className="font-mono text-[9.5px] text-slate-500 mt-1">
+              Modèle: <strong>{exp.judgment.model_comparison}</strong>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {!expertOverlayLoaded && isSealedMatch && onRequestExpertOverlay && (
+        <button
+          type="button"
+          disabled={expertOverlayLoading}
+          onClick={() => onRequestExpertOverlay()}
+          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[11px] font-semibold self-start"
+        >
+          {expertOverlayLoading ? 'Chargement des revues scellées...' : 'Charger le jugement expert'}
+        </button>
+      )}
+
+      {!isSealedMatch && cov.status && (
+        <div className="text-[11px] text-slate-600 dark:text-slate-400">
+          {cov.status === 'PENDING_IN_SCOPE'
+            ? 'Match en attente dans le périmètre de campagne (non encore examiné par l’expert ; ne constitue pas un rejet).'
+            : 'Match hors périmètre de la campagne experte.'}
+        </div>
+      )}
+
+      {exp.status === 'AMBIGUOUS_COLLISION' && (
+        <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-700 dark:text-rose-300 font-mono">
+          Collision détectée ({exp.collisionEntries.length} jugements pour la même clé canonique) — aucun écrasement silencieux.
+        </div>
+      )}
+
+      {exp.status === 'NOT_REVIEWED_IN_SEALED_MATCH' && (
+        <div className="text-[11px] text-slate-500 italic">
+          Revue scellée présente pour ce match, mais cet événement spécifique n&apos;a pas été jugé (NOT_REVIEWED).
+        </div>
+      )}
+
+      {exp.status === 'MATCHED' && exp.judgment && (
+        <div className="flex flex-col gap-1.5">
+          {cov.awaitingComposition && (
+            <div className="px-2 py-1 rounded bg-amber-500/12 border border-amber-500/30 text-[10.5px] text-amber-800 dark:text-amber-300 font-semibold">
+              Revue scellée non encore composée en tickets A/B/C (SEALED_NOT_COMPOSED).
+            </div>
+          )}
+
+          {exp.judgment.major_contradiction_unresolved === true && (
+            <div className="px-2 py-1 rounded bg-rose-500/12 border border-rose-500/30 text-[10.5px] text-rose-700 dark:text-rose-300 font-bold">
+              Contradiction majeure non résolue (major_contradiction_unresolved = true)
+            </div>
+          )}
+
+          {exp.judgment.verdict && (
+            <p className="text-slate-800 dark:text-slate-200 leading-relaxed">{exp.judgment.verdict}</p>
+          )}
+
+          {exp.judgment.supporting?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">
+                Appuis experts ({exp.judgment.supporting.length})
+              </div>
+              <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700 dark:text-slate-300">
+                {exp.judgment.supporting.map((s, idx) => (
+                  <li key={idx}>{s.claim}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {exp.judgment.counter_signals?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase text-rose-700 dark:text-rose-400">
+                Contre-signaux experts ({exp.judgment.counter_signals.length})
+              </div>
+              <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700 dark:text-slate-300">
+                {exp.judgment.counter_signals.map((c, idx) => (
+                  <li key={idx}>{c.claim}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {exp.judgment.limitations?.length > 0 && (
+            <div>
+              <div className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">
+                Limites expertes ({exp.judgment.limitations.length})
+              </div>
+              <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+                {exp.judgment.limitations.map((l, idx) => (
+                  <li key={idx}>{l.claim}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Confrontation Catalogue B & Découverte C si présents */}
+      {hub.status === 'MATCHED' && hub.entry && (
+        <div className="pt-1.5 border-t border-indigo-500/20 font-mono text-[10.5px] text-slate-600 dark:text-slate-400 flex flex-wrap gap-x-3 gap-y-0.5">
+          <span>
+            Catalogue B: <strong className="text-slate-800 dark:text-slate-200">{hub.entry.expert_confrontation}</strong>
+          </span>
+          <span>Admission: {hub.entry.admission}</span>
+          {hub.entry.bet_id && <span>Bet_ID: {hub.entry.bet_id}</span>}
+        </div>
+      )}
+
+      {disc.status === 'MATCHED' && disc.entry && (
+        <div className="pt-1.5 border-t border-indigo-500/20 font-mono text-[10.5px] text-sky-800 dark:text-sky-300 flex flex-wrap gap-x-3 gap-y-0.5">
+          <span>
+            Découverte C: <strong>{disc.decision}</strong>
+            {disc.decision === 'QUALIFIED' ? ' (Abstention — non sélectionnée)' : ''}
+          </span>
+          {disc.entry.bet_id && <span>Bet_ID: {disc.entry.bet_id}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * Corps complet harmonisé de l'inspecteur, réutilisable entre Drawer et DetailCard.
  */
 export function InspectorPersistedAiSection({ analyticalSource }) {
