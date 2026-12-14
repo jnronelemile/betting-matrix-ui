@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Filter,
   RotateCcw,
@@ -9,7 +9,8 @@ import {
   Target,
   Flag,
   CornerUpRight,
-  Radio
+  Radio,
+  ChevronDown
 } from 'lucide-react';
 import {
   STATISTICAL_FAMILIES,
@@ -21,10 +22,148 @@ import {
 } from '../../utils/predictionIntelligenceLoader';
 import {
   ANALYTICAL_FILTER_PRESETS,
+  ENGINE_RANK_VALUES,
   buildActiveFilterChips,
   countAdvancedActiveFilters
 } from '../../utils/predictionIntelligencePresentation';
 import { PredictionAdvancedFiltersDrawer } from './PredictionAdvancedFiltersDrawer';
+import { PiFilterChip, PiSecondaryButton } from './piPrimitives';
+
+function EngineRankPopoverControl({ selectedRanks = [], disabled = false, onChangeRanks }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+
+  const normalized = useMemo(
+    () =>
+      [...new Set((Array.isArray(selectedRanks) ? selectedRanks : []).map(Number).filter((r) => Number.isInteger(r) && r >= 1 && r <= 4))].sort(
+        (a, b) => a - b
+      ),
+    [selectedRanks]
+  );
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handleOutside = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
+
+  const toggleRank = (rank) => {
+    const next = normalized.includes(rank)
+      ? normalized.filter((r) => r !== rank)
+      : [...normalized, rank].sort((a, b) => a - b);
+    onChangeRanks(next);
+  };
+
+  const isTop1 = normalized.length === 1 && normalized[0] === 1;
+  const isTop2 = normalized.length === 2 && normalized[0] === 1 && normalized[1] === 2;
+  const hasSelection = normalized.length > 0;
+
+  const buttonLabel = !hasSelection
+    ? 'Rang moteur'
+    : isTop1
+      ? 'Rang moteur : Top 1'
+      : isTop2
+        ? 'Rang moteur : Top 2'
+        : `Rang moteur : ${normalized.join(', ')}`;
+
+  return (
+    <div ref={rootRef} className="relative">
+      <PiFilterChip
+        selected={hasSelection}
+        disabled={disabled}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label="Filtrer par Rang moteur"
+        onClick={() => !disabled && setOpen((prev) => !prev)}
+        className="h-[26px] px-2 text-[11px]"
+      >
+        <span className="inline-flex items-center gap-1">
+          <span>{buttonLabel}</span>
+          <ChevronDown size={11} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        </span>
+      </PiFilterChip>
+
+      {open && !disabled && (
+        <div
+          role="dialog"
+          aria-label="Options Rang moteur"
+          className="pi-popover-surface absolute left-0 top-full mt-1.5 z-50 w-[268px] p-2.5 flex flex-col gap-2"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+              Rang moteur (MATCH TOTAL · OR)
+            </span>
+            {hasSelection && (
+              <button
+                type="button"
+                onClick={() => onChangeRanks([])}
+                className="text-[10px] font-semibold text-[var(--pi-text-muted)] hover:text-[var(--pi-text-primary)]"
+              >
+                Effacer
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-1">
+            <PiFilterChip
+              selected={!hasSelection}
+              onClick={() => onChangeRanks([])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Tous
+            </PiFilterChip>
+            {ENGINE_RANK_VALUES.map((r) => (
+              <PiFilterChip
+                key={r}
+                selected={normalized.includes(r)}
+                onClick={() => toggleRank(r)}
+                className="px-2 py-0.5 text-[11px]"
+              >
+                Rang {r}
+              </PiFilterChip>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 pt-1.5 border-t border-[var(--pi-border-subtle)]">
+            <span className="text-[10px] font-semibold text-[var(--pi-text-muted)] mr-0.5">
+              Raccourcis :
+            </span>
+            <PiFilterChip
+              selected={isTop1}
+              onClick={() => onChangeRanks(isTop1 ? [] : [1])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Top 1
+            </PiFilterChip>
+            <PiFilterChip
+              selected={isTop2}
+              onClick={() => onChangeRanks(isTop2 ? [] : [1, 2])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Top 2
+            </PiFilterChip>
+          </div>
+
+          <p className="text-[10px] text-[var(--pi-text-muted)] leading-snug">
+            Filtre les familles MATCH TOTAL uniquement (exclut les rangs indisponibles). Aucun recalcul après filtrage.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function usePredictionFilterOptions(allLeagueItems = []) {
   return useMemo(() => {
@@ -134,6 +273,7 @@ export function PredictionFiltersBar({
       ...INITIAL_PI_FILTERS,
       matchId: filters.matchId,
       temporalMode: filters.temporalMode,
+      engineRanks: Array.isArray(filters.engineRanks) ? filters.engineRanks : [],
       ...preset.patch
     };
     if (onBatchUpdateFilters) {
@@ -149,7 +289,8 @@ export function PredictionFiltersBar({
         onBatchUpdateFilters({
           marketScopeGroup: 'CLASSIC',
           statFamily: 'ALL',
-          marketScope: 'ALL'
+          marketScope: 'ALL',
+          engineRanks: []
         });
       } else if (nextGroup === 'STATISTICAL') {
         onBatchUpdateFilters({
@@ -199,283 +340,360 @@ export function PredictionFiltersBar({
     }
   ];
 
+  const isTop1 =
+    Array.isArray(filters.engineRanks) &&
+    filters.engineRanks.length === 1 &&
+    filters.engineRanks[0] === 1;
+  const isTop2 =
+    Array.isArray(filters.engineRanks) &&
+    filters.engineRanks.length === 2 &&
+    filters.engineRanks.includes(1) &&
+    filters.engineRanks.includes(2);
+
   return (
     <>
       {/* Barre compacte mobile intégrée au dock sticky (< md) : temporalité + compteur + filtres avancés */}
-      <div className="md:hidden flex flex-col gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800/80 text-xs">
+      <div className="md:hidden flex flex-col gap-1.5 pt-1 border-t border-[var(--pi-border-subtle)] text-xs">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold font-mono text-slate-500 shrink-0 mr-0.5">
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold font-mono text-[var(--pi-text-muted)] shrink-0 mr-0.5">
             <Clock size={10} />
             {localClockLabel || ''}
           </span>
-          {temporalOptions.map((opt) => {
-            const active = filters.temporalMode === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                title={opt.title}
-                onClick={() => onChangeFilter('temporalMode', opt.id)}
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold border whitespace-nowrap shrink-0 transition-colors ${
-                  active
-                    ? opt.isLive
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                      : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                {opt.isLive && (
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      counts.live > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
-                    }`}
-                  />
-                )}
-                <span>{opt.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="font-mono font-bold text-[11px] text-slate-800 dark:text-slate-100 shrink-0">
-              {filteredCount} préd.
-            </span>
-            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold truncate">
-              {filters.marketScopeGroup === 'CLASSIC' ? 'Classiques' : filters.marketScopeGroup === 'ALL' ? 'Tous' : 'Statistiques'}
-            </span>
-            {filters.temporalMode === 'live' && (
-              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 truncate">
-                · Pré-match
-              </span>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={openAdvancedDrawer}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${
-              advancedActiveCount > 0
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
-            }`}
-          >
-            <SlidersHorizontal size={11} />
-            <span>Filtres</span>
-            {advancedActiveCount > 0 && (
-              <span className="px-1 rounded-full bg-emerald-600 text-white text-[10px] font-mono">
-                {advancedActiveCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Contrôles complets desktop (toujours visibles dans le dock sticky md+) */}
-      <div
-        className={
-          embeddedInDock
-            ? 'hidden md:flex flex-col gap-1.5 pt-1.5 border-t border-slate-200/80 dark:border-slate-800'
-            : 'hidden md:flex md:sticky md:top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 border-b-2 border-b-emerald-500/45 dark:border-b-emerald-500/40 rounded-xl px-3 py-2 shadow-md shadow-slate-900/5 dark:shadow-black/30 flex-col gap-1.5'
-        }
-      >
-        {/* Rangée 1 : Périmètre prioritaire + Temporalité dynamique (À venir / Live estimé / Passés / Tout le RUN) */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1">
-            {[
-              { id: 'STATISTICAL', label: 'Statistiques (prioritaire)' },
-              { id: 'CLASSIC', label: 'Classiques (secondaire)' },
-              { id: 'ALL', label: 'Tous' }
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleScopeGroupClick(opt.id)}
-                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors ${
-                  filters.marketScopeGroup === opt.id
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1">
-            <span
-              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-0.5"
-              title="Classification horaire dynamique (Live estimé = 0–115 min après coup d’envoi, probabilités pré-match)"
-            >
-              <Clock size={11} />
-              {localClockLabel || 'Horloge'}
-            </span>
+          <div className="pi-segmented-group shrink-0">
             {temporalOptions.map((opt) => {
               const active = filters.temporalMode === opt.id;
               return (
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={active}
+                  data-selected={active ? 'true' : 'false'}
                   title={opt.title}
                   onClick={() => onChangeFilter('temporalMode', opt.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors ${
-                    active
-                      ? opt.isLive
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                        : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
-                      : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
+                  className="pi-segmented-btn px-2 text-[10.5px]"
                 >
                   {opt.isLive && (
-                    <Radio
-                      size={11}
-                      className={counts.live > 0 ? 'text-emerald-500 animate-pulse' : 'text-slate-400'}
+                    <span
+                      className={`inline-block w-1.5 h-1.5 rounded-full ${
+                        active
+                          ? 'bg-current'
+                          : counts.live > 0
+                            ? 'bg-emerald-500 animate-pulse'
+                            : 'bg-slate-400'
+                      }`}
                     />
                   )}
-                  <span>{opt.label}</span>
+                  <span>{opt.shortLabel}</span>
                 </button>
               );
             })}
-            {filters.temporalMode === 'live' && (
-              <span
-                className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium pl-1 hidden xl:inline"
-                title="Aucune donnée temps réel : fenêtre estimée 0–115 min, probabilités pré-match."
-              >
-                · Fenêtre 0–115 min (pré-match)
-              </span>
-            )}
           </div>
         </div>
 
-        {/* Rangée 2 : Familles stat, Catégorie marché, Compteur, Bouton Filtres avancés */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div
-              className={`flex flex-wrap items-center gap-1 ${isClassicOnly ? 'opacity-45 pointer-events-none' : ''}`}
-              title={isClassicOnly ? 'Désactivé en mode Classiques uniquement' : 'Filtrer par famille statistique'}
-            >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="font-mono font-bold text-[11px] text-[var(--pi-text-primary)] shrink-0">
+              {filteredCount} préd.
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)] text-[10px] font-semibold truncate">
+              {filters.marketScopeGroup === 'CLASSIC' ? 'Classiques' : filters.marketScopeGroup === 'ALL' ? 'Tous' : 'Statistiques'}
+            </span>
+            {filters.temporalMode === 'live' && (
+              <span className="text-[10px] text-[var(--pi-tab-active)] truncate">
+                · Pré-match
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            {activeChips.length > 0 && (
               <button
                 type="button"
-                disabled={isClassicOnly}
-                onClick={() => onChangeFilter('statFamily', 'ALL')}
-                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-                  filters.statFamily === 'ALL'
-                    ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                }`}
+                onClick={onResetFilters}
+                aria-label="Réinitialiser tous les filtres"
+                title="Tout réinitialiser"
+                className="pi-icon-btn"
               >
-                Toutes fam.
+                <RotateCcw size={12} aria-hidden="true" />
               </button>
-              {STATISTICAL_FAMILIES.map((fam) => (
+            )}
+            <PiSecondaryButton
+              onClick={openAdvancedDrawer}
+              data-active={advancedActiveCount > 0 ? 'true' : 'false'}
+              className={`h-[26px] px-2 text-[11px] shrink-0 ${
+                advancedActiveCount > 0 ? 'border-[var(--pi-filter-active-bd)]' : ''
+              }`}
+            >
+              <SlidersHorizontal size={11} />
+              <span>Filtres</span>
+              {advancedActiveCount > 0 && (
+                <span
+                  className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold leading-none"
+                  style={{
+                    backgroundColor: 'var(--pi-filter-active-bg)',
+                    color: 'var(--pi-filter-active-text)'
+                  }}
+                >
+                  {advancedActiveCount}
+                </span>
+              )}
+            </PiSecondaryButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Contrôles complets desktop — Barre de commandes quantitatives compacte (WEB-017 Phase D) */}
+      <div
+        className={
+          embeddedInDock
+            ? 'hidden md:flex flex-col gap-1 pt-1 border-t border-[var(--pi-border-subtle)]'
+            : 'hidden md:flex md:sticky md:top-0 z-20 pi-dock-surface px-2.5 py-1.5 flex-col gap-1'
+        }
+      >
+        {/* Rangée A : Périmètre marchés | Temporalité (Horloge + segments) | Résultats + Filtres avancés */}
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="pi-segmented-group" role="group" aria-label="Périmètre des marchés">
+              {[
+                { id: 'STATISTICAL', label: 'Statistiques', title: 'Marchés statistiques (prioritaire)' },
+                { id: 'CLASSIC', label: 'Classiques', title: 'Marchés classiques 1X2 & buts (secondaire)' },
+                { id: 'ALL', label: 'Tous', title: 'Tous les marchés (Statistiques + Classiques)' }
+              ].map((opt) => {
+                const active = filters.marketScopeGroup === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    data-selected={active ? 'true' : 'false'}
+                    title={opt.title}
+                    onClick={() => handleScopeGroupClick(opt.id)}
+                    className="pi-segmented-btn"
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="pi-cmd-sep" aria-hidden="true" />
+
+            <span
+              className="inline-flex items-center gap-1 text-[10.5px] font-mono font-semibold text-[var(--pi-text-muted)]"
+              title="Horloge locale — Classification horaire dynamique (Live estimé = 0–115 min après coup d’envoi, probabilités pré-match)"
+            >
+              <Clock size={11} aria-hidden="true" />
+              <span>{localClockLabel || 'Horloge'}</span>
+            </span>
+
+            <div className="pi-segmented-group" role="group" aria-label="Temporalité du RUN">
+              {temporalOptions.map((opt) => {
+                const active = filters.temporalMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    data-selected={active ? 'true' : 'false'}
+                    title={opt.title}
+                    onClick={() => onChangeFilter('temporalMode', opt.id)}
+                    className="pi-segmented-btn"
+                  >
+                    {opt.isLive && (
+                      <Radio
+                        size={11}
+                        aria-hidden="true"
+                        className={
+                          active
+                            ? 'text-current'
+                            : counts.live > 0
+                              ? 'text-emerald-500 animate-pulse'
+                              : 'text-[var(--pi-text-dim)]'
+                        }
+                      />
+                    )}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+            <span className="text-[11px] font-mono tabular-nums text-[var(--pi-text-muted)] whitespace-nowrap">
+              <Filter size={11} className="inline mr-1" aria-hidden="true" />
+              <strong className="text-[var(--pi-text-primary)]">{filteredCount}</strong> préd. · {visibleMatchesCount}/{totalMatchesInLeague} m.
+            </span>
+
+            {activeChips.length > 0 && (
+              <button
+                type="button"
+                onClick={onResetFilters}
+                aria-label="Réinitialiser tous les filtres"
+                title="Réinitialiser tous les filtres"
+                className="pi-icon-btn"
+              >
+                <RotateCcw size={12} aria-hidden="true" />
+              </button>
+            )}
+
+            <PiSecondaryButton
+              onClick={openAdvancedDrawer}
+              data-active={advancedActiveCount > 0 ? 'true' : 'false'}
+              className={`h-[26px] px-2 text-[11px] ${
+                advancedActiveCount > 0 ? 'border-[var(--pi-filter-active-bd)]' : ''
+              }`}
+            >
+              <SlidersHorizontal size={12} aria-hidden="true" />
+              <span>Filtres avancés</span>
+              {advancedActiveCount > 0 && (
+                <span
+                  className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold leading-none"
+                  style={{
+                    backgroundColor: 'var(--pi-filter-active-bg)',
+                    color: 'var(--pi-filter-active-text)'
+                  }}
+                >
+                  {advancedActiveCount}
+                </span>
+              )}
+            </PiSecondaryButton>
+          </div>
+        </div>
+
+        {/* Rangée B : Familles stat | Catégorie marché | Rang moteur + Top 1 / Top 2 */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--pi-border-subtle)]">
+          <div
+            className={`pi-segmented-group ${isClassicOnly ? 'opacity-45 pointer-events-none' : ''}`}
+            role="group"
+            aria-label="Familles statistiques"
+            title={isClassicOnly ? 'Désactivé en mode Classiques uniquement' : 'Filtrer par famille statistique'}
+          >
+            <button
+              type="button"
+              disabled={isClassicOnly}
+              aria-pressed={filters.statFamily === 'ALL'}
+              data-selected={filters.statFamily === 'ALL' ? 'true' : 'false'}
+              onClick={() => onChangeFilter('statFamily', 'ALL')}
+              className="pi-segmented-btn"
+            >
+              Toutes
+            </button>
+            {STATISTICAL_FAMILIES.map((fam) => {
+              const active = filters.statFamily === fam;
+              return (
                 <button
                   key={fam}
                   type="button"
                   disabled={isClassicOnly}
-                  onClick={() => onChangeFilter('statFamily', filters.statFamily === fam ? 'ALL' : fam)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-                    filters.statFamily === fam
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-                  }`}
+                  aria-pressed={active}
+                  data-selected={active ? 'true' : 'false'}
+                  onClick={() => onChangeFilter('statFamily', active ? 'ALL' : fam)}
+                  className="pi-segmented-btn"
                 >
                   {renderFamilyPillIcon(fam)}
                   <span>{formatEnumLabel(fam)}</span>
                 </button>
-              ))}
-            </div>
-
-            <select
-              aria-label="Filtrer par catégorie de marché"
-              value={filters.marketScope}
-              disabled={isClassicOnly}
-              onChange={(e) => onChangeFilter('marketScope', e.target.value)}
-              className="h-6 px-2 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-800 dark:text-slate-200 disabled:opacity-45"
-            >
-              <option value="ALL">Toutes catégories</option>
-              <option value="MATCH_TOTAL">Match Total</option>
-              <option value="TEAM_STATS">Team Stats</option>
-              <option value="H2H_STATS">H2H Statistiques</option>
-              {filters.marketScopeGroup === 'ALL' && (
-                <option value="CLASSIC">Marchés classiques</option>
-              )}
-            </select>
+              );
+            })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono text-slate-500">
-              <Filter size={11} className="inline mr-1" />
-              {filteredCount} préd. · {visibleMatchesCount}/{totalMatchesInLeague} match(s)
-            </span>
+          <span className="pi-cmd-sep" aria-hidden="true" />
 
-            <button
-              type="button"
-              onClick={openAdvancedDrawer}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold border transition-colors ${
-                advancedActiveCount > 0
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-              }`}
+          <select
+            aria-label="Filtrer par catégorie de marché"
+            value={filters.marketScope}
+            disabled={isClassicOnly}
+            data-active={!isClassicOnly && filters.marketScope !== 'ALL' ? 'true' : 'false'}
+            onChange={(e) => onChangeFilter('marketScope', e.target.value)}
+            className="pi-control-field !h-[26px] px-2 text-[11px] font-semibold"
+          >
+            <option value="ALL">Toutes catégories</option>
+            <option value="MATCH_TOTAL">Match Total</option>
+            <option value="TEAM_STATS">Team Stats</option>
+            <option value="H2H_STATS">H2H Statistiques</option>
+            {filters.marketScopeGroup === 'ALL' && (
+              <option value="CLASSIC">Marchés classiques</option>
+            )}
+          </select>
+
+          <span className="pi-cmd-sep" aria-hidden="true" />
+
+          <div className="flex items-center gap-1">
+            <EngineRankPopoverControl
+              selectedRanks={filters.engineRanks}
+              disabled={isClassicOnly}
+              onChangeRanks={(nextRanks) => onChangeFilter('engineRanks', nextRanks)}
+            />
+            <PiFilterChip
+              selected={isTop1}
+              disabled={isClassicOnly}
+              title="Raccourci Rang moteur : Top 1 (MATCH TOTAL uniquement)"
+              onClick={() => onChangeFilter('engineRanks', isTop1 ? [] : [1])}
+              className="h-[26px] px-2 text-[11px]"
             >
-              <SlidersHorizontal size={12} />
-              <span>Filtres avancés</span>
-              {advancedActiveCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono">
-                  {advancedActiveCount}
-                </span>
-              )}
-            </button>
+              Top 1
+            </PiFilterChip>
+            <PiFilterChip
+              selected={isTop2}
+              disabled={isClassicOnly}
+              title="Raccourci Rang moteur : Top 2 (MATCH TOTAL uniquement)"
+              onClick={() => onChangeFilter('engineRanks', isTop2 ? [] : [1, 2])}
+              className="h-[26px] px-2 text-[11px]"
+            >
+              Top 2
+            </PiFilterChip>
           </div>
         </div>
 
-        {/* Rangée 3 : Raccourcis analytiques modifiables (jamais masquée sur desktop) */}
-        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+        {/* Rangée C : 8 Raccourcis analytiques modifiables */}
+        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--pi-border-subtle)]">
           <span
-            className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1"
+            className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] mr-0.5"
             title="Préréglages de filtrage modifiables — ni score de confiance ni décision opérationnelle"
           >
-            Raccourcis :
+            Raccourcis
           </span>
           {ANALYTICAL_FILTER_PRESETS.map((preset) => {
             const active = isPresetActive(preset);
             return (
-              <button
+              <PiFilterChip
                 key={preset.id}
-                type="button"
+                selected={active}
                 title={`${preset.description} (modifiable, non décisionnel)`}
                 onClick={() => handlePresetClick(preset)}
-                className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold border transition-colors ${
-                  active
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                    : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
+                className="h-[24px] px-2 text-[10.5px]"
               >
                 {preset.label}
-              </button>
+              </PiFilterChip>
             );
           })}
         </div>
 
-        {/* Ruban de chips actifs si présents */}
+        {/* Ruban compact de restrictions actives si présentes */}
         {activeChips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+          <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--pi-border-subtle)]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] mr-0.5">
+              Restrictions
+            </span>
             {activeChips.map((chip) => (
-              <button
+              <PiFilterChip
                 key={chip.key}
-                type="button"
+                selected
+                removable
                 onClick={() => onChangeFilter(chip.key, chip.resetValue)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="h-[22px] px-1.5 text-[10.5px]"
               >
-                <span>{chip.label}</span>
-                <X size={10} />
-              </button>
+                {chip.label}
+              </PiFilterChip>
             ))}
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              className="pi-btn-secondary inline-flex items-center gap-1 h-[22px] px-2 text-[10.5px] ml-auto"
+              title="Réinitialiser toutes les restrictions"
             >
-              <RotateCcw size={10} />
-              Tout réinitialiser
+              <RotateCcw size={10} aria-hidden="true" />
+              <span>Réinitialiser</span>
             </button>
           </div>
         )}
@@ -553,33 +771,30 @@ export function PredictionMobileSecondaryFilters({
   };
 
   return (
-    <div className="md:hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 shadow-sm flex flex-col gap-1.5 text-xs">
+    <div className="md:hidden pi-panel px-2.5 py-2 flex flex-col gap-1.5 text-xs">
       <div className="flex flex-wrap items-center gap-1">
         {[
           { id: 'STATISTICAL', label: 'Statistiques' },
           { id: 'CLASSIC', label: 'Classiques' },
           { id: 'ALL', label: 'Tous' }
         ].map((opt) => (
-          <button
+          <PiFilterChip
             key={opt.id}
-            type="button"
+            selected={filters.marketScopeGroup === opt.id}
             onClick={() => handleScopeGroupClick(opt.id)}
-            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-              filters.marketScopeGroup === opt.id
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-            }`}
+            className="px-2 py-0.5 text-[11px]"
           >
             {opt.label}
-          </button>
+          </PiFilterChip>
         ))}
 
         <select
           aria-label="Catégorie marché mobile"
           value={filters.marketScope}
           disabled={isClassicOnly}
+          data-active={!isClassicOnly && filters.marketScope !== 'ALL' ? 'true' : 'false'}
           onChange={(e) => onChangeFilter('marketScope', e.target.value)}
-          className="h-6 px-1.5 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 disabled:opacity-45 ml-auto"
+          className="pi-control-field h-6 px-1.5 text-[11px] font-semibold ml-auto"
         >
           <option value="ALL">Toutes catégories</option>
           <option value="MATCH_TOTAL">Match Total</option>
@@ -591,78 +806,133 @@ export function PredictionMobileSecondaryFilters({
 
       {!isClassicOnly && (
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-          <button
-            type="button"
+          <PiFilterChip
+            selected={filters.statFamily === 'ALL'}
             onClick={() => onChangeFilter('statFamily', 'ALL')}
-            className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold border shrink-0 ${
-              filters.statFamily === 'ALL'
-                ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-transparent'
-                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-            }`}
+            className="px-2 py-0.5 text-[10.5px] shrink-0"
           >
             Toutes fam.
-          </button>
+          </PiFilterChip>
           {STATISTICAL_FAMILIES.map((fam) => (
-            <button
+            <PiFilterChip
               key={fam}
-              type="button"
+              selected={filters.statFamily === fam}
               onClick={() => onChangeFilter('statFamily', filters.statFamily === fam ? 'ALL' : fam)}
-              className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold border shrink-0 ${
-                filters.statFamily === fam
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
+              className="px-2 py-0.5 text-[10.5px] shrink-0"
             >
               {formatEnumLabel(fam)}
-            </button>
+            </PiFilterChip>
           ))}
         </div>
       )}
 
-      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-slate-200/70 dark:border-slate-800">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-0.5">
+      {!isClassicOnly && (
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--pi-border-subtle)]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] shrink-0 mr-0.5">
+            Rang :
+          </span>
+          <PiFilterChip
+            selected={!Array.isArray(filters.engineRanks) || filters.engineRanks.length === 0}
+            onClick={() => onChangeFilter('engineRanks', [])}
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Tous
+          </PiFilterChip>
+          <PiFilterChip
+            selected={Array.isArray(filters.engineRanks) && filters.engineRanks.length === 1 && filters.engineRanks[0] === 1}
+            onClick={() =>
+              onChangeFilter(
+                'engineRanks',
+                Array.isArray(filters.engineRanks) && filters.engineRanks.length === 1 && filters.engineRanks[0] === 1
+                  ? []
+                  : [1]
+              )
+            }
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Top 1
+          </PiFilterChip>
+          <PiFilterChip
+            selected={
+              Array.isArray(filters.engineRanks) &&
+              filters.engineRanks.length === 2 &&
+              filters.engineRanks.includes(1) &&
+              filters.engineRanks.includes(2)
+            }
+            onClick={() =>
+              onChangeFilter(
+                'engineRanks',
+                Array.isArray(filters.engineRanks) &&
+                  filters.engineRanks.length === 2 &&
+                  filters.engineRanks.includes(1) &&
+                  filters.engineRanks.includes(2)
+                  ? []
+                  : [1, 2]
+              )
+            }
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Top 2
+          </PiFilterChip>
+          {ENGINE_RANK_VALUES.map((r) => {
+            const active = Array.isArray(filters.engineRanks) && filters.engineRanks.includes(r);
+            return (
+              <PiFilterChip
+                key={r}
+                selected={active}
+                onClick={() => {
+                  const cur = Array.isArray(filters.engineRanks) ? filters.engineRanks : [];
+                  const next = cur.includes(r) ? cur.filter((x) => x !== r) : [...cur, r].sort((a, b) => a - b);
+                  onChangeFilter('engineRanks', next);
+                }}
+                className="px-2 py-0.5 text-[10px] shrink-0"
+              >
+                Rang {r}
+              </PiFilterChip>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--pi-border-subtle)]">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] shrink-0 mr-0.5">
           Raccourcis :
         </span>
         {ANALYTICAL_FILTER_PRESETS.map((preset) => {
           const active = isPresetActive(preset);
           return (
-            <button
+            <PiFilterChip
               key={preset.id}
-              type="button"
+              selected={active}
               onClick={() => handlePresetClick(preset)}
-              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${
-                active
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
+              className="px-2 py-0.5 text-[10px] shrink-0"
             >
               {preset.label}
-            </button>
+            </PiFilterChip>
           );
         })}
       </div>
 
       {activeChips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-[var(--pi-border-subtle)]">
           {activeChips.map((chip) => (
-            <button
+            <PiFilterChip
               key={chip.key}
-              type="button"
+              selected
+              removable
               onClick={() => onChangeFilter(chip.key, chip.resetValue)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] text-slate-700 dark:text-slate-300"
+              className="px-2 py-0.5 text-[10px]"
             >
-              <span>{chip.label}</span>
-              <X size={10} />
-            </button>
+              {chip.label}
+            </PiFilterChip>
           ))}
-          <button
-            type="button"
+          <PiSecondaryButton
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-600 dark:text-slate-400"
+            className="px-2 py-0.5 text-[10px]"
           >
             <RotateCcw size={10} />
             Réinit.
-          </button>
+          </PiSecondaryButton>
         </div>
       )}
     </div>

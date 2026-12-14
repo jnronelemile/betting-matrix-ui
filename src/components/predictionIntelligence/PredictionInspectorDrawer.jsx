@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { detectAnalyticalSource } from '../../utils/predictionIntelligenceLoader';
+import { getInspectorLevelMeta } from '../../utils/predictionIntelligencePresentation';
+import { PiSecondaryButton } from './piPrimitives';
 import {
   buildNormalizedPrediction,
   InspectorMatchHeader,
   InspectorPrimaryBlock,
+  InspectorTeamVolumeSection,
   InspectorMechanismsSection,
   InspectorSeriesAndRelaySection,
   InspectorPostInferenceAndOpsSection,
+  InspectorExpertJudgmentSection,
   InspectorPersistedAiSection,
   InspectorTechnicalAccordion
 } from './PredictionInspectorSections';
@@ -23,7 +27,16 @@ export function PredictionInspectorDrawer({
   hasNext = false,
   currentIndex = -1,
   totalCount = 0,
-  onInspectInExplorer = null
+  onInspectInExplorer = null,
+  onJumpToPrediction = null,
+  targetOutOfScopeNote = null,
+  isConsolidated = false,
+  expertContext = null,
+  expertOverlayLoaded = false,
+  expertOverlayLoading = false,
+  onRequestExpertOverlay = null,
+  mode = 'overlay', // 'overlay' | 'inline'
+  stickyStyle = undefined
 }) {
   const [showTechnical, setShowTechnical] = useState(false);
 
@@ -55,6 +68,124 @@ export function PredictionInspectorDrawer({
 
   const norm = buildNormalizedPrediction(item);
   const analyticalSource = detectAnalyticalSource(norm.raw, summaryPayload);
+  const levels = getInspectorLevelMeta();
+
+  const inspectorBody = (
+    <>
+      {/* Barre d'outils */}
+      <div className="px-3.5 py-2.5 border-b border-[var(--pi-border-subtle)] bg-[var(--pi-bg-shell)] flex items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--pi-text-primary)]">
+            Inspecteur
+          </span>
+          {totalCount > 0 && currentIndex >= 0 && (
+            <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[10.5px] font-mono text-[var(--pi-text-secondary)]">
+              {currentIndex + 1}/{totalCount}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1">
+          {(hasPrev || hasNext) && (
+            <>
+              <PiSecondaryButton
+                onClick={onPrev}
+                disabled={!hasPrev}
+                aria-label="Prédiction précédente"
+                className="p-1.5"
+              >
+                <ChevronLeft size={14} />
+              </PiSecondaryButton>
+              <PiSecondaryButton
+                onClick={onNext}
+                disabled={!hasNext}
+                aria-label="Prédiction suivante"
+                className="p-1.5"
+              >
+                <ChevronRight size={14} />
+              </PiSecondaryButton>
+            </>
+          )}
+          <PiSecondaryButton
+            onClick={onClose}
+            aria-label="Fermer l'inspecteur"
+            className="p-1.5 ml-1"
+          >
+            <X size={14} />
+          </PiSecondaryButton>
+        </div>
+      </div>
+
+      {/* Contenu scrollable continu structuré en 4 niveaux (sans empilement de cartes) */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 flex flex-col gap-4 custom-scrollbar text-xs">
+        {targetOutOfScopeNote && (
+          <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/25 text-[11px] text-sky-900 dark:text-sky-200">
+            {targetOutOfScopeNote}
+          </div>
+        )}
+
+        {/* Niveau 1 — Lecture immédiate */}
+        <div className="flex flex-col gap-2" data-inspector-level="N1">
+          <span className="pi-level-tag self-start">
+            {levels[0].code} · {levels[0].label}
+          </span>
+          <InspectorMatchHeader norm={norm} nowMs={nowMs} />
+          <InspectorPrimaryBlock
+            norm={norm}
+            summaryPayload={summaryPayload}
+            onInspectInExplorer={onInspectInExplorer}
+          />
+        </div>
+
+        {/* Niveau 2 — Explication analytique */}
+        <div className="flex flex-col gap-2 pt-3 border-t border-[var(--pi-border-strong)]" data-inspector-level="N2">
+          <span className="pi-level-tag self-start">
+            {levels[1].code} · {levels[1].label}
+          </span>
+          <InspectorMechanismsSection norm={norm} />
+          <InspectorTeamVolumeSection norm={norm} onJumpToPrediction={onJumpToPrediction} />
+          <InspectorSeriesAndRelaySection norm={norm} />
+        </div>
+
+        {/* Niveau 3 — Diagnostic approfondi */}
+        <div className="flex flex-col gap-2 pt-3 border-t border-[var(--pi-border-strong)]" data-inspector-level="N3">
+          <span className="pi-level-tag self-start">
+            {levels[2].code} · {levels[2].label}
+          </span>
+          <InspectorPostInferenceAndOpsSection norm={norm} />
+          <InspectorExpertJudgmentSection
+            expertContext={expertContext}
+            isConsolidated={isConsolidated}
+            expertOverlayLoaded={expertOverlayLoaded}
+            expertOverlayLoading={expertOverlayLoading}
+            onRequestExpertOverlay={onRequestExpertOverlay}
+          />
+          <InspectorPersistedAiSection analyticalSource={analyticalSource} />
+        </div>
+
+        {/* Niveau 4 — Technique & Audit */}
+        <div className="flex flex-col gap-1.5 pt-2" data-inspector-level="N4">
+          <InspectorTechnicalAccordion
+            norm={norm}
+            showTechnical={showTechnical}
+            onToggle={() => setShowTechnical((prev) => !prev)}
+          />
+        </div>
+      </div>
+    </>
+  );
+
+  if (mode === 'inline') {
+    return (
+      <aside
+        aria-label="Inspecteur de prédiction Split View"
+        style={stickyStyle}
+        className="pi-inspector-surface pi-split-inspector flex flex-col overflow-hidden"
+      >
+        {inspectorBody}
+      </aside>
+    );
+  }
 
   return (
     <div
@@ -65,89 +196,18 @@ export function PredictionInspectorDrawer({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-slate-950/55 backdrop-blur-[1px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Panneau latéral desktop / Bottom-sheet mobile */}
-      <aside className="relative z-10 w-full sm:w-[460px] max-w-full max-h-[90vh] sm:max-h-full sm:h-full bg-white dark:bg-slate-900 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-none shadow-2xl flex flex-col overflow-hidden">
+      <aside className="pi-inspector-surface relative z-10 w-full sm:w-[460px] max-w-full max-h-[90vh] sm:max-h-full sm:h-full rounded-t-2xl sm:rounded-none flex flex-col overflow-hidden">
         {/* Poignée mobile */}
         <div className="sm:hidden flex justify-center pt-2 pb-1">
-          <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+          <span className="w-10 h-1 rounded-full bg-[var(--pi-border-strong)]" />
         </div>
-
-        {/* Barre d'outils */}
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/95 flex items-center justify-between gap-2 shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              Inspecteur
-            </span>
-            {totalCount > 0 && currentIndex >= 0 && (
-              <span className="text-[11px] font-mono text-slate-500">
-                {currentIndex + 1}/{totalCount}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1">
-            {(hasPrev || hasNext) && (
-              <>
-                <button
-                  type="button"
-                  onClick={onPrev}
-                  disabled={!hasPrev}
-                  aria-label="Prédiction précédente"
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35"
-                >
-                  <ChevronLeft size={15} />
-                </button>
-                <button
-                  type="button"
-                  onClick={onNext}
-                  disabled={!hasNext}
-                  aria-label="Prédiction suivante"
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35"
-                >
-                  <ChevronRight size={15} />
-                </button>
-              </>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fermer l'inspecteur"
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 ml-1"
-            >
-              <X size={15} />
-            </button>
-          </div>
-        </div>
-
-        {/* Contenu scrollable harmonisé */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3 custom-scrollbar text-xs">
-          <InspectorMatchHeader norm={norm} nowMs={nowMs} />
-
-          <InspectorPrimaryBlock
-            norm={norm}
-            summaryPayload={summaryPayload}
-            onInspectInExplorer={onInspectInExplorer}
-          />
-
-          <InspectorMechanismsSection norm={norm} />
-
-          <InspectorSeriesAndRelaySection norm={norm} />
-
-          <InspectorPostInferenceAndOpsSection norm={norm} />
-
-          <InspectorPersistedAiSection analyticalSource={analyticalSource} />
-
-          <InspectorTechnicalAccordion
-            norm={norm}
-            showTechnical={showTechnical}
-            onToggle={() => setShowTechnical((prev) => !prev)}
-          />
-        </div>
+        {inspectorBody}
       </aside>
     </div>
   );

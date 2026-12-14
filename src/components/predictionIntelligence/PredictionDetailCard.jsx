@@ -4,6 +4,7 @@ import {
   buildNormalizedPrediction,
   InspectorMatchHeader,
   InspectorPrimaryBlock,
+  InspectorTeamVolumeSection,
   InspectorMechanismsSection,
   InspectorSeriesAndRelaySection,
   InspectorPostInferenceAndOpsSection,
@@ -11,7 +12,7 @@ import {
   InspectorTechnicalAccordion
 } from './PredictionInspectorSections';
 
-export function PredictionDetailCard({ prediction, summaryPayload = null, nowMs }) {
+export function PredictionDetailCard({ prediction, summaryPayload = null, nowMs, onJumpToPrediction = null }) {
   const [expanded, setExpanded] = useState(false);
 
   if (!prediction) return null;
@@ -24,6 +25,8 @@ export function PredictionDetailCard({ prediction, summaryPayload = null, nowMs 
       <InspectorMatchHeader norm={norm} nowMs={nowMs} />
 
       <InspectorPrimaryBlock norm={norm} summaryPayload={summaryPayload} />
+
+      <InspectorTeamVolumeSection norm={norm} onJumpToPrediction={onJumpToPrediction} />
 
       <InspectorMechanismsSection norm={norm} twoColumns />
 
