@@ -58,6 +58,7 @@ import {
   loadConsolidatedArtifact
 } from '../../utils/predictionIntelligenceConsolidatedLoader';
 import {
+  buildCanonicalMatchRegistry,
   indexSealedReviews,
   indexCatalogueB,
   indexCatalogueC,
@@ -167,6 +168,7 @@ export function PredictionIntelligenceView({
     typeof window !== 'undefined' ? window.innerWidth : 1440
   );
   const [dockHeight, setDockHeight] = useState(140);
+  const [stickyNavHeight, setStickyNavHeight] = useState(46);
 
   const [inspectedPredictionKey, setInspectedPredictionKey] = useState(null);
   const [inspectedDirectTarget, setInspectedDirectTarget] = useState(null); // { item, inFiltered, inDisplayed }
@@ -176,6 +178,7 @@ export function PredictionIntelligenceView({
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   const piRootRef = useRef(null);
+  const stickyNavRef = useRef(null);
   const dockRef = useRef(null);
   const lastPointerDownInDockRef = useRef(0);
   const lastScrollTopRef = useRef(0);
@@ -805,6 +808,18 @@ export function PredictionIntelligenceView({
     [indexPayload?.leagues, selectedSlug]
   );
 
+  // Registre canonique exact match_id -> nom de match (aucune reconstruction approximative)
+  const canonicalMatchRegistry = useMemo(
+    () =>
+      buildCanonicalMatchRegistry({
+        indexPayload,
+        summaryPayload,
+        leaguePayload,
+        ticketsDoc: artifactsState.tickets?.data || null
+      }),
+    [indexPayload, summaryPayload, leaguePayload, artifactsState.tickets?.data]
+  );
+
   const handleSelectDockMode = useCallback((nextMode) => {
     if (!VALID_DOCK_MODES.includes(nextMode)) return;
     setDockMode(nextMode);
@@ -851,6 +866,19 @@ export function PredictionIntelligenceView({
     observer.observe(rootEl);
     return () => observer.disconnect();
   }, [loadingInitial, initialError, coreCompatibility?.status]);
+
+  useEffect(() => {
+    const navEl = stickyNavRef.current;
+    if (!navEl || typeof ResizeObserver === 'undefined') return undefined;
+    const measureNav = () => {
+      const h = Math.ceil(navEl.getBoundingClientRect().height);
+      if (h > 0) setStickyNavHeight(h);
+    };
+    measureNav();
+    const observer = new ResizeObserver(measureNav);
+    observer.observe(navEl);
+    return () => observer.disconnect();
+  }, [loadingInitial, initialError, coreCompatibility?.status, isConsolidated]);
 
   useEffect(() => {
     if (activeSubView !== 'explore') return undefined;
@@ -949,13 +977,13 @@ export function PredictionIntelligenceView({
   ]);
 
   const inlineInspectorStyle = useMemo(() => {
-    const topOffset = Math.min(dockHeight + 10, 320);
-    const maxHOffset = Math.min(dockHeight + 88, 400);
+    const topOffset = Math.min(stickyNavHeight + dockHeight + 10, 380);
+    const maxHOffset = Math.min(stickyNavHeight + dockHeight + 88, 460);
     return {
-      top: `${topOffset}px`,
+      top: `calc(${topOffset}px - var(--pi-scroll-pad-top, 16px))`,
       maxHeight: `calc(100vh - ${maxHOffset}px)`
     };
-  }, [dockHeight]);
+  }, [stickyNavHeight, dockHeight]);
 
   // Indexation O(1) à la demande des artefacts Lot 3 chargés
   const sealedReviewsIndex = useMemo(
@@ -1158,7 +1186,7 @@ export function PredictionIntelligenceView({
           </div>
 
           {/* Gouvernance compacte & contrôle technique Niveau 4 sur >= sm */}
-          <div className="order-2 2xl:order-3 hidden sm:flex items-center gap-2 shrink-0">
+          <div className="order-2 hidden sm:flex items-center gap-2 shrink-0">
             <PiWarningBadge
               title="Soutien analytique qualitatif non calibré : ne modifie jamais les probabilités pré-match natives ni les décisions opérationnelles."
             >
@@ -1171,43 +1199,9 @@ export function PredictionIntelligenceView({
               <span>Provenance &amp; Audit</span>
             </PiTechnicalButton>
           </div>
-
-          {/* Navigation 5 sous-vues : ligne dédiée jusqu'à xl (1280/1440px), inline sur 2xl (1920px), grille 5 col. sur mobile */}
-          <div className="order-3 2xl:order-2 w-full 2xl:w-auto min-w-0">
-            <nav
-              role="tablist"
-              aria-label="Sous-vues Prediction Intelligence"
-              className={`pi-tab-list w-full sm:w-fit ${
-                isConsolidated ? 'grid grid-cols-5 sm:inline-flex' : 'grid grid-cols-2 sm:inline-flex'
-              } items-center gap-0.5`}
-            >
-              {navTabs.map((tab) => (
-                <PiTabButton
-                  key={tab.id}
-                  active={activeSubView === tab.id}
-                  count={tab.count}
-                  shortLabel={tab.shortLabel}
-                  className="px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs"
-                  onClick={() => {
-                    setActiveSubView(tab.id);
-                    if (tab.id !== 'explore') {
-                      setInspectedPredictionKey(null);
-                      setInspectedDirectTarget(null);
-                      setTargetResolutionNotice(null);
-                    }
-                    if (tab.id !== 'summary') {
-                      setInspectedExtractItem(null);
-                    }
-                  }}
-                >
-                  {tab.label}
-                </PiTabButton>
-              ))}
-            </nav>
-          </div>
         </div>
 
-        {/* Mention permanente compacte : origine déterministe + non-recalcul (préservée sans surcharge) */}
+        {/* Mention permanente compacte : origine déterministe + non-recalcul (défile avec l'en-tête) */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--pi-text-muted)] pt-1.5 border-t border-[var(--pi-border-subtle)]">
           <span className="inline-flex items-center gap-1.5 min-w-0">
             <Database size={12} style={{ color: 'var(--pi-dom-pi)' }} className="shrink-0" />
@@ -1298,6 +1292,45 @@ export function PredictionIntelligenceView({
         )}
       </header>
 
+      {/* Navigation principale PI persistante au scroll (CSS sticky sous la barre globale, sans dupliquer l'état) */}
+      <div
+        ref={stickyNavRef}
+        className="pi-sticky-nav sticky z-30 px-2 py-1.5 flex items-center justify-between gap-2"
+      >
+        <div className="min-w-0 flex-1 overflow-x-auto no-scrollbar">
+          <nav
+            role="tablist"
+            aria-label="Sous-vues Prediction Intelligence"
+            className={`pi-tab-list w-full sm:w-fit ${
+              isConsolidated ? 'grid grid-cols-5 sm:inline-flex' : 'grid grid-cols-2 sm:inline-flex'
+            } items-center gap-0.5`}
+          >
+            {navTabs.map((tab) => (
+              <PiTabButton
+                key={tab.id}
+                active={activeSubView === tab.id}
+                count={tab.count}
+                shortLabel={tab.shortLabel}
+                className="px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs"
+                onClick={() => {
+                  setActiveSubView(tab.id);
+                  if (tab.id !== 'explore') {
+                    setInspectedPredictionKey(null);
+                    setInspectedDirectTarget(null);
+                    setTargetResolutionNotice(null);
+                  }
+                  if (tab.id !== 'summary') {
+                    setInspectedExtractItem(null);
+                  }
+                }}
+              >
+                {tab.label}
+              </PiTabButton>
+            ))}
+          </nav>
+        </div>
+      </div>
+
       {/* VUE 1 : SYNTHÈSE GLOBALE */}
       {activeSubView === 'summary' && summaryPayload && (
         <>
@@ -1348,7 +1381,8 @@ export function PredictionIntelligenceView({
                 setKeyboardDockActive(false);
               }
             }}
-            className="sticky top-0 z-30 pi-dock-surface px-2.5 py-2 sm:px-3 sm:py-2 flex flex-col gap-1.5"
+            style={{ top: `calc(${stickyNavHeight}px - var(--pi-scroll-pad-top, 16px) + 4px)` }}
+            className={`sticky ${selectorDropdownOpen ? 'z-[35]' : 'z-[25]'} pi-dock-surface px-2.5 py-2 sm:px-3 sm:py-2 flex flex-col gap-1.5`}
           >
             {dockCollapsed ? (
               <div className="pi-dock-animate-in flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1924,6 +1958,7 @@ export function PredictionIntelligenceView({
         <ExpertCampaignView
           coverageState={artifactsState.coverage}
           campaignWarnings={normalizedSummary?.campaignWarnings || []}
+          matchRegistry={canonicalMatchRegistry}
           onRetryCoverage={() => loadArtifact('coverage', { forceReload: true })}
           onOpenMatchReview={handleOpenMatchReview}
           onOpenMatchInExplorer={handleOpenMatchInExplorer}
@@ -1938,6 +1973,7 @@ export function PredictionIntelligenceView({
           portfolioState={artifactsState.portfolio}
           catalogueBState={artifactsState.catalogue_b}
           catalogueCState={artifactsState.catalogue_c}
+          matchRegistry={canonicalMatchRegistry}
           onRetryTickets={() => loadArtifact('tickets', { forceReload: true })}
           onRetryDiscoveries={() => loadArtifact('discoveries', { forceReload: true })}
           onLoadCatalogueB={() => loadArtifact('catalogue_b')}
@@ -1950,6 +1986,8 @@ export function PredictionIntelligenceView({
       {isConsolidated && activeSubView === 'portfolio' && (
         <PortfolioIntelligenceView
           portfolioState={artifactsState.portfolio}
+          matchRegistry={canonicalMatchRegistry}
+          ticketsDoc={artifactsState.tickets?.data || null}
           onRetryPortfolio={() => loadArtifact('portfolio', { forceReload: true })}
         />
       )}
@@ -1961,6 +1999,7 @@ export function PredictionIntelligenceView({
           sealedReviewsState={artifactsState.sealed_reviews}
           mtoState={artifactsState.match_total_overview}
           sealedReviewsIndex={sealedReviewsIndex}
+          matchRegistry={canonicalMatchRegistry}
           onClose={() => setReviewedMatchTarget(null)}
           onOpenMatchInExplorer={handleOpenMatchInExplorer}
         />

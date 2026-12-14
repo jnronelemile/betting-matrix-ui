@@ -1,26 +1,76 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  X,
   AlertTriangle,
-  Search,
-  ChevronDown,
-  ChevronRight,
   ArrowUpRight,
-  ShieldAlert
+  Search,
+  ShieldAlert,
+  X
 } from 'lucide-react';
-import { Badge } from '../ui/Badge';
-import { formatNativeProbability } from '../../utils/predictionIntelligenceLoader';
-import { formatReadableMarketLabel, getTierBadgeMeta } from '../../utils/predictionIntelligencePresentation';
+import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
+import {
+  formatPlainProbabilityPercent,
+  formatReadableMarketLabel,
+  formatUtcShortDateTime,
+  getSeriesBadgeMeta,
+  mapTierToAnalyticalTone,
+  sortReviewJudgmentsBySignal
+} from '../../utils/predictionIntelligencePresentation';
 import {
   classifyEventOrigin,
-  filterReviewJudgments
+  filterReviewJudgments,
+  resolveCanonicalMatchIdentity
 } from '../../utils/predictionIntelligenceExpertModels';
+import {
+  PiAnalyticalBadge,
+  PiDisclosureButton,
+  PiFilterChip,
+  PiNativeProbability,
+  PiOperationalBadge,
+  PiSecondaryButton,
+  PiTabButton,
+  PiTechnicalButton,
+  PiWarningBadge,
+  PiWell
+} from './piPrimitives';
 
 const PAGE_STEP = 25;
 
-function shortHash(value, len = 12) {
-  if (!value || typeof value !== 'string') return '—';
-  return value.length > len ? `${value.slice(0, len)}…` : value;
+function ModelComparisonTag({ comparison }) {
+  if (!comparison) return null;
+  if (comparison === 'DIVERGE') {
+    return (
+      <span
+        className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold border"
+        style={{
+          color: 'var(--pi-st-contra-text)',
+          backgroundColor: 'var(--pi-st-contra-bg)',
+          borderColor: 'var(--pi-st-contra-bd)'
+        }}
+      >
+        Modèle : DIVERGE
+      </span>
+    );
+  }
+  if (comparison === 'AGREE') {
+    return (
+      <span
+        className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold border"
+        style={{
+          color: 'var(--pi-st-strong-text)',
+          backgroundColor: 'var(--pi-st-strong-bg)',
+          borderColor: 'var(--pi-st-strong-bd)'
+        }}
+      >
+        Modèle : AGREE
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)]">
+      Modèle : {comparison}
+    </span>
+  );
 }
 
 export function ExpertReviewDrawer({
@@ -28,6 +78,7 @@ export function ExpertReviewDrawer({
   sealedReviewsState,
   mtoState,
   sealedReviewsIndex,
+  matchRegistry = null,
   onClose,
   onOpenMatchInExplorer
 }) {
@@ -36,15 +87,18 @@ export function ExpertReviewDrawer({
   const [originFilter, setOriginFilter] = useState('ALL');
   const [contradictionOnly, setContradictionOnly] = useState(false);
   const [withAltOnly, setWithAltOnly] = useState(false);
+  const [sortBySignal, setSortBySignal] = useState(true);
   const [query, setQuery] = useState('');
-  const [showTelemetry, setShowTelemetry] = useState(false);
+  const [showAuditN4, setShowAuditN4] = useState(false);
+  const [expandedTechIds, setExpandedTechIds] = useState({});
   const [activeTab, setActiveTab] = useState('judgments'); // 'judgments' | 'preferences'
   const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
 
   useEffect(() => {
     setVisibleCount(PAGE_STEP);
     setActiveTab('judgments');
-    setShowTelemetry(false);
+    setShowAuditN4(false);
+    setExpandedTechIds({});
   }, [targetMatch?.match_id]);
 
   useEffect(() => {
@@ -59,6 +113,14 @@ export function ExpertReviewDrawer({
     return () => document.removeEventListener('keydown', onKey);
   }, [targetMatch, onClose]);
 
+  const matchIdentity = useMemo(
+    () =>
+      targetMatch
+        ? resolveCanonicalMatchIdentity(matchRegistry, targetMatch.match_id, targetMatch.league_slug)
+        : null,
+    [matchRegistry, targetMatch]
+  );
+
   const reviewBucket = useMemo(() => {
     if (!targetMatch?.match_id || !sealedReviewsIndex) return null;
     return sealedReviewsIndex.byMatchId.get(targetMatch.match_id) || null;
@@ -66,18 +128,17 @@ export function ExpertReviewDrawer({
 
   const review = reviewBucket?.status === 'UNIQUE' ? reviewBucket.primary : null;
 
-  const filteredJudgments = useMemo(
-    () =>
-      filterReviewJudgments(review?.judgments || [], {
-        support: supportFilter,
-        modelComparison: modelCompFilter,
-        contradictionOnly,
-        withAlternativesOnly: withAltOnly,
-        origin: originFilter,
-        query
-      }),
-    [review, supportFilter, modelCompFilter, contradictionOnly, withAltOnly, originFilter, query]
-  );
+  const filteredJudgments = useMemo(() => {
+    const base = filterReviewJudgments(review?.judgments || [], {
+      support: supportFilter,
+      modelComparison: modelCompFilter,
+      contradictionOnly,
+      withAlternativesOnly: withAltOnly,
+      origin: originFilter,
+      query
+    });
+    return sortBySignal ? sortReviewJudgmentsBySignal(base) : base;
+  }, [review, supportFilter, modelCompFilter, contradictionOnly, withAltOnly, originFilter, query, sortBySignal]);
 
   const mtoMatch = useMemo(() => {
     if (!targetMatch?.match_id) return null;
@@ -110,18 +171,33 @@ export function ExpertReviewDrawer({
     const byComp = {};
     let contradictions = 0;
     let derived = 0;
+    let limitationsTotal = 0;
     for (const j of list) {
       bySupport[j.support || 'UNKNOWN'] = (bySupport[j.support || 'UNKNOWN'] || 0) + 1;
       byComp[j.model_comparison || 'UNKNOWN'] = (byComp[j.model_comparison || 'UNKNOWN'] || 0) + 1;
       if (j.major_contradiction_unresolved === true) contradictions += 1;
+      if (Array.isArray(j.limitations) && j.limitations.length > 0) limitationsTotal += 1;
       if (classifyEventOrigin(j.event?.probabilistic_stage, j.event?.parameter_provenance) === 'POISSON_DERIVED') {
         derived += 1;
       }
     }
-    return { total: list.length, bySupport, byComp, contradictions, derived };
+    return {
+      total: list.length,
+      strongCount: bySupport.STRONG_SUPPORT || 0,
+      agreeCount: byComp.AGREE || 0,
+      divergeCount: byComp.DIVERGE || 0,
+      bySupport,
+      byComp,
+      contradictions,
+      derived,
+      limitationsTotal
+    };
   }, [review]);
 
   if (!targetMatch) return null;
+
+  const leagueName = matchIdentity?.league || targetMatch.league_slug || '';
+  const kickoffLabel = formatUtcShortDateTime(matchIdentity?.kickoffUtc);
 
   return (
     <div
@@ -130,134 +206,585 @@ export function ExpertReviewDrawer({
       aria-modal="true"
       aria-label="Inspecteur de revue experte"
     >
-      <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-[1px]" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-slate-950/60" onClick={onClose} aria-hidden="true" />
 
-      <aside className="relative z-10 w-full sm:w-[560px] max-w-full max-h-[92vh] sm:max-h-full sm:h-full bg-white dark:bg-slate-900 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-none shadow-2xl flex flex-col overflow-hidden">
+      <aside className="pi-drawer-panel relative z-10 w-full sm:w-[640px] max-w-full max-h-[92vh] sm:max-h-full sm:h-full border-t sm:border-t-0 sm:border-l rounded-t-2xl sm:rounded-none flex flex-col overflow-hidden">
         <div className="sm:hidden flex justify-center pt-2 pb-1">
-          <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+          <span className="w-10 h-1 rounded-full bg-[var(--pi-border-strong)]" />
         </div>
 
-        {/* En-tête */}
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900 flex items-center justify-between gap-2 shrink-0">
-          <div className="min-w-0">
+        {/* N1 — En-tête immédiat : Identité match & autorité */}
+        <header className="px-4 py-3 border-b border-[var(--pi-border-subtle)] bg-[var(--pi-bg-panel)] flex items-start justify-between gap-2 shrink-0">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--pi-dom-expert)' }}>
                 Revue Experte Scellée
               </span>
-              <Badge variant="default">Autorité: NONE</Badge>
-              {review?.awaiting_composition && (
-                <Badge variant="warning">SEALED_NOT_COMPOSED</Badge>
-              )}
+              <PiOperationalBadge tone="none">Autorité : NONE</PiOperationalBadge>
+              {review?.awaiting_composition && <PiWarningBadge>SEALED_NOT_COMPOSED</PiWarningBadge>}
             </div>
-            <div className="text-[11px] font-mono text-slate-500 truncate mt-0.5" title={targetMatch.match_id}>
-              {targetMatch.match_id}
+
+            {matchIdentity?.status === 'RESOLVED' && matchIdentity.matchup ? (
+              <div className="mt-1.5 flex items-center gap-2 min-w-0">
+                {matchIdentity.homeTeam && (
+                  <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+                    <TeamLogo teamName={matchIdentity.homeTeam} league={leagueName} size="xs" />
+                    {matchIdentity.awayTeam && <TeamLogo teamName={matchIdentity.awayTeam} league={leagueName} size="xs" />}
+                  </div>
+                )}
+                <h2 className="text-sm font-extrabold text-[var(--pi-text-primary)] truncate" title={matchIdentity.matchup}>
+                  {matchIdentity.matchup}
+                </h2>
+              </div>
+            ) : (
+              <div className="mt-1 text-xs font-bold text-[var(--pi-text-primary)] break-all">
+                {matchIdentity?.status === 'AMBIGUOUS_COLLISION' ? 'Collision d’identité · ' : 'Identité non résolue · '}
+                <span className="font-mono">{targetMatch.match_id}</span>
+              </div>
+            )}
+
+            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--pi-text-muted)]">
+              {leagueName && (
+                <span className="inline-flex items-center gap-1">
+                  <LeagueLogo league={leagueName} size="xs" />
+                  <span>{getLeagueDisplayName(leagueName)}</span>
+                </span>
+              )}
+              {kickoffLabel && <span className="font-mono tabular-nums">{kickoffLabel}</span>}
+              <span>· Lecture analytique experte (≠ décision opérationnelle)</span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
             {onOpenMatchInExplorer && targetMatch.league_slug && (
-              <button
-                type="button"
+              <PiSecondaryButton
                 onClick={() => {
                   onClose?.();
                   onOpenMatchInExplorer(targetMatch.league_slug, targetMatch.match_id);
                 }}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold"
+                className="py-1 text-[11.5px]"
               >
                 <span>Explorateur</span>
-                <ArrowUpRight size={12} />
-              </button>
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </PiSecondaryButton>
             )}
             <button
               type="button"
               onClick={onClose}
               aria-label="Fermer la revue experte"
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="pi-btn-secondary p-1.5"
             >
               <X size={15} />
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* Corps scrollable */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3 text-xs custom-scrollbar">
+        {/* Corps scrollable — surface analytique continue 4 niveaux */}
+        <div className="flex-1 overflow-y-auto px-4 py-3.5 flex flex-col gap-4 text-xs custom-scrollbar">
           {sealedReviewsState?.loading ? (
-            <div className="flex flex-col items-center justify-center py-12 gap-2.5 text-slate-500">
-              <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+            <div className="flex flex-col items-center justify-center py-12 gap-2.5 text-[var(--pi-text-muted)]">
+              <div className="w-5 h-5 border-2 border-[var(--pi-dom-expert)] border-t-transparent rounded-full animate-spin" />
               <span className="font-mono text-[11px]">Chargement de catalogues/sealed_reviews.json...</span>
             </div>
           ) : sealedReviewsState?.error ? (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300">
+            <PiWell className="p-3 border-rose-500/40 text-rose-700 dark:text-rose-300">
               {sealedReviewsState.error}
-            </div>
+            </PiWell>
           ) : reviewBucket?.status === 'AMBIGUOUS_COLLISION' ? (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300">
-              Collision détectée : {reviewBucket.entries.length} revues scellées portent le même match_id ({targetMatch.match_id}). Aucun écrasement silencieux effectué.
-            </div>
+            <PiWell className="p-3 border-rose-500/40 text-rose-700 dark:text-rose-300 flex items-start gap-2">
+              <AlertTriangle size={14} className="shrink-0 mt-0.5" />
+              <div>
+                Collision détectée : {reviewBucket.entries.length} revues scellées portent le même <code>match_id</code> ({targetMatch.match_id}). Aucun écrasement silencieux effectué.
+              </div>
+            </PiWell>
           ) : !review ? (
-            <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <PiWell className="p-3 text-[var(--pi-text-muted)]">
               Aucune revue experte scellée trouvée pour ce match.
-            </div>
+            </PiWell>
           ) : (
             <>
-              {review.awaiting_composition && (
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 flex items-start gap-2">
-                  <ShieldAlert size={14} className="shrink-0 mt-0.5 text-amber-500" />
-                  <div>
-                    <strong>Revue scellée non composée :</strong> jugements experts disponibles en lecture seule ; aucune composition de tickets B/C ni évaluation d&apos;admission C n&apos;a encore été exécutée sur cette vague.
-                  </div>
-                </div>
-              )}
+              {/* N1 — Lecture immédiate */}
+              <section className="flex flex-col gap-2.5">
+                <div className="pi-level-tag">N1 · Lecture immédiate</div>
 
-              {/* Synthèse revue + télémétrie */}
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300">
-                    <strong>{review.judgments_count}</strong> / {review.events_total} événements jugés ·{' '}
-                    <span className="text-rose-600 dark:text-rose-400 font-bold">
-                      {summaryCounts.contradictions} contradiction(s) majeure(s)
-                    </span>{' '}
-                    · {summaryCounts.derived} projection(s) Poisson
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowTelemetry((prev) => !prev)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-                  >
-                    {showTelemetry ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                    <span>Télémétrie &amp; Identités</span>
-                  </button>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <PiWell className="px-2.5 py-2">
+                    <div className="text-[10px] font-bold uppercase text-[var(--pi-text-muted)]">Jugements</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-base font-extrabold text-[var(--pi-text-primary)]">
+                      {review.judgments_count}
+                      <span className="text-[11px] font-normal text-[var(--pi-text-muted)]"> / {review.events_total}</span>
+                    </div>
+                  </PiWell>
+                  <PiWell className="px-2.5 py-2">
+                    <div className="text-[10px] font-bold uppercase text-[var(--pi-text-muted)]">Soutiens forts</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-base font-extrabold" style={{ color: 'var(--pi-st-strong-text)' }}>
+                      {summaryCounts.strongCount}
+                    </div>
+                  </PiWell>
+                  <PiWell className="px-2.5 py-2">
+                    <div className="text-[10px] font-bold uppercase text-[var(--pi-text-muted)]">Contradictions</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-base font-extrabold" style={{ color: summaryCounts.contradictions > 0 ? 'var(--pi-st-contra-text)' : 'var(--pi-text-primary)' }}>
+                      {summaryCounts.contradictions}
+                    </div>
+                  </PiWell>
+                  <PiWell className="px-2.5 py-2">
+                    <div className="text-[10px] font-bold uppercase text-[var(--pi-text-muted)]">Modèle Agree / Div.</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-sm font-extrabold text-[var(--pi-text-primary)]">
+                      {summaryCounts.agreeCount} / {summaryCounts.divergeCount}
+                    </div>
+                  </PiWell>
                 </div>
 
-                {review.coverage_note && (
-                  <div className="text-[11px] text-slate-600 dark:text-slate-400">{review.coverage_note}</div>
+                {review.awaiting_composition && (
+                  <PiWell className="p-2.5 flex items-start gap-2 text-[11px] text-[var(--pi-warn-text)]" style={{ borderColor: 'var(--pi-warn-bd)', backgroundColor: 'var(--pi-warn-bg)' }}>
+                    <ShieldAlert size={14} className="shrink-0 mt-0.5" />
+                    <div>
+                      <strong>Revue scellée non composée :</strong> jugements experts en lecture seule ; aucune composition de tickets B/C ni évaluation d&apos;admission C n&apos;a encore été exécutée sur cette vague.
+                    </div>
+                  </PiWell>
                 )}
 
-                <div className="flex flex-wrap gap-1.5">
-                  {Object.entries(summaryCounts.byComp).map(([k, v]) => (
-                    <span
-                      key={k}
-                      className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300"
+                {review.coverage_note && (
+                  <p className="text-[11.5px] text-[var(--pi-text-secondary)] leading-relaxed">
+                    {review.coverage_note}
+                  </p>
+                )}
+              </section>
+
+              {/* N2 — Analyse : Jugements & Préférences */}
+              <section className="pt-3 border-t border-[var(--pi-border-subtle)] flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="pi-level-tag">N2 · Analyse experte</div>
+                  <div className="pi-tab-list inline-flex items-center gap-1" role="tablist">
+                    <PiTabButton
+                      active={activeTab === 'judgments'}
+                      onClick={() => setActiveTab('judgments')}
+                      count={summaryCounts.total}
                     >
-                      Modèle {k}: <strong>{v}</strong>
-                    </span>
-                  ))}
+                      Jugements
+                    </PiTabButton>
+                    <PiTabButton
+                      active={activeTab === 'preferences'}
+                      onClick={() => setActiveTab('preferences')}
+                      count={mtoPreferences.length}
+                    >
+                      Préférences Match Total
+                    </PiTabButton>
+                  </div>
                 </div>
 
-                {showTelemetry && (
-                  <div className="mt-1 pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1.5 font-mono text-[10.5px] text-slate-600 dark:text-slate-400 break-all">
-                    <div>request_id: {review.request_id || '—'}</div>
-                    <div>response_sha256: {review.response_sha256 || '—'}</div>
-                    <div>file_sha256: {review.file_sha256 || '—'}</div>
-                    <div>composed_in_generation_id: {review.composed_in_generation_id || 'null (non composé)'}</div>
+                {activeTab === 'preferences' ? (
+                  <div className="flex flex-col gap-2">
+                    {mtoState?.loading ? (
+                      <div className="text-[var(--pi-text-muted)] font-mono text-[11px]">
+                        Chargement match_total_overview.json...
+                      </div>
+                    ) : mtoPreferences.length === 0 ? (
+                      <PiWell className="p-3 text-[var(--pi-text-muted)]">
+                        Aucune préférence binaire Match Total enregistrée pour ce match{review.awaiting_composition ? ' (match scellé non composé).' : '.'}
+                      </PiWell>
+                    ) : (
+                      <div className="pi-divider-list">
+                        {mtoPreferences.map((item, idx) => (
+                          <div key={`${item.family}-${item.direction}-${item.line}-${idx}`} className="py-3 first:pt-0 flex flex-col gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-bold text-[var(--pi-text-primary)] font-mono">
+                                {item.family} · {item.direction} {item.line}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                {typeof item.probability === 'number' && (
+                                  <PiNativeProbability
+                                    valueText={formatPlainProbabilityPercent(item.probability)}
+                                    rawTitle={String(item.probability)}
+                                    className="text-xs"
+                                  />
+                                )}
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)]">
+                                  {item.native ? 'NATIF' : 'POISSON_DERIVED'}
+                                </span>
+                              </div>
+                            </div>
+                            {item.preferences.map((pref, pIdx) => (
+                              <PiWell key={pIdx} className="p-2.5 flex flex-col gap-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <PiOperationalBadge tone={pref.preference === 'PREFER_ALTERNATIVE' ? 'none' : 'retain'}>
+                                    {pref.preference}
+                                  </PiOperationalBadge>
+                                  {pref.target_event && (
+                                    <span className="font-mono text-[10.5px] text-[var(--pi-text-muted)]">
+                                      cible : {pref.target_event.direction} {pref.target_event.line} ({pref.target_event.probabilistic_stage})
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-[var(--pi-text-secondary)] leading-relaxed">{pref.claim}</p>
+                                {Array.isArray(pref.evidence_ids) && pref.evidence_ids.length > 0 && (
+                                  <div className="font-mono text-[10px] text-[var(--pi-text-dim)]">
+                                    preuves : {pref.evidence_ids.join(', ')}
+                                  </div>
+                                )}
+                              </PiWell>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    {/* Filtres compacts N2 (couleurs B1 sur chips actifs) */}
+                    <PiWell className="p-2.5 flex flex-col gap-2">
+                      <div className="relative">
+                        <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--pi-text-muted)]" />
+                        <input
+                          type="text"
+                          value={query}
+                          onChange={(e) => {
+                            setQuery(e.target.value);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                          placeholder="Filtrer marché, ligne, verdict, event_id..."
+                          aria-label="Filtrer les jugements experts"
+                          className="pi-control-field w-full h-8 pl-8 pr-2.5 text-xs placeholder:text-[var(--pi-text-dim)]"
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        <select
+                          value={supportFilter}
+                          onChange={(e) => {
+                            setSupportFilter(e.target.value);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                          aria-label="Filtrer par support expert"
+                          className="pi-control-field h-7 px-2 text-[11px]"
+                        >
+                          <option value="ALL">Soutien : Tous</option>
+                          <option value="STRONG_SUPPORT">Soutien fort</option>
+                          <option value="CONDITIONAL_SUPPORT">Soutien conditionnel</option>
+                          <option value="MIXED_OR_FRAGILE">Mixte / Fragile</option>
+                          <option value="CONTRADICTED">Contredit</option>
+                          <option value="INSUFFICIENT_EVIDENCE">Preuves insuffisantes</option>
+                        </select>
+                        <select
+                          value={modelCompFilter}
+                          onChange={(e) => {
+                            setModelCompFilter(e.target.value);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                          aria-label="Filtrer par comparaison modèle"
+                          className="pi-control-field h-7 px-2 text-[11px]"
+                        >
+                          <option value="ALL">Modèle : Tous</option>
+                          <option value="AGREE">AGREE</option>
+                          <option value="DIVERGE">DIVERGE</option>
+                          <option value="NOT_COMPARABLE">NOT_COMPARABLE</option>
+                        </select>
+                        <select
+                          value={originFilter}
+                          onChange={(e) => {
+                            setOriginFilter(e.target.value);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                          aria-label="Filtrer par origine événement"
+                          className="pi-control-field h-7 px-2 text-[11px]"
+                        >
+                          <option value="ALL">Origine : Toutes</option>
+                          <option value="NATIVE">NATIF uniquement</option>
+                          <option value="POISSON_DERIVED">POISSON_DERIVED uniquement</option>
+                        </select>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <PiFilterChip
+                          selected={sortBySignal}
+                          onClick={() => setSortBySignal((prev) => !prev)}
+                        >
+                          Tri : Signal prioritaire
+                        </PiFilterChip>
+                        <PiFilterChip
+                          selected={contradictionOnly}
+                          onClick={() => {
+                            setContradictionOnly((prev) => !prev);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                        >
+                          Contradictions majeures ({summaryCounts.contradictions})
+                        </PiFilterChip>
+                        <PiFilterChip
+                          selected={withAltOnly}
+                          onClick={() => {
+                            setWithAltOnly((prev) => !prev);
+                            setVisibleCount(PAGE_STEP);
+                          }}
+                        >
+                          Avec alternatives
+                        </PiFilterChip>
+                      </div>
+                    </PiWell>
+
+                    <div className="text-[11px] font-mono text-[var(--pi-text-muted)]">
+                      {filteredJudgments.length} jugement(s) correspondant(s)
+                    </div>
+
+                    {/* Liste analytique continue (séparateurs fins, zéro empilement de cartes) */}
+                    <div className="pi-divider-list">
+                      {filteredJudgments.slice(0, visibleCount).map((j) => {
+                        const ev = j.event || {};
+                        const origin = classifyEventOrigin(ev.probabilistic_stage, ev.parameter_provenance);
+                        const seriesMeta = ev.series_state ? getSeriesBadgeMeta(ev.series_state) : null;
+                        const techKey = `${review.request_id}-${j.event_id}`;
+                        const techOpen = Boolean(expandedTechIds[techKey]);
+                        const hasDiagnostics =
+                          j.major_contradiction_unresolved === true ||
+                          (Array.isArray(j.limitations) && j.limitations.length > 0);
+
+                        return (
+                          <article key={techKey} className="py-3 first:pt-0 flex flex-col gap-2">
+                            {/* Ligne N1 du jugement */}
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="font-bold text-[var(--pi-text-primary)]">
+                                    {formatReadableMarketLabel(ev.market)}
+                                  </span>
+                                  {ev.team && (
+                                    <span className="text-[var(--pi-text-secondary)] font-semibold">
+                                      · {ev.team}
+                                    </span>
+                                  )}
+                                  <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10.5px] font-semibold text-[var(--pi-text-primary)]">
+                                    {ev.side} {ev.direction}
+                                    {ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
+                                  </span>
+                                </div>
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                                  <PiAnalyticalBadge tone={mapTierToAnalyticalTone(j.support)}>
+                                    {formatEnumLabel(j.support)}
+                                  </PiAnalyticalBadge>
+                                  {seriesMeta && (
+                                    <span
+                                      className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold border ${seriesMeta.className}`}
+                                      title={`Series : ${ev.series_state}`}
+                                    >
+                                      Series : {seriesMeta.label}
+                                    </span>
+                                  )}
+                                  <ModelComparisonTag comparison={j.model_comparison} />
+                                  {origin === 'POISSON_DERIVED' && (
+                                    <PiWarningBadge>POISSON_DERIVED</PiWarningBadge>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Probabilité native neutre & tabulaire */}
+                              <div className="shrink-0 text-right">
+                                <PiNativeProbability
+                                  valueText={formatPlainProbabilityPercent(ev.probability)}
+                                  rawTitle={ev.probability !== null && ev.probability !== undefined ? String(ev.probability) : undefined}
+                                  className="text-sm"
+                                />
+                              </div>
+                            </div>
+
+                            {/* N2 — Verdict & justification analytique */}
+                            {j.verdict && (
+                              <p className="text-[var(--pi-text-primary)] leading-relaxed">{j.verdict}</p>
+                            )}
+
+                            {j.model_interpretation?.claim && (
+                              <div className="text-[11px] text-[var(--pi-text-secondary)] pl-2.5 border-l-2 border-[var(--pi-border-strong)]">
+                                <strong className="text-[var(--pi-text-primary)]">Lecture modèle : </strong>
+                                {j.model_interpretation.claim}
+                              </div>
+                            )}
+
+                            {Array.isArray(j.supporting) && j.supporting.length > 0 && (
+                              <div className="text-[11px]">
+                                <div className="font-bold uppercase text-[10px]" style={{ color: 'var(--pi-st-strong-text)' }}>
+                                  Appuis ({j.supporting.length})
+                                </div>
+                                <ul className="list-disc pl-4 space-y-0.5 text-[var(--pi-text-secondary)] mt-0.5">
+                                  {j.supporting.map((s, idx) => (
+                                    <li key={idx}>
+                                      {s.claim}
+                                      {s.evidence_ids?.length > 0 && (
+                                        <span className="font-mono text-[9.5px] text-[var(--pi-text-dim)] ml-1">
+                                          [{s.evidence_ids.join(', ')}]
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {Array.isArray(j.counter_signals) && j.counter_signals.length > 0 && (
+                              <div className="text-[11px]">
+                                <div className="font-bold uppercase text-[10px]" style={{ color: 'var(--pi-st-contra-text)' }}>
+                                  Contre-signaux ({j.counter_signals.length})
+                                </div>
+                                <ul className="list-disc pl-4 space-y-0.5 text-[var(--pi-text-secondary)] mt-0.5">
+                                  {j.counter_signals.map((c, idx) => (
+                                    <li key={idx}>
+                                      {c.claim}
+                                      {c.evidence_ids?.length > 0 && (
+                                        <span className="font-mono text-[9.5px] text-[var(--pi-text-dim)] ml-1">
+                                          [{c.evidence_ids.join(', ')}]
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {Array.isArray(j.comparisons) && j.comparisons.length > 0 && (
+                              <div className="text-[11px]">
+                                <div className="font-bold uppercase text-[10px]" style={{ color: 'var(--pi-st-cond-text)' }}>
+                                  Comparaisons ({j.comparisons.length})
+                                </div>
+                                <ul className="list-disc pl-4 space-y-0.5 text-[var(--pi-text-secondary)] mt-0.5">
+                                  {j.comparisons.map((c, idx) => (
+                                    <li key={idx}>{c.claim}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {Array.isArray(j.alternatives) && j.alternatives.length > 0 && (
+                              <div className="text-[11px]">
+                                <div className="font-bold uppercase text-[10px]" style={{ color: 'var(--pi-dom-expert)' }}>
+                                  Alternatives ({j.alternatives.length})
+                                </div>
+                                <ul className="list-disc pl-4 space-y-0.5 text-[var(--pi-text-secondary)] mt-0.5">
+                                  {j.alternatives.map((a, idx) => (
+                                    <li key={idx}>
+                                      {a.claim || JSON.stringify(a)}
+                                      {a.event_id && (
+                                        <span className="font-mono text-[9.5px] text-[var(--pi-text-dim)] ml-1">({a.event_id})</span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {/* N3 — Diagnostics du jugement : contradiction majeure & limites */}
+                            {hasDiagnostics && (
+                              <div className="pt-1.5 flex flex-col gap-1.5">
+                                {j.major_contradiction_unresolved === true && (
+                                  <div
+                                    className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[10.5px] font-bold self-start border"
+                                    style={{
+                                      color: 'var(--pi-st-contra-text)',
+                                      backgroundColor: 'var(--pi-st-contra-bg)',
+                                      borderColor: 'var(--pi-st-contra-bd)'
+                                    }}
+                                  >
+                                    <AlertTriangle size={12} className="shrink-0" />
+                                    <span>Contradiction majeure non résolue (major_contradiction_unresolved = true)</span>
+                                  </div>
+                                )}
+                                {Array.isArray(j.limitations) && j.limitations.length > 0 && (
+                                  <div className="text-[11px]">
+                                    <div className="font-bold uppercase text-[10px]" style={{ color: 'var(--pi-st-frag-text)' }}>
+                                      Réserves &amp; Limites ({j.limitations.length})
+                                    </div>
+                                    <ul className="list-disc pl-4 space-y-0.5 text-[var(--pi-text-muted)] mt-0.5">
+                                      {j.limitations.map((l, idx) => (
+                                        <li key={idx}>{l.claim}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* Accès N4 discret par jugement */}
+                            <div className="flex items-center justify-between gap-2 pt-0.5">
+                              <span className="font-mono text-[10px] text-[var(--pi-text-dim)]">
+                                {origin === 'POISSON_DERIVED' ? 'Projection Poisson' : 'Natif'} · {j.event_id}
+                              </span>
+                              <PiDisclosureButton
+                                expanded={techOpen}
+                                onClick={() =>
+                                  setExpandedTechIds((prev) => ({ ...prev, [techKey]: !prev[techKey] }))
+                                }
+                                className="text-[10.5px] py-0.5"
+                              >
+                                Détails techniques
+                              </PiDisclosureButton>
+                            </div>
+
+                            {techOpen && (
+                              <PiWell className="p-2 font-mono text-[10px] text-[var(--pi-text-muted)] flex flex-col gap-1 break-all">
+                                <div>event_id : {j.event_id || '—'}</div>
+                                <div>support (natif) : {j.support || '—'} · model_comparison : {j.model_comparison || '—'}</div>
+                                <div>probabilistic_stage : {ev.probabilistic_stage || '—'} · provenance : {ev.parameter_provenance || '—'}</div>
+                                <div>series_state : {ev.series_state || 'Absent'} · raw_probability : {String(ev.probability)}</div>
+                              </PiWell>
+                            )}
+                          </article>
+                        );
+                      })}
+                    </div>
+
+                    {visibleCount < filteredJudgments.length && (
+                      <PiSecondaryButton
+                        onClick={() => setVisibleCount((prev) => prev + PAGE_STEP)}
+                        className="w-full py-2"
+                      >
+                        Afficher plus ({filteredJudgments.length - visibleCount} restant(s))
+                      </PiSecondaryButton>
+                    )}
+                  </>
+                )}
+              </section>
+
+              {/* N3 — Diagnostics globaux de disponibilité */}
+              <section className="pt-3 border-t border-[var(--pi-border-subtle)] flex flex-col gap-2">
+                <div className="pi-level-tag">N3 · Diagnostics &amp; Disponibilité</div>
+                <PiWell className="p-2.5 text-[11px] text-[var(--pi-text-secondary)] flex flex-col gap-1">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums">
+                    <span>Jugements avec réserves : <strong>{summaryCounts.limitationsTotal}</strong></span>
+                    <span>Projections Poisson : <strong>{summaryCounts.derived}</strong></span>
+                    <span>Préférences Match Total : <strong>{mtoPreferences.length}</strong></span>
+                  </div>
+                  <div className="text-[10.5px] text-[var(--pi-text-muted)]">
+                    Distinction stricte : le jugement expert est une lecture analytique scellée ; il ne constitue ni un soutien déterministe ni une décision opérationnelle.
+                  </div>
+                </PiWell>
+              </section>
+
+              {/* N4 — Technique & Audit (repliable) */}
+              <section className="pt-3 border-t border-[var(--pi-border-subtle)] flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="pi-level-tag">N4 · Technique &amp; Audit</div>
+                  <PiTechnicalButton
+                    expanded={showAuditN4}
+                    onClick={() => setShowAuditN4((prev) => !prev)}
+                  >
+                    Télémétrie, SHA-256 &amp; Identités
+                  </PiTechnicalButton>
+                </div>
+
+                {showAuditN4 && (
+                  <PiWell className="p-3 font-mono text-[10.5px] text-[var(--pi-text-muted)] flex flex-col gap-1.5 break-all">
+                    <div>match_id : <strong className="text-[var(--pi-text-primary)]">{review.match_id || targetMatch.match_id}</strong></div>
+                    <div>status : <strong className="text-[var(--pi-text-primary)]">{review.status || '—'}</strong> · awaiting_composition : <strong>{String(review.awaiting_composition === true)}</strong></div>
+                    <div>request_id : {review.request_id || '—'}</div>
+                    <div>response_sha256 : {review.response_sha256 || '—'}</div>
+                    <div>file_sha256 : {review.file_sha256 || '—'}</div>
+                    <div>composed_in_generation_id : {review.composed_in_generation_id || 'null (non composé)'}</div>
+                    <div>sub_scope_id : {review.sub_scope_id || '—'}</div>
                     {review.telemetry_provenance && (
-                      <div className="mt-1 grid grid-cols-1 gap-1">
+                      <div className="mt-1 pt-2 border-t border-[var(--pi-border-subtle)] flex flex-col gap-1">
+                        <div className="text-[10px] font-bold uppercase text-[var(--pi-text-secondary)]">
+                          telemetry_provenance
+                        </div>
                         {Object.entries(review.telemetry_provenance).map(([k, v]) => (
-                          <div
-                            key={k}
-                            className="p-1.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800"
-                          >
-                            <strong className="text-slate-800 dark:text-slate-200">{k}:</strong>{' '}
+                          <div key={k}>
+                            <strong className="text-[var(--pi-text-primary)]">{k} :</strong>{' '}
                             {typeof v === 'object' && v !== null
                               ? `${v.value ?? 'null'} [${v.source || 'UNKNOWN'}]${v.reference ? ` — ${v.reference}` : ''}`
                               : String(v)}
@@ -265,324 +792,9 @@ export function ExpertReviewDrawer({
                         ))}
                       </div>
                     )}
-                  </div>
+                  </PiWell>
                 )}
-              </div>
-
-              {/* Onglets Jugements vs Préférences Match Total */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('judgments')}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold border ${
-                    activeTab === 'judgments'
-                      ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/40'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  Jugements ({summaryCounts.total})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('preferences')}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold border ${
-                    activeTab === 'preferences'
-                      ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/40'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  Préférences Match Total ({mtoPreferences.length})
-                </button>
-              </div>
-
-              {activeTab === 'preferences' ? (
-                <div className="flex flex-col gap-2">
-                  {mtoState?.loading ? (
-                    <div className="text-slate-500 font-mono text-[11px]">Chargement match_total_overview.json...</div>
-                  ) : mtoPreferences.length === 0 ? (
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500">
-                      Aucune préférence binaire Match Total enregistrée pour ce match{review.awaiting_composition ? ' (match scellé non composé).' : '.'}
-                    </div>
-                  ) : (
-                    mtoPreferences.map((item, idx) => (
-                      <div
-                        key={`${item.family}-${item.direction}-${item.line}-${idx}`}
-                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-2"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="font-bold text-slate-900 dark:text-white font-mono">
-                            {item.family} · {item.direction} {item.line}
-                          </span>
-                          <Badge variant={item.native ? 'info' : 'default'}>
-                            {item.native ? 'NATIF' : 'POISSON_DERIVED'}
-                          </Badge>
-                        </div>
-                        {item.preferences.map((pref, pIdx) => (
-                          <div
-                            key={pIdx}
-                            className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1"
-                          >
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <Badge variant={pref.preference === 'PREFER_ALTERNATIVE' ? 'warning' : 'success'}>
-                                {pref.preference}
-                              </Badge>
-                              {pref.target_event && (
-                                <span className="font-mono text-[10.5px] text-slate-600 dark:text-slate-400">
-                                  cible: {pref.target_event.direction} {pref.target_event.line} ({pref.target_event.probabilistic_stage})
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{pref.claim}</p>
-                            {Array.isArray(pref.evidence_ids) && pref.evidence_ids.length > 0 && (
-                              <div className="font-mono text-[10px] text-slate-400">
-                                preuves: {pref.evidence_ids.join(', ')}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    ))
-                  )}
-                </div>
-              ) : (
-                <>
-                  {/* Filtres jugements */}
-                  <div className="flex flex-col gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="relative">
-                      <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                      <input
-                        type="text"
-                        value={query}
-                        onChange={(e) => {
-                          setQuery(e.target.value);
-                          setVisibleCount(PAGE_STEP);
-                        }}
-                        placeholder="Filtrer marché, ligne, verdict, event_id..."
-                        className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs"
-                      />
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      <select
-                        value={supportFilter}
-                        onChange={(e) => {
-                          setSupportFilter(e.target.value);
-                          setVisibleCount(PAGE_STEP);
-                        }}
-                        aria-label="Filtrer par support expert"
-                        className="h-7 px-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
-                      >
-                        <option value="ALL">Support: Tous</option>
-                        <option value="STRONG_SUPPORT">STRONG_SUPPORT</option>
-                        <option value="CONDITIONAL_SUPPORT">CONDITIONAL_SUPPORT</option>
-                        <option value="MIXED_OR_FRAGILE">MIXED_OR_FRAGILE</option>
-                        <option value="CONTRADICTED">CONTRADICTED</option>
-                        <option value="INSUFFICIENT_EVIDENCE">INSUFFICIENT_EVIDENCE</option>
-                      </select>
-                      <select
-                        value={modelCompFilter}
-                        onChange={(e) => {
-                          setModelCompFilter(e.target.value);
-                          setVisibleCount(PAGE_STEP);
-                        }}
-                        aria-label="Filtrer par comparaison modèle"
-                        className="h-7 px-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
-                      >
-                        <option value="ALL">Modèle: Tous</option>
-                        <option value="AGREE">AGREE</option>
-                        <option value="DIVERGE">DIVERGE</option>
-                        <option value="NOT_COMPARABLE">NOT_COMPARABLE</option>
-                      </select>
-                      <select
-                        value={originFilter}
-                        onChange={(e) => {
-                          setOriginFilter(e.target.value);
-                          setVisibleCount(PAGE_STEP);
-                        }}
-                        aria-label="Filtrer par origine événement"
-                        className="h-7 px-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
-                      >
-                        <option value="ALL">Origine: Toutes</option>
-                        <option value="NATIVE">NATIF uniquement</option>
-                        <option value="POISSON_DERIVED">POISSON_DERIVED uniquement</option>
-                      </select>
-                    </div>
-                    <div className="flex flex-wrap gap-3 text-[11px] text-slate-600 dark:text-slate-300">
-                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={contradictionOnly}
-                          onChange={(e) => setContradictionOnly(e.target.checked)}
-                        />
-                        <span>Contradictions majeures</span>
-                      </label>
-                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={withAltOnly}
-                          onChange={(e) => setWithAltOnly(e.target.checked)}
-                        />
-                        <span>Avec alternatives / comparaisons</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="text-[11px] font-mono text-slate-500">
-                    {filteredJudgments.length} jugement(s) correspondant(s)
-                  </div>
-
-                  {/* Liste paginée des jugements */}
-                  <div className="flex flex-col gap-2.5">
-                    {filteredJudgments.slice(0, visibleCount).map((j) => {
-                      const ev = j.event || {};
-                      const tierMeta = getTierBadgeMeta(j.support);
-                      const prob = formatNativeProbability(ev.probability);
-                      const origin = classifyEventOrigin(ev.probabilistic_stage, ev.parameter_provenance);
-                      return (
-                        <div
-                          key={`${review.request_id}-${j.event_id}`}
-                          className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-2"
-                        >
-                          <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                              <div className="font-bold text-slate-900 dark:text-white">
-                                {formatReadableMarketLabel(ev.market)} · {ev.side} · {ev.direction}
-                                {ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
-                              </div>
-                              <div className="font-mono text-[10px] text-slate-500">
-                                {j.event_id} · {ev.probabilistic_stage} · {prob.percentText}
-                              </div>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-1">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${tierMeta.className}`}>
-                                <span className={`w-1.5 h-1.5 rounded-full ${tierMeta.dotClass}`} />
-                                {j.support}
-                              </span>
-                              <Badge variant={origin === 'POISSON_DERIVED' ? 'warning' : 'default'}>
-                                {origin}
-                              </Badge>
-                              <Badge variant={j.model_comparison === 'DIVERGE' ? 'danger' : j.model_comparison === 'AGREE' ? 'success' : 'default'}>
-                                Modèle: {j.model_comparison}
-                              </Badge>
-                            </div>
-                          </div>
-
-                          {j.major_contradiction_unresolved && (
-                            <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[10.5px] font-bold self-start">
-                              <AlertTriangle size={12} />
-                              <span>major_contradiction_unresolved = true</span>
-                            </div>
-                          )}
-
-                          {j.verdict && (
-                            <p className="text-slate-800 dark:text-slate-200 leading-relaxed">{j.verdict}</p>
-                          )}
-
-                          {j.model_interpretation?.claim && (
-                            <div className="text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 p-2 rounded-lg border border-slate-200/70 dark:border-slate-800">
-                              <strong className="text-slate-700 dark:text-slate-300">Lecture modèle : </strong>
-                              {j.model_interpretation.claim}
-                            </div>
-                          )}
-
-                          {Array.isArray(j.supporting) && j.supporting.length > 0 && (
-                            <div className="text-[11px]">
-                              <div className="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-[10px]">
-                                Appuis ({j.supporting.length})
-                              </div>
-                              <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300 mt-0.5">
-                                {j.supporting.map((s, idx) => (
-                                  <li key={idx}>
-                                    {s.claim}
-                                    {s.evidence_ids?.length > 0 && (
-                                      <span className="font-mono text-[9.5px] text-slate-400 ml-1">
-                                        [{s.evidence_ids.join(', ')}]
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {Array.isArray(j.counter_signals) && j.counter_signals.length > 0 && (
-                            <div className="text-[11px]">
-                              <div className="font-bold text-rose-700 dark:text-rose-400 uppercase text-[10px]">
-                                Contre-signaux ({j.counter_signals.length})
-                              </div>
-                              <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300 mt-0.5">
-                                {j.counter_signals.map((c, idx) => (
-                                  <li key={idx}>
-                                    {c.claim}
-                                    {c.evidence_ids?.length > 0 && (
-                                      <span className="font-mono text-[9.5px] text-slate-400 ml-1">
-                                        [{c.evidence_ids.join(', ')}]
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {Array.isArray(j.comparisons) && j.comparisons.length > 0 && (
-                            <div className="text-[11px]">
-                              <div className="font-bold text-sky-700 dark:text-sky-400 uppercase text-[10px]">
-                                Comparaisons ({j.comparisons.length})
-                              </div>
-                              <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300 mt-0.5">
-                                {j.comparisons.map((c, idx) => (
-                                  <li key={idx}>{c.claim}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {Array.isArray(j.alternatives) && j.alternatives.length > 0 && (
-                            <div className="text-[11px]">
-                              <div className="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-[10px]">
-                                Alternatives ({j.alternatives.length})
-                              </div>
-                              <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300 mt-0.5">
-                                {j.alternatives.map((a, idx) => (
-                                  <li key={idx}>
-                                    {a.claim || JSON.stringify(a)}
-                                    {a.event_id && (
-                                      <span className="font-mono text-[9.5px] text-slate-400 ml-1">({a.event_id})</span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {Array.isArray(j.limitations) && j.limitations.length > 0 && (
-                            <div className="text-[11px]">
-                              <div className="font-bold text-amber-700 dark:text-amber-400 uppercase text-[10px]">
-                                Limites ({j.limitations.length})
-                              </div>
-                              <ul className="list-disc pl-4 space-y-0.5 text-slate-600 dark:text-slate-400 mt-0.5">
-                                {j.limitations.map((l, idx) => (
-                                  <li key={idx}>{l.claim}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {visibleCount < filteredJudgments.length && (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((prev) => prev + PAGE_STEP)}
-                      className="w-full py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
-                    >
-                      Afficher plus ({filteredJudgments.length - visibleCount} restant(s))
-                    </button>
-                  )}
-                </>
-              )}
+              </section>
             </>
           )}
         </div>

@@ -1,15 +1,136 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Download, ChevronDown, ChevronRight, Database } from 'lucide-react';
-import { Badge } from '../ui/Badge';
-import { formatNativeProbability } from '../../utils/predictionIntelligenceLoader';
-import { formatReadableMarketLabel, getTierBadgeMeta } from '../../utils/predictionIntelligencePresentation';
-import { classifyEventOrigin } from '../../utils/predictionIntelligenceExpertModels';
+import { Database, Download, Search } from 'lucide-react';
+import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
+import {
+  formatPlainProbabilityPercent,
+  formatReadableMarketLabel,
+  mapTierToAnalyticalTone
+} from '../../utils/predictionIntelligencePresentation';
+import {
+  classifyEventOrigin,
+  resolveCanonicalMatchIdentity
+} from '../../utils/predictionIntelligenceExpertModels';
+import {
+  PiAnalyticalBadge,
+  PiDisclosureButton,
+  PiLocalProposalBadge,
+  PiNativeProbability,
+  PiOperationalBadge,
+  PiPrimaryButton,
+  PiSecondaryButton,
+  PiWarningBadge,
+  PiWell
+} from './piPrimitives';
 
 const PAGE_SIZE = 30;
+
+function shortHash(value, len = 14) {
+  if (!value || typeof value !== 'string') return '—';
+  return value.length > len ? `${value.slice(0, len)}…` : value;
+}
+
+function CatalogueAdmissionBadge({ lane, item }) {
+  if (lane === 'b') {
+    const adm = item.admission || null;
+    if (!adm) return <span className="text-[var(--pi-text-dim)]">—</span>;
+    if (adm === 'VERIFIED_EXACT_ADMISSION') {
+      return (
+        <span
+          className="inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-bold border whitespace-nowrap"
+          style={{
+            color: 'var(--pi-st-strong-text)',
+            backgroundColor: 'var(--pi-st-strong-bg)',
+            borderColor: 'var(--pi-st-strong-bd)'
+          }}
+          title={adm}
+        >
+          Admis HUB
+        </span>
+      );
+    }
+    if (adm === 'EXACT_EVENT_NOT_ADMITTED') {
+      return (
+        <span
+          className="inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-semibold border whitespace-nowrap"
+          style={{
+            color: 'var(--pi-text-secondary)',
+            backgroundColor: 'var(--pi-bg-well)',
+            borderColor: 'var(--pi-border-subtle)'
+          }}
+          title={adm}
+        >
+          Non admis HUB
+        </span>
+      );
+    }
+    if (adm === 'VERIFIED_CATALOGUE_UNAVAILABLE') {
+      return (
+        <span
+          className="inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-semibold border whitespace-nowrap"
+          style={{
+            color: 'var(--pi-text-muted)',
+            backgroundColor: 'var(--pi-bg-well)',
+            borderColor: 'var(--pi-border-subtle)'
+          }}
+          title={adm}
+        >
+          Cat. non vérifié
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-mono border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-secondary)] whitespace-nowrap">
+        {adm}
+      </span>
+    );
+  }
+
+  const decision = item.discovery_admission?.decision || null;
+  if (!decision) {
+    return (
+      <span className="text-[10.5px] font-mono text-[var(--pi-text-dim)]">
+        NO_DISCOVERY_ADMISSION
+      </span>
+    );
+  }
+  if (decision === 'SELECTED') {
+    return <PiLocalProposalBadge>SELECTED (Voie C)</PiLocalProposalBadge>;
+  }
+  if (decision === 'QUALIFIED') {
+    return <PiWarningBadge>QUALIFIED · Abstention</PiWarningBadge>;
+  }
+  return <PiOperationalBadge tone="refuse">{decision}</PiOperationalBadge>;
+}
+
+function CatalogueExpertVerdict({ lane, item }) {
+  const support = item.judgment?.support || null;
+  const prefersAlt = lane === 'b' && item.expert_confrontation === 'PREFERS_ALTERNATIVE';
+
+  if (support) {
+    return (
+      <div className="flex flex-wrap items-center gap-1">
+        <PiAnalyticalBadge tone={mapTierToAnalyticalTone(support)}>
+          {formatEnumLabel(support)}
+        </PiAnalyticalBadge>
+        {prefersAlt && (
+          <PiWarningBadge title="Confrontation experte : PREFERS_ALTERNATIVE">
+            Préfère alt.
+          </PiWarningBadge>
+        )}
+      </div>
+    );
+  }
+  return (
+    <span className="text-[11px] text-[var(--pi-text-dim)]" title={item.review_status || ''}>
+      {item.review_status === 'NOT_REVIEWED' ? 'Non revu' : item.review_status || 'Non revu'}
+    </span>
+  );
+}
 
 export function CatalogueExplorerPanel({
   lane = 'b',
   catalogueState,
+  matchRegistry = null,
   onRequestLoad,
   requireExplicitOptIn = false
 }) {
@@ -18,15 +139,23 @@ export function CatalogueExplorerPanel({
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [originFilter, setOriginFilter] = useState('ALL');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
-  const [expandedHub, setExpandedHub] = useState({});
+  const [expandedDetail, setExpandedDetail] = useState({});
 
   const doc = catalogueState?.data || null;
   const entries = useMemo(() => (Array.isArray(doc?.entries) ? doc.entries : []), [doc]);
 
-  const matchOptions = useMemo(
-    () => Array.from(new Set(entries.map((e) => e.event?.match_id).filter(Boolean))).sort(),
-    [entries]
-  );
+  const matchOptions = useMemo(() => {
+    const ids = Array.from(new Set(entries.map((e) => e.event?.match_id).filter(Boolean)));
+    return ids
+      .map((id) => {
+        const identity = resolveCanonicalMatchIdentity(matchRegistry, id);
+        return {
+          id,
+          label: identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : id
+        };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, 'fr', { sensitivity: 'base' }));
+  }, [entries, matchRegistry]);
 
   const statusOptions = useMemo(() => {
     if (lane === 'b') {
@@ -53,11 +182,16 @@ export function CatalogueExplorerPanel({
         }
       }
       if (q) {
+        const identity = resolveCanonicalMatchIdentity(matchRegistry, ev.match_id);
         const hay = [
           ev.match_id,
+          identity?.matchup,
+          identity?.league,
           ev.market,
+          formatReadableMarketLabel(ev.market),
           ev.side,
           ev.direction,
+          ev.team,
           ev.line !== null && ev.line !== undefined ? String(ev.line) : '',
           e.event_id,
           e.bet_id,
@@ -70,38 +204,34 @@ export function CatalogueExplorerPanel({
       }
       return true;
     });
-  }, [entries, matchFilter, originFilter, statusFilter, query, lane]);
+  }, [entries, matchFilter, originFilter, statusFilter, query, lane, matchRegistry]);
 
   if (!doc && !catalogueState?.loading && !catalogueState?.error) {
     return (
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 text-center flex flex-col items-center gap-3 text-xs">
-        <Database size={22} className="text-indigo-500" />
-        <div className="font-bold text-slate-900 dark:text-white text-sm">
+      <div className="pi-panel p-6 text-center flex flex-col items-center gap-3 text-xs">
+        <Database size={22} style={{ color: 'var(--pi-dom-tickets)' }} aria-hidden="true" />
+        <div className="font-bold text-[var(--pi-text-primary)] text-sm">
           {lane === 'c'
             ? 'Catalogue C complet — Chargement manuel à la demande (~4 Mo)'
             : 'Catalogue B — Confrontation HUB + Expert'}
         </div>
-        <p className="text-slate-500 max-w-lg leading-relaxed">
+        <p className="text-[var(--pi-text-muted)] max-w-lg leading-relaxed">
           {requireExplicitOptIn
             ? "Pour préserver les performances desktop et mobile, catalogues/c.json n'est jamais chargé automatiquement. Cliquez ci-dessous pour charger, vérifier son empreinte SHA-256 et explorer les entrées paginées."
             : 'Cliquez ci-dessous pour charger et vérifier catalogues/b.json depuis index.json.'}
         </p>
-        <button
-          type="button"
-          onClick={() => onRequestLoad?.()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-colors"
-        >
-          <Download size={14} />
+        <PiPrimaryButton onClick={() => onRequestLoad?.()} className="px-4 py-2">
+          <Download size={14} aria-hidden="true" />
           <span>{lane === 'c' ? 'Charger le catalogue C complet' : 'Charger le catalogue B'}</span>
-        </button>
+        </PiPrimaryButton>
       </div>
     );
   }
 
   if (catalogueState?.loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-14 gap-3 text-slate-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-        <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+      <div className="pi-panel flex flex-col items-center justify-center py-14 gap-3 text-[var(--pi-text-muted)]">
+        <div className="w-5 h-5 border-2 border-[var(--pi-tab-active)] border-t-transparent rounded-full animate-spin" />
         <span className="text-xs font-mono uppercase tracking-widest">
           Chargement &amp; vérification SHA-256 de catalogues/{lane}.json...
         </span>
@@ -111,41 +241,39 @@ export function CatalogueExplorerPanel({
 
   if (catalogueState?.error) {
     return (
-      <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+      <div className="pi-panel p-4 border-rose-500/40 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
         <span>{catalogueState.error}</span>
-        <button
-          type="button"
-          onClick={() => onRequestLoad?.()}
-          className="px-3 py-1 rounded bg-rose-600 text-white font-semibold shrink-0"
-        >
+        <PiSecondaryButton onClick={() => onRequestLoad?.()} className="shrink-0">
           Réessayer
-        </button>
+        </PiSecondaryButton>
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden flex flex-col">
-      <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+    <section className="pi-panel overflow-hidden flex flex-col text-xs">
+      {/* En-tête & barre de filtres */}
+      <div className="p-3 border-b border-[var(--pi-border-subtle)] flex flex-col gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-extrabold uppercase tracking-wider text-[11px] text-slate-900 dark:text-white">
-              Catalogue {lane.toUpperCase()} ({filtered.length} / {entries.length})
+            <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
+              Catalogue {lane.toUpperCase()} — {lane === 'b' ? 'Confrontation HUB + Expert' : 'Exploration complète'}
+            </h3>
+            <span className="font-mono tabular-nums text-[11px] text-[var(--pi-text-muted)]">
+              ({filtered.length} / {entries.length})
             </span>
             {catalogueState?.integrity && (
-              <Badge variant={catalogueState.integrity.status === 'VERIFIED' ? 'success' : 'warning'}>
-                SHA-256: {catalogueState.integrity.status}
-              </Badge>
+              <PiOperationalBadge tone={catalogueState.integrity.status === 'VERIFIED' ? 'retain' : 'none'}>
+                SHA-256 : {catalogueState.integrity.status}
+              </PiOperationalBadge>
             )}
           </div>
-          <span className="font-mono text-[10.5px] text-slate-500">
-            LOCAL_PROPOSALS_ONLY · Lecture seule
-          </span>
+          <PiLocalProposalBadge>LOCAL_PROPOSALS_ONLY · Lecture seule</PiLocalProposalBadge>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[180px]">
-            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--pi-text-muted)]" />
             <input
               type="text"
               value={query}
@@ -153,10 +281,12 @@ export function CatalogueExplorerPanel({
                 setQuery(e.target.value);
                 setVisibleLimit(PAGE_SIZE);
               }}
-              placeholder="Match, marché, bet_id, verdict..."
-              className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+              placeholder="Match, marché, verdict, bet_id..."
+              aria-label={`Rechercher dans le catalogue ${lane.toUpperCase()}`}
+              className="pi-control-field w-full h-8 pl-8 pr-2.5 text-xs placeholder:text-[var(--pi-text-dim)]"
             />
           </div>
+
           <select
             value={matchFilter}
             onChange={(e) => {
@@ -164,13 +294,16 @@ export function CatalogueExplorerPanel({
               setVisibleLimit(PAGE_SIZE);
             }}
             aria-label="Filtrer catalogue par match"
-            className="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs max-w-[240px]"
+            className="pi-control-field h-8 px-2 text-xs max-w-[240px]"
           >
             <option value="ALL">Tous les matchs ({matchOptions.length})</option>
             {matchOptions.map((m) => (
-              <option key={m} value={m}>{m}</option>
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
             ))}
           </select>
+
           <select
             value={statusFilter}
             onChange={(e) => {
@@ -178,13 +311,16 @@ export function CatalogueExplorerPanel({
               setVisibleLimit(PAGE_SIZE);
             }}
             aria-label="Filtrer catalogue par statut"
-            className="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+            className="pi-control-field h-8 px-2 text-xs"
           >
-            <option value="ALL">{lane === 'b' ? 'Confrontation: Toutes' : 'Découverte C: Toutes'}</option>
+            <option value="ALL">{lane === 'b' ? 'Confrontation : Toutes' : 'Découverte C : Toutes'}</option>
             {statusOptions.map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>
+                {s}
+              </option>
             ))}
           </select>
+
           <select
             value={originFilter}
             onChange={(e) => {
@@ -192,112 +328,224 @@ export function CatalogueExplorerPanel({
               setVisibleLimit(PAGE_SIZE);
             }}
             aria-label="Filtrer catalogue par origine"
-            className="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+            className="pi-control-field h-8 px-2 text-xs"
           >
-            <option value="ALL">Origine: Toutes</option>
+            <option value="ALL">Origine : Toutes</option>
             <option value="NATIVE">NATIF</option>
             <option value="POISSON_DERIVED">POISSON_DERIVED</option>
           </select>
         </div>
       </div>
 
-      <div className="divide-y divide-slate-200 dark:divide-slate-800">
-        {filtered.slice(0, visibleLimit).map((item, idx) => {
-          const ev = item.event || {};
-          const prob = formatNativeProbability(ev.probability);
-          const origin = classifyEventOrigin(ev.probabilistic_stage, ev.parameter_provenance);
-          const tier = item.judgment?.support ? getTierBadgeMeta(item.judgment.support) : null;
-          const rowKey = `${item.generation_id || ''}-${item.event_id || idx}-${ev.match_id || ''}`;
-          const hubOpen = Boolean(expandedHub[rowKey]);
+      {filtered.length === 0 ? (
+        <div className="p-8 text-center text-[var(--pi-text-muted)]">
+          Aucune entrée ne correspond aux filtres sélectionnés.
+        </div>
+      ) : (
+        <>
+          {/* Table Desktop compacte et dédupliquée */}
+          <div className="hidden lg:block overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="pi-table-head text-[10px] font-bold uppercase tracking-wider">
+                  <th className="py-2 px-3">Match &amp; Marché</th>
+                  <th className="py-2 px-3 text-right">Prob. native</th>
+                  <th className="py-2 px-3">{lane === 'b' ? 'Admission HUB' : 'Admission C'}</th>
+                  <th className="py-2 px-3">Verdict expert</th>
+                  <th className="py-2 px-3 text-right">Trace &amp; N4</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--pi-border-subtle)]">
+                {filtered.slice(0, visibleLimit).map((item, idx) => {
+                  const ev = item.event || {};
+                  const origin = classifyEventOrigin(ev.probabilistic_stage, ev.parameter_provenance);
+                  const identity = resolveCanonicalMatchIdentity(matchRegistry, ev.match_id);
+                  const rowKey = `${item.generation_id || ''}-${item.event_id || idx}-${ev.match_id || ''}`;
+                  const detailOpen = Boolean(expandedDetail[rowKey]);
 
-          return (
-            <div key={rowKey} className="p-3 flex flex-col gap-1.5 text-xs">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="font-bold text-slate-900 dark:text-white">
-                    {ev.match_id} · {formatReadableMarketLabel(ev.market)} ({ev.side} {ev.direction}{' '}
-                    {ev.line !== null && ev.line !== undefined ? ev.line : ''})
-                  </div>
-                  <div className="font-mono text-[10px] text-slate-500 flex flex-wrap gap-x-2.5 gap-y-0.5">
-                    <span>{item.event_id}</span>
-                    <span>{ev.probabilistic_stage}</span>
-                    <span>prob: {prob.percentText}</span>
-                    <span>review: {item.review_status}</span>
-                    <span>adm: {item.admission}</span>
-                    {item.bet_id && <span>bet_id: {item.bet_id}</span>}
-                  </div>
-                </div>
+                  return (
+                    <React.Fragment key={rowKey}>
+                      <tr className="pi-table-row align-top">
+                        <td className="py-2.5 px-3 max-w-[460px]">
+                          <div className="font-semibold text-[var(--pi-text-primary)]">
+                            {identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : ev.match_id}
+                          </div>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--pi-text-secondary)]">
+                            <span>{formatReadableMarketLabel(ev.market)}</span>
+                            <span className="font-mono text-[10.5px] text-[var(--pi-text-primary)]">
+                              · {ev.side} {ev.direction}{ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
+                            </span>
+                            {ev.team && <span className="text-[var(--pi-text-muted)]">({ev.team})</span>}
+                            {origin === 'POISSON_DERIVED' && (
+                              <PiWarningBadge>POISSON_DERIVED</PiWarningBadge>
+                            )}
+                          </div>
+                          {item.judgment?.verdict && (
+                            <p className="mt-1 text-[11px] text-[var(--pi-text-muted)] leading-snug">
+                              {item.judgment.verdict}
+                            </p>
+                          )}
+                        </td>
 
-                <div className="flex flex-wrap items-center gap-1 shrink-0">
-                  <Badge variant={origin === 'POISSON_DERIVED' ? 'warning' : 'default'}>{origin}</Badge>
-                  {lane === 'b' && item.expert_confrontation && (
-                    <Badge variant="info">{item.expert_confrontation}</Badge>
-                  )}
-                  {lane === 'c' && item.discovery_admission?.decision && (
-                    <Badge variant={item.discovery_admission.decision === 'SELECTED' ? 'success' : item.discovery_admission.decision === 'QUALIFIED' ? 'warning' : 'danger'}>
-                      {item.discovery_admission.decision}
-                    </Badge>
-                  )}
-                  {tier && (
-                    <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${tier.className}`}>
-                      {item.judgment.support}
-                    </span>
-                  )}
-                </div>
-              </div>
+                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                          <PiNativeProbability
+                            valueText={formatPlainProbabilityPercent(ev.probability)}
+                            rawTitle={ev.probability !== undefined ? String(ev.probability) : undefined}
+                          />
+                        </td>
 
-              <div className="font-mono text-[10px] text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5">
-                <span>cutoff_elig: {String(item.eligible_at_generation_cutoff)}</span>
-                <span>consult_elig: {String(item.eligible_at_consultation)}</span>
-                <span>outside_hub: {String(item.outside_verified_hub_pool)}</span>
-                {item.profiles?.length > 0 && <span>profils: {item.profiles.join(', ')}</span>}
-              </div>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <CatalogueAdmissionBadge lane={lane} item={item} />
+                        </td>
 
-              {item.judgment?.verdict && (
-                <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{item.judgment.verdict}</p>
-              )}
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <CatalogueExpertVerdict lane={lane} item={item} />
+                        </td>
 
-              {item.hub && (
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setExpandedHub((prev) => ({ ...prev, [rowKey]: !prev[rowKey] }))}
-                    className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-                  >
-                    {hubOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-                    <span>Trace pipeline HUB</span>
-                  </button>
-                  {hubOpen && (
-                    <div className="mt-1.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
-                      {Object.entries(item.hub).map(([stage, val]) => (
-                        <div key={stage} className="truncate">
-                          <strong>{stage}:</strong>{' '}
-                          {typeof val === 'object' && val !== null
-                            ? `obs=${String(val.observed)} ver=${String(val.verified)}`
-                            : String(val)}
-                        </div>
-                      ))}
+                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                          <PiDisclosureButton
+                            expanded={detailOpen}
+                            onClick={() =>
+                              setExpandedDetail((prev) => ({ ...prev, [rowKey]: !prev[rowKey] }))
+                            }
+                            className="text-[11px]"
+                          >
+                            {item.hub ? 'HUB & N4' : 'Détails N4'}
+                          </PiDisclosureButton>
+                        </td>
+                      </tr>
+
+                      {detailOpen && (
+                        <tr className="bg-[var(--pi-bg-well)]">
+                          <td colSpan={5} className="px-3 py-2.5">
+                            <div className="flex flex-col gap-2 font-mono text-[10.5px] text-[var(--pi-text-muted)] break-all">
+                              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                                <span>event_id : <strong className="text-[var(--pi-text-primary)]">{item.event_id || '—'}</strong></span>
+                                <span>stage : {ev.probabilistic_stage || '—'}</span>
+                                <span>origin : {origin}</span>
+                                <span>review : {item.review_status || '—'}</span>
+                                <span>admission : {item.admission || '—'}</span>
+                                {item.bet_id && <span>bet_id : {item.bet_id}</span>}
+                              </div>
+                              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                                <span>cutoff_elig : {String(item.eligible_at_generation_cutoff)}</span>
+                                <span>consult_elig : {String(item.eligible_at_consultation)}</span>
+                                <span>outside_hub : {String(item.outside_verified_hub_pool)}</span>
+                                {item.profiles?.length > 0 && <span>profils : {item.profiles.join(', ')}</span>}
+                              </div>
+                              {item.hub && (
+                                <div className="pt-1.5 border-t border-[var(--pi-border-subtle)] grid grid-cols-2 md:grid-cols-3 gap-1.5 text-[10px]">
+                                  {Object.entries(item.hub).map(([stage, val]) => (
+                                    <div key={stage} className="truncate">
+                                      <strong className="text-[var(--pi-text-secondary)]">{stage} :</strong>{' '}
+                                      {typeof val === 'object' && val !== null
+                                        ? `obs=${String(val.observed)} ver=${String(val.verified)}`
+                                        : String(val)}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Cartes Mobile / Tablette */}
+          <div className="lg:hidden pi-divider-list">
+            {filtered.slice(0, visibleLimit).map((item, idx) => {
+              const ev = item.event || {};
+              const origin = classifyEventOrigin(ev.probabilistic_stage, ev.parameter_provenance);
+              const identity = resolveCanonicalMatchIdentity(matchRegistry, ev.match_id);
+              const rowKey = `${item.generation_id || ''}-${item.event_id || idx}-${ev.match_id || ''}`;
+              const detailOpen = Boolean(expandedDetail[rowKey]);
+
+              return (
+                <div key={rowKey} className="p-3 flex flex-col gap-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold text-[var(--pi-text-primary)]">
+                        {identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : ev.match_id}
+                      </div>
+                      <div className="text-[11px] text-[var(--pi-text-secondary)]">
+                        {formatReadableMarketLabel(ev.market)} ·{' '}
+                        <span className="font-mono text-[10.5px]">
+                          {ev.side} {ev.direction}{ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
+                        </span>
+                      </div>
                     </div>
+                    <PiNativeProbability
+                      valueText={formatPlainProbabilityPercent(ev.probability)}
+                      rawTitle={ev.probability !== undefined ? String(ev.probability) : undefined}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <CatalogueAdmissionBadge lane={lane} item={item} />
+                    <CatalogueExpertVerdict lane={lane} item={item} />
+                    {origin === 'POISSON_DERIVED' && <PiWarningBadge>POISSON_DERIVED</PiWarningBadge>}
+                  </div>
+
+                  {item.judgment?.verdict && (
+                    <p className="text-[11px] text-[var(--pi-text-muted)] leading-snug">{item.judgment.verdict}</p>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] text-[var(--pi-text-dim)] truncate">
+                      {item.event_id} {item.bet_id ? `· ${shortHash(item.bet_id, 12)}` : ''}
+                    </span>
+                    <PiDisclosureButton
+                      expanded={detailOpen}
+                      onClick={() =>
+                        setExpandedDetail((prev) => ({ ...prev, [rowKey]: !prev[rowKey] }))
+                      }
+                      className="text-[10.5px] py-0.5"
+                    >
+                      {item.hub ? 'HUB & N4' : 'Détails N4'}
+                    </PiDisclosureButton>
+                  </div>
+
+                  {detailOpen && (
+                    <PiWell className="p-2 font-mono text-[10px] text-[var(--pi-text-muted)] flex flex-col gap-1 break-all">
+                      <div>stage : {ev.probabilistic_stage || '—'} · review : {item.review_status || '—'}</div>
+                      <div>cutoff_elig : {String(item.eligible_at_generation_cutoff)} · consult_elig : {String(item.eligible_at_consultation)} · outside_hub : {String(item.outside_verified_hub_pool)}</div>
+                      {item.hub && (
+                        <div className="pt-1 border-t border-[var(--pi-border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-1">
+                          {Object.entries(item.hub).map(([stage, val]) => (
+                            <div key={stage}>
+                              <strong>{stage} :</strong>{' '}
+                              {typeof val === 'object' && val !== null
+                                ? `obs=${String(val.observed)} ver=${String(val.verified)}`
+                                : String(val)}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </PiWell>
                   )}
                 </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {visibleLimit < filtered.length && (
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
-          <button
-            type="button"
+        <div className="p-3 border-t border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)]">
+          <PiSecondaryButton
             onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
-            className="w-full py-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="w-full py-2"
           >
             Afficher {Math.min(PAGE_SIZE, filtered.length - visibleLimit)} entrées supplémentaires ({filtered.length - visibleLimit} restantes)
-          </button>
+          </PiSecondaryButton>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

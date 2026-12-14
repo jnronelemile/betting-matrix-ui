@@ -1194,3 +1194,75 @@ export function buildLeagueEngineRankMap(matches) {
   }
   return byMatchId;
 }
+
+const PORTFOLIO_FAMILY_LABELS = Object.freeze({
+  TSTAT: 'Team Statistics',
+  PTOT: 'Prop Totaux',
+  TG: 'Team Goals',
+  CB: 'Classique Buts',
+  PH2H: 'Prop H2H',
+  C1X2: 'Classique 1X2',
+  CONTR: 'Contrarien',
+  UNKNOWN: 'Non classé'
+});
+
+/**
+ * Retourne un libellé lisible pour un code de famille statistique du portefeuille,
+ * en conservant le code natif exact.
+ */
+export function getPortfolioFamilyLabel(familyCode) {
+  if (!familyCode || typeof familyCode !== 'string') return 'Non classé';
+  const clean = familyCode.trim();
+  const label = PORTFOLIO_FAMILY_LABELS[clean];
+  return label ? `${label} (${clean})` : clean;
+}
+
+/**
+ * Formate un horodatage ISO UTC en lecture compacte (ex. "13 déc. · 05:00 UTC").
+ * Retourne null si la date est absente ou invalide (aucune reconstruction depuis match_id).
+ */
+export function formatUtcShortDateTime(isoUtc) {
+  if (!isoUtc || typeof isoUtc !== 'string') return null;
+  const date = new Date(isoUtc);
+  if (Number.isNaN(date.getTime())) return null;
+  const day = date.getUTCDate();
+  const months = ['jan.', 'fév.', 'mar.', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sep.', 'oct.', 'nov.', 'déc.'];
+  const month = months[date.getUTCMonth()] || '';
+  const hh = String(date.getUTCHours()).padStart(2, '0');
+  const mm = String(date.getUTCMinutes()).padStart(2, '0');
+  return `${day} ${month} · ${hh}:${mm} UTC`;
+}
+
+const EXPERT_SUPPORT_PRIORITY = Object.freeze({
+  STRONG_SUPPORT: 0,
+  CONDITIONAL_SUPPORT: 1,
+  CONTRADICTED: 2,
+  MIXED_OR_FRAGILE: 3,
+  INSUFFICIENT_EVIDENCE: 4
+});
+
+/**
+ * Trie optionnellement les jugements d'une revue experte par priorité de signal
+ * (soutiens forts, contradictions majeures non résolues, soutiens conditionnels, etc.)
+ * sans modifier aucune donnée native.
+ */
+export function sortReviewJudgmentsBySignal(judgments) {
+  const list = Array.isArray(judgments) ? judgments : [];
+  return [...list].sort((a, b) => {
+    const aStrong = a?.support === 'STRONG_SUPPORT' ? 0 : 1;
+    const bStrong = b?.support === 'STRONG_SUPPORT' ? 0 : 1;
+    if (aStrong !== bStrong) return aStrong - bStrong;
+
+    const aContra = a?.major_contradiction_unresolved === true ? 0 : 1;
+    const bContra = b?.major_contradiction_unresolved === true ? 0 : 1;
+    if (aContra !== bContra) return aContra - bContra;
+
+    const pA = EXPERT_SUPPORT_PRIORITY[a?.support] ?? 9;
+    const pB = EXPERT_SUPPORT_PRIORITY[b?.support] ?? 9;
+    if (pA !== pB) return pA - pB;
+
+    const probA = typeof a?.event?.probability === 'number' && Number.isFinite(a.event.probability) ? a.event.probability : -1;
+    const probB = typeof b?.event?.probability === 'number' && Number.isFinite(b.event.probability) ? b.event.probability : -1;
+    return probB - probA;
+  });
+}

@@ -6,7 +6,26 @@
  * Aucun recalcul probabiliste, aucune construction de ticket, aucune évaluation portefeuille.
  */
 
+import { formatReadableMarketLabel, parseMatchupTeams } from './predictionIntelligencePresentation.js';
+
 const STRICT_NUMERIC_LINE_RE = /^-?\d+(?:\.\d+)?$/;
+
+const COVERAGE_STATUS_SORT_PRIORITY = Object.freeze({
+  COMPOSED: 0,
+  SEALED_NOT_COMPOSED: 1,
+  PENDING_IN_SCOPE: 2,
+  OUTSIDE_SCOPE: 3
+});
+
+const TICKET_LEG_TYPE_LABELS = Object.freeze({
+  TEAM_STAT: 'Team Statistics',
+  PROP_BET: 'Prop Totaux',
+  H2H_PROP: 'Prop H2H',
+  TEAM_GOALS: 'Team Goals',
+  CLASSIQUE_BUTS: 'Classique Buts',
+  CLASSIQUE_1X2: 'Classique 1X2',
+  CONTRARIEN: 'Contrarien'
+});
 
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -662,14 +681,25 @@ export function buildBcTicketViewModel(bcEntry, portfolioMembershipsByTicketId =
       : null;
   const memberships = Array.isArray(bcEntry.memberships) ? bcEntry.memberships : [];
 
+  const product = ticket.product ?? ticket.product_code ?? null;
+  const profile = ticket.profile ?? null;
+  const strategyCode = ticket.strategy_code ?? null;
+  const scopeType = ticket.scope_type ?? null;
+  const scopeValue = ticket.scope_value ?? null;
+  const scope = ticket.scope ?? (scopeType && scopeValue ? `${scopeType}:${scopeValue}` : scopeType ?? null);
+
   return {
     ticketId: bcEntry.ticket_id,
     authority: 'LOCAL_PROPOSALS_ONLY',
     decisionAuthority: 'NONE',
     automaticallyExecutable: false,
-    product: ticket.product ?? null,
-    profile: ticket.profile ?? null,
-    scope: ticket.scope ?? null,
+    product,
+    productCode: ticket.product_code ?? null,
+    profile,
+    strategyCode,
+    scope,
+    scopeType,
+    scopeValue,
     status: ticket.status ?? null,
     attemptId: ticket.attempt_id ?? null,
     createdAtUtc: ticket.created_at_utc ?? null,
@@ -719,15 +749,25 @@ export function buildHistoricalSingleViewModel(histEntry) {
   const ticket = isPlainObject(histEntry.ticket) ? histEntry.ticket : {};
   const memberships = Array.isArray(histEntry.memberships) ? histEntry.memberships : [];
   const hasCurrentlyExecutable = Object.prototype.hasOwnProperty.call(histEntry, 'currently_executable');
+  const product = ticket.product ?? ticket.product_code ?? null;
+  const strategyCode = ticket.strategy_code ?? null;
+  const scopeType = ticket.scope_type ?? null;
+  const scopeValue = ticket.scope_value ?? null;
+  const scope = ticket.scope ?? (scopeType && scopeValue ? `${scopeType}:${scopeValue}` : scopeType ?? null);
+
   return {
     ticketId: histEntry.ticket_id,
     status: histEntry.status ?? 'HISTORICAL_SINGLE',
     currentlyExecutable: hasCurrentlyExecutable ? histEntry.currently_executable : undefined,
     automaticallyExecutable: false,
     decisionAuthority: 'NONE',
-    product: ticket.product ?? null,
+    product,
+    productCode: ticket.product_code ?? null,
     profile: ticket.profile ?? null,
-    scope: ticket.scope ?? null,
+    strategyCode,
+    scope,
+    scopeType,
+    scopeValue,
     legs: Array.isArray(ticket.legs) ? ticket.legs : [],
     metrics: isPlainObject(ticket.metrics) ? ticket.metrics : {},
     lanes: Array.isArray(histEntry.lanes) ? histEntry.lanes : [],
@@ -836,16 +876,504 @@ export function buildPortfolioViewModel(portfolioDoc) {
 }
 
 /**
+ * Construit un registre canonique de correspondances exactes `match_id -> identité match`
+ * à partir des artefacts PI déjà chargés (run_summary, leaguePayload, tickets, index).
+ *
+ * Règles strictes :
+ * - Aucune reconstruction approximative d'un nom de match à partir de `match_id`.
+ * - Détection explicite des collisions si deux sources fournissent un `matchup` divergent.
+ * - Préservation de l'origine de chaque correspondance.
+ */
+export function buildCanonicalMatchRegistry({
+  indexPayload = null,
+  summaryPayload = null,
+  leaguePayload = null,
+  ticketsDoc = null
+} = {}) {
+  const leagueNameBySlug = new Map();
+  const leagueSlugByName = new Map();
+  const indexLeagues = Array.isArray(indexPayload?.leagues) ? indexPayload.leagues : [];
+  for (const l of indexLeagues) {
+    if (isNonEmptyString(l?.slug) && isNonEmptyString(l?.league)) {
+      leagueNameBySlug.set(l.slug.trim(), l.league.trim());
+      leagueSlugByName.set(l.league.trim().toLowerCase(), l.slug.trim());
+    }
+  }
+
+  const byMatchId = new Map();
+  const collisions = [];
+
+  const registerRecord = ({
+    matchId,
+    matchup = null,
+    league = null,
+    leagueSlug = null,
+    kickoffUtc = null,
+    matchDate = null,
+    source = 'UNKNOWN'
+  }) => {
+    if (!isNonEmptyString(matchId)) return;
+    const id = matchId.trim();
+    const cleanMatchup = isNonEmptyString(matchup) ? matchup.trim() : null;
+    const cleanSlug = isNonEmptyString(leagueSlug)
+      ? leagueSlug.trim()
+      : isNonEmptyString(league)
+        ? leagueSlugByName.get(league.trim().toLowerCase()) ?? null
+        : null;
+    const cleanLeague = isNonEmptyString(league)
+      ? league.trim()
+      : cleanSlug
+        ? leagueNameBySlug.get(cleanSlug) ?? null
+        : null;
+    const cleanKickoff = isNonEmptyString(kickoffUtc) ? kickoffUtc.trim() : null;
+    const cleanDate = isNonEmptyString(matchDate) ? matchDate.trim() : null;
+
+    let rec = byMatchId.get(id);
+    if (!rec) {
+      rec = {
+        matchId: id,
+        status: cleanMatchup ? 'RESOLVED' : 'UNRESOLVED',
+        matchup: cleanMatchup,
+        homeTeam: '',
+        awayTeam: '',
+        conflictingMatchups: cleanMatchup ? [cleanMatchup] : [],
+        league: cleanLeague,
+        leagueSlug: cleanSlug,
+        kickoffUtc: cleanKickoff,
+        matchDate: cleanDate,
+        sources: [source]
+      };
+      if (cleanMatchup) {
+        const parsed = parseMatchupTeams(cleanMatchup);
+        rec.homeTeam = parsed.homeTeam;
+        rec.awayTeam = parsed.awayTeam;
+      }
+      byMatchId.set(id, rec);
+      return;
+    }
+
+    if (!rec.sources.includes(source)) {
+      rec.sources.push(source);
+    }
+    if (!rec.league && cleanLeague) rec.league = cleanLeague;
+    if (!rec.leagueSlug && cleanSlug) rec.leagueSlug = cleanSlug;
+    if (!rec.kickoffUtc && cleanKickoff) rec.kickoffUtc = cleanKickoff;
+    if (!rec.matchDate && cleanDate) rec.matchDate = cleanDate;
+
+    if (cleanMatchup) {
+      if (!rec.conflictingMatchups.includes(cleanMatchup)) {
+        rec.conflictingMatchups.push(cleanMatchup);
+      }
+      if (rec.conflictingMatchups.length === 1) {
+        rec.status = 'RESOLVED';
+        rec.matchup = cleanMatchup;
+        const parsed = parseMatchupTeams(cleanMatchup);
+        rec.homeTeam = parsed.homeTeam;
+        rec.awayTeam = parsed.awayTeam;
+      } else {
+        const wasCollision = rec.status === 'AMBIGUOUS_COLLISION';
+        rec.status = 'AMBIGUOUS_COLLISION';
+        rec.matchup = null;
+        rec.homeTeam = '';
+        rec.awayTeam = '';
+        if (!wasCollision) {
+          collisions.push({
+            matchId: id,
+            conflictingMatchups: rec.conflictingMatchups,
+            sources: rec.sources
+          });
+        }
+      }
+    }
+  };
+
+  // 1. Ligue actuellement chargée (matchup + league + kickoff_utc + match_date)
+  if (isPlainObject(leaguePayload) && Array.isArray(leaguePayload.matches)) {
+    const lSlug = leaguePayload.league_slug ?? null;
+    const lName = leaguePayload.league ?? null;
+    for (const m of leaguePayload.matches) {
+      registerRecord({
+        matchId: m?.match_id,
+        matchup: m?.matchup,
+        league: m?.league ?? lName,
+        leagueSlug: lSlug,
+        kickoffUtc: m?.kickoff_utc,
+        matchDate: m?.match_date,
+        source: 'league_payload'
+      });
+    }
+  }
+
+  // 2. Synthèse du RUN (déjà chargée au démarrage — couvre les extraits consolidés)
+  const summarySource = isPlainObject(summaryPayload?.source_run_summary)
+    ? summaryPayload.source_run_summary
+    : isPlainObject(summaryPayload)
+      ? summaryPayload
+      : null;
+  if (summarySource) {
+    const extractBuckets = [
+      ['run_summary.well_supported', summarySource.well_supported_candidates],
+      ['run_summary.fragile', summarySource.fragile_or_contradicted_high_nominal],
+      ['run_summary.divergences', summarySource.post_inference_divergences]
+    ];
+    for (const [sourceName, list] of extractBuckets) {
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        registerRecord({
+          matchId: item?.match_id,
+          matchup: item?.matchup,
+          league: item?.league,
+          kickoffUtc: item?.kickoff_utc,
+          matchDate: item?.match_date,
+          source: sourceName
+        });
+      }
+    }
+  }
+
+  // 3. Tickets B/C & Historiques (Match_ID, Match, League, kickoff_utc)
+  if (isPlainObject(ticketsDoc)) {
+    const ticketLists = [
+      ['tickets.bc', ticketsDoc.bc_tickets],
+      ['tickets.historical', ticketsDoc.historical_singles]
+    ];
+    for (const [sourceName, entries] of ticketLists) {
+      if (!Array.isArray(entries)) continue;
+      for (const entry of entries) {
+        const legs = Array.isArray(entry?.ticket?.legs) ? entry.ticket.legs : [];
+        for (const leg of legs) {
+          registerRecord({
+            matchId: leg?.Match_ID ?? leg?.match_id,
+            matchup: leg?.Match ?? leg?.matchup,
+            league: leg?.League ?? leg?.league,
+            kickoffUtc: leg?.kickoff_utc,
+            matchDate: leg?.Date ?? leg?.match_date,
+            source: sourceName
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    byMatchId,
+    leagueNameBySlug,
+    collisions,
+    resolvedCount: Array.from(byMatchId.values()).filter((r) => r.status === 'RESOLVED').length
+  };
+}
+
+/**
+ * Résout l'identité canonique d'un match par son `match_id` exact.
+ * Ne découpe jamais `match_id` pour reconstruire un nom d'équipe.
+ */
+export function resolveCanonicalMatchIdentity(matchRegistry, matchId, fallbackLeagueSlug = null) {
+  const cleanId = isNonEmptyString(matchId) ? matchId.trim() : '';
+  const cleanSlug = isNonEmptyString(fallbackLeagueSlug) ? fallbackLeagueSlug.trim() : null;
+  const fallbackLeague = cleanSlug ? matchRegistry?.leagueNameBySlug?.get(cleanSlug) ?? cleanSlug : null;
+
+  if (!cleanId) {
+    return {
+      matchId: '',
+      status: 'MISSING_ID',
+      matchup: null,
+      homeTeam: '',
+      awayTeam: '',
+      league: fallbackLeague,
+      leagueSlug: cleanSlug,
+      kickoffUtc: null,
+      matchDate: null,
+      conflictingMatchups: [],
+      sources: []
+    };
+  }
+
+  const entry = matchRegistry?.byMatchId?.get(cleanId) || null;
+  if (!entry) {
+    return {
+      matchId: cleanId,
+      status: 'UNRESOLVED',
+      matchup: null,
+      homeTeam: '',
+      awayTeam: '',
+      league: fallbackLeague,
+      leagueSlug: cleanSlug,
+      kickoffUtc: null,
+      matchDate: null,
+      conflictingMatchups: [],
+      sources: []
+    };
+  }
+
+  return {
+    ...entry,
+    league: entry.league || fallbackLeague,
+    leagueSlug: entry.leagueSlug || cleanSlug
+  };
+}
+
+/**
+ * Trie par défaut les matchs de couverture en plaçant les matchs expertisés en premier
+ * (`COMPOSED`, puis `SEALED_NOT_COMPOSED`, puis `PENDING_IN_SCOPE`, puis `OUTSIDE_SCOPE`).
+ */
+export function sortCoverageMatchesExpertFirst(matches, matchRegistry = null) {
+  const list = Array.isArray(matches) ? matches : [];
+  return [...list].sort((a, b) => {
+    const prioA = COVERAGE_STATUS_SORT_PRIORITY[a?.status] ?? 99;
+    const prioB = COVERAGE_STATUS_SORT_PRIORITY[b?.status] ?? 99;
+    if (prioA !== prioB) return prioA - prioB;
+
+    const revA = typeof a?.reviewed === 'number' ? a.reviewed : -1;
+    const revB = typeof b?.reviewed === 'number' ? b.reviewed : -1;
+    if (prioA <= 1 && revA !== revB) return revB - revA;
+
+    const idA = resolveCanonicalMatchIdentity(matchRegistry, a?.match_id, a?.league_slug);
+    const idB = resolveCanonicalMatchIdentity(matchRegistry, b?.match_id, b?.league_slug);
+    const labelA = idA.matchup || a?.match_id || '';
+    const labelB = idB.matchup || b?.match_id || '';
+    return labelA.localeCompare(labelB, 'fr', { sensitivity: 'base' });
+  });
+}
+
+/**
+ * Mapping présentationnel exact d'une jambe native TicketV2 (ou format legacy).
+ *
+ * - Compatible avec toutes les familles de marchés (TEAM_STAT via `team_stat`, PROP_BET,
+ *   H2H_PROP, TEAM_GOALS, CLASSIQUE_BUTS, CLASSIQUE_1X2, CONTRARIEN, legacy).
+ * - Préserve strictement `null`, `false`, `true`, `0` et `undefined` (absent).
+ * - Aucun recalcul probabiliste, aucune imputation, aucune reconstruction depuis `Match_ID`.
+ */
+export function normalizeTicketV2Leg(leg, matchRegistry = null) {
+  if (!isPlainObject(leg)) {
+    return {
+      schemaKind: 'INVALID',
+      matchId: null,
+      matchup: null,
+      matchIdentityStatus: 'MISSING_ID',
+      homeTeam: '',
+      awayTeam: '',
+      league: null,
+      betId: null,
+      type: null,
+      typeLabel: null,
+      familyCode: null,
+      familyName: null,
+      hasTeamStat: false,
+      marketCode: null,
+      rawMarket: null,
+      marketLabel: null,
+      selectionSummary: null,
+      side: null,
+      direction: null,
+      line: null,
+      team: null,
+      probability: undefined,
+      probabilityUnit: 'UNAVAILABLE',
+      referenceOdds: undefined,
+      kickoffUtc: null,
+      date: null,
+      heure: null,
+      liveEligible: undefined,
+      superSignal: undefined,
+      validationOnly: undefined,
+      tier: null,
+      streakStatus: null,
+      streakReason: null,
+      isIncomplete: true
+    };
+  }
+
+  const hasOwn = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+
+  const matchId = hasOwn(leg, 'Match_ID')
+    ? leg.Match_ID
+    : hasOwn(leg, 'match_id')
+      ? leg.match_id
+      : null;
+
+  const directMatchName = isNonEmptyString(leg.Match)
+    ? leg.Match.trim()
+    : isNonEmptyString(leg.matchup)
+      ? leg.matchup.trim()
+      : null;
+
+  const resolvedFromRegistry = matchId ? resolveCanonicalMatchIdentity(matchRegistry, matchId) : null;
+  let matchup = directMatchName;
+  let matchIdentityStatus = directMatchName ? 'NATIVE_FIELD' : 'UNRESOLVED';
+  if (!matchup && resolvedFromRegistry) {
+    if (resolvedFromRegistry.status === 'RESOLVED') {
+      matchup = resolvedFromRegistry.matchup;
+      matchIdentityStatus = 'RESOLVED';
+    } else {
+      matchIdentityStatus = resolvedFromRegistry.status;
+    }
+  }
+  const parsedTeams = matchup ? parseMatchupTeams(matchup) : { homeTeam: '', awayTeam: '' };
+
+  const league = isNonEmptyString(leg.League)
+    ? leg.League.trim()
+    : isNonEmptyString(leg.league)
+      ? leg.league.trim()
+      : resolvedFromRegistry?.league ?? null;
+
+  const betId = hasOwn(leg, 'Bet_ID') ? leg.Bet_ID : hasOwn(leg, 'bet_id') ? leg.bet_id : null;
+  const type = isNonEmptyString(leg.Type) ? leg.Type.trim() : null;
+  const familyCode = isNonEmptyString(leg.family_code) ? leg.family_code.trim() : null;
+  const familyName = isNonEmptyString(leg.family_name) ? leg.family_name.trim() : null;
+  const rawMarket = isNonEmptyString(leg.Marche) ? leg.Marche.trim() : null;
+
+  const ts = isPlainObject(leg.team_stat) ? leg.team_stat : null;
+  const hasTeamStat = Boolean(ts);
+
+  let schemaKind = 'UNKNOWN';
+  let marketCode = null;
+  let side = null;
+  let direction = null;
+  let line = null;
+  let team = null;
+  let marketLabel = null;
+  let selectionSummary = null;
+
+  if (hasTeamStat) {
+    schemaKind = 'TICKET_V2_TEAM_STAT';
+    marketCode = isNonEmptyString(ts.market_type) ? ts.market_type.trim() : null;
+    side = isNonEmptyString(ts.team_side) ? ts.team_side.trim() : null;
+    direction = isNonEmptyString(ts.direction) ? ts.direction.trim() : null;
+    line = hasOwn(ts, 'line') ? ts.line : null;
+    team = isNonEmptyString(ts.team) ? ts.team.trim() : null;
+
+    marketLabel = marketCode ? formatReadableMarketLabel(marketCode) : rawMarket;
+    const structuredParts = [
+      side,
+      direction,
+      line !== null && line !== undefined ? String(line) : null
+    ].filter(Boolean);
+    selectionSummary = structuredParts.length > 0 ? structuredParts.join(' ') : rawMarket;
+  } else if (rawMarket !== null) {
+    schemaKind = 'TICKET_V2_GENERAL';
+    marketCode = isNonEmptyString(leg.market) ? leg.market.trim() : null;
+    side = isNonEmptyString(leg.side) ? leg.side.trim() : null;
+    direction = isNonEmptyString(leg.direction) ? leg.direction.trim() : null;
+    line = hasOwn(leg, 'line') ? leg.line : null;
+    team = isNonEmptyString(leg.team) ? leg.team.trim() : null;
+
+    const categoryLabel = familyName || (type ? TICKET_LEG_TYPE_LABELS[type] || type : null);
+    marketLabel = categoryLabel || rawMarket;
+    selectionSummary = categoryLabel && categoryLabel !== rawMarket ? rawMarket : null;
+  } else if (isNonEmptyString(leg.market)) {
+    schemaKind = 'LEGACY_LOWERCASE';
+    marketCode = leg.market.trim();
+    side = isNonEmptyString(leg.side) ? leg.side.trim() : null;
+    direction = isNonEmptyString(leg.direction) ? leg.direction.trim() : null;
+    line = hasOwn(leg, 'line') ? leg.line : null;
+    team = isNonEmptyString(leg.team) ? leg.team.trim() : null;
+
+    marketLabel = formatReadableMarketLabel(marketCode);
+    const structuredParts = [
+      side,
+      direction,
+      line !== null && line !== undefined ? String(line) : null
+    ].filter(Boolean);
+    selectionSummary = structuredParts.length > 0 ? structuredParts.join(' ') : null;
+  }
+
+  // Probabilité native : préservation stricte des unités ([0, 1]) et des états absent / null
+  const probability = hasOwn(leg, 'Prob')
+    ? leg.Prob
+    : hasOwn(leg, 'model_probability')
+      ? leg.model_probability
+      : undefined;
+
+  let probabilityUnit = 'UNAVAILABLE';
+  if (typeof probability === 'number' && Number.isFinite(probability)) {
+    probabilityUnit = probability >= 0 && probability <= 1 ? 'RATIO_0_1' : 'OUT_OF_UNIT_RANGE';
+  } else if (probability === null) {
+    probabilityUnit = 'NULL';
+  } else if (probability === undefined) {
+    probabilityUnit = 'ABSENT';
+  }
+
+  const referenceOdds = hasOwn(leg, 'Cote_Ref')
+    ? leg.Cote_Ref
+    : hasOwn(leg, 'reference_odds')
+      ? leg.reference_odds
+      : undefined;
+
+  const kickoffUtc = isNonEmptyString(leg.kickoff_utc)
+    ? leg.kickoff_utc.trim()
+    : resolvedFromRegistry?.kickoffUtc ?? null;
+  const date = hasOwn(leg, 'Date') ? leg.Date : hasOwn(leg, 'match_date') ? leg.match_date : null;
+  const heure = hasOwn(leg, 'Heure') ? leg.Heure : null;
+
+  const liveEligible = hasOwn(leg, 'live_eligible') ? leg.live_eligible : undefined;
+  const superSignal = hasOwn(leg, 'Super_Signal') ? leg.Super_Signal : undefined;
+  const validationOnly = ts && hasOwn(ts, 'validation_only') ? ts.validation_only : undefined;
+
+  return {
+    schemaKind,
+    matchId: isNonEmptyString(matchId) ? matchId.trim() : null,
+    matchup,
+    matchIdentityStatus,
+    homeTeam: parsedTeams.homeTeam,
+    awayTeam: parsedTeams.awayTeam,
+    league,
+    betId: isNonEmptyString(betId) ? betId.trim() : null,
+    type,
+    typeLabel: type ? TICKET_LEG_TYPE_LABELS[type] || type : null,
+    familyCode,
+    familyName,
+    hasTeamStat,
+    marketCode,
+    rawMarket,
+    marketLabel,
+    selectionSummary,
+    side,
+    direction,
+    line,
+    team,
+    probability,
+    probabilityUnit,
+    referenceOdds,
+    kickoffUtc,
+    date,
+    heure,
+    liveEligible,
+    superSignal,
+    validationOnly,
+    tier: hasOwn(leg, 'Tier') ? leg.Tier : null,
+    streakStatus: hasOwn(leg, 'Streak_Status') ? leg.Streak_Status : null,
+    streakReason: hasOwn(leg, 'Streak_Reason') ? leg.Streak_Reason : null,
+    isIncomplete: !marketLabel && !selectionSummary
+  };
+}
+
+/**
  * Filtres purs pour la table de couverture (`coverage.json`).
  */
-export function filterCoverageMatches(matches, { status = 'ALL', leagueSlug = 'ALL', query = '' } = {}) {
+export function filterCoverageMatches(
+  matches,
+  { status = 'ALL', leagueSlug = 'ALL', query = '', matchRegistry = null } = {}
+) {
   const list = Array.isArray(matches) ? matches : [];
   const q = String(query || '').trim().toLowerCase();
   return list.filter((m) => {
-    if (status !== 'ALL' && m.status !== status) return false;
+    if (status === 'EXPERT_REVIEWED') {
+      if (m.status !== 'COMPOSED' && m.status !== 'SEALED_NOT_COMPOSED') return false;
+    } else if (status !== 'ALL' && m.status !== status) {
+      return false;
+    }
     if (leagueSlug !== 'ALL' && m.league_slug !== leagueSlug) return false;
     if (q) {
-      const hay = [m.match_id, m.league_slug, m.wave_id, m.generation_id, m.request_id]
+      const resolved = matchRegistry ? resolveCanonicalMatchIdentity(matchRegistry, m.match_id, m.league_slug) : null;
+      const hay = [
+        m.match_id,
+        resolved?.matchup,
+        resolved?.league,
+        m.league_slug,
+        m.wave_id,
+        m.generation_id,
+        m.request_id
+      ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase();

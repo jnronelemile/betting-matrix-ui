@@ -1,25 +1,44 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ShieldAlert,
-  ExternalLink,
-  ChevronDown,
-  ChevronRight,
-  Lock,
-  Layers,
-  CheckCircle2,
   AlertTriangle,
-  XCircle,
-  Clock
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Layers,
+  Lock,
+  ShieldAlert,
+  XCircle
 } from 'lucide-react';
-import { Badge } from '../ui/Badge';
-import { formatNativeProbability } from '../../utils/predictionIntelligenceLoader';
-import { formatReadableMarketLabel, getTierBadgeMeta } from '../../utils/predictionIntelligencePresentation';
+import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
+import {
+  formatPlainProbabilityPercent,
+  formatReadableMarketLabel,
+  formatUtcShortDateTime,
+  mapTierToAnalyticalTone
+} from '../../utils/predictionIntelligencePresentation';
 import {
   buildBaselineAViewModel,
   buildBcTicketViewModel,
-  buildHistoricalSingleViewModel
+  buildHistoricalSingleViewModel,
+  normalizeTicketV2Leg,
+  resolveCanonicalMatchIdentity
 } from '../../utils/predictionIntelligenceExpertModels';
 import { CatalogueExplorerPanel } from './CatalogueExplorerPanel';
+import {
+  PiAnalyticalBadge,
+  PiDisclosureButton,
+  PiExternalButton,
+  PiFilterChip,
+  PiLocalProposalBadge,
+  PiNativeProbability,
+  PiOperationalBadge,
+  PiSecondaryButton,
+  PiTabButton,
+  PiTechnicalButton,
+  PiWarningBadge,
+  PiWell
+} from './piPrimitives';
 
 function shortHash(value, len = 10) {
   if (!value || typeof value !== 'string') return '—';
@@ -27,14 +46,165 @@ function shortHash(value, len = 10) {
 }
 
 function formatBoolTrivalent(value) {
-  if (value === true) return 'true (OUI)';
-  if (value === false) return 'false (NON)';
-  return 'null (Non évalué)';
+  if (value === true) return 'TRUE (OUI)';
+  if (value === false) return 'FALSE (NON)';
+  return 'NULL (Non évalué)';
 }
 
-function formatOddsNullable(odds) {
-  if (odds === null || odds === undefined) return 'Non fournie (null)';
+function formatOddsExact(odds) {
+  if (odds === undefined) return 'Absente';
+  if (odds === null) return 'Non fournie (null)';
   return typeof odds === 'number' && Number.isFinite(odds) ? odds.toFixed(2) : String(odds);
+}
+
+function formatLegProbabilityDisplay(normLeg) {
+  if (normLeg.probabilityUnit === 'RATIO_0_1') {
+    return {
+      text: formatPlainProbabilityPercent(normLeg.probability),
+      rawTitle: String(normLeg.probability)
+    };
+  }
+  if (normLeg.probabilityUnit === 'OUT_OF_UNIT_RANGE') {
+    return {
+      text: String(normLeg.probability),
+      rawTitle: `Valeur brute hors [0, 1] : ${normLeg.probability}`
+    };
+  }
+  if (normLeg.probabilityUnit === 'NULL') {
+    return { text: 'null', rawTitle: 'Probabilité native null' };
+  }
+  return { text: 'N/A', rawTitle: 'Probabilité absente' };
+}
+
+function ResolvedMatchHeadline({ matchRegistry, matchId, fallbackLeague = null }) {
+  const identity = resolveCanonicalMatchIdentity(matchRegistry, matchId, fallbackLeague);
+  const leagueLabel = identity.league ? getLeagueDisplayName(identity.league) : null;
+
+  if (identity.status === 'RESOLVED' && identity.matchup) {
+    return (
+      <div className="flex items-center gap-2 min-w-0">
+        {identity.homeTeam && (
+          <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+            <TeamLogo teamName={identity.homeTeam} league={identity.league} size="xs" />
+            {identity.awayTeam && <TeamLogo teamName={identity.awayTeam} league={identity.league} size="xs" />}
+          </div>
+        )}
+        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span className="font-bold text-[var(--pi-text-primary)]">{identity.matchup}</span>
+          {leagueLabel && (
+            <span className="text-[11px] text-[var(--pi-text-muted)]">{leagueLabel}</span>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-w-0">
+      <span className="font-mono font-semibold text-[11px] text-[var(--pi-text-primary)] break-all">
+        {matchId || 'Match non renseigné'}
+      </span>
+      {identity.status === 'AMBIGUOUS_COLLISION' && (
+        <span className="ml-1.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
+          (Collision d&apos;identité)
+        </span>
+      )}
+    </div>
+  );
+}
+
+function TicketV2LegRow({ leg, matchRegistry }) {
+  const norm = normalizeTicketV2Leg(leg, matchRegistry);
+  const probDisp = formatLegProbabilityDisplay(norm);
+  const kickoffText = formatUtcShortDateTime(norm.kickoffUtc);
+  const leagueName = norm.league ? getLeagueDisplayName(norm.league) : null;
+
+  return (
+    <div className="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+      <div className="min-w-0 flex-1 flex flex-col gap-1">
+        {/* Match + Ligue + Horaire */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+          {norm.homeTeam && (
+            <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+              <TeamLogo teamName={norm.homeTeam} league={norm.league} size="xs" />
+              {norm.awayTeam && <TeamLogo teamName={norm.awayTeam} league={norm.league} size="xs" />}
+            </div>
+          )}
+          <span className="font-bold text-[var(--pi-text-primary)]">
+            {norm.matchup || (
+              <span className="font-mono text-[11px] break-all">
+                {norm.matchId || 'Match non renseigné'}
+              </span>
+            )}
+          </span>
+          {leagueName && (
+            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--pi-text-muted)]">
+              <LeagueLogo league={norm.league} size="xs" />
+              <span>{leagueName}</span>
+            </span>
+          )}
+          {kickoffText && (
+            <span className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)]">
+              · {kickoffText}
+            </span>
+          )}
+        </div>
+
+        {/* Marché + Sélection structurée + Équipe */}
+        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+          {norm.isIncomplete ? (
+            <span className="text-[var(--pi-text-muted)] italic">Marché non renseigné</span>
+          ) : (
+            <>
+              {norm.marketLabel && (
+                <span className="font-semibold text-[var(--pi-text-secondary)]">
+                  {norm.marketLabel}
+                </span>
+              )}
+              {norm.selectionSummary && (
+                <span className="px-2 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[11px] font-bold text-[var(--pi-text-primary)]">
+                  {norm.selectionSummary}
+                </span>
+              )}
+              {norm.team && (
+                <span className="text-[11px] text-[var(--pi-text-muted)]">({norm.team})</span>
+              )}
+            </>
+          )}
+          {norm.validationOnly === true && (
+            <PiWarningBadge>validation_only</PiWarningBadge>
+          )}
+          {norm.superSignal === true && (
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border border-[var(--pi-border-strong)] bg-[var(--pi-bg-well)] text-[var(--pi-text-primary)]">
+              SUPER_SIGNAL
+            </span>
+          )}
+          {norm.streakStatus && (
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)]">
+              {norm.streakStatus}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Probabilité native neutre & Cote de référence */}
+      <div className="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-2 sm:gap-0.5 shrink-0 border-t sm:border-t-0 border-[var(--pi-border-subtle)] pt-1.5 sm:pt-0">
+        <div className="flex sm:flex-col items-baseline sm:items-end gap-1.5 sm:gap-0">
+          <span className="text-[9.5px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+            Prob. native
+          </span>
+          <PiNativeProbability
+            valueText={probDisp.text}
+            rawTitle={probDisp.rawTitle}
+            className="text-sm"
+          />
+        </div>
+        <div className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)]">
+          Cote réf. : <span className="text-[var(--pi-text-secondary)]">{formatOddsExact(norm.referenceOdds)}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function TicketIntelligenceView({
@@ -43,6 +213,7 @@ export function TicketIntelligenceView({
   portfolioState,
   catalogueBState,
   catalogueCState,
+  matchRegistry = null,
   onRetryTickets,
   onRetryDiscoveries,
   onLoadCatalogueB,
@@ -53,6 +224,7 @@ export function TicketIntelligenceView({
   const [showBaselineGen, setShowBaselineGen] = useState(false);
   const [showBuilds, setShowBuilds] = useState(false);
   const [expandedProofs, setExpandedProofs] = useState({});
+  const [expandedTech, setExpandedTech] = useState({});
   const [refusedReasonFilter, setRefusedReasonFilter] = useState('ALL');
 
   const ticketsDoc = ticketsState?.data || null;
@@ -102,8 +274,8 @@ export function TicketIntelligenceView({
 
   if (ticketsState?.loading && !ticketsDoc) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 gap-3 text-slate-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-        <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+      <div className="pi-panel flex flex-col items-center justify-center py-14 gap-3 text-[var(--pi-text-muted)]">
+        <div className="w-5 h-5 border-2 border-[var(--pi-tab-active)] border-t-transparent rounded-full animate-spin" />
         <span className="text-xs font-mono uppercase tracking-widest">Chargement tickets.json &amp; discoveries.json...</span>
       </div>
     );
@@ -111,665 +283,786 @@ export function TicketIntelligenceView({
 
   if (ticketsState?.error) {
     return (
-      <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="pi-panel p-4 border-rose-500/40 text-xs text-rose-700 dark:text-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="font-bold uppercase tracking-wider">Erreur de chargement tickets.json</div>
           <div className="mt-0.5">{ticketsState.error}</div>
         </div>
         {onRetryTickets && (
-          <button
-            type="button"
-            onClick={onRetryTickets}
-            className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold shrink-0"
-          >
+          <PiSecondaryButton onClick={onRetryTickets} className="shrink-0 self-start sm:self-auto">
             Réessayer
-          </button>
+          </PiSecondaryButton>
         )}
       </div>
     );
   }
 
+  const discCounts = discoveriesDoc?.counts || {};
+
   return (
-    <div className="flex flex-col gap-3.5 text-xs">
-      {/* Bandeau d'autorité & non-additivité A/B/C */}
-      <div className="bg-white dark:bg-slate-900 border border-indigo-500/30 rounded-xl p-3.5 shadow-sm flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <ShieldAlert size={15} className="text-indigo-500 shrink-0" />
-            <span className="font-extrabold uppercase tracking-wider text-[11px] text-slate-900 dark:text-white">
-              Ticket Intelligence — Voies A / B / C &amp; Découvertes
-            </span>
-            <Badge variant="default">B/C: LOCAL_PROPOSALS_ONLY</Badge>
-            <Badge variant="default">decision_authority: NONE</Badge>
-            {ticketsState?.integrity && (
-              <Badge variant={ticketsState.integrity.status === 'VERIFIED' ? 'success' : 'warning'}>
-                SHA-256: {ticketsState.integrity.status}
-              </Badge>
-            )}
-          </div>
-          {onNavigateToCoreTickets && (
-            <button
-              type="button"
-              onClick={onNavigateToCoreTickets}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px]"
-            >
-              <span>Ouvrir Baseline A (Master Hub)</span>
-              <ExternalLink size={12} />
-            </button>
+    <div className="flex flex-col gap-3 text-xs">
+      {/* Barre de navigation interne + rappel compact de séparation A ≠ B/C */}
+      <div className="pi-panel p-2.5 flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-2">
+        <div className="pi-tab-list flex flex-wrap items-center gap-1" role="tablist">
+          <PiTabButton
+            active={subTab === 'abc'}
+            onClick={() => handleSelectSubTab('abc')}
+            count={`${bcTickets.length} B/C`}
+            shortLabel="Voies A/B/C"
+          >
+            Voies A/B/C &amp; Historiques
+          </PiTabButton>
+          <PiTabButton
+            active={subTab === 'discoveries'}
+            onClick={() => handleSelectSubTab('discoveries')}
+            count={`${discCounts.selected ?? 0}/${discCounts.qualified ?? 0}/${discCounts.refused ?? 0}`}
+            shortLabel="Découvertes C"
+          >
+            Découvertes C
+          </PiTabButton>
+          <PiTabButton
+            active={subTab === 'catalogue_b'}
+            onClick={() => handleSelectSubTab('catalogue_b')}
+            count={catalogueBState?.data?.entries?.length ?? null}
+            shortLabel="Cat. B"
+          >
+            Catalogue B (HUB + Expert)
+          </PiTabButton>
+          <PiTabButton
+            active={subTab === 'catalogue_c'}
+            onClick={() => handleSelectSubTab('catalogue_c')}
+            count={catalogueCState?.data?.entries?.length ?? null}
+            shortLabel="Cat. C"
+          >
+            Catalogue C (Opt-in)
+          </PiTabButton>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <PiWarningBadge title="La Baseline A est opérationnelle (Master Hub). Les voies B/C sont des propositions locales non exécutables automatiquement. Ne jamais additionner naïvement A et B/C.">
+            Séparation stricte A ≠ B/C · Ne jamais additionner
+          </PiWarningBadge>
+          {ticketsState?.integrity && (
+            <PiOperationalBadge tone={ticketsState.integrity.status === 'VERIFIED' ? 'retain' : 'none'}>
+              SHA-256 : {ticketsState.integrity.status}
+            </PiOperationalBadge>
           )}
         </div>
-        <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-          <strong>Séparation stricte :</strong> la Baseline A est la référence opérationnelle publiée dans le Master Hub (non dupliquée ici). Les propositions B/C ne sont <strong>pas</strong> des tickets opérationnels natifs et ne sont jamais automatiquement exécutables. <strong>Ne jamais additionner naïvement</strong> les effectifs A et B/C lorsque des compositions partagent le même <code>ticket_id</code>.
-        </div>
       </div>
 
-      {/* Sous-onglets internes */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        {[
-          { id: 'abc', label: `Voies A/B/C & Historiques (${bcTickets.length} B/C)` },
-          {
-            id: 'discoveries',
-            label: `Découvertes C (${discoveriesDoc?.counts?.selected ?? 0} sel. / ${discoveriesDoc?.counts?.qualified ?? 0} qual. / ${discoveriesDoc?.counts?.refused ?? 0} ref.)`
-          },
-          { id: 'catalogue_b', label: 'Catalogue B (HUB + Expert)' },
-          { id: 'catalogue_c', label: 'Catalogue C (Opt-in complet)' }
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => handleSelectSubTab(t.id)}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border shrink-0 transition-colors ${
-              subTab === t.id
-                ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {/* SOUS-ONGLET 1 : BASELINE A + B/C DÉDUPLIQUÉS + BUILDS + HISTORIQUES */}
+      {/* SOUS-ONGLET 1 : BASELINE A + PROPOSITIONS LOCALES B/C + BUILDS + HISTORIQUES */}
       {subTab === 'abc' && (
-        <div className="flex flex-col gap-3.5">
-          {/* Baseline A — 4 indicateurs strictement séparés (Amendement C) */}
-          <section className="bg-white dark:bg-slate-900 border border-emerald-500/30 rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="success">BASELINE A · RÉFÉRENCE OPÉRATIONNELLE</Badge>
-                <span className="text-[11px] text-slate-500">
-                  Tickets natifs consultables dans Master Hub (non dupliqués ici)
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[330px_minmax(0,1fr)] gap-3 items-start">
+          {/* Colonne gauche : BASELINE A — RÉFÉRENCE OPÉRATIONNELLE (distincte de B/C) */}
+          <aside className="pi-baseline-surface p-3.5 flex flex-col gap-3 min-w-0">
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <PiOperationalBadge tone="retain">
+                  BASELINE A · RÉFÉRENCE OPÉRATIONNELLE
+                </PiOperationalBadge>
               </div>
-              {baselineA.byGeneration.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setShowBaselineGen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              <p className="text-[11px] text-[var(--pi-text-muted)] leading-snug mt-0.5">
+                Tickets natifs publiés dans le Master Hub (non dupliqués ici). Autorité opérationnelle distincte des propositions locales B/C.
+              </p>
+            </div>
+
+            <PiWell className="p-3 text-center flex flex-col items-center gap-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+                Effectif opérationnel vérifié
+              </div>
+              <div className="font-mono tabular-nums text-2xl font-extrabold text-[var(--pi-text-primary)]">
+                {baselineA.operationalVerifiedTicketCount ?? 'null'}
+              </div>
+            </PiWell>
+
+            {onNavigateToCoreTickets && (
+              <PiExternalButton onClick={onNavigateToCoreTickets} className="w-full justify-center">
+                Ouvrir Baseline A dans Master Hub
+              </PiExternalButton>
+            )}
+
+            {/* 4 contrôles d'intégrité strictement séparés (Amendement C) */}
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-[var(--pi-border-subtle)]">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+                Contrôles d&apos;intégrité inter-générations
+              </div>
+
+              <div className="pi-well pi-divider-list text-[11px]">
+                <div className="px-2.5 py-2 flex items-center justify-between gap-2">
+                  <span className="text-[var(--pi-text-secondary)]">SHA-256 archives</span>
+                  <PiOperationalBadge
+                    tone={
+                      baselineA.archiveSha256Consistent === true
+                        ? 'retain'
+                        : baselineA.archiveSha256Consistent === false
+                          ? 'refuse'
+                          : 'none'
+                    }
+                  >
+                    {formatBoolTrivalent(baselineA.archiveSha256Consistent)}
+                  </PiOperationalBadge>
+                </div>
+
+                <div className="px-2.5 py-2 flex items-center justify-between gap-2">
+                  <span className="text-[var(--pi-text-secondary)]">Cohérence inter-gén.</span>
+                  <PiOperationalBadge
+                    tone={
+                      baselineA.consistentAcrossGenerations === true
+                        ? 'retain'
+                        : baselineA.consistentAcrossGenerations === false
+                          ? 'none'
+                          : 'none'
+                    }
+                  >
+                    {formatBoolTrivalent(baselineA.consistentAcrossGenerations)}
+                  </PiOperationalBadge>
+                </div>
+
+                <div className="px-2.5 py-2 flex items-center justify-between gap-2 font-mono tabular-nums">
+                  <span className="font-sans text-[var(--pi-text-secondary)]">Catalogue vérifié</span>
+                  <strong className="text-[var(--pi-text-primary)]">
+                    {baselineA.catalogueVerifiedGenerationCount ?? '—'} / {baselineA.totalGenerations} gén.
+                  </strong>
+                </div>
+              </div>
+
+              {baselineA.consistentAcrossGenerations === false && (
+                <PiWell
+                  className="p-2 text-[10.5px] leading-snug"
+                  style={{
+                    backgroundColor: 'var(--pi-warn-bg)',
+                    borderColor: 'var(--pi-warn-bd)',
+                    color: 'var(--pi-warn-text)'
+                  }}
                 >
-                  {showBaselineGen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                  <span>Détail par génération ({baselineA.totalGenerations})</span>
-                </button>
+                  <code>consistent_across_generations = false</code> : seule{' '}
+                  <strong>{baselineA.catalogueVerifiedGenerationCount}</strong> / {baselineA.totalGenerations} génération(s) dispose d&apos;identifiants catalogue vérifiés (<code>archive_sha256_consistent = {String(baselineA.archiveSha256Consistent)}</code>).
+                </PiWell>
+              )}
+
+              {baselineA.byGeneration.length > 0 && (
+                <div className="pt-1">
+                  <PiDisclosureButton
+                    expanded={showBaselineGen}
+                    onClick={() => setShowBaselineGen((prev) => !prev)}
+                  >
+                    Détail par génération ({baselineA.totalGenerations})
+                  </PiDisclosureButton>
+
+                  {showBaselineGen && (
+                    <div className="mt-2 overflow-x-auto pi-well">
+                      <table className="w-full text-left border-collapse text-[10.5px] font-mono">
+                        <thead>
+                          <tr className="pi-table-head text-[9.5px]">
+                            <th className="py-1.5 px-2">Gén.</th>
+                            <th className="py-1.5 px-2">Cat. IDs</th>
+                            <th className="py-1.5 px-2">op / prof / sh / leg</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--pi-border-subtle)]">
+                          {baselineA.byGeneration.map((g) => (
+                            <tr key={g.generationId}>
+                              <td className="py-1.5 px-2" title={`${g.generationId} · ${g.cutoffUtc || ''}`}>
+                                <div>{shortHash(g.generationId, 8)}</div>
+                                <div className="text-[9.5px] text-[var(--pi-text-muted)]">
+                                  {formatUtcShortDateTime(g.cutoffUtc) || g.status || '—'}
+                                </div>
+                              </td>
+                              <td className="py-1.5 px-2">
+                                {g.catalogueIdsVerified === true ? 'true' : g.catalogueIdsVerified === false ? 'false' : 'null'}
+                              </td>
+                              <td className="py-1.5 px-2 tabular-nums whitespace-nowrap">
+                                {g.archives?.operational?.verified_ticket_count ?? '—'}/
+                                {g.archives?.profiles?.verified_ticket_count ?? '—'}/
+                                {g.archives?.shadow?.verified_ticket_count ?? '—'}/
+                                {g.archives?.legacy?.verified_ticket_count ?? '—'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
+          </aside>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
-                <div className="text-[10px] font-bold uppercase text-slate-500">Effectif opérationnel vérifié</div>
-                <div className="text-lg font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">
-                  {baselineA.operationalVerifiedTicketCount ?? 'null'}
+          {/* Colonne droite : PROPOSITIONS LOCALES B/C + BUILDS + HISTORIQUES */}
+          <div className="flex flex-col gap-3 min-w-0">
+            <section className="pi-panel p-3.5 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--pi-border-subtle)]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Layers size={14} style={{ color: 'var(--pi-dom-tickets)' }} aria-hidden="true" />
+                  <h2 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
+                    Propositions locales B / C dédupliquées ({bcTickets.length})
+                  </h2>
+                  <PiLocalProposalBadge>LOCAL_PROPOSALS_ONLY</PiLocalProposalBadge>
+                  <PiOperationalBadge tone="none">decision_authority : NONE</PiOperationalBadge>
                 </div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
-                <div className="text-[10px] font-bold uppercase text-slate-500">Cohérence SHA-256 archives</div>
-                <div className="mt-1">
-                  <Badge variant={baselineA.archiveSha256Consistent === true ? 'success' : baselineA.archiveSha256Consistent === false ? 'danger' : 'default'}>
-                    {formatBoolTrivalent(baselineA.archiveSha256Consistent)}
-                  </Badge>
-                </div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
-                <div className="text-[10px] font-bold uppercase text-slate-500">Cohérence inter-générations</div>
-                <div className="mt-1">
-                  <Badge variant={baselineA.consistentAcrossGenerations === true ? 'success' : baselineA.consistentAcrossGenerations === false ? 'warning' : 'default'}>
-                    {formatBoolTrivalent(baselineA.consistentAcrossGenerations)}
-                  </Badge>
-                </div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
-                <div className="text-[10px] font-bold uppercase text-slate-500">Générations catalogue vérifié</div>
-                <div className="text-lg font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">
-                  {baselineA.catalogueVerifiedGenerationCount ?? '—'} / {baselineA.totalGenerations}
-                </div>
-              </div>
-            </div>
 
-            {baselineA.consistentAcrossGenerations === false && (
-              <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200">
-                <strong>consistent_across_generations = false :</strong> toutes les générations ne disposent pas d&apos;une vérification identique des identifiants catalogue (<code>catalogue_verified_generation_count = {baselineA.catalogueVerifiedGenerationCount}</code> sur {baselineA.totalGenerations}), bien que <code>archive_sha256_consistent = {String(baselineA.archiveSha256Consistent)}</code>.
+                {buildsSummary.length > 0 && (
+                  <PiDisclosureButton expanded={showBuilds} onClick={() => setShowBuilds((prev) => !prev)}>
+                    Synthèse builds &amp; abstentions ({buildsSummary.length})
+                  </PiDisclosureButton>
+                )}
               </div>
-            )}
 
-            {showBaselineGen && (
-              <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
-                <table className="w-full text-left border-collapse text-[11px] font-mono">
-                  <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[10px] text-slate-500">
-                      <th className="py-1.5 px-2.5">Génération</th>
-                      <th className="py-1.5 px-2.5">Cutoff UTC</th>
-                      <th className="py-1.5 px-2.5">Statut</th>
-                      <th className="py-1.5 px-2.5">catalogue_ids_verified</th>
-                      <th className="py-1.5 px-2.5">Archives (op / prof / shad / leg)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
-                    {baselineA.byGeneration.map((g) => (
-                      <tr key={g.generationId}>
-                        <td className="py-1.5 px-2.5" title={g.generationId}>{shortHash(g.generationId, 12)}</td>
-                        <td className="py-1.5 px-2.5">{g.cutoffUtc || '—'}</td>
-                        <td className="py-1.5 px-2.5">{g.status || '—'}</td>
-                        <td className="py-1.5 px-2.5">
-                          <Badge variant={g.catalogueIdsVerified === true ? 'success' : 'warning'}>
-                            {formatBoolTrivalent(g.catalogueIdsVerified)}
-                          </Badge>
-                        </td>
-                        <td className="py-1.5 px-2.5">
-                          {g.archives?.operational?.verified_ticket_count ?? '—'} /{' '}
-                          {g.archives?.profiles?.verified_ticket_count ?? '—'} /{' '}
-                          {g.archives?.shadow?.verified_ticket_count ?? '—'} /{' '}
-                          {g.archives?.legacy?.verified_ticket_count ?? '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-
-          {/* Propositions B/C dédupliquées par ticket_id */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Layers size={14} className="text-indigo-500" />
-                <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-slate-900 dark:text-white">
-                  Propositions B / C dédupliquées par ticket_id ({bcTickets.length})
-                </h3>
-              </div>
-              <span className="text-[11px] font-mono text-slate-500">
-                LOCAL_PROPOSALS_ONLY · Non automatiquement exécutables
-              </span>
-            </div>
-
-            {bcTickets.length === 0 ? (
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500">
-                Aucune proposition B/C dans ce snapshot consolidé.
-              </div>
-            ) : (
-              <div className="flex flex-col gap-3">
-                {bcTickets.map((bt) => {
-                  const proofsOpen = Boolean(expandedProofs[bt.ticketId]);
-                  return (
+              {showBuilds && buildsSummary.length > 0 && (
+                <PiWell className="p-2.5 grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-[10.5px]">
+                  {buildsSummary.map((b, idx) => (
                     <div
-                      key={bt.ticketId}
-                      className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col gap-2.5"
+                      key={`${b.generation_id}-${b.lane}-${idx}`}
+                      className="p-2 rounded bg-[var(--pi-bg-card)] border border-[var(--pi-border-subtle)] flex flex-col gap-1"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex flex-col gap-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2 text-[var(--pi-text-primary)]">
+                        <strong>Voie {String(b.lane).toUpperCase()} · gén. {shortHash(b.generation_id, 10)}</strong>
+                        <span>{b.build_count} build(s)</span>
+                      </div>
+                      <div className="text-[var(--pi-text-muted)]">
+                        {Object.entries(b.status_counts || {})
+                          .map(([k, v]) => `${k} : ${v}`)
+                          .join(' · ') || 'Aucun statut'}
+                      </div>
+                    </div>
+                  ))}
+                </PiWell>
+              )}
+
+              {bcTickets.length === 0 ? (
+                <PiWell className="p-4 text-[var(--pi-text-muted)]">
+                  Aucune proposition locale B/C dans ce snapshot consolidé.
+                </PiWell>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {bcTickets.map((bt) => {
+                    const proofsOpen = Boolean(expandedProofs[bt.ticketId]);
+                    const techOpen = Boolean(expandedTech[bt.ticketId]);
+                    const primaryVerdict = bt.admissionProofs.find((p) => p.judgment?.verdict)?.judgment?.verdict || null;
+                    const lanesLabel = `VOIE ${bt.lanes.map((l) => String(l).toUpperCase()).join(' + ')}`;
+
+                    return (
+                      <article key={bt.ticketId} className="pi-proposal-card p-3 flex flex-col gap-2.5">
+                        {/* Bandeau supérieur : Voie B/C, produit, chevauchement Baseline A, double temporalité compacte */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--pi-border-subtle)]">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono font-extrabold text-slate-900 dark:text-white break-all">
-                              {bt.ticketId}
-                            </span>
-                            <Badge variant="info">{bt.product || 'TICKET'}</Badge>
-                            {bt.profile && <Badge variant="default">{bt.profile}</Badge>}
-                            <Badge variant="warning">LOCAL_PROPOSALS_ONLY</Badge>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
-                            <span className="text-slate-500">Voies B/C:</span>
-                            {bt.lanes.map((l) => (
-                              <span
-                                key={l}
-                                className="px-1.5 py-0.2 rounded bg-indigo-500/15 border border-indigo-500/35 text-indigo-700 dark:text-indigo-300 font-bold uppercase"
-                              >
-                                {l}
+                            <PiLocalProposalBadge>{lanesLabel}</PiLocalProposalBadge>
+                            {bt.product && (
+                              <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10.5px] font-bold text-[var(--pi-text-secondary)]">
+                                {bt.product}
                               </span>
-                            ))}
+                            )}
+                            {bt.strategyCode && (
+                              <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10px] text-[var(--pi-text-muted)]">
+                                {bt.strategyCode}
+                              </span>
+                            )}
                             {bt.sharedWithBaselineA && (
-                              <span className="px-1.5 py-0.2 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 font-bold">
-                                Partagé avec Baseline A ({bt.portfolioLanes.join('+')})
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="font-mono text-[10.5px] text-slate-500 text-right">
-                          <div>Générations: {bt.sourceGenerations.map((g) => shortHash(g, 8)).join(', ')}</div>
-                          <div>Vagues: {bt.sourceWaves.map((w) => shortHash(w, 8)).join(', ')}</div>
-                        </div>
-                      </div>
-
-                      {/* Double temporalité obligatoire (Amendement B) */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[11px] font-mono">
-                        <div>
-                          <div className="text-[10px] font-sans font-bold uppercase text-slate-400">
-                            Éligibilité au cutoff de génération (consolidé)
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-                            <Badge variant={bt.temporality.eligibleAtGenerationCutoff === true ? 'success' : 'warning'}>
-                              eligible_at_generation_cutoff: {String(bt.temporality.eligibleAtGenerationCutoff)}
-                            </Badge>
-                          </div>
-                          <div className="text-[10px] text-slate-500 mt-0.5">
-                            cutoff(s): {bt.temporality.generationCutoffUtcs.join(', ') || '—'}
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-[10px] font-sans font-bold uppercase text-slate-400">
-                            Éligibilité à la consultation du snapshot (≠ disponibilité courante)
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-                            <Badge variant={bt.temporality.eligibleAtConsultation === true ? 'info' : 'default'}>
-                              eligible_at_consultation: {String(bt.temporality.eligibleAtConsultation)}
-                            </Badge>
-                            {bt.temporality.consultationEligibilityReason && (
-                              <span className="text-[10px] text-slate-600 dark:text-slate-300">
-                                ({bt.temporality.consultationEligibilityReason})
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-[10px] text-slate-500 mt-0.5">
-                            consultation_utc: {bt.temporality.consultationUtc || '—'}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Appartenances détaillées par membership (Amendement B) */}
-                      {bt.temporality.perMembership.length > 0 && (
-                        <div className="flex flex-col gap-1">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                            Memberships ({bt.temporality.perMembership.length}) — éligibilité par génération/voie
-                          </div>
-                          <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                            {bt.temporality.perMembership.map((m, idx) => (
-                              <span
-                                key={`${m.generationId}-${m.lane}-${idx}`}
-                                className="px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                              <PiOperationalBadge
+                                tone="retain"
+                                title="Même ticket_id également présent en Baseline A : ne pas additionner les effectifs."
                               >
-                                lane:<strong>{m.lane}</strong> · gen:{shortHash(m.generationId, 8)} · cutoff_elig:
-                                <strong>{String(m.eligibleAtGenerationCutoff)}</strong> ({m.cutoffUtc || '—'})
-                              </span>
-                            ))}
+                                Partagé Baseline A ({bt.portfolioLanes.join('+')})
+                              </PiOperationalBadge>
+                            )}
                           </div>
-                        </div>
-                      )}
 
-                      {/* Jambes natives TicketV2 */}
-                      <div className="flex flex-col gap-1.5">
-                        {bt.legs.map((leg, idx) => {
-                          const prob = formatNativeProbability(leg.model_probability);
-                          return (
-                            <div
-                              key={`${bt.ticketId}-leg-${idx}`}
-                              className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
+                          {/* Double temporalité compacte (Amendement B : cutoff génération ≠ consultation snapshot) */}
+                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                            <span
+                              className="px-2 py-0.5 rounded border"
+                              style={
+                                bt.temporality.eligibleAtGenerationCutoff === true
+                                  ? {
+                                      color: 'var(--pi-st-strong-text)',
+                                      backgroundColor: 'var(--pi-st-strong-bg)',
+                                      borderColor: 'var(--pi-st-strong-bd)'
+                                    }
+                                  : {
+                                      color: 'var(--pi-warn-text)',
+                                      backgroundColor: 'var(--pi-warn-bg)',
+                                      borderColor: 'var(--pi-warn-bd)'
+                                    }
+                              }
+                              title={`eligible_at_generation_cutoff = ${String(bt.temporality.eligibleAtGenerationCutoff)}`}
                             >
-                              <div className="min-w-0">
-                                <div className="font-bold text-slate-900 dark:text-white">
-                                  {leg.match_id} · {formatReadableMarketLabel(leg.market)} ({leg.side} {leg.direction} {leg.line ?? ''})
-                                </div>
-                                <div className="font-mono text-[10px] text-slate-500 break-all">
-                                  bet_id: {leg.bet_id || '—'} · kickoff_utc: {leg.kickoff_utc || '—'}
-                                </div>
-                              </div>
-                              <div className="font-mono text-[11px] text-right shrink-0">
-                                <div>Prob. native: <strong>{prob.percentText}</strong></div>
-                                <div className="text-[10px] text-slate-500">
-                                  Cote réf.: {formatOddsNullable(leg.reference_odds)}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Preuves d'admission & evidence_bet_ids */}
-                      <div className="pt-1 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] text-slate-500 break-all">
-                            evidence_bet_ids ({bt.evidenceBetIds.length}): {bt.evidenceBetIds.join(', ') || 'Aucun'}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedProofs((prev) => ({ ...prev, [bt.ticketId]: !prev[bt.ticketId] }))
-                            }
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
-                          >
-                            {proofsOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                            <span>Preuves d&apos;admission ({bt.admissionProofs.length})</span>
-                          </button>
+                              Cutoff gén. : {bt.temporality.eligibleAtGenerationCutoff === true ? 'Éligible' : String(bt.temporality.eligibleAtGenerationCutoff)}
+                            </span>
+                            <span
+                              className="px-2 py-0.5 rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-secondary)]"
+                              title={`eligible_at_consultation = ${String(bt.temporality.eligibleAtConsultation)} (snapshot ≠ disponibilité courante)`}
+                            >
+                              Snapshot : {bt.temporality.consultationEligibilityReason || String(bt.temporality.eligibleAtConsultation)}
+                            </span>
+                          </div>
                         </div>
 
+                        {/* Jambes natives TicketV2 (mapping exact corrigé) */}
+                        <div className="pi-divider-list">
+                          {bt.legs.map((leg, idx) => (
+                            <TicketV2LegRow
+                              key={`${bt.ticketId}-leg-${idx}`}
+                              leg={leg}
+                              matchRegistry={matchRegistry}
+                            />
+                          ))}
+                        </div>
+
+                        {/* Résumé du jugement expert d'admission */}
+                        {primaryVerdict && (
+                          <div className="text-[11.5px] text-[var(--pi-text-secondary)] pl-2.5 border-l-2 border-[var(--pi-border-strong)] leading-relaxed">
+                            {primaryVerdict}
+                          </div>
+                        )}
+
+                        {/* Barre de contrôles N2 / N4 */}
+                        <div className="pt-2 border-t border-[var(--pi-border-subtle)] flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <PiDisclosureButton
+                              expanded={proofsOpen}
+                              onClick={() =>
+                                setExpandedProofs((prev) => ({ ...prev, [bt.ticketId]: !prev[bt.ticketId] }))
+                              }
+                            >
+                              Preuves d&apos;admission ({bt.admissionProofs.length})
+                            </PiDisclosureButton>
+                            <PiTechnicalButton
+                              expanded={techOpen}
+                              onClick={() =>
+                                setExpandedTech((prev) => ({ ...prev, [bt.ticketId]: !prev[bt.ticketId] }))
+                              }
+                            >
+                              Memberships, Cutoffs &amp; IDs (N4)
+                            </PiTechnicalButton>
+                          </div>
+
+                          <span className="font-mono text-[10px] text-[var(--pi-text-dim)] truncate max-w-[260px]" title={bt.ticketId}>
+                            {bt.ticketId}
+                          </span>
+                        </div>
+
+                        {/* Preuves d'admission détaillées */}
                         {proofsOpen && bt.admissionProofs.length > 0 && (
-                          <div className="flex flex-col gap-2">
+                          <div className="pi-well pi-divider-list text-[11px]">
                             {bt.admissionProofs.map((proof, pIdx) => (
-                              <div
-                                key={`${bt.ticketId}-proof-${pIdx}`}
-                                className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/25 flex flex-col gap-1.5 text-[11px]"
-                              >
+                              <div key={`${bt.ticketId}-proof-${pIdx}`} className="p-2.5 flex flex-col gap-1.5">
                                 <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                                  <Badge variant="info">lane: {proof.lane}</Badge>
-                                  <span>{proof.event_id}</span>
-                                  <span>admission: <strong>{proof.admission}</strong></span>
-                                  <span>outside_hub: <strong>{String(proof.outside_verified_hub_pool)}</strong></span>
-                                  <span>review: {proof.review_status}</span>
+                                  <PiLocalProposalBadge>lane : {proof.lane}</PiLocalProposalBadge>
+                                  <span className="text-[var(--pi-text-primary)] font-semibold">
+                                    admission : {proof.admission}
+                                  </span>
+                                  <span className="text-[var(--pi-text-muted)]">
+                                    outside_hub : {String(proof.outside_verified_hub_pool)}
+                                  </span>
+                                  <span className="text-[var(--pi-text-muted)]">
+                                    review : {proof.review_status}
+                                  </span>
+                                  {proof.discovery_admission && (
+                                    <span className="text-[var(--pi-text-secondary)]">
+                                      discovery : <strong>{proof.discovery_admission.decision}</strong>
+                                      {proof.discovery_admission.policy ? ` (${proof.discovery_admission.policy})` : ''}
+                                    </span>
+                                  )}
                                 </div>
-                                {proof.discovery_admission && (
-                                  <div className="font-mono text-[10px] text-sky-800 dark:text-sky-300">
-                                    discovery_admission: <strong>{proof.discovery_admission.decision}</strong>
-                                    {proof.discovery_admission.policy ? ` (${proof.discovery_admission.policy})` : ''}
-                                  </div>
-                                )}
                                 {proof.judgment?.verdict && (
-                                  <div className="text-slate-700 dark:text-slate-300">
-                                    <strong>Jugement ({proof.judgment.support}) :</strong> {proof.judgment.verdict}
+                                  <div className="text-[var(--pi-text-secondary)] leading-relaxed">
+                                    <PiAnalyticalBadge tone={mapTierToAnalyticalTone(proof.judgment.support)} className="mr-1.5">
+                                      {formatEnumLabel(proof.judgment.support)}
+                                    </PiAnalyticalBadge>
+                                    <span>{proof.judgment.verdict}</span>
                                   </div>
                                 )}
                               </div>
                             ))}
                           </div>
                         )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
 
-          {/* Builds summary repliable */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 shadow-sm">
-            <button
-              type="button"
-              onClick={() => setShowBuilds((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              {showBuilds ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-              <span>Synthèse des builds B/C &amp; abstentions ({buildsSummary.length})</span>
-            </button>
-            {showBuilds && (
-              <div className="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-[10.5px]">
-                {buildsSummary.map((b, idx) => (
-                  <div
-                    key={`${b.generation_id}-${b.lane}-${idx}`}
-                    className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <strong>lane {String(b.lane).toUpperCase()} · gen {shortHash(b.generation_id, 10)}</strong>
-                      <span>{b.build_count} build(s)</span>
-                    </div>
-                    <div className="text-slate-500">
-                      {Object.entries(b.status_counts || {})
-                        .map(([k, v]) => `${k}: ${v}`)
-                        .join(' · ') || 'Aucun statut'}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
+                        {/* Détails techniques N4 : Memberships, double temporalité brute, IDs */}
+                        {techOpen && (
+                          <PiWell className="p-2.5 font-mono text-[10.5px] text-[var(--pi-text-muted)] flex flex-col gap-2 break-all">
+                            <div className="pi-level-tag">N4 · Provenance, Double Temporalité &amp; Identifiants</div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                              <div>
+                                <div className="text-[10px] text-[var(--pi-text-dim)]">ticket_id · attempt_id</div>
+                                <div className="text-[var(--pi-text-primary)]">{bt.ticketId}</div>
+                                <div>attempt : {bt.attemptId || '—'}</div>
+                              </div>
+                              <div>
+                                <div className="text-[10px] text-[var(--pi-text-dim)]">evidence_bet_ids ({bt.evidenceBetIds.length})</div>
+                                <div className="text-[var(--pi-text-primary)]">{bt.evidenceBetIds.join(', ') || 'Aucun'}</div>
+                              </div>
+                              <div>
+                                <div className="text-[10px] text-[var(--pi-text-dim)]">Éligibilité cutoff génération</div>
+                                <div>
+                                  eligible_at_generation_cutoff = <strong>{String(bt.temporality.eligibleAtGenerationCutoff)}</strong>
+                                </div>
+                                <div>cutoffs : {bt.temporality.generationCutoffUtcs.join(', ') || '—'}</div>
+                              </div>
+                              <div>
+                                <div className="text-[10px] text-[var(--pi-text-dim)]">Éligibilité consultation snapshot (≠ live)</div>
+                                <div>
+                                  eligible_at_consultation = <strong>{String(bt.temporality.eligibleAtConsultation)}</strong>{' '}
+                                  ({bt.temporality.consultationEligibilityReason || '—'})
+                                </div>
+                                <div>consultation_utc : {bt.temporality.consultationUtc || '—'}</div>
+                              </div>
+                            </div>
 
-          {/* Tickets historiques — strictement non exécutables */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-3.5 shadow-sm flex flex-col gap-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Lock size={14} className="text-slate-500" />
-                <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-slate-800 dark:text-slate-200">
-                  Tickets Historiques ({historicalSingles.length})
-                </h3>
-                <Badge variant="default">HISTORICAL_SINGLE</Badge>
-                <Badge variant="danger">currently_executable = false</Badge>
-              </div>
-              <span className="text-[10.5px] font-mono text-slate-500">NON EXÉCUTABLES (kickoff ≤ cutoff)</span>
-            </div>
+                            {bt.temporality.perMembership.length > 0 && (
+                              <div className="pt-1.5 border-t border-[var(--pi-border-subtle)] flex flex-col gap-1">
+                                <div className="text-[10px] font-bold uppercase text-[var(--pi-text-secondary)]">
+                                  Memberships par génération / voie ({bt.temporality.perMembership.length})
+                                </div>
+                                <div className="flex flex-wrap gap-1.5 text-[10px]">
+                                  {bt.temporality.perMembership.map((m, idx) => (
+                                    <span
+                                      key={`${m.generationId}-${m.lane}-${idx}`}
+                                      className="px-2 py-0.5 rounded bg-[var(--pi-bg-card)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)]"
+                                    >
+                                      lane:<strong>{m.lane}</strong> · gen:{shortHash(m.generationId, 8)} · cutoff_elig:
+                                      <strong>{String(m.eligibleAtGenerationCutoff)}</strong> ({m.cutoffUtc || '—'})
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
 
-            {historicalSingles.length === 0 ? (
-              <div className="text-[11px] text-slate-500">
-                Aucun ticket historique (<code>historical_singles: []</code>) dans ce snapshot consolidé.
+                            <div className="pt-1.5 border-t border-[var(--pi-border-subtle)] text-[10px]">
+                              Jambes Bet_ID :{' '}
+                              {bt.legs.map((l) => normalizeTicketV2Leg(l, matchRegistry).betId || '—').join(', ')}
+                            </div>
+                          </PiWell>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {/* Tickets Historiques — strictement non exécutables */}
+            <section className="pi-panel p-3.5 flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Lock size={13} className="text-[var(--pi-text-muted)]" aria-hidden="true" />
+                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
+                    Tickets Historiques ({historicalSingles.length})
+                  </h3>
+                  <PiOperationalBadge tone="none">HISTORICAL_SINGLE</PiOperationalBadge>
+                  <PiOperationalBadge tone="refuse">currently_executable = false</PiOperationalBadge>
+                </div>
+                <span className="font-mono text-[10.5px] text-[var(--pi-text-muted)]">
+                  NON EXÉCUTABLES (kickoff ≤ cutoff)
+                </span>
               </div>
-            ) : (
-              <div className="flex flex-col gap-2">
-                {historicalSingles.map((hs) => (
-                  <div
-                    key={hs.ticketId}
-                    className="p-2.5 rounded-lg bg-slate-100/80 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 flex flex-col gap-1.5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                      <strong>{hs.ticketId}</strong>
-                      <div className="flex flex-wrap gap-1">
-                        <Badge variant="default">{hs.status}</Badge>
-                        <Badge variant="danger">currently_executable: {String(hs.currentlyExecutable)}</Badge>
-                        <Badge variant="default">lanes: {hs.lanes.join(', ')}</Badge>
+
+              {historicalSingles.length === 0 ? (
+                <div className="text-[11px] text-[var(--pi-text-muted)]">
+                  Aucun ticket historique (<code>historical_singles: []</code>) dans ce snapshot consolidé.
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {historicalSingles.map((hs) => (
+                    <PiWell key={hs.ticketId} className="p-2.5 flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                        <strong className="text-[var(--pi-text-primary)] break-all">{hs.ticketId}</strong>
+                        <div className="flex flex-wrap gap-1">
+                          <PiOperationalBadge tone="none">{hs.status}</PiOperationalBadge>
+                          <PiOperationalBadge tone="refuse">
+                            currently_executable : {String(hs.currentlyExecutable)}
+                          </PiOperationalBadge>
+                          {hs.lanes.length > 0 && (
+                            <PiLocalProposalBadge>voies : {hs.lanes.join(', ')}</PiLocalProposalBadge>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    {hs.legs.map((leg, idx) => (
-                      <div key={idx} className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
-                        {leg.match_id} · {leg.market} ({leg.side} {leg.direction} {leg.line ?? ''}) · kickoff: {leg.kickoff_utc || '—'}
+                      <div className="pi-divider-list">
+                        {hs.legs.map((leg, idx) => (
+                          <TicketV2LegRow
+                            key={`${hs.ticketId}-hleg-${idx}`}
+                            leg={leg}
+                            matchRegistry={matchRegistry}
+                          />
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
+                    </PiWell>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       )}
 
       {/* SOUS-ONGLET 2 : DÉCOUVERTES C */}
       {subTab === 'discoveries' && (
-        <div className="flex flex-col gap-3.5">
+        <div className="flex flex-col gap-3">
           {discoveriesState?.loading && !discoveriesDoc ? (
-            <div className="p-8 text-center text-slate-500 font-mono">Chargement discoveries.json...</div>
+            <div className="pi-panel p-10 text-center text-[var(--pi-text-muted)] font-mono">
+              Chargement discoveries.json...
+            </div>
           ) : discoveriesState?.error ? (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+            <div className="pi-panel p-4 border-rose-500/40 text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
               <span>{discoveriesState.error}</span>
               {onRetryDiscoveries && (
-                <button type="button" onClick={onRetryDiscoveries} className="px-3 py-1 rounded bg-rose-600 text-white font-semibold">
-                  Réessayer
-                </button>
+                <PiSecondaryButton onClick={onRetryDiscoveries}>Réessayer</PiSecondaryButton>
               )}
             </div>
           ) : discoveriesDoc ? (
             <>
-              {/* KPI Découvertes */}
+              {/* KPI Découvertes C + rappel d'autorité */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-                <div className="p-3 rounded-xl bg-sky-500/5 border border-sky-500/30">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase text-sky-700 dark:text-sky-300">
-                    <span>SELECTED</span>
-                    <CheckCircle2 size={14} />
+                <div className="pi-card p-3 flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--pi-st-strong-text)' }}>
+                    <span>SELECTED (Voie C)</span>
+                    <CheckCircle2 size={14} aria-hidden="true" />
                   </div>
-                  <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">
-                    {discoveriesDoc.counts?.selected ?? 0}
+                  <div className="text-xl font-extrabold font-mono tabular-nums text-[var(--pi-text-primary)]">
+                    {discCounts.selected ?? 0}
                   </div>
+                  <div className="text-[10.5px] text-[var(--pi-text-muted)]">Propositions locales retenues</div>
                 </div>
-                <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/30">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">
+
+                <div className="pi-card p-3 flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--pi-warn-text)' }}>
                     <span>QUALIFIED (Abstention)</span>
-                    <AlertTriangle size={14} />
+                    <AlertTriangle size={14} aria-hidden="true" />
                   </div>
-                  <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">
-                    {discoveriesDoc.counts?.qualified ?? 0}
+                  <div className="text-xl font-extrabold font-mono tabular-nums text-[var(--pi-text-primary)]">
+                    {discCounts.qualified ?? 0}
                   </div>
+                  <div className="text-[10.5px] text-[var(--pi-text-muted)]">Qualifiées sans sélection</div>
                 </div>
-                <div className="p-3 rounded-xl bg-rose-500/5 border border-rose-500/30">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase text-rose-700 dark:text-rose-300">
+
+                <div className="pi-card p-3 flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--pi-st-contra-text)' }}>
                     <span>REFUSED</span>
-                    <XCircle size={14} />
+                    <XCircle size={14} aria-hidden="true" />
                   </div>
-                  <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">
-                    {discoveriesDoc.counts?.refused ?? 0}
+                  <div className="text-xl font-extrabold font-mono tabular-nums text-[var(--pi-text-primary)]">
+                    {discCounts.refused ?? 0}
                   </div>
+                  <div className="text-[10.5px] text-[var(--pi-text-muted)]">Écartées par règles natives</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-500">
+
+                <div className="pi-card p-3 flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
                     <span>Scellés non composés</span>
-                    <Clock size={14} />
+                    <Clock size={14} aria-hidden="true" />
                   </div>
-                  <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">
-                    {discoveriesDoc.counts?.sealed_not_composed_matches ?? 0}
+                  <div className="text-xl font-extrabold font-mono tabular-nums text-[var(--pi-text-primary)]">
+                    {discCounts.sealed_not_composed_matches ?? 0}
                   </div>
+                  <div className="text-[10.5px] text-[var(--pi-text-muted)]">En attente de composition</div>
                 </div>
               </div>
 
-              {/* SELECTED */}
-              <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
-                <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-sky-700 dark:text-sky-300">
-                  Découvertes C Sélectionnées — SELECTED ({discoveriesDoc.selected.length})
-                </h3>
-                {discoveriesDoc.selected.length === 0 ? (
-                  <div className="text-slate-500">Aucune découverte C sélectionnée.</div>
-                ) : (
-                  discoveriesDoc.selected.map((item, idx) => {
-                    const ev = item.event || {};
-                    const prob = formatNativeProbability(ev.probability);
-                    const tier = item.judgment?.support ? getTierBadgeMeta(item.judgment.support) : null;
-                    return (
-                      <div key={`sel-${idx}`} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-sky-500/25 flex flex-col gap-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="font-bold text-slate-900 dark:text-white">
-                            {ev.match_id} · {formatReadableMarketLabel(ev.market)} ({ev.side} {ev.direction} {ev.line ?? ''})
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <Badge variant="info">{item.discovery_admission?.decision || 'SELECTED'}</Badge>
-                            {tier && (
-                              <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${tier.className}`}>
-                                {item.judgment.support}
-                              </span>
-                            )}
-                            <span className="font-mono font-bold">{prob.percentText}</span>
-                          </div>
-                        </div>
-                        <div className="font-mono text-[10px] text-slate-500 break-all">
-                          bet_id: {item.bet_id || '—'} · stage: {ev.probabilistic_stage} · policy: {item.discovery_admission?.policy || '—'}
-                        </div>
-                        {item.judgment?.verdict && (
-                          <p className="text-slate-700 dark:text-slate-300">{item.judgment.verdict}</p>
-                        )}
-                      </div>
-                    );
-                  })
-                )}
-              </section>
+              {/* Grille 2 colonnes Desktop : SELECTED & QUALIFIED côte à côte si largeur suffisante */}
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 items-start">
+                {/* SELECTED */}
+                <section className="pi-panel p-3.5 flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--pi-border-subtle)]">
+                    <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
+                      Découvertes C Sélectionnées — SELECTED ({discoveriesDoc.selected.length})
+                    </h3>
+                    <PiLocalProposalBadge>LOCAL_PROPOSALS_ONLY</PiLocalProposalBadge>
+                  </div>
 
-              {/* QUALIFIED — ABSTENTION */}
-              <section className="bg-white dark:bg-slate-900 border border-amber-500/35 rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-amber-700 dark:text-amber-300">
-                    Découvertes Qualifiées (Abstentions) — QUALIFIED ({discoveriesDoc.qualified.length})
-                  </h3>
-                  <Badge variant="warning">QUALIFIED ≠ SÉLECTION EXÉCUTABLE</Badge>
-                </div>
-                <div className="text-[11px] text-amber-900 dark:text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2">
-                  Une admission <code>QUALIFIED</code> a passé les contrôles Risk/Series mais n&apos;est <strong>pas sélectionnée</strong> (abstention explicite, ex. plusieurs candidats qualifiés dans la même famille).
-                </div>
-                {discoveriesDoc.qualified.length === 0 ? (
-                  <div className="text-slate-500">Aucune découverte qualifiée en abstention.</div>
-                ) : (
-                  discoveriesDoc.qualified.map((item, idx) => {
-                    const ev = item.event || {};
-                    const prob = formatNativeProbability(ev.probability);
-                    return (
-                      <div key={`qual-${idx}`} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-amber-500/25 flex flex-col gap-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="font-bold text-slate-900 dark:text-white">
-                            {ev.match_id} · {formatReadableMarketLabel(ev.market)} ({ev.side} {ev.direction} {ev.line ?? ''})
+                  {discoveriesDoc.selected.length === 0 ? (
+                    <div className="text-[var(--pi-text-muted)]">Aucune découverte C sélectionnée.</div>
+                  ) : (
+                    <div className="pi-divider-list">
+                      {discoveriesDoc.selected.map((item, idx) => {
+                        const ev = item.event || {};
+                        return (
+                          <div key={`sel-${idx}`} className="py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1.5">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="min-w-0 flex-1 flex flex-col gap-1">
+                                <ResolvedMatchHeadline matchRegistry={matchRegistry} matchId={ev.match_id} />
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                  <span className="font-semibold text-[var(--pi-text-secondary)]">
+                                    {formatReadableMarketLabel(ev.market)}
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10.5px] font-bold text-[var(--pi-text-primary)]">
+                                    {ev.side} {ev.direction}{ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
+                                  </span>
+                                  {ev.team && <span className="text-[var(--pi-text-muted)]">({ev.team})</span>}
+                                </div>
+                              </div>
+                              <div className="flex flex-col items-end gap-1 shrink-0">
+                                <PiNativeProbability
+                                  valueText={formatPlainProbabilityPercent(ev.probability)}
+                                  rawTitle={ev.probability !== undefined ? String(ev.probability) : undefined}
+                                  className="text-sm"
+                                />
+                                <PiLocalProposalBadge>
+                                  {item.discovery_admission?.decision || 'SELECTED'}
+                                </PiLocalProposalBadge>
+                              </div>
+                            </div>
+
+                            {item.judgment?.verdict && (
+                              <p className="text-[var(--pi-text-secondary)] leading-relaxed">{item.judgment.verdict}</p>
+                            )}
+
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                              {item.judgment?.support && (
+                                <PiAnalyticalBadge tone={mapTierToAnalyticalTone(item.judgment.support)}>
+                                  {formatEnumLabel(item.judgment.support)}
+                                </PiAnalyticalBadge>
+                              )}
+                              <span className="font-mono text-[10px] text-[var(--pi-text-dim)] break-all">
+                                {ev.probabilistic_stage} · policy : {item.discovery_admission?.policy || '—'} · bet : {shortHash(item.bet_id, 14)}
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            <Badge variant="warning">QUALIFIED · ABSTENTION</Badge>
-                            <span className="font-mono font-bold">{prob.percentText}</span>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+
+                {/* QUALIFIED — ABSTENTION EXPLICITE */}
+                <section className="pi-panel p-3.5 flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--pi-border-subtle)]">
+                    <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
+                      Qualifiées sans sélection (Abstentions) — QUALIFIED ({discoveriesDoc.qualified.length})
+                    </h3>
+                    <PiWarningBadge>QUALIFIED ≠ SÉLECTION OPÉRATIONNELLE</PiWarningBadge>
+                  </div>
+
+                  <PiWell
+                    className="p-2 text-[11px] leading-snug"
+                    style={{
+                      backgroundColor: 'var(--pi-warn-bg)',
+                      borderColor: 'var(--pi-warn-bd)',
+                      color: 'var(--pi-warn-text)'
+                    }}
+                  >
+                    Une entrée <code>QUALIFIED</code> a satisfait les contrôles Risk/Series mais fait l&apos;objet d&apos;une <strong>abstention explicite</strong> (non sélectionnée, ex. plusieurs candidats qualifiés dans la même famille). Elle ne constitue jamais une sélection opérationnelle.
+                  </PiWell>
+
+                  {discoveriesDoc.qualified.length === 0 ? (
+                    <div className="text-[var(--pi-text-muted)]">Aucune découverte qualifiée en abstention.</div>
+                  ) : (
+                    <div className="pi-divider-list">
+                      {discoveriesDoc.qualified.map((item, idx) => {
+                        const ev = item.event || {};
+                        return (
+                          <div key={`qual-${idx}`} className="py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1.5">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="min-w-0 flex-1 flex flex-col gap-1">
+                                <ResolvedMatchHeadline matchRegistry={matchRegistry} matchId={ev.match_id} />
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                  <span className="font-semibold text-[var(--pi-text-secondary)]">
+                                    {formatReadableMarketLabel(ev.market)}
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10.5px] font-bold text-[var(--pi-text-primary)]">
+                                    {ev.side} {ev.direction}{ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
+                                  </span>
+                                  {ev.team && <span className="text-[var(--pi-text-muted)]">({ev.team})</span>}
+                                </div>
+                              </div>
+                              <div className="flex flex-col items-end gap-1 shrink-0">
+                                <PiNativeProbability
+                                  valueText={formatPlainProbabilityPercent(ev.probability)}
+                                  rawTitle={ev.probability !== undefined ? String(ev.probability) : undefined}
+                                  className="text-sm"
+                                />
+                                <PiWarningBadge>QUALIFIED · ABSTENTION</PiWarningBadge>
+                              </div>
+                            </div>
+
+                            <div className="font-mono text-[10.5px]" style={{ color: 'var(--pi-warn-text)' }}>
+                              Motifs d&apos;abstention : {(item.discovery_admission?.reasons || []).join(', ') || '—'}
+                            </div>
+
+                            {item.judgment?.verdict && (
+                              <p className="text-[var(--pi-text-secondary)] leading-relaxed">{item.judgment.verdict}</p>
+                            )}
                           </div>
-                        </div>
-                        <div className="font-mono text-[10px] text-amber-800 dark:text-amber-300">
-                          Motifs: {(item.discovery_admission?.reasons || []).join(', ') || '—'}
-                        </div>
-                        {item.judgment?.verdict && (
-                          <p className="text-slate-700 dark:text-slate-300">{item.judgment.verdict}</p>
-                        )}
-                      </div>
-                    );
-                  })
-                )}
-              </section>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              </div>
 
               {/* REFUSED */}
-              <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-rose-700 dark:text-rose-300">
+              <section className="pi-panel p-3.5 flex flex-col gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--pi-border-subtle)]">
+                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
                     Découvertes Refusées — REFUSED ({discoveriesDoc.refused_references.length})
                   </h3>
-                  <div className="flex flex-wrap gap-1">
-                    <button
-                      type="button"
+                  <div className="flex flex-wrap gap-1.5">
+                    <PiFilterChip
+                      selected={refusedReasonFilter === 'ALL'}
                       onClick={() => setRefusedReasonFilter('ALL')}
-                      className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
-                        refusedReasonFilter === 'ALL'
-                          ? 'bg-rose-600 text-white border-rose-600'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                      }`}
                     >
                       Tous ({discoveriesDoc.refused_references.length})
-                    </button>
+                    </PiFilterChip>
                     {Object.entries(discoveriesDoc.refused_reason_counts || {}).map(([reason, count]) => (
-                      <button
+                      <PiFilterChip
                         key={reason}
-                        type="button"
+                        selected={refusedReasonFilter === reason}
                         onClick={() => setRefusedReasonFilter(reason)}
-                        className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
-                          refusedReasonFilter === reason
-                            ? 'bg-rose-600 text-white border-rose-600'
-                            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                        }`}
                       >
                         {reason} ({count})
-                      </button>
+                      </PiFilterChip>
                     ))}
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  {filteredRefused.map((ref, idx) => (
-                    <div
-                      key={`ref-${ref.match_id}-${ref.event_id}-${idx}`}
-                      className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col gap-1 font-mono text-[10.5px]"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <strong className="text-slate-900 dark:text-slate-100">
-                          {ref.match_id} · {ref.market} ({ref.side} {ref.direction} {ref.line ?? ''})
-                        </strong>
-                        <span className="text-slate-500">{ref.event_id} · gen:{shortHash(ref.generation_id, 8)}</span>
+                {filteredRefused.length === 0 ? (
+                  <div className="text-[var(--pi-text-muted)]">Aucune référence refusée pour ce motif.</div>
+                ) : (
+                  <div className="pi-divider-list">
+                    {filteredRefused.map((ref, idx) => (
+                      <div
+                        key={`ref-${ref.match_id}-${ref.event_id}-${idx}`}
+                        className="py-2 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                      >
+                        <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <ResolvedMatchHeadline matchRegistry={matchRegistry} matchId={ref.match_id} />
+                            <span className="text-[11px] font-semibold text-[var(--pi-text-secondary)]">
+                              · {formatReadableMarketLabel(ref.market)} ({ref.side} {ref.direction}
+                              {ref.line !== null && ref.line !== undefined ? ` ${ref.line}` : ''})
+                            </span>
+                          </div>
+                          <div className="font-mono text-[10.5px]" style={{ color: 'var(--pi-st-contra-text)' }}>
+                            Motifs : {(ref.reasons || []).join(', ') || '—'}
+                          </div>
+                        </div>
+                        <div className="font-mono text-[10px] text-[var(--pi-text-dim)] shrink-0">
+                          {ref.event_id} · gén. {shortHash(ref.generation_id, 8)}
+                        </div>
                       </div>
-                      <div className="text-rose-700 dark:text-rose-300">
-                        Motifs: {(ref.reasons || []).join(', ') || '—'}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </section>
 
               {/* Matchs scellés non composés */}
               {discoveriesDoc.sealed_not_composed_matches?.length > 0 && (
-                <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col gap-1.5">
-                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-slate-700 dark:text-slate-300">
+                <section className="pi-panel p-3.5 flex flex-col gap-2">
+                  <h3 className="font-extrabold uppercase tracking-wider text-[11px] text-[var(--pi-text-primary)]">
                     Matchs scellés en attente de composition ({discoveriesDoc.sealed_not_composed_matches.length})
                   </h3>
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[10.5px]">
-                    {discoveriesDoc.sealed_not_composed_matches.map((m) => (
-                      <span
-                        key={m.match_id}
-                        className="px-2 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300"
-                      >
-                        {m.match_id} ({m.judgments_count ?? '—'} jugements)
-                      </span>
-                    ))}
+                  <div className="flex flex-wrap gap-2">
+                    {discoveriesDoc.sealed_not_composed_matches.map((m) => {
+                      const identity = resolveCanonicalMatchIdentity(matchRegistry, m.match_id);
+                      return (
+                        <PiWell key={m.match_id} className="px-2.5 py-1.5 flex items-center gap-2 text-[11px]">
+                          <span className="font-semibold text-[var(--pi-text-primary)]">
+                            {identity.matchup || m.match_id}
+                          </span>
+                          <span className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)]">
+                            {m.judgments_count ?? '—'} jugements
+                          </span>
+                        </PiWell>
+                      );
+                    })}
                   </div>
                 </section>
               )}
@@ -783,6 +1076,7 @@ export function TicketIntelligenceView({
         <CatalogueExplorerPanel
           lane="b"
           catalogueState={catalogueBState}
+          matchRegistry={matchRegistry}
           onRequestLoad={onLoadCatalogueB}
         />
       )}
@@ -792,6 +1086,7 @@ export function TicketIntelligenceView({
         <CatalogueExplorerPanel
           lane="c"
           catalogueState={catalogueCState}
+          matchRegistry={matchRegistry}
           onRequestLoad={onLoadCatalogueC}
           requireExplicitOptIn
         />

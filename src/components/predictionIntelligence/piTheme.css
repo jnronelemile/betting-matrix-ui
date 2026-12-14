@@ -674,3 +674,93 @@
   z-index: 20;
   border-radius: 8px;
 }
+
+/* ==========================================================================
+ * WEB-017 Phase C — Campagne Experte, Inspecteur Expert, Tickets & Portefeuille
+ * Surfaces plates, hiérarchie par typographie & séparateurs fins, zéro halo.
+ * ========================================================================== */
+.pi-terminal .pi-kpi-tile {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.pi-terminal .pi-kpi-tile:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-row-hover);
+}
+.pi-terminal .pi-kpi-tile[data-active="true"] {
+  background-color: var(--pi-filter-active-bg);
+  border-color: var(--pi-filter-active-bd);
+}
+.pi-terminal .pi-kpi-tile:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+
+.pi-terminal .pi-divider-list > * + * {
+  border-top: 1px solid var(--pi-border-subtle);
+}
+
+.pi-terminal .pi-drawer-panel {
+  background-color: var(--pi-bg-inspector);
+  border-color: var(--pi-border-inspector);
+  color: var(--pi-text-primary);
+  box-shadow: var(--pi-shadow-inspector);
+}
+
+.pi-terminal .pi-baseline-surface {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-op-retain-bd);
+  border-radius: 10px;
+}
+
+.pi-terminal .pi-proposal-card {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.pi-terminal .pi-gen-row {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.pi-terminal .pi-gen-row:hover {
+  background-color: var(--pi-bg-row-hover);
+  border-color: var(--pi-border-strong);
+}
+.pi-terminal .pi-gen-row[data-selected="true"] {
+  background-color: var(--pi-bg-row-selected);
+  border-color: var(--pi-tab-active);
+  box-shadow: inset 3px 0 0 var(--pi-tab-active);
+}
+.pi-terminal .pi-gen-row:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.pi-terminal .pi-coverage-bar {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Navigation principale PI persistante au scroll (opaque, flush sous la barre globale, zéro halo) */
+.pi-terminal {
+  --pi-scroll-pad-top: 12px;
+}
+@media (min-width: 640px) {
+  .pi-terminal {
+    --pi-scroll-pad-top: 16px;
+  }
+}
+
+.pi-terminal .pi-sticky-nav {
+  top: calc(-1 * var(--pi-scroll-pad-top));
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+}
