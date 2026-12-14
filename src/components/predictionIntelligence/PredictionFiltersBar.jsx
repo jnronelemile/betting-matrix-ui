@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Filter,
   RotateCcw,
@@ -9,7 +9,8 @@ import {
   Target,
   Flag,
   CornerUpRight,
-  Radio
+  Radio,
+  ChevronDown
 } from 'lucide-react';
 import {
   STATISTICAL_FAMILIES,
@@ -21,11 +22,148 @@ import {
 } from '../../utils/predictionIntelligenceLoader';
 import {
   ANALYTICAL_FILTER_PRESETS,
+  ENGINE_RANK_VALUES,
   buildActiveFilterChips,
   countAdvancedActiveFilters
 } from '../../utils/predictionIntelligencePresentation';
 import { PredictionAdvancedFiltersDrawer } from './PredictionAdvancedFiltersDrawer';
 import { PiFilterChip, PiSecondaryButton } from './piPrimitives';
+
+function EngineRankPopoverControl({ selectedRanks = [], disabled = false, onChangeRanks }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+
+  const normalized = useMemo(
+    () =>
+      [...new Set((Array.isArray(selectedRanks) ? selectedRanks : []).map(Number).filter((r) => Number.isInteger(r) && r >= 1 && r <= 4))].sort(
+        (a, b) => a - b
+      ),
+    [selectedRanks]
+  );
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handleOutside = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
+
+  const toggleRank = (rank) => {
+    const next = normalized.includes(rank)
+      ? normalized.filter((r) => r !== rank)
+      : [...normalized, rank].sort((a, b) => a - b);
+    onChangeRanks(next);
+  };
+
+  const isTop1 = normalized.length === 1 && normalized[0] === 1;
+  const isTop2 = normalized.length === 2 && normalized[0] === 1 && normalized[1] === 2;
+  const hasSelection = normalized.length > 0;
+
+  const buttonLabel = !hasSelection
+    ? 'Rang moteur'
+    : isTop1
+      ? 'Rang moteur : Top 1'
+      : isTop2
+        ? 'Rang moteur : Top 2'
+        : `Rang moteur : ${normalized.join(', ')}`;
+
+  return (
+    <div ref={rootRef} className="relative">
+      <PiFilterChip
+        selected={hasSelection}
+        disabled={disabled}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label="Filtrer par Rang moteur"
+        onClick={() => !disabled && setOpen((prev) => !prev)}
+        className="px-2 py-0.5 text-[11px]"
+      >
+        <span className="inline-flex items-center gap-1">
+          <span>{buttonLabel}</span>
+          <ChevronDown size={11} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        </span>
+      </PiFilterChip>
+
+      {open && !disabled && (
+        <div
+          role="dialog"
+          aria-label="Options Rang moteur"
+          className="pi-popover-surface absolute left-0 top-full mt-1.5 z-50 w-[268px] p-2.5 flex flex-col gap-2"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+              Rang moteur (MATCH TOTAL · OR)
+            </span>
+            {hasSelection && (
+              <button
+                type="button"
+                onClick={() => onChangeRanks([])}
+                className="text-[10px] font-semibold text-[var(--pi-text-muted)] hover:text-[var(--pi-text-primary)]"
+              >
+                Effacer
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-1">
+            <PiFilterChip
+              selected={!hasSelection}
+              onClick={() => onChangeRanks([])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Tous
+            </PiFilterChip>
+            {ENGINE_RANK_VALUES.map((r) => (
+              <PiFilterChip
+                key={r}
+                selected={normalized.includes(r)}
+                onClick={() => toggleRank(r)}
+                className="px-2 py-0.5 text-[11px]"
+              >
+                Rang {r}
+              </PiFilterChip>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 pt-1.5 border-t border-[var(--pi-border-subtle)]">
+            <span className="text-[10px] font-semibold text-[var(--pi-text-muted)] mr-0.5">
+              Raccourcis :
+            </span>
+            <PiFilterChip
+              selected={isTop1}
+              onClick={() => onChangeRanks(isTop1 ? [] : [1])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Top 1
+            </PiFilterChip>
+            <PiFilterChip
+              selected={isTop2}
+              onClick={() => onChangeRanks(isTop2 ? [] : [1, 2])}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              Top 2
+            </PiFilterChip>
+          </div>
+
+          <p className="text-[10px] text-[var(--pi-text-muted)] leading-snug">
+            Filtre les familles MATCH TOTAL uniquement (exclut les rangs indisponibles). Aucun recalcul après filtrage.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function usePredictionFilterOptions(allLeagueItems = []) {
   return useMemo(() => {
@@ -135,6 +273,7 @@ export function PredictionFiltersBar({
       ...INITIAL_PI_FILTERS,
       matchId: filters.matchId,
       temporalMode: filters.temporalMode,
+      engineRanks: Array.isArray(filters.engineRanks) ? filters.engineRanks : [],
       ...preset.patch
     };
     if (onBatchUpdateFilters) {
@@ -150,7 +289,8 @@ export function PredictionFiltersBar({
         onBatchUpdateFilters({
           marketScopeGroup: 'CLASSIC',
           statFamily: 'ALL',
-          marketScope: 'ALL'
+          marketScope: 'ALL',
+          engineRanks: []
         });
       } else if (nextGroup === 'STATISTICAL') {
         onBatchUpdateFilters({
@@ -393,6 +533,12 @@ export function PredictionFiltersBar({
                 <option value="CLASSIC">Marchés classiques</option>
               )}
             </select>
+
+            <EngineRankPopoverControl
+              selectedRanks={filters.engineRanks}
+              disabled={isClassicOnly}
+              onChangeRanks={(nextRanks) => onChangeFilter('engineRanks', nextRanks)}
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -601,6 +747,74 @@ export function PredictionMobileSecondaryFilters({
               {formatEnumLabel(fam)}
             </PiFilterChip>
           ))}
+        </div>
+      )}
+
+      {!isClassicOnly && (
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--pi-border-subtle)]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] shrink-0 mr-0.5">
+            Rang :
+          </span>
+          <PiFilterChip
+            selected={!Array.isArray(filters.engineRanks) || filters.engineRanks.length === 0}
+            onClick={() => onChangeFilter('engineRanks', [])}
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Tous
+          </PiFilterChip>
+          <PiFilterChip
+            selected={Array.isArray(filters.engineRanks) && filters.engineRanks.length === 1 && filters.engineRanks[0] === 1}
+            onClick={() =>
+              onChangeFilter(
+                'engineRanks',
+                Array.isArray(filters.engineRanks) && filters.engineRanks.length === 1 && filters.engineRanks[0] === 1
+                  ? []
+                  : [1]
+              )
+            }
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Top 1
+          </PiFilterChip>
+          <PiFilterChip
+            selected={
+              Array.isArray(filters.engineRanks) &&
+              filters.engineRanks.length === 2 &&
+              filters.engineRanks.includes(1) &&
+              filters.engineRanks.includes(2)
+            }
+            onClick={() =>
+              onChangeFilter(
+                'engineRanks',
+                Array.isArray(filters.engineRanks) &&
+                  filters.engineRanks.length === 2 &&
+                  filters.engineRanks.includes(1) &&
+                  filters.engineRanks.includes(2)
+                  ? []
+                  : [1, 2]
+              )
+            }
+            className="px-2 py-0.5 text-[10px] shrink-0"
+          >
+            Top 2
+          </PiFilterChip>
+          {ENGINE_RANK_VALUES.map((r) => {
+            const active = Array.isArray(filters.engineRanks) && filters.engineRanks.includes(r);
+            return (
+              <PiFilterChip
+                key={r}
+                selected={active}
+                onClick={() => {
+                  const cur = Array.isArray(filters.engineRanks) ? filters.engineRanks : [];
+                  const next = cur.includes(r) ? cur.filter((x) => x !== r) : [...cur, r].sort((a, b) => a - b);
+                  onChangeFilter('engineRanks', next);
+                }}
+                className="px-2 py-0.5 text-[10px] shrink-0"
+              >
+                Rang {r}
+              </PiFilterChip>
+            );
+          })}
         </div>
       )}
 

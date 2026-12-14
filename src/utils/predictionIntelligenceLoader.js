@@ -168,7 +168,8 @@ export const INITIAL_PI_FILTERS = Object.freeze({
   restrictionReason: 'ALL',
   alignmentCategory: 'ALL',
   inValidatedPoolOnly: false,
-  inChoixFinauxOnly: false
+  inChoixFinauxOnly: false,
+  engineRanks: []
 });
 
 const memoryCache = {
@@ -1410,10 +1411,14 @@ export function flattenLeaguePredictions(leaguePayload) {
 /**
  * Filtre une liste aplatie de prédictions selon les critères actifs.
  */
-export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs = Date.now()) {
+export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs = Date.now(), options = null) {
   if (!Array.isArray(items)) return [];
   const f = { ...INITIAL_PI_FILTERS, ...filters };
   const query = String(f.teamQuery || '').trim().toLowerCase();
+  const engineRankByMatchId = options?.engineRankByMatchId || null;
+  const activeEngineRanks = Array.isArray(f.engineRanks)
+    ? f.engineRanks.map((r) => Number(r)).filter((r) => Number.isInteger(r) && r >= 1 && r <= 4)
+    : [];
 
   return items.filter((item) => {
     if (f.matchId !== 'ALL' && item._matchId !== f.matchId) return false;
@@ -1426,6 +1431,18 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
 
     if (f.statFamily !== 'ALL' && item._statFamily !== f.statFamily) return false;
     if (f.marketScope !== 'ALL' && item._marketScope !== f.marketScope) return false;
+
+    if (activeEngineRanks.length > 0) {
+      if (item._marketScope !== 'MATCH_TOTAL') return false;
+      const rankEntry = engineRankByMatchId?.get(item._matchId)?.get(item._statFamily);
+      const itemRank =
+        rankEntry && Number.isInteger(rankEntry.rank)
+          ? rankEntry.rank
+          : Number.isInteger(item._engineFamilyRank)
+            ? item._engineFamilyRank
+            : null;
+      if (itemRank === null || !activeEngineRanks.includes(itemRank)) return false;
+    }
     if (f.side !== 'ALL' && item.entity_or_side !== f.side) return false;
     if (f.direction !== 'ALL' && item.direction !== f.direction) return false;
 

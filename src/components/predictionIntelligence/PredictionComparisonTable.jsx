@@ -20,11 +20,22 @@ import {
 } from '../../utils/predictionIntelligenceLoader';
 import {
   formatReadableMarketLabel,
+  formatPlainProbabilityPercent,
   getTierBadgeMeta,
   getSeriesBadgeMeta,
   getAlignmentSummaryMeta,
-  groupPredictionsForComparison
+  groupPredictionsForComparison,
+  mapTierToAnalyticalTone,
+  mapAlignmentToOperationalTone
 } from '../../utils/predictionIntelligencePresentation';
+import {
+  PiAnalyticalBadge,
+  PiInspectButton,
+  PiNativeProbability,
+  PiOperationalBadge,
+  PiSecondaryButton,
+  PiSurfacePanel
+} from './piPrimitives';
 
 const TEMPORAL_VARIANT = {
   UPCOMING: 'info',
@@ -36,54 +47,48 @@ const TEMPORAL_VARIANT = {
 // Couleurs catégorielles neutres vis-à-vis de la fiabilité
 const SECTION_THEME = {
   MATCH_TOTAL: {
-    header: 'border-l-4 border-l-indigo-500 bg-indigo-500/[0.06] dark:bg-indigo-500/[0.08]',
-    badge: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-    title: 'text-indigo-950 dark:text-indigo-100'
+    border: 'var(--pi-dom-det)',
+    wash: 'var(--pi-dom-det-wash)'
   },
   H2H_STATS: {
-    header: 'border-l-4 border-l-violet-500 bg-violet-500/[0.06] dark:bg-violet-500/[0.08]',
-    badge: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30',
-    title: 'text-violet-950 dark:text-violet-100'
+    border: 'var(--pi-dom-expert)',
+    wash: 'var(--pi-dom-expert-wash)'
   },
   TEAM_STATS_HOME: {
-    header: 'border-l-4 border-l-cyan-500 bg-cyan-500/[0.06] dark:bg-cyan-500/[0.08]',
-    badge: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30',
-    title: 'text-cyan-950 dark:text-cyan-100'
+    border: 'var(--pi-dom-diag)',
+    wash: 'var(--pi-dom-diag-wash)'
   },
   TEAM_STATS_AWAY: {
-    header: 'border-l-4 border-l-teal-500 bg-teal-500/[0.06] dark:bg-teal-500/[0.08]',
-    badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30',
-    title: 'text-teal-950 dark:text-teal-100'
+    border: 'var(--pi-dom-fi)',
+    wash: 'var(--pi-dom-fi-wash)'
   },
   CLASSIC: {
-    header: 'border-l-4 border-l-slate-400 bg-slate-100/80 dark:bg-slate-800/60',
-    badge: 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700',
-    title: 'text-slate-800 dark:text-slate-200'
+    border: 'var(--pi-border-strong)',
+    wash: 'var(--pi-bg-well)'
   }
 };
 
-function renderSectionIcon(kind) {
+function renderSectionIcon(kind, color) {
   switch (kind) {
     case 'MATCH_TOTAL':
-      return <Layers size={13} className="text-indigo-500 shrink-0" />;
+      return <Layers size={13} style={{ color }} className="shrink-0" />;
     case 'H2H_STATS':
-      return <ArrowLeftRight size={13} className="text-violet-500 shrink-0" />;
+      return <ArrowLeftRight size={13} style={{ color }} className="shrink-0" />;
     case 'TEAM_STATS_HOME':
-      return <Users size={13} className="text-cyan-500 shrink-0" />;
     case 'TEAM_STATS_AWAY':
-      return <Users size={13} className="text-teal-500 shrink-0" />;
+      return <Users size={13} style={{ color }} className="shrink-0" />;
     default:
-      return <Trophy size={13} className="text-slate-400 shrink-0" />;
+      return <Trophy size={13} style={{ color }} className="shrink-0" />;
   }
 }
 
 function renderMarketIcon(item) {
   const family = item._statFamily || '';
-  if (family === 'CORNERS') return <Flag size={13} className="text-slate-400 shrink-0" />;
-  if (family === 'SHOTS') return <Crosshair size={13} className="text-slate-400 shrink-0" />;
-  if (family === 'SOT') return <Target size={13} className="text-slate-400 shrink-0" />;
-  if (family === 'THROWS') return <CornerUpRight size={13} className="text-slate-400 shrink-0" />;
-  return <Trophy size={13} className="text-slate-400 shrink-0" />;
+  if (family === 'CORNERS') return <Flag size={13} className="text-[var(--pi-text-muted)] shrink-0" />;
+  if (family === 'SHOTS') return <Crosshair size={13} className="text-[var(--pi-text-muted)] shrink-0" />;
+  if (family === 'SOT') return <Target size={13} className="text-[var(--pi-text-muted)] shrink-0" />;
+  if (family === 'THROWS') return <CornerUpRight size={13} className="text-[var(--pi-text-muted)] shrink-0" />;
+  return <Trophy size={13} className="text-[var(--pi-text-muted)] shrink-0" />;
 }
 
 const COVERAGE_VARIANT = {
@@ -91,6 +96,70 @@ const COVERAGE_VARIANT = {
   SEALED_NOT_COMPOSED: 'warning',
   PENDING_IN_SCOPE: 'info',
   OUTSIDE_SCOPE: 'default'
+};
+
+function resolveMatchEngineRank(sectionKind, matchId, item, engineRankByMatchId) {
+  if (sectionKind !== 'MATCH_TOTAL' || !engineRankByMatchId) return null;
+  const matchRankMap = engineRankByMatchId.get(matchId);
+  if (!matchRankMap || !item?._statFamily) return null;
+  const entry = matchRankMap.get(item._statFamily);
+  if (!entry || !Number.isInteger(entry.rank)) {
+    return null;
+  }
+  return entry;
+}
+
+function EngineRankCell({ rankEntry }) {
+  if (!rankEntry) {
+    return (
+      <span
+        className="font-mono text-xs text-[var(--pi-text-dim)]"
+        title="Rang moteur indisponible pour cette famille"
+      >
+        —
+      </span>
+    );
+  }
+  const isTop2 = rankEntry.rank === 1 || rankEntry.rank === 2;
+  const probText = formatPlainProbabilityPercent(rankEntry.probability);
+  return (
+    <span
+      className={`font-mono tabular-nums ${
+        rankEntry.rank === 1
+          ? 'text-[13px] font-extrabold text-[var(--pi-text-primary)]'
+          : isTop2
+            ? 'text-[12.5px] font-bold text-[var(--pi-text-primary)]'
+            : 'text-xs font-normal text-[var(--pi-text-muted)]'
+      }`}
+      title={`Rang moteur ${rankEntry.rank}${rankEntry.tied ? ' (ex aequo)' : ''} · Prob. source OVER : ${probText}`}
+    >
+      {rankEntry.rank}
+    </span>
+  );
+}
+
+const ANALYTICAL_DOT_COLOR = {
+  strong: 'var(--pi-st-strong-text)',
+  conditional: 'var(--pi-st-cond-text)',
+  fragile: 'var(--pi-st-frag-text)',
+  contradicted: 'var(--pi-st-contra-text)',
+  insufficient: 'var(--pi-st-insuff-text)'
+};
+
+const SERIES_TEXT_COLOR = {
+  FAVORABLE_SIGNAL: 'var(--pi-st-strong-text)',
+  FAVORABLE: 'var(--pi-st-strong-text)',
+  UNFAVORABLE_SIGNAL: 'var(--pi-st-contra-text)',
+  UNFAVORABLE: 'var(--pi-st-contra-text)',
+  NEUTRAL_SIGNAL: 'var(--pi-text-secondary)',
+  NEUTRAL: 'var(--pi-text-secondary)',
+  MISSING_DATA: 'var(--pi-text-dim)'
+};
+
+const OPS_TEXT_COLOR = {
+  retain: 'var(--pi-op-retain-text)',
+  refuse: 'var(--pi-op-refuse-text)',
+  none: 'var(--pi-text-muted)'
 };
 
 export function PredictionComparisonTable({
@@ -106,7 +175,9 @@ export function PredictionComparisonTable({
   onSelectPrediction,
   onFocusMatch = null,
   singleMatchSelected = false,
-  matchOverlaysByMatchId = null
+  matchOverlaysByMatchId = null,
+  engineRankByMatchId = null,
+  compact = false
 }) {
   const groupedMatches = useMemo(
     () => groupPredictionsForComparison(displayedItems),
@@ -115,14 +186,22 @@ export function PredictionComparisonTable({
 
   if (displayedItems.length === 0) {
     return (
-      <div className="p-8 text-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+      <PiSurfacePanel className="p-8 text-center text-xs text-[var(--pi-text-muted)]">
         Aucune prédiction ne correspond aux filtres actifs.
-      </div>
+      </PiSurfacePanel>
     );
   }
 
+  const desktopGridWithRank = compact
+    ? 'md:grid-cols-[minmax(112px,1.25fr)_48px_minmax(66px,0.72fr)_minmax(58px,0.62fr)_minmax(106px,1.05fr)_minmax(66px,0.68fr)_minmax(108px,1.02fr)_14px] gap-1.5'
+    : 'md:grid-cols-[minmax(155px,1.4fr)_76px_minmax(92px,0.82fr)_minmax(84px,0.75fr)_minmax(142px,1.15fr)_minmax(90px,0.75fr)_minmax(140px,1.1fr)_20px] gap-2.5';
+  const desktopGridNoRank = compact
+    ? 'md:grid-cols-[minmax(124px,1.35fr)_minmax(68px,0.75fr)_minmax(60px,0.65fr)_minmax(112px,1.1fr)_minmax(70px,0.72fr)_minmax(116px,1.08fr)_14px] gap-1.5'
+    : 'md:grid-cols-[minmax(175px,1.5fr)_minmax(96px,0.85fr)_minmax(88px,0.78fr)_minmax(150px,1.2fr)_minmax(96px,0.78fr)_minmax(150px,1.15fr)_20px] gap-2.5';
+  const desktopPadClass = compact ? 'px-2.5' : 'px-3.5';
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {groupedMatches.map((matchGroup) => {
         const temporal = classifyMatchTemporalStatus(
           { kickoff_utc: matchGroup.kickoffUtc, match_date: matchGroup.matchDate },
@@ -137,326 +216,377 @@ export function PredictionComparisonTable({
         return (
           <section
             key={matchGroup.matchId}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden"
+            className="pi-panel overflow-hidden"
           >
-            {/* En-tête unique du groupe match (zéro répétition sur les lignes) */}
+            {/* En-tête sobre du groupe match */}
             {!singleMatchSelected && (
-              <div className="px-3.5 py-2.5 bg-slate-50/90 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-3.5 py-2.5 border-b border-[var(--pi-border-subtle)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 min-w-0 text-xs">
                   <LeagueLogo league={matchGroup.league} size="xs" className="shrink-0" />
                   <div className="flex items-center gap-1.5 min-w-0">
                     {matchGroup.homeTeam && (
                       <TeamLogo teamName={matchGroup.homeTeam} league={matchGroup.league} size="sm" className="shrink-0" />
                     )}
-                    <span className="font-bold text-slate-900 dark:text-white truncate">
+                    <span className="font-bold text-[var(--pi-text-primary)] truncate">
                       {matchGroup.homeTeam || matchGroup.matchup}
                     </span>
                     {matchGroup.awayTeam && (
                       <>
-                        <span className="text-[10px] text-slate-400 shrink-0">vs</span>
+                        <span className="text-[10px] text-[var(--pi-text-muted)] shrink-0">vs</span>
                         <TeamLogo teamName={matchGroup.awayTeam} league={matchGroup.league} size="sm" className="shrink-0" />
-                        <span className="font-bold text-slate-900 dark:text-white truncate">
+                        <span className="font-bold text-[var(--pi-text-primary)] truncate">
                           {matchGroup.awayTeam}
                         </span>
                       </>
                     )}
                   </div>
-                  <span className="text-[11px] text-slate-500 hidden sm:inline">
+                  <span className="text-[11px] text-[var(--pi-text-muted)] hidden sm:inline">
                     {getLeagueDisplayName(matchGroup.league)}
                   </span>
                   {(dateStr || timeStr) && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--pi-text-muted)]">
                       <Clock size={11} />
                       {[dateStr, timeStr].filter(Boolean).join(' · ')}
                     </span>
                   )}
-                  <Badge variant={TEMPORAL_VARIANT[temporal.code] || 'default'}>{temporal.label}</Badge>
+                  <span className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
+                    · {temporal.label}
+                  </span>
                   {matchGroup.liveEligibilityReason === 'PAST_KICKOFF' && (
-                    <Badge variant="default">RUN: PAST_KICKOFF</Badge>
+                    <span className="text-[10px] font-mono text-[var(--pi-text-dim)]">
+                      (PAST_KICKOFF)
+                    </span>
                   )}
                   {matchOverlaysByMatchId?.[matchGroup.matchId]?.coverage_status && (
-                    <Badge variant={COVERAGE_VARIANT[matchOverlaysByMatchId[matchGroup.matchId].coverage_status] || 'default'}>
-                      Expert: {matchOverlaysByMatchId[matchGroup.matchId].coverage_status}
-                    </Badge>
+                    <span className="text-[10px] font-mono text-[var(--pi-text-muted)]">
+                      · Expert: {matchOverlaysByMatchId[matchGroup.matchId].coverage_status}
+                    </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2.5 shrink-0">
                   {onFocusMatch && (
-                    <button
-                      type="button"
+                    <PiInspectButton
                       onClick={() => onFocusMatch(matchGroup.matchId)}
-                      className="text-[10.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                      className="px-2 py-0.5 text-[10.5px]"
                     >
                       Analyser le match
-                    </button>
+                    </PiInspectButton>
                   )}
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-[11px] font-mono text-[var(--pi-text-muted)]">
                     {matchGroup.totalCount} affichée(s)
                   </span>
                 </div>
               </div>
             )}
 
-            {/* Sous-sections distinctes : MATCH TOTAL, H2H STATISTIQUES, TEAM STATS HOME/AWAY, CLASSIQUES */}
-            <div className="flex flex-col divide-y-2 divide-slate-200 dark:divide-slate-800">
+            {/* Sous-sections distinctes : MATCH TOTAL (avec Rang moteur), H2H, TEAM STATS, CLASSIQUES (sans colonne vide) */}
+            <div className="flex flex-col divide-y divide-[var(--pi-border-subtle)]">
               {matchGroup.sections.map((section) => {
                 const theme = SECTION_THEME[section.kind] || SECTION_THEME.CLASSIC;
+                const hasEngineRankCol = section.kind === 'MATCH_TOTAL';
+                const sectionGridClass = hasEngineRankCol ? desktopGridWithRank : desktopGridNoRank;
+
                 return (
-                <div key={section.id} className="pt-0.5">
-                  <div className={`px-3.5 py-2 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 ${theme.header}`}>
-                    <div className="flex items-center gap-2 min-w-0">
-                      {renderSectionIcon(section.kind)}
-                      {(section.kind === 'TEAM_STATS_HOME' || section.kind === 'TEAM_STATS_AWAY') && section.teamName && (
-                        <TeamLogo teamName={section.teamName} league={matchGroup.league} size="sm" className="shrink-0" />
-                      )}
-                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-widest border ${theme.badge}`}>
-                        {section.badgeLabel || section.kind}
-                      </span>
-                      <span className={`text-[11px] font-extrabold uppercase tracking-wider truncate ${theme.title}`}>
-                        {section.title}
+                  <div key={section.id}>
+                    <div className="px-3.5 py-2 border-b border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        {renderSectionIcon(section.kind, theme.border)}
+                        {(section.kind === 'TEAM_STATS_HOME' || section.kind === 'TEAM_STATS_AWAY') && section.teamName && (
+                          <TeamLogo teamName={section.teamName} league={matchGroup.league} size="sm" className="shrink-0" />
+                        )}
+                        <span className="text-[11px] font-bold uppercase tracking-wider truncate text-[var(--pi-text-primary)]">
+                          {section.title}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-mono text-[var(--pi-text-muted)] shrink-0">
+                        {section.items.length} prédiction(s)
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-                      {section.items.length} prédiction(s)
-                    </span>
-                  </div>
 
-                  {/* En-tête colonnes desktop (1 seule fois par section) */}
-                  <div className="hidden md:grid md:grid-cols-[minmax(170px,1.5fr)_minmax(100px,0.9fr)_minmax(105px,0.9fr)_minmax(150px,1.25fr)_minmax(95px,0.8fr)_minmax(145px,1.1fr)_28px] gap-2 px-3.5 py-1.5 border-b border-slate-200/60 dark:border-slate-800/70 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    <div>Marché / Cible</div>
-                    <div>Dir. &amp; Ligne</div>
-                    <div className="text-right pr-2">Prob. native</div>
-                    <div>Soutien (non calibré)</div>
-                    <div>Series</div>
-                    <div>Post-Inférence / Ops</div>
-                    <div />
-                  </div>
-
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                    {section.items.map((item) => {
-                      const prob = formatNativeProbability(item.probability);
-                      const probPctNum =
-                        typeof item.probability === 'number' && Number.isFinite(item.probability)
-                          ? Math.max(0, Math.min(100, item.probability * 100))
-                          : 0;
-                      const tier = item.epistemic_breakdown?.analytical_support_profile?.qualitative_tier || 'INSUFFICIENT_EVIDENCE';
-                      const tierMeta = getTierBadgeMeta(tier);
-                      const seriesMeta = getSeriesBadgeMeta(item.series_evidence?.signal_state);
-                      const postInf = item.post_inference_confrontation || {};
-                      const alignMeta = getAlignmentSummaryMeta(
-                        postInf.alignment_category,
-                        postInf.in_validated_pool,
-                        postInf.in_choix_finaux
-                      );
-                      const supCount = item.supporting_mechanisms?.length || 0;
-                      const fragCount = item.fragilities_and_contradictions?.length || 0;
-                      const isSelected = selectedPredictionKey === item.prediction_key;
-                      const isFocused = focusedPredictionKey === item.prediction_key;
-                      const hasRelay = Boolean(item.series_evidence?.fe_relay);
-
-                      return (
-                        <div key={item.prediction_key}>
-                          {/* Ligne Desktop */}
-                          <button
-                            type="button"
-                            onClick={() => onSelectPrediction(item)}
-                            className={`hidden md:grid w-full text-left md:grid-cols-[minmax(170px,1.5fr)_minmax(100px,0.9fr)_minmax(105px,0.9fr)_minmax(150px,1.25fr)_minmax(95px,0.8fr)_minmax(145px,1.1fr)_28px] items-center gap-2 px-3.5 py-2 text-xs transition-colors ${
-                              isSelected
-                                ? 'bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/40'
-                                : isFocused
-                                  ? 'bg-emerald-500/5 border-l-2 border-l-emerald-500'
-                                  : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
-                            }`}
-                          >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200 truncate">
-                                {renderMarketIcon(item)}
-                                <span className="truncate">{formatReadableMarketLabel(item.market)}</span>
-                              </div>
-                              <div className="flex items-center gap-1 text-[10px] text-slate-500 truncate mt-0.5">
-                                {section.kind === 'H2H_STATS' && item.team_name && (item.entity_or_side === 'HOME' || item.entity_or_side === 'AWAY') && (
-                                  <TeamLogo teamName={item.team_name} league={item._league} size="xs" className="shrink-0" />
-                                )}
-                                <span className="truncate">
-                                  {item.team_name ? `${item.team_name} · ` : ''}{item.entity_or_side}
-                                  {isFocused ? ' · Ciblée synthèse' : ''}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">
-                              <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-                                {item.direction}{item.line !== null && item.line !== undefined ? ` ${item.line}` : ''}
-                              </span>
-                            </div>
-
-                            {/* Probabilité native : couleur neutre stricte + jauge neutre */}
-                            <div className="flex flex-col items-end pr-2" title={`Probabilité native exacte : ${prob.rawText}`}>
-                              <span className="font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
-                                {prob.percentText}
-                              </span>
-                              <div className="w-14 h-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-0.5">
-                                <div className="h-full bg-slate-400 dark:bg-slate-500" style={{ width: `${probPctNum}%` }} />
-                              </div>
-                            </div>
-
-                            {/* Soutien qualitatif en couleur sémantique + compteurs descriptifs neutres */}
-                            <div className="flex flex-col items-start gap-0.5 min-w-0">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${tierMeta.className}`}>
-                                <span className={`w-1.5 h-1.5 rounded-full ${tierMeta.dotClass}`} />
-                                <span className="truncate">{tierMeta.label}</span>
-                              </span>
-                              <span className="text-[10px] font-mono text-slate-500">
-                                {supCount} sout. · {fragCount} frag.
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-1">
-                              <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold border ${seriesMeta.className}`}>
-                                {seriesMeta.label}
-                              </span>
-                              {hasRelay && (
-                                <span className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[9px] font-mono text-slate-600 dark:text-slate-300" title="Relais DATASET_TEAMS_AGG_L5 disponible">
-                                  L5
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1 min-w-0">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border truncate ${alignMeta.className}`}>
-                                {alignMeta.label}
-                              </span>
-                              {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-300"
-                                  title="ADMITTED_BY_RISK (distinct de l'autorisation opérationnelle globale)"
-                                >
-                                  RISK:OK
-                                </span>
-                              )}
-                              {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-rose-500/10 border border-rose-500/25 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300"
-                                  title="REFUSED_BY_RISK"
-                                >
-                                  RISK:REFUS
-                                </span>
-                              )}
-                              {postInf.ks_admission?.mode === 'OPERATIONAL' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9px] font-bold text-sky-700 dark:text-sky-300"
-                                  title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
-                                >
-                                  KS:OP
-                                </span>
-                              )}
-                              {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-700 dark:text-amber-300"
-                                  title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
-                                >
-                                  KS:VAL
-                                </span>
-                              )}
-                              {postInf.event_link_status === 'AMBIGUOUS' && (
-                                <span className="px-1.5 py-0.2 rounded bg-rose-500/12 border border-rose-500/30 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300">
-                                  AMBIGU
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="flex justify-end text-slate-400">
-                              <ChevronRight size={14} />
-                            </div>
-                          </button>
-
-                          {/* Ligne Mobile compacte (< md) */}
-                          <button
-                            type="button"
-                            onClick={() => onSelectPrediction(item)}
-                            className={`md:hidden w-full text-left px-3 py-2.5 flex flex-col gap-1.5 transition-colors ${
-                              isSelected
-                                ? 'bg-emerald-500/10'
-                                : isFocused
-                                  ? 'bg-emerald-500/5 border-l-2 border-l-emerald-500'
-                                  : 'active:bg-slate-100 dark:active:bg-slate-800'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                {renderMarketIcon(item)}
-                                <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                                  {formatReadableMarketLabel(item.market)}
-                                </span>
-                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
-                                  {item.direction}{item.line !== null && item.line !== undefined ? ` ${item.line}` : ''}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <span className="font-mono tabular-nums font-bold text-sm text-slate-900 dark:text-slate-100">
-                                  {prob.percentText}
-                                </span>
-                                <ChevronRight size={14} className="text-slate-400" />
-                              </div>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold border ${tierMeta.className}`}>
-                                {tierMeta.label}
-                              </span>
-                              <span className="font-mono text-slate-500">
-                                {supCount} sout. · {fragCount} frag.
-                              </span>
-                              <span className={`px-1.5 py-0.5 rounded-full font-semibold border ${seriesMeta.className}`}>
-                                {seriesMeta.label}{hasRelay ? ' · L5' : ''}
-                              </span>
-                              <span className={`px-2 py-0.5 rounded-full font-bold border ${alignMeta.className}`}>
-                                {alignMeta.label}
-                              </span>
-                              {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-300"
-                                  title="ADMITTED_BY_RISK"
-                                >
-                                  RISK:OK
-                                </span>
-                              )}
-                              {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-rose-500/10 border border-rose-500/25 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300"
-                                  title="REFUSED_BY_RISK"
-                                >
-                                  RISK:REFUS
-                                </span>
-                              )}
-                              {postInf.ks_admission?.mode === 'OPERATIONAL' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9px] font-bold text-sky-700 dark:text-sky-300"
-                                  title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
-                                >
-                                  KS:OP
-                                </span>
-                              )}
-                              {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
-                                <span
-                                  className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-700 dark:text-amber-300"
-                                  title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
-                                >
-                                  KS:VAL
-                                </span>
-                              )}
-                              {postInf.event_link_status === 'AMBIGUOUS' && (
-                                <span className="px-1.5 py-0.2 rounded bg-rose-500/12 border border-rose-500/30 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300">
-                                  AMBIGU
-                                </span>
-                              )}
-                            </div>
-                          </button>
+                    {/* En-tête colonnes desktop */}
+                    <div
+                      className={`hidden md:grid ${sectionGridClass} ${desktopPadClass} pi-table-head py-1.5 text-[10px] font-bold uppercase tracking-wider items-center`}
+                    >
+                      <div>Marché / Cible</div>
+                      {hasEngineRankCol && (
+                        <div className="text-center leading-tight" title="Classement descriptif des familles MATCH TOTAL selon les probabilités sources OVER du moteur">
+                          Rang moteur
                         </div>
-                      );
-                    })}
+                      )}
+                      <div>Dir. &amp; Ligne</div>
+                      <div className="text-right">Prob. native</div>
+                      <div>Soutien</div>
+                      <div>Series</div>
+                      <div>Post-Inférence</div>
+                      <div />
+                    </div>
+
+                    <div className="divide-y divide-[var(--pi-border-subtle)]">
+                      {section.items.map((item) => {
+                        const prob = formatNativeProbability(item.probability);
+                        const plainProbText = formatPlainProbabilityPercent(item.probability);
+                        const tier = item.epistemic_breakdown?.analytical_support_profile?.qualitative_tier || 'INSUFFICIENT_EVIDENCE';
+                        const tierMeta = getTierBadgeMeta(tier);
+                        const tierTone = mapTierToAnalyticalTone(tier);
+                        const seriesState = item.series_evidence?.signal_state || 'MISSING_DATA';
+                        const seriesMeta = getSeriesBadgeMeta(seriesState);
+                        const postInf = item.post_inference_confrontation || {};
+                        const alignMeta = getAlignmentSummaryMeta(
+                          postInf.alignment_category,
+                          postInf.in_validated_pool,
+                          postInf.in_choix_finaux
+                        );
+                        const opsTone = mapAlignmentToOperationalTone(postInf.alignment_category, postInf.in_choix_finaux);
+                        const supCount = item.supporting_mechanisms?.length || 0;
+                        const fragCount = item.fragilities_and_contradictions?.length || 0;
+                        const isSelected = selectedPredictionKey === item.prediction_key;
+                        const isFocused = focusedPredictionKey === item.prediction_key;
+                        const hasRelay = Boolean(item.series_evidence?.fe_relay);
+                        const rankEntry = resolveMatchEngineRank(
+                          section.kind,
+                          matchGroup.matchId,
+                          item,
+                          engineRankByMatchId
+                        );
+
+                        return (
+                          <div key={item.prediction_key}>
+                            {/* Ligne Desktop (minimaliste, zéro chevauchement en Split View) */}
+                            <button
+                              type="button"
+                              data-prediction-key={item.prediction_key}
+                              aria-current={isSelected ? 'true' : undefined}
+                              onClick={() => onSelectPrediction(item)}
+                              className={`hidden md:grid w-full text-left ${sectionGridClass} ${desktopPadClass} items-center py-2 text-xs pi-table-row ${
+                                isSelected
+                                  ? 'pi-row-selected'
+                                  : isFocused
+                                    ? 'border-l-2 border-l-[var(--pi-tab-active)]'
+                                    : ''
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5 font-semibold text-[var(--pi-text-primary)] truncate">
+                                  {renderMarketIcon(item)}
+                                  <span className="truncate">{formatReadableMarketLabel(item.market)}</span>
+                                </div>
+                                <div className="flex items-center gap-1 text-[10px] text-[var(--pi-text-muted)] truncate mt-0.5">
+                                  {section.kind === 'H2H_STATS' && item.team_name && (item.entity_or_side === 'HOME' || item.entity_or_side === 'AWAY') && (
+                                    <TeamLogo teamName={item.team_name} league={item._league} size="xs" className="shrink-0" />
+                                  )}
+                                  <span className="truncate">
+                                    {item.team_name ? `${item.team_name} · ` : ''}{item.entity_or_side}
+                                    {isFocused ? ' · Synthèse' : ''}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {hasEngineRankCol && (
+                                <div className="flex items-center justify-center">
+                                  <EngineRankCell rankEntry={rankEntry} />
+                                </div>
+                              )}
+
+                              <div className="font-mono text-[11px] font-semibold text-[var(--pi-text-secondary)] truncate">
+                                {item.direction}{item.line !== null && item.line !== undefined ? ` ${item.line}` : ''}
+                              </div>
+
+                              {/* Probabilité native : valeur numérique sobre uniquement, couleur neutre, zéro barre */}
+                              <div
+                                className="text-right font-mono tabular-nums text-xs font-bold text-[var(--pi-text-primary)] whitespace-nowrap"
+                                title={`Probabilité native exacte : ${prob.rawText}`}
+                              >
+                                {plainProbText}
+                              </div>
+
+                              {/* Soutien qualitatif (typographie sobre sans badge encombrant) */}
+                              <div className="min-w-0 flex flex-col gap-0.5">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  <span
+                                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                                    style={{ backgroundColor: ANALYTICAL_DOT_COLOR[tierTone] || 'var(--pi-text-dim)' }}
+                                    aria-hidden="true"
+                                  />
+                                  <span
+                                    className="text-[11px] font-semibold truncate"
+                                    style={{ color: ANALYTICAL_DOT_COLOR[tierTone] || 'var(--pi-text-secondary)' }}
+                                    title={tierMeta.label}
+                                  >
+                                    {tierMeta.label}
+                                  </span>
+                                </div>
+                                <span className="text-[10px] font-mono text-[var(--pi-text-muted)] truncate">
+                                  {supCount} sout. · {fragCount} frag.
+                                </span>
+                              </div>
+
+                              <div className="min-w-0 flex items-center gap-1">
+                                <span
+                                  className="text-[11px] font-semibold truncate"
+                                  style={{ color: SERIES_TEXT_COLOR[seriesState] || 'var(--pi-text-muted)' }}
+                                  title={seriesMeta.label}
+                                >
+                                  {seriesMeta.label}
+                                </span>
+                                {hasRelay && (
+                                  <span
+                                    className="text-[9.5px] font-mono text-[var(--pi-text-muted)] shrink-0"
+                                    title="Relais DATASET_TEAMS_AGG_L5 disponible"
+                                  >
+                                    · L5
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="min-w-0 flex flex-col gap-0.5">
+                                <span
+                                  className="text-[11px] font-semibold truncate"
+                                  style={{ color: OPS_TEXT_COLOR[opsTone] || 'var(--pi-text-muted)' }}
+                                  title={alignMeta.label}
+                                >
+                                  {alignMeta.label}
+                                </span>
+                                {(postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' ||
+                                  postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' ||
+                                  postInf.ks_admission?.mode === 'OPERATIONAL' ||
+                                  postInf.ks_admission?.mode === 'VALIDATION_ONLY' ||
+                                  postInf.event_link_status === 'AMBIGUOUS') && (
+                                  <div className="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] truncate">
+                                    {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
+                                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold" title="ADMITTED_BY_RISK">
+                                        RISK:OK
+                                      </span>
+                                    )}
+                                    {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
+                                      <span className="text-rose-600 dark:text-rose-400 font-semibold" title="REFUSED_BY_RISK">
+                                        RISK:REFUS
+                                      </span>
+                                    )}
+                                    {postInf.ks_admission?.mode === 'OPERATIONAL' && (
+                                      <span className="text-sky-600 dark:text-sky-400 font-semibold" title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}>
+                                        KS:OP
+                                      </span>
+                                    )}
+                                    {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
+                                      <span className="text-amber-600 dark:text-amber-400 font-semibold" title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}>
+                                        KS:VAL
+                                      </span>
+                                    )}
+                                    {postInf.event_link_status === 'AMBIGUOUS' && (
+                                      <span className="text-rose-600 dark:text-rose-400 font-semibold">AMBIGU</span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+
+                              <div className="flex justify-end text-[var(--pi-text-muted)]">
+                                <ChevronRight size={13} />
+                              </div>
+                            </button>
+
+                            {/* Ligne Mobile compacte (< md) */}
+                            <button
+                              type="button"
+                              data-prediction-key={item.prediction_key}
+                              aria-current={isSelected ? 'true' : undefined}
+                              onClick={() => onSelectPrediction(item)}
+                              className={`md:hidden w-full text-left px-3 py-2.5 flex flex-col gap-1.5 transition-colors ${
+                                isSelected
+                                  ? 'pi-row-selected'
+                                  : isFocused
+                                    ? 'border-l-2 border-l-[var(--pi-tab-active)]'
+                                    : ''
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  {renderMarketIcon(item)}
+                                  {hasEngineRankCol && rankEntry && (
+                                    <span className="font-mono text-[10.5px] font-bold text-[var(--pi-text-primary)] shrink-0">
+                                      R{rankEntry.rank}
+                                    </span>
+                                  )}
+                                  <span className="text-xs font-bold text-[var(--pi-text-primary)] truncate">
+                                    {formatReadableMarketLabel(item.market)}
+                                  </span>
+                                  <span className="font-mono text-[11px] text-[var(--pi-text-secondary)] shrink-0">
+                                    {item.direction}{item.line !== null && item.line !== undefined ? ` ${item.line}` : ''}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  <span className="font-mono tabular-nums text-xs font-bold text-[var(--pi-text-primary)]">
+                                    {plainProbText}
+                                  </span>
+                                  <ChevronRight size={14} className="text-[var(--pi-text-muted)]" />
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px]">
+                                <span
+                                  className="font-semibold"
+                                  style={{ color: ANALYTICAL_DOT_COLOR[tierTone] || 'var(--pi-text-secondary)' }}
+                                >
+                                  {tierMeta.label}
+                                </span>
+                                <span className="font-mono text-[var(--pi-text-muted)]">
+                                  {supCount} sout. · {fragCount} frag.
+                                </span>
+                                <span
+                                  className="font-semibold"
+                                  style={{ color: SERIES_TEXT_COLOR[seriesState] || 'var(--pi-text-muted)' }}
+                                >
+                                  {seriesMeta.label}{hasRelay ? ' · L5' : ''}
+                                </span>
+                                <span
+                                  className="font-semibold"
+                                  style={{ color: OPS_TEXT_COLOR[opsTone] || 'var(--pi-text-muted)' }}
+                                >
+                                  {alignMeta.label}
+                                </span>
+                                {postInf.risk_admission?.verdict === 'ADMITTED_BY_RISK' && (
+                                  <span
+                                    className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-300"
+                                    title="ADMITTED_BY_RISK"
+                                  >
+                                    RISK:OK
+                                  </span>
+                                )}
+                                {postInf.risk_admission?.verdict === 'REFUSED_BY_RISK' && (
+                                  <span
+                                    className="px-1.5 py-0.2 rounded bg-rose-500/10 border border-rose-500/25 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300"
+                                    title="REFUSED_BY_RISK"
+                                  >
+                                    RISK:REFUS
+                                  </span>
+                                )}
+                                {postInf.ks_admission?.mode === 'OPERATIONAL' && (
+                                  <span
+                                    className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9px] font-bold text-sky-700 dark:text-sky-300"
+                                    title={`KS mode: OPERATIONAL · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                  >
+                                    KS:OP
+                                  </span>
+                                )}
+                                {postInf.ks_admission?.mode === 'VALIDATION_ONLY' && (
+                                  <span
+                                    className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-700 dark:text-amber-300"
+                                    title={`KS mode: VALIDATION_ONLY (confiné) · verdict: ${postInf.ks_admission?.verdict ?? 'null'}`}
+                                  >
+                                    KS:VAL
+                                  </span>
+                                )}
+                                {postInf.event_link_status === 'AMBIGUOUS' && (
+                                  <span className="px-1.5 py-0.2 rounded bg-rose-500/12 border border-rose-500/30 font-mono text-[9px] font-bold text-rose-700 dark:text-rose-300">
+                                    AMBIGU
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>
@@ -467,20 +597,12 @@ export function PredictionComparisonTable({
       {/* Pagination progressive */}
       {visibleLimit < totalFilteredCount && (
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <button
-            type="button"
-            onClick={onShowMore}
-            className="px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm"
-          >
+          <PiSecondaryButton onClick={onShowMore} className="px-4 py-2 text-xs">
             Afficher +{Math.min(pageSize, totalFilteredCount - visibleLimit)} prédictions ({displayedItems.length}/{totalFilteredCount})
-          </button>
-          <button
-            type="button"
-            onClick={onShowAll}
-            className="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-          >
+          </PiSecondaryButton>
+          <PiSecondaryButton onClick={onShowAll} className="px-4 py-2 text-xs">
             Tout afficher ({totalFilteredCount})
-          </button>
+          </PiSecondaryButton>
         </div>
       )}
     </div>

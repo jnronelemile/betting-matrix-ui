@@ -24,6 +24,7 @@ import {
   formatEnumLabel
 } from '../../utils/predictionIntelligenceLoader';
 import { PiFilterChip, PiPrimaryButton, PiSecondaryButton } from './piPrimitives';
+import { ENGINE_RANK_VALUES } from '../../utils/predictionIntelligencePresentation';
 
 function CollapsibleFilterGroup({ title, icon = null, activeCount = 0, isOpen, onToggle, children }) {
   return (
@@ -127,6 +128,7 @@ export function PredictionAdvancedFiltersDrawer({
         (filters.side !== 'ALL' ? 1 : 0) +
         (filters.direction !== 'ALL' ? 1 : 0) +
         (filters.line !== 'ALL' ? 1 : 0) +
+        (Array.isArray(filters.engineRanks) && filters.engineRanks.length > 0 ? 1 : 0) +
         (String(filters.teamQuery || '').trim() ? 1 : 0),
       support:
         (filters.qualitativeTier !== 'ALL' ? 1 : 0) +
@@ -234,6 +236,80 @@ export function PredictionAdvancedFiltersDrawer({
             isOpen={openGroups.probabilities}
             onToggle={() => toggleGroup('probabilities')}
           >
+            <div className="flex flex-col gap-1.5 pb-2.5 border-b border-[var(--pi-border-subtle)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+                  Rang moteur · MATCH TOTAL (OR)
+                </span>
+                <div className="flex items-center gap-1">
+                  <PiFilterChip
+                    selected={
+                      Array.isArray(filters.engineRanks) &&
+                      filters.engineRanks.length === 1 &&
+                      filters.engineRanks[0] === 1
+                    }
+                    onClick={() =>
+                      onChangeFilter(
+                        'engineRanks',
+                        Array.isArray(filters.engineRanks) &&
+                          filters.engineRanks.length === 1 &&
+                          filters.engineRanks[0] === 1
+                          ? []
+                          : [1]
+                      )
+                    }
+                    className="px-2 py-0.5 text-[10.5px]"
+                  >
+                    Top 1
+                  </PiFilterChip>
+                  <PiFilterChip
+                    selected={
+                      Array.isArray(filters.engineRanks) &&
+                      filters.engineRanks.length === 2 &&
+                      filters.engineRanks.includes(1) &&
+                      filters.engineRanks.includes(2)
+                    }
+                    onClick={() =>
+                      onChangeFilter(
+                        'engineRanks',
+                        Array.isArray(filters.engineRanks) &&
+                          filters.engineRanks.length === 2 &&
+                          filters.engineRanks.includes(1) &&
+                          filters.engineRanks.includes(2)
+                          ? []
+                          : [1, 2]
+                      )
+                    }
+                    className="px-2 py-0.5 text-[10.5px]"
+                  >
+                    Top 2
+                  </PiFilterChip>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <PiFilterChip
+                  selected={!Array.isArray(filters.engineRanks) || filters.engineRanks.length === 0}
+                  onClick={() => onChangeFilter('engineRanks', [])}
+                  className="px-2.5 py-1 text-[11px]"
+                >
+                  Tous
+                </PiFilterChip>
+                {ENGINE_RANK_VALUES.map((rank) => {
+                  const active = Array.isArray(filters.engineRanks) && filters.engineRanks.includes(rank);
+                  return (
+                    <PiFilterChip
+                      key={rank}
+                      selected={active}
+                      onClick={() => toggleArrayValue('engineRanks', rank)}
+                      className="px-2.5 py-1 text-[11px]"
+                    >
+                      Rang {rank}
+                    </PiFilterChip>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-2.5">
               <label className="flex flex-col gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Probabilité min (%)

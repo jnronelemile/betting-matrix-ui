@@ -502,6 +502,20 @@ export function buildActiveFilterChips(filters) {
   if (f.marketScope !== 'ALL') {
     chips.push({ key: 'marketScope', label: `Catégorie : ${formatEnumLabel(f.marketScope)}`, resetValue: 'ALL' });
   }
+  if (Array.isArray(f.engineRanks) && f.engineRanks.length > 0) {
+    const sortedRanks = [...new Set(f.engineRanks.map((r) => Number(r)).filter((r) => Number.isInteger(r)))].sort(
+      (a, b) => a - b
+    );
+    if (sortedRanks.length > 0) {
+      const rankLabel =
+        sortedRanks.length === 1 && sortedRanks[0] === 1
+          ? 'Rang moteur : Top 1'
+          : sortedRanks.length === 2 && sortedRanks[0] === 1 && sortedRanks[1] === 2
+            ? 'Rang moteur : Top 2'
+            : `Rang moteur : ${sortedRanks.join(', ')}`;
+      chips.push({ key: 'engineRanks', label: rankLabel, resetValue: [] });
+    }
+  }
   if (f.side !== 'ALL') {
     chips.push({ key: 'side', label: `Côté : ${f.side}`, resetValue: 'ALL' });
   }
@@ -674,6 +688,7 @@ export function countAdvancedActiveFilters(filters) {
   if (f.alignmentCategory !== 'ALL') count++;
   if (f.inValidatedPoolOnly) count++;
   if (f.inChoixFinauxOnly) count++;
+  if (Array.isArray(f.engineRanks) && f.engineRanks.length > 0) count++;
   if (String(f.teamQuery || '').trim()) count++;
   return count;
 }
@@ -1011,4 +1026,171 @@ export function mapAlignmentToOperationalTone(alignmentCategory, inChoixFinaux =
     default:
       return 'none';
   }
+}
+
+/**
+ * Déduplique uniquement les chaînes strictement identiques (après trim()),
+ * sans jamais fusionner ni altérer deux motifs ou signaux distincts.
+ */
+export function deduplicateExactStrings(items) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of items) {
+    if (typeof item !== 'string') {
+      out.push(item);
+      continue;
+    }
+    const normalized = item.trim();
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    out.push(item);
+  }
+  return out;
+}
+
+/**
+ * Métadonnées purement présentationnelles des 4 niveaux de l'inspecteur PI.
+ */
+export function getInspectorLevelMeta() {
+  return [
+    { id: 'N1', code: 'N1', label: 'Lecture immédiate' },
+    { id: 'N2', code: 'N2', label: 'Explication analytique' },
+    { id: 'N3', code: 'N3', label: 'Diagnostic approfondi' },
+    { id: 'N4', code: 'N4', label: 'Technique & Audit' }
+  ];
+}
+
+/**
+ * Formate une probabilité native en affichage sobre sans ornement (ex. "76.0 %").
+ * Aucun recalcul probabiliste.
+ */
+export function formatPlainProbabilityPercent(prob) {
+  if (typeof prob !== 'number' || !Number.isFinite(prob)) {
+    return 'N/A';
+  }
+  return `${(prob * 100).toFixed(1)} %`;
+}
+
+export const ENGINE_RANK_VALUES = Object.freeze([1, 2, 3, 4]);
+
+const ENGINE_TOTAL_MARKET_TO_FAMILY = Object.freeze({
+  TOTAL_SHOTS: 'SHOTS',
+  TOTAL_SOT: 'SOT',
+  TOTAL_CORNERS: 'CORNERS',
+  TOTAL_THROWS: 'THROWS'
+});
+
+/**
+ * Construit le classement descriptif natif « Rang moteur » des 4 familles statistiques MATCH TOTAL
+ * (SHOTS, SOT, CORNERS, THROWS) à partir des probabilités sources OVER de dépassement de référence
+ * (identiques à Prop_Bets.PROB_OVER_MEDIAN_* dans TabTactical.jsx).
+ *
+ * Priorité 1 : réutilisation directe du classement natif `match_total_overview.directional_ranking.directions.OVER.entries`.
+ * Priorité 2 (compatibilité historique prediction_analyst_star/1.0) : tri descriptif décroissant des probabilités
+ * natives `TOTAL_*` (entity_or_side === 'MATCH', direction === 'OVER') avec préservation stricte des égalités
+ * (1, 1, 3, 4) et exclusion sans imputation des probabilités manquantes.
+ */
+export function buildMatchEngineFamilyRankMap(match) {
+  const familyMap = new Map();
+  if (!match || typeof match !== 'object') return familyMap;
+
+  const nativeOverEntries = match?.match_total_overview?.directional_ranking?.directions?.OVER?.entries;
+  const nativeUnavailable = match?.match_total_overview?.directional_ranking?.directions?.OVER?.unavailable_families;
+
+  if (Array.isArray(nativeOverEntries) && nativeOverEntries.length > 0) {
+    for (const entry of nativeOverEntries) {
+      const fam = entry?.family;
+      if (!fam || !['SHOTS', 'SOT', 'CORNERS', 'THROWS'].includes(fam)) continue;
+      if (Number.isInteger(entry.rank) && typeof entry.probability === 'number' && Number.isFinite(entry.probability)) {
+        familyMap.set(fam, {
+          family: fam,
+          rank: entry.rank,
+          tied: Boolean(entry.tied),
+          probability: entry.probability,
+          line: entry.line ?? null,
+          status: 'RANKED',
+          source: 'NATIVE_DIRECTIONAL_OVER'
+        });
+      }
+    }
+    if (Array.isArray(nativeUnavailable)) {
+      for (const fam of nativeUnavailable) {
+        if (fam && !familyMap.has(fam)) {
+          familyMap.set(fam, {
+            family: fam,
+            rank: null,
+            tied: false,
+            probability: null,
+            line: null,
+            status: 'UNAVAILABLE',
+            source: 'NATIVE_DIRECTIONAL_OVER'
+          });
+        }
+      }
+    }
+    if (familyMap.size > 0) return familyMap;
+  }
+
+  // Fallback historique : tri descriptif décroissant des probabilités natives TOTAL_* OVER (sans recalcul)
+  const candidates = [];
+  const seen = new Set();
+  const families = match?.market_families || {};
+  for (const famObj of Object.values(families)) {
+    const preds = Array.isArray(famObj?.predictions) ? famObj.predictions : [];
+    for (const pred of preds) {
+      if (pred?.entity_or_side !== 'MATCH' || pred?.direction !== 'OVER') continue;
+      const fam = ENGINE_TOTAL_MARKET_TO_FAMILY[pred?.market];
+      if (!fam || seen.has(fam)) continue;
+      seen.add(fam);
+      if (typeof pred.probability === 'number' && Number.isFinite(pred.probability)) {
+        candidates.push({
+          family: fam,
+          probability: pred.probability,
+          line: pred.line ?? null
+        });
+      }
+    }
+  }
+
+  // Tri décroissant strict sur la probabilité source brute (avant arrondi d'affichage)
+  candidates.sort((a, b) => b.probability - a.probability);
+
+  for (let i = 0; i < candidates.length; i++) {
+    const curr = candidates[i];
+    const prev = i > 0 ? candidates[i - 1] : null;
+    const isTiedWithPrev = prev !== null && curr.probability === prev.probability;
+    const rank = isTiedWithPrev ? familyMap.get(prev.family).rank : i + 1;
+    const next = i + 1 < candidates.length ? candidates[i + 1] : null;
+    const isTiedWithNext = next !== null && curr.probability === next.probability;
+
+    familyMap.set(curr.family, {
+      family: curr.family,
+      rank,
+      tied: isTiedWithPrev || isTiedWithNext,
+      probability: curr.probability,
+      line: curr.line,
+      status: 'RANKED',
+      source: 'DESCRIPTIVE_OVER_SORT'
+    });
+  }
+
+  return familyMap;
+}
+
+/**
+ * Indexe les rangs moteur par match_id sur l'ensemble des matchs complets d'une ligue.
+ * Calculé une seule fois sur les matchs complets : strictement invariant aux filtres actifs.
+ */
+export function buildLeagueEngineRankMap(matches) {
+  const byMatchId = new Map();
+  if (!Array.isArray(matches)) return byMatchId;
+  for (const match of matches) {
+    if (!match?.match_id) continue;
+    const rankMap = buildMatchEngineFamilyRankMap(match);
+    if (rankMap.size > 0) {
+      byMatchId.set(match.match_id, rankMap);
+    }
+  }
+  return byMatchId;
 }

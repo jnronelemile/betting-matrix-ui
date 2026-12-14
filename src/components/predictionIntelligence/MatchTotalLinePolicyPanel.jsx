@@ -1,19 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ChevronDown,
-  ChevronRight,
-  AlertTriangle,
-  GitCompare,
-  SlidersHorizontal
-} from 'lucide-react';
+import { AlertTriangle, GitCompare } from 'lucide-react';
 import { formatNativeProbability } from '../../utils/predictionIntelligenceLoader';
+import { formatPlainProbabilityPercent } from '../../utils/predictionIntelligencePresentation';
 import {
   formatMetricNum,
   formatNullableField,
-  getTierBadgeMeta
+  getTierBadgeMeta,
+  mapTierToAnalyticalTone
 } from '../../utils/predictionIntelligencePresentation';
 import { buildMatchTotalLinePolicyModel } from '../../utils/predictionIntelligencePostInference';
 import { parseStrictCanonicalLine } from '../../utils/predictionIntelligenceExpertModels';
+import {
+  PiAnalyticalBadge,
+  PiDisclosureButton,
+  PiDomainCard,
+  PiInspectButton,
+  PiLocalProposalBadge,
+  PiNativeProbability,
+  PiWarningBadge,
+  PiWell
+} from './piPrimitives';
 
 /**
  * Restitue le badge de jugement déterministe PI-J3 sans confondre `SUPPORTED`
@@ -23,10 +29,14 @@ function getLineProposalJudgmentMeta(judgment) {
   if (judgment === 'SUPPORTED') {
     return {
       label: 'Soutenu (SUPPORTED)',
-      className: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/30'
+      tone: 'conditional'
     };
   }
-  return getTierBadgeMeta(judgment);
+  const base = getTierBadgeMeta(judgment);
+  return {
+    label: base.label,
+    tone: mapTierToAnalyticalTone(judgment)
+  };
 }
 
 function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null }) {
@@ -45,41 +55,41 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
 
   return (
     <div
-      className={`p-3 rounded-xl border flex flex-col gap-2.5 text-xs ${
-        isFocused
-          ? 'bg-indigo-500/[0.04] dark:bg-indigo-500/[0.08] border-indigo-400/50'
-          : 'bg-slate-50/80 dark:bg-slate-950/60 border-slate-200/90 dark:border-slate-800'
+      className={`pi-card p-3 flex flex-col gap-2.5 text-xs ${
+        isFocused ? 'pi-row-selected border-[var(--pi-tab-active)]' : ''
       }`}
     >
       {/* En-tête famille + ancre / lambda */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-mono font-extrabold text-slate-900 dark:text-white">
+          <span className="font-mono font-extrabold text-[var(--pi-text-primary)]">
             {market.family || 'N/A'}
           </span>
           {market.distribution?.distribution && (
-            <span className="px-1.5 py-0.2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[9.5px] text-slate-500">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[9.5px] text-[var(--pi-text-muted)]">
               {market.distribution.distribution}
             </span>
           )}
           {market.isAbstained && (
-            <span
-              className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9.5px] font-bold text-amber-700 dark:text-amber-300"
+            <PiWarningBadge
               title={market.abstentionReason || 'ABSTENTION'}
+              className="font-mono text-[9.5px]"
             >
               ABSTENTION{market.abstentionReason ? ` · ${market.abstentionReason}` : ''}
-            </span>
+            </PiWarningBadge>
           )}
         </div>
-        <div className="font-mono text-[10.5px] text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-2">
+
+        <div className="font-mono text-[10.5px] text-[var(--pi-text-muted)] flex flex-wrap items-center gap-2">
           <span>
-            Ancre : <strong>{formatMetricNum(market.reference, 2)}</strong>
+            Ancre : <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(market.reference, 2)}</strong>
           </span>
           <span>
-            Natif : <strong>{formatNullableField(market.nativeLine)}</strong> ({nativeProb.percentText})
+            Natif : <strong className="text-[var(--pi-text-primary)]">{formatNullableField(market.nativeLine)}</strong>{' '}
+            (<span className="font-mono tabular-nums font-bold text-[var(--pi-text-primary)]" title={nativeProb.rawText}>{formatPlainProbabilityPercent(market.nativeProbability)}</span>)
           </span>
           <span>
-            λ : <strong>{formatMetricNum(market.lambdaValue, 2)}</strong>
+            λ : <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(market.lambdaValue, 2)}</strong>
             {market.lambdaPrecision ? ` (${market.lambdaPrecision})` : ''}
           </span>
         </div>
@@ -87,7 +97,7 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
 
       {/* Refus de projection explicite */}
       {market.projectionRefusal && (
-        <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 text-[11px] text-rose-700 dark:text-rose-300 flex items-start gap-1.5">
+        <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-700 dark:text-rose-300 flex items-start gap-1.5">
           <AlertTriangle size={13} className="shrink-0 mt-0.5" />
           <span className="font-mono break-words">
             Refus projection : <strong>{market.projectionRefusal}</strong>
@@ -98,7 +108,7 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
       {/* Propositions indépendantes (PIVOT / ALTERNATIVE — Natif vs Dérivé Poisson) */}
       {market.independentProposals.length > 0 ? (
         <div className="flex flex-col gap-1.5">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
             Propositions indépendantes ({market.independentProposals.length}) — analyse descriptive uniquement
           </div>
           {market.independentProposals.map((prop, idx) => {
@@ -107,48 +117,52 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
             return (
               <div
                 key={`${prop.role}_${prop.direction}_${prop.line}_${idx}`}
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1"
+                className="pt-2 border-t border-[var(--pi-border-subtle)] flex flex-col gap-1"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {prop.role && (
-                      <span className="px-1.5 py-0.2 rounded bg-indigo-500/12 border border-indigo-500/30 font-mono text-[9.5px] font-bold text-indigo-700 dark:text-indigo-300">
+                      <span className="font-mono text-[10px] font-bold text-[var(--pi-text-secondary)]">
                         {prop.role}
                       </span>
                     )}
-                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                    <span className="font-mono font-bold text-[var(--pi-text-primary)]">
                       {prop.direction} {formatNullableField(prop.line)}
                     </span>
                     {prop.isDerived ? (
-                      <span className="px-1.5 py-0.2 rounded bg-amber-500/12 border border-amber-500/30 font-mono text-[9.5px] font-semibold text-amber-700 dark:text-amber-300">
-                        DÉRIVÉ POISSON · LINE_UNVERIFIED
+                      <span className="font-mono text-[9.5px] font-semibold text-[var(--pi-warn-text)]">
+                        · DÉRIVÉ POISSON (LINE_UNVERIFIED)
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9.5px] font-semibold text-emerald-700 dark:text-emerald-300">
-                        NATIF
+                      <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">
+                        · NATIF
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums" title={prob.rawText}>
-                      {prob.percentText}
+
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="font-mono tabular-nums font-bold text-[var(--pi-text-primary)]"
+                      title={prob.rawText}
+                    >
+                      {formatPlainProbabilityPercent(prop.probability)}
                     </span>
                     {tierMeta && (
-                      <span
-                        className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${tierMeta.className}`}
+                      <PiAnalyticalBadge
+                        tone={tierMeta.tone}
                         title="Jugement déterministe PI-J3 (non calibré)"
                       >
                         {tierMeta.label}
-                      </span>
+                      </PiAnalyticalBadge>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[10px] text-slate-500">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[10px] text-[var(--pi-text-muted)]">
                   <span>stage : {formatNullableField(prop.stage)}</span>
                   {prop.b1Comparator !== null && (
                     <span>
-                      B1 : {formatNativeProbability(prop.b1Comparator).percentText}
+                      B1 : {formatPlainProbabilityPercent(prop.b1Comparator)}
                       {prop.b1Gap !== null ? ` (Δ ${formatMetricNum(prop.b1Gap, 3)})` : ''}
                     </span>
                   )}
@@ -158,12 +172,22 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
                 {(prop.contradictions.length > 0 || prop.missing.length > 0) && (
                   <div className="flex flex-wrap gap-1 pt-0.5">
                     {prop.contradictions.map((c, i) => (
-                      <span key={`c_${i}`} className="px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 font-mono text-[9.5px]">
+                      <span
+                        key={`c_${i}`}
+                        className="px-1.5 py-0.2 rounded font-mono text-[9.5px]"
+                        style={{
+                          color: 'var(--pi-st-contra-text)',
+                          backgroundColor: 'var(--pi-st-contra-bg)'
+                        }}
+                      >
                         {c}
                       </span>
                     ))}
                     {prop.missing.map((ms, i) => (
-                      <span key={`m_${i}`} className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono text-[9.5px]">
+                      <span
+                        key={`m_${i}`}
+                        className="px-1.5 py-0.2 rounded bg-[var(--pi-bg-card)] text-[var(--pi-text-muted)] font-mono text-[9.5px]"
+                      >
                         manquant: {ms}
                       </span>
                     ))}
@@ -183,36 +207,41 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
                   }
                   const exp = expBucket.primary;
                   if (!exp) return null;
-                  const expTier = exp.expertJudgment?.support ? getTierBadgeMeta(exp.expertJudgment.support) : null;
                   return (
-                    <div className="mt-1 pt-1.5 border-t border-indigo-500/20 flex flex-col gap-1 text-[10.5px]">
+                    <div
+                      className="mt-1 pt-1.5 pl-2 border-t border-[var(--pi-border-subtle)] flex flex-col gap-1 text-[10.5px]"
+                      style={{ borderLeft: '2px solid var(--pi-dom-expert)' }}
+                    >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-[9.5px] font-bold uppercase text-indigo-700 dark:text-indigo-300">
+                        <span
+                          className="font-mono text-[9.5px] font-bold uppercase"
+                          style={{ color: 'var(--pi-dom-expert)' }}
+                        >
                           Expert ({exp.expertStatus || 'N/A'})
                         </span>
-                        {expTier && (
-                          <span className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold border ${expTier.className}`}>
+                        {exp.expertJudgment?.support && (
+                          <PiAnalyticalBadge tone={mapTierToAnalyticalTone(exp.expertJudgment.support)}>
                             {exp.expertJudgment.support}
-                          </span>
+                          </PiAnalyticalBadge>
                         )}
                         {exp.expertJudgment?.model_comparison && (
-                          <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[9.5px] text-slate-600 dark:text-slate-300">
+                          <span className="px-1.5 py-0.2 rounded bg-[var(--pi-bg-card)] border border-[var(--pi-border-subtle)] font-mono text-[9.5px] text-[var(--pi-text-secondary)]">
                             Modèle: {exp.expertJudgment.model_comparison}
                           </span>
                         )}
                         {exp.nativeAdmission && (
-                          <span className="font-mono text-[9.5px] text-slate-500">
+                          <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">
                             Adm. HUB: {exp.nativeAdmission}
                           </span>
                         )}
                         {exp.discoveryAdmission?.decision && (
-                          <span className="px-1.5 py-0.2 rounded bg-sky-500/12 border border-sky-500/30 font-mono text-[9.5px] font-bold text-sky-700 dark:text-sky-300">
+                          <PiLocalProposalBadge>
                             Découv. C: {exp.discoveryAdmission.decision}
-                          </span>
+                          </PiLocalProposalBadge>
                         )}
                       </div>
                       {exp.expertJudgment?.verdict && (
-                        <div className="text-slate-600 dark:text-slate-300 leading-snug">
+                        <div className="text-[var(--pi-text-secondary)] leading-snug">
                           {exp.expertJudgment.verdict}
                         </div>
                       )}
@@ -221,9 +250,9 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
                           {exp.expertPreferences.map((pref, pIdx) => (
                             <div
                               key={`pref_${pIdx}`}
-                              className="p-1.5 rounded bg-indigo-500/8 border border-indigo-500/20 text-[10px] text-indigo-900 dark:text-indigo-200"
+                              className="p-1.5 rounded bg-[var(--pi-bg-card)] border border-[var(--pi-border-subtle)] text-[10px] text-[var(--pi-text-secondary)]"
                             >
-                              <strong className="font-mono">{pref.preference}</strong>
+                              <strong className="font-mono text-[var(--pi-text-primary)]">{pref.preference}</strong>
                               {pref.target_event ? ` (${pref.target_event.direction} ${pref.target_event.line})` : ''}
                               {pref.claim ? ` — ${pref.claim}` : ''}
                             </div>
@@ -238,21 +267,21 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
           })}
         </div>
       ) : (
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-[var(--pi-text-muted)] italic">
           Aucune proposition indépendante retenue sur cette famille.
         </div>
       )}
 
       {/* Lignes indépendantes absentes du HUB */}
       {market.independentLinesAbsentFromHub.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1 text-[10px] font-mono text-slate-500">
+        <div className="flex flex-wrap items-center gap-1 text-[10px] font-mono text-[var(--pi-text-muted)]">
           <span>
             Lignes indépendantes absentes du HUB (<strong>{market.independentLinesAbsentFromHub.length}</strong>) :
           </span>
           {market.independentLinesAbsentFromHub.map((item, idx) => (
             <span
               key={`absent_hub_${idx}`}
-              className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              className="px-1.5 py-0.2 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)]"
             >
               {item.label || `${item.direction || 'N/A'} ${formatNullableField(item.line)}`}
             </span>
@@ -261,41 +290,39 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
       )}
 
       {/* Accès progressifs : Confrontations HUB & Détails d'abstention */}
-      <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-        {market.confrontations.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setShowConfrontations((prev) => !prev)}
-            aria-expanded={showConfrontations}
-            className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-          >
-            {showConfrontations ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-            <GitCompare size={11} />
-            <span>Confrontations HUB ({market.confrontations.length})</span>
-          </button>
-        )}
+      {(market.confrontations.length > 0 || market.abstentionDetails.length > 0) && (
+        <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[var(--pi-border-subtle)]">
+          {market.confrontations.length > 0 && (
+            <PiDisclosureButton
+              expanded={showConfrontations}
+              onClick={() => setShowConfrontations((prev) => !prev)}
+              className="text-[10.5px]"
+            >
+              <GitCompare size={11} className="inline mr-1" />
+              Confrontations HUB ({market.confrontations.length})
+            </PiDisclosureButton>
+          )}
 
-        {market.abstentionDetails.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setShowAbstentions((prev) => !prev)}
-            aria-expanded={showAbstentions}
-            className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400"
-          >
-            {showAbstentions ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-            <span>Abstentions détaillées ({market.abstentionDetails.length})</span>
-          </button>
-        )}
-      </div>
+          {market.abstentionDetails.length > 0 && (
+            <PiDisclosureButton
+              expanded={showAbstentions}
+              onClick={() => setShowAbstentions((prev) => !prev)}
+              className="text-[10.5px]"
+            >
+              Abstentions détaillées ({market.abstentionDetails.length})
+            </PiDisclosureButton>
+          )}
+        </div>
+      )}
 
       {showConfrontations && market.confrontations.length > 0 && (
         <div className="flex flex-col gap-1.5">
           {market.confrontations.map((c, idx) => (
-            <div
+            <PiWell
               key={`conf_${c.direction}_${c.line}_${idx}`}
-              className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-400 flex flex-col gap-0.5"
+              className="p-2 font-mono text-[10px] text-[var(--pi-text-muted)] flex flex-col gap-0.5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-1 text-slate-800 dark:text-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[var(--pi-text-primary)]">
                 <strong>
                   {c.direction} {formatNullableField(c.line)}
                 </strong>
@@ -319,8 +346,8 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
                 {c.betId && <span>Bet_ID : {c.betId}</span>}
                 {c.deterministicJudgment && <span>PI : {c.deterministicJudgment}</span>}
               </div>
-              {c.reason && <div className="text-[9.5px] text-slate-500">motif : {c.reason}</div>}
-            </div>
+              {c.reason && <div className="text-[9.5px]">motif : {c.reason}</div>}
+            </PiWell>
           ))}
         </div>
       )}
@@ -328,21 +355,21 @@ function MarketLinePolicyCard({ market, isFocused = false, expertOverlay = null 
       {showAbstentions && market.abstentionDetails.length > 0 && (
         <div className="flex flex-col gap-1">
           {market.abstentionDetails.map((a, idx) => (
-            <div
+            <PiWell
               key={`abs_${a.direction}_${a.line}_${idx}`}
-              className="p-1.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5"
+              className="p-1.5 font-mono text-[10px] text-[var(--pi-text-muted)] flex flex-wrap items-center gap-x-2 gap-y-0.5"
             >
-              <strong className="text-slate-800 dark:text-slate-200">
+              <strong className="text-[var(--pi-text-primary)]">
                 {a.direction} {formatNullableField(a.line)}
               </strong>
               <span>({formatNullableField(a.deterministicJudgment)})</span>
               {a.contradictions.length > 0 && (
-                <span className="text-rose-600 dark:text-rose-400">contradictions: {a.contradictions.join(', ')}</span>
+                <span style={{ color: 'var(--pi-st-contra-text)' }}>
+                  contradictions: {a.contradictions.join(', ')}
+                </span>
               )}
-              {a.missing.length > 0 && (
-                <span className="text-slate-500">manquants: {a.missing.join(', ')}</span>
-              )}
-            </div>
+              {a.missing.length > 0 && <span>manquants: {a.missing.join(', ')}</span>}
+            </PiWell>
           ))}
         </div>
       )}
@@ -362,52 +389,58 @@ export function MatchTotalLinePolicyPanel({
   if (!model.available) return null;
 
   return (
-    <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <SlidersHorizontal size={14} className="text-indigo-500 shrink-0" />
-          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
-            Match Total Line Policy — Comparaison Lignes Natives &amp; Dérivées
-          </h3>
+    <PiDomainCard
+      domain="det"
+      title="Match Total Line Policy — Comparaison Lignes Natives & Dérivées"
+      headerRight={
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
           {expertOverlay?.available && (
-            <span className="px-1.5 py-0.5 rounded bg-indigo-500/12 border border-indigo-500/30 font-mono text-[9.5px] font-bold text-indigo-700 dark:text-indigo-300">
+            <span
+              className="px-1.5 py-0.5 rounded border font-bold"
+              style={{
+                color: 'var(--pi-dom-expert)',
+                backgroundColor: 'var(--pi-dom-expert-wash)',
+                borderColor: 'var(--pi-dom-expert)'
+              }}
+            >
               Overlay Expert: {expertOverlay.awaitingComposition ? 'SEALED_NOT_COMPOSED' : 'COMPOSED'}
             </span>
           )}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-slate-500">
           {canLoadExpertOverlay && !expertOverlay?.available && onRequestExpertOverlay && (
-            <button
-              type="button"
+            <PiInspectButton
               disabled={expertOverlayLoading}
               onClick={() => onRequestExpertOverlay(match.match_id)}
-              className="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-sans font-semibold text-[10.5px]"
+              className="px-2 py-0.5 text-[10.5px]"
             >
-              {expertOverlayLoading ? 'Chargement expert...' : 'Afficher jugements & préférences experts'}
-            </button>
+              {expertOverlayLoading ? 'Chargement expert...' : 'Jugements & préférences experts'}
+            </PiInspectButton>
           )}
-          <span className="px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300">
+          <PiWarningBadge className="font-mono text-[9.5px]">
             LINE_UNVERIFIED (dérivées)
+          </PiWarningBadge>
+          <span className="text-[var(--pi-text-muted)]">
+            HUB dispo : {formatNullableField(model.hubProposalsAvailable)}
           </span>
-          <span>HUB dispo : {formatNullableField(model.hubProposalsAvailable)}</span>
+        </div>
+      }
+    >
+      <div className="p-3 flex flex-col gap-2.5">
+        <div className="text-[11px] text-[var(--pi-text-muted)]">
+          Une proposition de ligne (pivot ou alternative) reste un repère analytique ; seule l&apos;admission Risk / Catalogue fait autorité opérationnelle.
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          {model.markets.map((market, idx) => (
+            <MarketLinePolicyCard
+              key={`${market.family || 'mkt'}_${idx}`}
+              market={market}
+              isFocused={Boolean(focusedFamily && focusedFamily === market.family)}
+              expertOverlay={expertOverlay}
+            />
+          ))}
         </div>
       </div>
-
-      <div className="text-[11px] text-slate-500 dark:text-slate-400">
-        Une proposition de ligne (pivot ou alternative) reste un repère analytique ; seule l&apos;admission Risk / Catalogue fait autorité opérationnelle.
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        {model.markets.map((market, idx) => (
-          <MarketLinePolicyCard
-            key={`${market.family || 'mkt'}_${idx}`}
-            market={market}
-            isFocused={Boolean(focusedFamily && focusedFamily === market.family)}
-            expertOverlay={expertOverlay}
-          />
-        ))}
-      </div>
-    </section>
+    </PiDomainCard>
   );
 }
 

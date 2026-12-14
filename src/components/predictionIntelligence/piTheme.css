@@ -206,59 +206,59 @@
 }
 
 /* ==========================================================================
- * Surfaces PI (séparation perceptuelle sans empilement de bordures)
+ * Surfaces PI (terminal quantitatif minimaliste : séparation nette, zéro surcharge)
  * ========================================================================== */
 .pi-terminal .pi-shell {
   background-color: var(--pi-bg-shell);
   border: 1px solid var(--pi-border-subtle);
-  border-radius: 12px;
-  box-shadow: var(--pi-shadow-panel);
+  border-radius: 10px;
 }
 
 .pi-terminal .pi-panel {
   background-color: var(--pi-bg-panel);
   border: 1px solid var(--pi-border-subtle);
-  border-radius: 12px;
-  box-shadow: var(--pi-shadow-panel);
+  border-radius: 10px;
 }
 
 .pi-terminal .pi-card {
   background-color: var(--pi-bg-card);
-  border: 1px solid var(--pi-border-strong);
-  border-radius: 10px;
-  box-shadow: var(--pi-shadow-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
 }
 
 .pi-terminal .pi-well {
   background-color: var(--pi-bg-well);
   border: 1px solid var(--pi-border-subtle);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .pi-terminal .pi-inspector-surface {
   background-color: var(--pi-bg-inspector);
-  border: 1px solid var(--pi-border-inspector);
+  border: 1px solid var(--pi-border-strong);
   box-shadow: var(--pi-shadow-inspector);
 }
 
 .pi-terminal .pi-row-selected {
   background-color: var(--pi-bg-row-selected) !important;
-  box-shadow: inset 4px 0 0 var(--pi-tab-active);
+  box-shadow: inset 3px 0 0 var(--pi-tab-active);
 }
 
 /* ==========================================================================
- * Cartes de domaines teintées (lavis subtil haut + filet 2.5px)
+ * Surfaces de domaines sobres (sans bandes décoratives ni dégradés superflus)
  * ========================================================================== */
-.pi-terminal .pi-domain-det { background: linear-gradient(180deg, var(--pi-dom-det-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-det); }
-.pi-terminal .pi-domain-pi { background: linear-gradient(180deg, var(--pi-dom-pi-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-pi); }
-.pi-terminal .pi-domain-fi { background: linear-gradient(180deg, var(--pi-dom-fi-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-fi); }
-.pi-terminal .pi-domain-expert { background: linear-gradient(180deg, var(--pi-dom-expert-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-expert); }
-.pi-terminal .pi-domain-postinf { background: linear-gradient(180deg, var(--pi-dom-postinf-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-postinf); }
-.pi-terminal .pi-domain-tickets { background: linear-gradient(180deg, var(--pi-dom-tickets-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-tickets); }
-.pi-terminal .pi-domain-risk { background: linear-gradient(180deg, var(--pi-dom-risk-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-risk); }
-.pi-terminal .pi-domain-portfolio { background: linear-gradient(180deg, var(--pi-dom-portfolio-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-portfolio); }
-.pi-terminal .pi-domain-diag { background: linear-gradient(180deg, var(--pi-dom-diag-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-diag); }
-.pi-terminal .pi-domain-audit { background: linear-gradient(180deg, var(--pi-dom-audit-wash) 0%, var(--pi-bg-card) 48px); border-top: 2.5px solid var(--pi-dom-audit); }
+.pi-terminal .pi-domain-det,
+.pi-terminal .pi-domain-pi,
+.pi-terminal .pi-domain-fi,
+.pi-terminal .pi-domain-expert,
+.pi-terminal .pi-domain-postinf,
+.pi-terminal .pi-domain-tickets,
+.pi-terminal .pi-domain-risk,
+.pi-terminal .pi-domain-portfolio,
+.pi-terminal .pi-domain-diag,
+.pi-terminal .pi-domain-audit {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+}
 
 /* ==========================================================================
  * Composants interactifs PI (6 états : default, hover, active, selected, focus, disabled)
@@ -343,14 +343,13 @@
   cursor: not-allowed;
 }
 
-/* Action principale (CTA Cobalt) */
+/* Action principale (CTA Cobalt — sobre, sans halo lumineux) */
 .pi-terminal .pi-btn-primary {
   background-color: var(--pi-cta-bg);
   color: var(--pi-cta-text);
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 7px;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.30);
   transition: background-color 140ms ease, transform 100ms ease;
 }
 .pi-terminal .pi-btn-primary:hover:not(:disabled) {
@@ -389,14 +388,13 @@
   cursor: not-allowed;
 }
 
-/* Inspection analytique (Violet #7C3AED, Hover #6D28D9 / #FFFFFF) */
+/* Inspection analytique (Violet #7C3AED, Hover #6D28D9 / #FFFFFF — sans halo) */
 .pi-terminal .pi-btn-inspect {
   background-color: var(--pi-inspect-bg);
   color: var(--pi-inspect-text);
   border: 1px solid var(--pi-inspect-bd);
-  border-radius: 7px;
+  border-radius: 6px;
   font-weight: 700;
-  box-shadow: 0 2px 7px rgba(124, 58, 237, 0.28);
   transition: background-color 140ms ease, transform 100ms ease;
 }
 .pi-terminal .pi-btn-inspect:hover:not(:disabled) {
@@ -573,10 +571,8 @@
 
 .pi-terminal .pi-dock-surface {
   background-color: var(--pi-bg-panel);
-  border: 1px solid var(--pi-border-strong);
-  border-bottom: 2px solid var(--pi-tab-active);
-  border-radius: 12px;
-  box-shadow: var(--pi-shadow-panel);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
 }
 
 .pi-terminal .pi-dock-mode-group {
@@ -639,4 +635,42 @@
   .pi-terminal .pi-dock-mode-btn {
     transition: none;
   }
+}
+
+/* ==========================================================================
+ * WEB-017 Phase B2 — Tables comparatives, Niveaux Inspecteur & Split View
+ * ========================================================================== */
+.pi-terminal .pi-table-head {
+  background-color: var(--pi-bg-table-head);
+  color: var(--pi-text-muted);
+  border-bottom: 1px solid var(--pi-border-subtle);
+}
+
+.pi-terminal .pi-table-row {
+  transition: background-color 120ms ease;
+}
+
+.pi-terminal .pi-table-row:nth-child(even) {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.pi-terminal .pi-table-row:hover {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.pi-terminal .pi-level-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pi-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pi-terminal .pi-split-inspector {
+  position: sticky;
+  z-index: 20;
+  border-radius: 8px;
 }

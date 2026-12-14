@@ -33,6 +33,7 @@ import {
 } from '../../utils/predictionIntelligenceLoader';
 import {
   buildActiveFilterChips,
+  buildLeagueEngineRankMap,
   groupPredictionsForComparison,
   parseMatchupTeams
 } from '../../utils/predictionIntelligencePresentation';
@@ -162,6 +163,10 @@ export function PredictionIntelligenceView({
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [selectorDropdownOpen, setSelectorDropdownOpen] = useState(false);
   const [keyboardDockActive, setKeyboardDockActive] = useState(false);
+  const [piContainerWidth, setPiContainerWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1440
+  );
+  const [dockHeight, setDockHeight] = useState(140);
 
   const [inspectedPredictionKey, setInspectedPredictionKey] = useState(null);
   const [inspectedDirectTarget, setInspectedDirectTarget] = useState(null); // { item, inFiltered, inDisplayed }
@@ -659,9 +664,15 @@ export function PredictionIntelligenceView({
     }
   }, [leaguePayload, loadingLeague, filters.matchId, temporallyVisibleMatches]);
 
+  // Classement descriptif natif « Rang moteur » des 4 familles MATCH TOTAL (calculé sur les matchs complets : invariant aux filtres)
+  const engineRankByMatchId = useMemo(
+    () => buildLeagueEngineRankMap(leagueMatches),
+    [leagueMatches]
+  );
+
   const filteredPredictions = useMemo(
-    () => filterPredictionItems(flattenedLeagueItems, filters, nowMs),
-    [flattenedLeagueItems, filters, nowMs]
+    () => filterPredictionItems(flattenedLeagueItems, filters, nowMs, { engineRankByMatchId }),
+    [flattenedLeagueItems, filters, nowMs, engineRankByMatchId]
   );
 
   // Compteurs filtrés/totaux par match sur la ligue chargée pour le sélecteur structuré
@@ -675,14 +686,14 @@ export function PredictionIntelligenceView({
     const acrossMatches =
       filters.matchId === 'ALL'
         ? filteredPredictions
-        : filterPredictionItems(flattenedLeagueItems, { ...filters, matchId: 'ALL' }, nowMs);
+        : filterPredictionItems(flattenedLeagueItems, { ...filters, matchId: 'ALL' }, nowMs, { engineRankByMatchId });
     for (const item of acrossMatches) {
       const entry = map.get(item._matchId) || { filtered: 0, total: 0 };
       entry.filtered += 1;
       map.set(item._matchId, entry);
     }
     return map;
-  }, [flattenedLeagueItems, filteredPredictions, filters, nowMs]);
+  }, [flattenedLeagueItems, filteredPredictions, filters, nowMs, engineRankByMatchId]);
 
   const displayedPredictions = useMemo(() => {
     if (!focusedPredictionKey) {
@@ -826,6 +837,35 @@ export function PredictionIntelligenceView({
     });
   }, [dockMode]);
 
+  const canUseSplitView = piContainerWidth >= 1060;
+
+  useEffect(() => {
+    const rootEl = piRootRef.current;
+    if (!rootEl || typeof ResizeObserver === 'undefined') return undefined;
+    const measureRoot = () => {
+      const w = rootEl.getBoundingClientRect().width;
+      if (w > 0) setPiContainerWidth(w);
+    };
+    measureRoot();
+    const observer = new ResizeObserver(measureRoot);
+    observer.observe(rootEl);
+    return () => observer.disconnect();
+  }, [loadingInitial, initialError, coreCompatibility?.status]);
+
+  useEffect(() => {
+    if (activeSubView !== 'explore') return undefined;
+    const dockEl = dockRef.current;
+    if (!dockEl || typeof ResizeObserver === 'undefined') return undefined;
+    const measureDock = () => {
+      const h = Math.ceil(dockEl.getBoundingClientRect().height);
+      if (h > 0) setDockHeight(h);
+    };
+    measureDock();
+    const observer = new ResizeObserver(measureDock);
+    observer.observe(dockEl);
+    return () => observer.disconnect();
+  }, [activeSubView, dockCollapsed]);
+
   useEffect(() => {
     if (activeSubView !== 'explore' || dockMode !== 'auto') return undefined;
     const scrollTarget = resolveScrollContainer(piRootRef.current);
@@ -850,7 +890,7 @@ export function PredictionIntelligenceView({
       if (
         selectorDropdownOpen ||
         isAdvancedOpen ||
-        inspectedPredictionKey !== null ||
+        (!canUseSplitView && inspectedPredictionKey !== null) ||
         reviewedMatchTarget !== null ||
         keyboardDockActive ||
         formFieldFocusedInDock
@@ -902,10 +942,20 @@ export function PredictionIntelligenceView({
     dockCollapsed,
     selectorDropdownOpen,
     isAdvancedOpen,
+    canUseSplitView,
     inspectedPredictionKey,
     reviewedMatchTarget,
     keyboardDockActive
   ]);
+
+  const inlineInspectorStyle = useMemo(() => {
+    const topOffset = Math.min(dockHeight + 10, 320);
+    const maxHOffset = Math.min(dockHeight + 88, 400);
+    return {
+      top: `${topOffset}px`,
+      maxHeight: `calc(100vh - ${maxHOffset}px)`
+    };
+  }, [dockHeight]);
 
   // Indexation O(1) à la demande des artefacts Lot 3 chargés
   const sealedReviewsIndex = useMemo(
@@ -1710,10 +1760,10 @@ export function PredictionIntelligenceView({
             </>
           )}
 
-          {/* Tableau comparatif pleine largeur */}
+          {/* Tableau comparatif pleine largeur ou Split View Desktop (selon largeur utile du conteneur PI) */}
           {loadingLeague ? (
-            <div className="flex flex-col items-center justify-center py-14 gap-3 text-slate-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-              <div className="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+            <div className="pi-panel flex flex-col items-center justify-center py-14 gap-3 text-[var(--pi-text-muted)]">
+              <div className="w-5 h-5 border-2 border-[var(--pi-tab-active)] border-t-transparent rounded-full animate-spin" />
               <span className="text-xs font-mono uppercase tracking-widest">Chargement de la ligue...</span>
             </div>
           ) : leagueError ? (
@@ -1726,6 +1776,71 @@ export function PredictionIntelligenceView({
               >
                 Réessayer
               </button>
+            </div>
+          ) : inspectedExplorerItem && canUseSplitView ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_420px] gap-4 items-start">
+              <div className="min-w-0">
+                <PredictionComparisonTable
+                  compact
+                  displayedItems={displayedPredictions}
+                  totalFilteredCount={filteredPredictions.length}
+                  visibleLimit={visibleLimit}
+                  pageSize={PAGE_SIZE}
+                  onShowMore={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
+                  onShowAll={() => setVisibleLimit(filteredPredictions.length)}
+                  nowMs={nowMs}
+                  selectedPredictionKey={inspectedPredictionKey}
+                  focusedPredictionKey={focusedPredictionKey}
+                  onSelectPrediction={(pred) => {
+                    setInspectedDirectTarget(null);
+                    setTargetResolutionNotice(null);
+                    setInspectedPredictionKey(pred.prediction_key);
+                  }}
+                  onFocusMatch={(matchId) => {
+                    handleChangeFilter('matchId', matchId);
+                    setShowLinePolicy(false);
+                    setFocusedLineFamily(null);
+                  }}
+                  singleMatchSelected={filters.matchId !== 'ALL'}
+                  matchOverlaysByMatchId={matchOverlaysByMatchId}
+                  engineRankByMatchId={engineRankByMatchId}
+                />
+              </div>
+
+              <PredictionInspectorDrawer
+                mode="inline"
+                stickyStyle={inlineInspectorStyle}
+                item={inspectedExplorerItem}
+                summaryPayload={summaryPayload}
+                nowMs={nowMs}
+                onClose={() => {
+                  setInspectedPredictionKey(null);
+                  setInspectedDirectTarget(null);
+                }}
+                onJumpToPrediction={handleJumpToPrediction}
+                targetOutOfScopeNote={targetOutOfScopeNote}
+                isConsolidated={isConsolidated}
+                expertContext={inspectedExpertContext}
+                expertOverlayLoaded={expertOverlayLoaded}
+                expertOverlayLoading={expertOverlayLoading}
+                onRequestExpertOverlay={handleRequestExpertOverlay}
+                hasPrev={inspectedIndex > 0}
+                hasNext={inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1}
+                currentIndex={inspectedIndex}
+                totalCount={orderedDisplayedItems.length}
+                onPrev={() => {
+                  if (inspectedIndex > 0) {
+                    setInspectedDirectTarget(null);
+                    setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex - 1].prediction_key);
+                  }
+                }}
+                onNext={() => {
+                  if (inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1) {
+                    setInspectedDirectTarget(null);
+                    setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex + 1].prediction_key);
+                  }
+                }}
+              />
             </div>
           ) : (
             <PredictionComparisonTable
@@ -1750,6 +1865,7 @@ export function PredictionIntelligenceView({
               }}
               singleMatchSelected={filters.matchId !== 'ALL'}
               matchOverlaysByMatchId={matchOverlaysByMatchId}
+              engineRankByMatchId={engineRankByMatchId}
             />
           )}
 
@@ -1764,39 +1880,42 @@ export function PredictionIntelligenceView({
             filteredCount={filteredPredictions.length}
           />
 
-          {/* Inspecteur en superposition (préserve position de scroll et largeur tableau) */}
-          <PredictionInspectorDrawer
-            item={inspectedExplorerItem}
-            summaryPayload={summaryPayload}
-            nowMs={nowMs}
-            onClose={() => {
-              setInspectedPredictionKey(null);
-              setInspectedDirectTarget(null);
-            }}
-            onJumpToPrediction={handleJumpToPrediction}
-            targetOutOfScopeNote={targetOutOfScopeNote}
-            isConsolidated={isConsolidated}
-            expertContext={inspectedExpertContext}
-            expertOverlayLoaded={expertOverlayLoaded}
-            expertOverlayLoading={expertOverlayLoading}
-            onRequestExpertOverlay={handleRequestExpertOverlay}
-            hasPrev={inspectedIndex > 0}
-            hasNext={inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1}
-            currentIndex={inspectedIndex}
-            totalCount={orderedDisplayedItems.length}
-            onPrev={() => {
-              if (inspectedIndex > 0) {
+          {/* Inspecteur en superposition lorsque l'espace utile est insuffisant pour le Split View */}
+          {(!canUseSplitView || !inspectedExplorerItem) && (
+            <PredictionInspectorDrawer
+              mode="overlay"
+              item={inspectedExplorerItem}
+              summaryPayload={summaryPayload}
+              nowMs={nowMs}
+              onClose={() => {
+                setInspectedPredictionKey(null);
                 setInspectedDirectTarget(null);
-                setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex - 1].prediction_key);
-              }
-            }}
-            onNext={() => {
-              if (inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1) {
-                setInspectedDirectTarget(null);
-                setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex + 1].prediction_key);
-              }
-            }}
-          />
+              }}
+              onJumpToPrediction={handleJumpToPrediction}
+              targetOutOfScopeNote={targetOutOfScopeNote}
+              isConsolidated={isConsolidated}
+              expertContext={inspectedExpertContext}
+              expertOverlayLoaded={expertOverlayLoaded}
+              expertOverlayLoading={expertOverlayLoading}
+              onRequestExpertOverlay={handleRequestExpertOverlay}
+              hasPrev={inspectedIndex > 0}
+              hasNext={inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1}
+              currentIndex={inspectedIndex}
+              totalCount={orderedDisplayedItems.length}
+              onPrev={() => {
+                if (inspectedIndex > 0) {
+                  setInspectedDirectTarget(null);
+                  setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex - 1].prediction_key);
+                }
+              }}
+              onNext={() => {
+                if (inspectedIndex >= 0 && inspectedIndex < orderedDisplayedItems.length - 1) {
+                  setInspectedDirectTarget(null);
+                  setInspectedPredictionKey(orderedDisplayedItems[inspectedIndex + 1].prediction_key);
+                }
+              }}
+            />
+          )}
         </div>
       )}
 
