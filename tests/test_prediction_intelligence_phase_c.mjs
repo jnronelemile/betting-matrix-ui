@@ -11,6 +11,9 @@ import {
   buildPortfolioViewModel
 } from '../src/utils/predictionIntelligenceExpertModels.js';
 import {
+  formatDiscoveryAdmissionLabel,
+  formatDiscoveryReasonLabel,
+  formatExpertConfrontationLabel,
   formatPlainProbabilityPercent,
   formatUtcShortDateTime,
   getPortfolioFamilyLabel,
@@ -345,6 +348,44 @@ runTest('6. Portfolio authority/denominators, review signal sort, UTC formatting
   const effectMatches = piViewSrc.match(/useEffect\([\s\S]*?\}, \[[\s\S]*?\]\);/g) || [];
   for (const eff of effectMatches) {
     assert.equal(eff.includes("loadArtifact('catalogue_c')"), false, 'Catalogue C must never auto-load in useEffect');
+  }
+
+  // Phase D — Libellés présentationnels N1-N3 (codes natifs préservés en N4) & harmonisation logos sans chevauchement
+  assert.equal(formatDiscoveryAdmissionLabel('NO_DISCOVERY_ADMISSION'), 'Aucune admission C');
+  assert.equal(formatDiscoveryAdmissionLabel(null), 'Aucune admission C');
+  assert.notEqual(formatDiscoveryAdmissionLabel('NO_DISCOVERY_ADMISSION'), formatDiscoveryAdmissionLabel('REFUSED'));
+  assert.equal(formatDiscoveryAdmissionLabel('QUALIFIED'), 'QUALIFIED · Abstention');
+  assert.equal(formatExpertConfrontationLabel('PREFERS_ALTERNATIVE'), 'Préfère une alternative');
+  assert.equal(formatExpertConfrontationLabel('NOT_REVIEWED'), 'Non revu');
+  assert.equal(formatDiscoveryReasonLabel('DIRECTIONAL_CONFLICT'), 'Conflit directionnel');
+
+  const phaseDViews = [
+    'ExpertCampaignView.jsx',
+    'ExpertReviewDrawer.jsx',
+    'TicketIntelligenceView.jsx',
+    'CatalogueExplorerPanel.jsx',
+    'PortfolioIntelligenceView.jsx'
+  ];
+  for (const file of phaseDViews) {
+    const src = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/predictionIntelligence', file),
+      'utf8'
+    );
+    assert.equal(src.includes('-space-x-'), false, `${file} must not use negative spacing on team logos`);
+  }
+
+  // Phase D Final Refinement — Géométrie rectangulaire (.pi-filter-chip) & 6 domaines Filtres avancés
+  const piThemeSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/predictionIntelligence/piTheme.css'),
+    'utf8'
+  );
+  assert.match(piThemeSrc, /\.pi-terminal \.pi-filter-chip\s*\{[\s\S]*?border-radius:\s*4px;/);
+  const advDrawerSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/predictionIntelligence/PredictionAdvancedFiltersDrawer.jsx'),
+    'utf8'
+  );
+  for (const domId of ['probabilities', 'support', 'series', 'model', 'postInference', 'restrictions']) {
+    assert.ok(advDrawerSrc.includes(`id: '${domId}'`), `Advanced drawer must expose domain ${domId}`);
   }
 });
 

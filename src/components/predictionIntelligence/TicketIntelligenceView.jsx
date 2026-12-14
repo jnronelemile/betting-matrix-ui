@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -9,9 +9,10 @@ import {
   ShieldAlert,
   XCircle
 } from 'lucide-react';
-import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
 import {
+  formatDiscoveryReasonLabel,
   formatPlainProbabilityPercent,
   formatReadableMarketLabel,
   formatUtcShortDateTime,
@@ -31,8 +32,10 @@ import {
   PiExternalButton,
   PiFilterChip,
   PiLocalProposalBadge,
+  PiMatchupLogos,
   PiNativeProbability,
   PiOperationalBadge,
+  PiResolvedMatchIdentity,
   PiSecondaryButton,
   PiTabButton,
   PiTechnicalButton,
@@ -79,37 +82,15 @@ function formatLegProbabilityDisplay(normLeg) {
 function ResolvedMatchHeadline({ matchRegistry, matchId, fallbackLeague = null }) {
   const identity = resolveCanonicalMatchIdentity(matchRegistry, matchId, fallbackLeague);
   const leagueLabel = identity.league ? getLeagueDisplayName(identity.league) : null;
-
-  if (identity.status === 'RESOLVED' && identity.matchup) {
-    return (
-      <div className="flex items-center gap-2 min-w-0">
-        {identity.homeTeam && (
-          <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-            <TeamLogo teamName={identity.homeTeam} league={identity.league} size="xs" />
-            {identity.awayTeam && <TeamLogo teamName={identity.awayTeam} league={identity.league} size="xs" />}
-          </div>
-        )}
-        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="font-bold text-[var(--pi-text-primary)]">{identity.matchup}</span>
-          {leagueLabel && (
-            <span className="text-[11px] text-[var(--pi-text-muted)]">{leagueLabel}</span>
-          )}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-w-0">
-      <span className="font-mono font-semibold text-[11px] text-[var(--pi-text-primary)] break-all">
-        {matchId || 'Match non renseigné'}
-      </span>
-      {identity.status === 'AMBIGUOUS_COLLISION' && (
-        <span className="ml-1.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
-          (Collision d&apos;identité)
-        </span>
-      )}
-    </div>
+    <PiResolvedMatchIdentity
+      identity={identity}
+      rawMatchId={matchId}
+      leagueLabel={leagueLabel}
+      size="xs"
+      compact
+      titleClassName="font-bold"
+    />
   );
 }
 
@@ -124,12 +105,12 @@ function TicketV2LegRow({ leg, matchRegistry }) {
       <div className="min-w-0 flex-1 flex flex-col gap-1">
         {/* Match + Ligue + Horaire */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
-          {norm.homeTeam && (
-            <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-              <TeamLogo teamName={norm.homeTeam} league={norm.league} size="xs" />
-              {norm.awayTeam && <TeamLogo teamName={norm.awayTeam} league={norm.league} size="xs" />}
-            </div>
-          )}
+          <PiMatchupLogos
+            homeTeam={norm.homeTeam}
+            awayTeam={norm.awayTeam}
+            league={norm.league}
+            size="xs"
+          />
           <span className="font-bold text-[var(--pi-text-primary)]">
             {norm.matchup || (
               <span className="font-mono text-[11px] break-all">
@@ -265,6 +246,16 @@ export function TicketIntelligenceView({
     return list.filter((r) => Array.isArray(r.reasons) && r.reasons.includes(refusedReasonFilter));
   }, [discoveriesDoc, refusedReasonFilter]);
 
+  const subTabListRef = useRef(null);
+
+  // Maintient automatiquement visible le sous-onglet actif sur Mobile (défilement horizontal maîtrisé)
+  useEffect(() => {
+    const activeBtn = subTabListRef.current?.querySelector('[data-active="true"]');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+  }, [subTab]);
+
   const handleSelectSubTab = (tabId) => {
     setSubTab(tabId);
     if (tabId === 'catalogue_b' && !catalogueBState?.data && !catalogueBState?.loading) {
@@ -302,12 +293,13 @@ export function TicketIntelligenceView({
   return (
     <div className="flex flex-col gap-3 text-xs">
       {/* Barre de navigation interne + rappel compact de séparation A ≠ B/C */}
-      <div className="pi-panel p-2.5 flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-2">
-        <div className="pi-tab-list flex flex-wrap items-center gap-1" role="tablist">
+      <div className="pi-panel p-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2 min-w-0">
+        <div ref={subTabListRef} className="pi-tab-list pi-subtab-list min-w-0" role="tablist" aria-label="Sous-vues Tickets et Catalogues">
           <PiTabButton
             active={subTab === 'abc'}
             onClick={() => handleSelectSubTab('abc')}
             count={`${bcTickets.length} B/C`}
+            alwaysShowCount
             shortLabel="Voies A/B/C"
           >
             Voies A/B/C &amp; Historiques
@@ -316,6 +308,7 @@ export function TicketIntelligenceView({
             active={subTab === 'discoveries'}
             onClick={() => handleSelectSubTab('discoveries')}
             count={`${discCounts.selected ?? 0}/${discCounts.qualified ?? 0}/${discCounts.refused ?? 0}`}
+            alwaysShowCount
             shortLabel="Découvertes C"
           >
             Découvertes C
@@ -324,15 +317,17 @@ export function TicketIntelligenceView({
             active={subTab === 'catalogue_b'}
             onClick={() => handleSelectSubTab('catalogue_b')}
             count={catalogueBState?.data?.entries?.length ?? null}
+            alwaysShowCount
             shortLabel="Cat. B"
           >
-            Catalogue B (HUB + Expert)
+            Catalogue B
           </PiTabButton>
           <PiTabButton
             active={subTab === 'catalogue_c'}
             onClick={() => handleSelectSubTab('catalogue_c')}
             count={catalogueCState?.data?.entries?.length ?? null}
-            shortLabel="Cat. C"
+            alwaysShowCount
+            shortLabel="Cat. C (Opt-in)"
           >
             Catalogue C (Opt-in)
           </PiTabButton>
@@ -973,8 +968,15 @@ export function TicketIntelligenceView({
                               </div>
                             </div>
 
-                            <div className="font-mono text-[10.5px]" style={{ color: 'var(--pi-warn-text)' }}>
-                              Motifs d&apos;abstention : {(item.discovery_admission?.reasons || []).join(', ') || '—'}
+                            <div
+                              className="text-[11px]"
+                              style={{ color: 'var(--pi-warn-text)' }}
+                              title={(item.discovery_admission?.reasons || []).join(', ') || undefined}
+                            >
+                              Motifs d&apos;abstention :{' '}
+                              {(item.discovery_admission?.reasons || []).length > 0
+                                ? item.discovery_admission.reasons.map(formatDiscoveryReasonLabel).join(', ')
+                                : '—'}
                             </div>
 
                             {item.judgment?.verdict && (
@@ -1006,8 +1008,9 @@ export function TicketIntelligenceView({
                         key={reason}
                         selected={refusedReasonFilter === reason}
                         onClick={() => setRefusedReasonFilter(reason)}
+                        title={reason}
                       >
-                        {reason} ({count})
+                        {formatDiscoveryReasonLabel(reason)} ({count})
                       </PiFilterChip>
                     ))}
                   </div>
@@ -1030,8 +1033,15 @@ export function TicketIntelligenceView({
                               {ref.line !== null && ref.line !== undefined ? ` ${ref.line}` : ''})
                             </span>
                           </div>
-                          <div className="font-mono text-[10.5px]" style={{ color: 'var(--pi-st-contra-text)' }}>
-                            Motifs : {(ref.reasons || []).join(', ') || '—'}
+                          <div
+                            className="text-[11px]"
+                            style={{ color: 'var(--pi-st-contra-text)' }}
+                            title={(ref.reasons || []).join(', ') || undefined}
+                          >
+                            Motifs :{' '}
+                            {(ref.reasons || []).length > 0
+                              ? ref.reasons.map(formatDiscoveryReasonLabel).join(', ')
+                              : '—'}
                           </div>
                         </div>
                         <div className="font-mono text-[10px] text-[var(--pi-text-dim)] shrink-0">
@@ -1053,11 +1063,14 @@ export function TicketIntelligenceView({
                     {discoveriesDoc.sealed_not_composed_matches.map((m) => {
                       const identity = resolveCanonicalMatchIdentity(matchRegistry, m.match_id);
                       return (
-                        <PiWell key={m.match_id} className="px-2.5 py-1.5 flex items-center gap-2 text-[11px]">
-                          <span className="font-semibold text-[var(--pi-text-primary)]">
-                            {identity.matchup || m.match_id}
-                          </span>
-                          <span className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)]">
+                        <PiWell key={m.match_id} className="px-2.5 py-1.5 flex items-center gap-2 text-[11px] min-w-0">
+                          <PiResolvedMatchIdentity
+                            identity={identity}
+                            rawMatchId={m.match_id}
+                            size="xs"
+                            compact
+                          />
+                          <span className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)] shrink-0">
                             {m.judgments_count ?? '—'} jugements
                           </span>
                         </PiWell>

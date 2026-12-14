@@ -454,21 +454,21 @@ export function PredictionSummaryView({
                       <div className="flex items-center gap-1.5 min-w-0">
                         <LeagueLogo league={item.league} size="xs" className="shrink-0" />
                         <div className="min-w-0">
-                          <div className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[132px] 2xl:max-w-[190px]" title={item.matchup}>
+                          <div className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[230px] xl:max-w-[280px] 2xl:max-w-[340px]" title={item.matchup}>
                             {item.matchup}
                           </div>
-                          <div className="text-[10px] text-[var(--pi-text-muted)] truncate max-w-[132px] 2xl:max-w-[190px]">
+                          <div className="text-[10px] text-[var(--pi-text-muted)] truncate max-w-[230px] xl:max-w-[280px] 2xl:max-w-[340px]">
                             {getLeagueDisplayName(item.league)}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="py-2 px-1.5 2xl:px-2">
-                      <div className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[125px] 2xl:max-w-[180px]">
+                      <div className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[160px] xl:max-w-[190px] 2xl:max-w-[220px]">
                         {formatReadableMarketLabel(item.market)}
                       </div>
                       <div
-                        className="text-[10px] font-mono text-[var(--pi-text-muted)] truncate max-w-[125px] 2xl:max-w-[180px]"
+                        className="text-[10px] font-mono text-[var(--pi-text-muted)] truncate max-w-[160px] xl:max-w-[190px] 2xl:max-w-[220px]"
                         title={`${item.entity_or_side} · ${item.probabilistic_stage}`}
                       >
                         {item.entity_or_side} · {item.probabilistic_stage}

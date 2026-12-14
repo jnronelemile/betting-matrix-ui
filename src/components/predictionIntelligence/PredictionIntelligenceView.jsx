@@ -5,11 +5,13 @@ import {
   ChevronRight,
   ChevronUp,
   Clock,
+  Hand,
   Info,
   Database,
   Pin,
   Radio,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Zap
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
@@ -1382,7 +1384,7 @@ export function PredictionIntelligenceView({
               }
             }}
             style={{ top: `calc(${stickyNavHeight}px - var(--pi-scroll-pad-top, 16px) + 4px)` }}
-            className={`sticky ${selectorDropdownOpen ? 'z-[35]' : 'z-[25]'} pi-dock-surface px-2.5 py-2 sm:px-3 sm:py-2 flex flex-col gap-1.5`}
+            className={`sticky ${selectorDropdownOpen ? 'z-[35]' : 'z-[25]'} pi-dock-surface px-2 py-1.5 sm:px-2.5 sm:py-2 flex flex-col gap-1`}
           >
             {dockCollapsed ? (
               <div className="pi-dock-animate-in flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1419,12 +1421,13 @@ export function PredictionIntelligenceView({
                   </div>
 
                   <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-mono font-bold shrink-0"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10.5px] font-mono font-bold shrink-0"
                     style={
                       activeRestrictionChips.length > 0
                         ? {
                             backgroundColor: 'var(--pi-filter-active-bg)',
-                            color: 'var(--pi-filter-active-text)'
+                            color: 'var(--pi-filter-active-text)',
+                            border: '1px solid var(--pi-filter-active-bd)'
                           }
                         : {
                             backgroundColor: 'var(--pi-bg-well)',
@@ -1448,123 +1451,132 @@ export function PredictionIntelligenceView({
                   <div
                     role="radiogroup"
                     aria-label="Mode du panneau de contrôle"
-                    className="pi-dock-mode-group hidden sm:inline-flex items-center gap-0.5"
+                    className="pi-segmented-group hidden sm:inline-flex"
                   >
                     {[
-                      { id: 'pinned', label: 'Épinglé' },
-                      { id: 'auto', label: 'Auto' },
-                      { id: 'manual', label: 'Manuel' }
-                    ].map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={dockMode === m.id}
-                        data-active={dockMode === m.id ? 'true' : 'false'}
-                        onClick={() => handleSelectDockMode(m.id)}
-                        className="pi-dock-mode-btn px-2 py-0.5 text-[10.5px] whitespace-nowrap"
-                      >
-                        {m.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <PiSecondaryButton
-                    onClick={handleToggleDockCollapsed}
-                    aria-expanded={false}
-                    aria-label="Déployer le panneau de contrôle Explorateur"
-                    className="px-2.5 py-1 text-[11px]"
-                  >
-                    <ChevronDown size={13} />
-                    <span>Déployer</span>
-                  </PiSecondaryButton>
-                </div>
-              </div>
-            ) : (
-              <div className="pi-dock-animate-in flex flex-col gap-1.5">
-                {/* En-tête compact du dock : mode Épinglé / Automatique / Manuel + repli + contexte ligue */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[var(--pi-border-subtle)] text-[11px]">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--pi-text-muted)]">
-                      <Pin size={11} style={{ color: 'var(--pi-tab-active)' }} />
-                      <span>Contrôles Explorateur</span>
-                    </span>
-                    {leaguePayload && (
-                      <span className="hidden sm:inline font-mono text-[11px] text-[var(--pi-text-muted)]">
-                        · {leaguePayload.match_count} m. · {flattenedLeagueItems.length} préd.
-                      </span>
-                    )}
-                    {leaguePayload && hasLeagueProfile && (
-                      <PiDisclosureButton
-                        expanded={showLeagueContext}
-                        onClick={() => setShowLeagueContext((prev) => !prev)}
-                        className="hidden lg:inline-flex px-2 py-0.5 text-[11px]"
-                      >
-                        Profil ligue
-                      </PiDisclosureButton>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-                    <div
-                      role="radiogroup"
-                      aria-label="Mode du panneau de contrôle"
-                      className="pi-dock-mode-group inline-flex items-center gap-0.5"
-                    >
-                      {[
-                        { id: 'pinned', label: 'Épinglé', title: 'Le panneau reste toujours visible pendant le défilement' },
-                        { id: 'auto', label: 'Automatique', shortLabel: 'Auto', title: 'Se replie au défilement descendant et réapparaît au défilement ascendant' },
-                        { id: 'manual', label: 'Manuel', title: 'Repli et déploiement uniquement sur action manuelle' }
-                      ].map((m) => (
+                      { id: 'pinned', label: 'Épinglé', icon: Pin, title: 'Mode Épinglé : panneau toujours visible au défilement' },
+                      { id: 'auto', label: 'Auto', icon: Zap, title: 'Mode Automatique : repli au défilement descendant' },
+                      { id: 'manual', label: 'Manuel', icon: Hand, title: 'Mode Manuel : repli/déploiement sur action manuelle' }
+                    ].map((m) => {
+                      const ModeIcon = m.icon;
+                      return (
                         <button
                           key={m.id}
                           type="button"
                           role="radio"
                           title={m.title}
                           aria-checked={dockMode === m.id}
+                          data-selected={dockMode === m.id ? 'true' : 'false'}
                           data-active={dockMode === m.id ? 'true' : 'false'}
                           onClick={() => handleSelectDockMode(m.id)}
-                          className="pi-dock-mode-btn px-2 py-0.5 text-[10.5px] whitespace-nowrap"
+                          className="pi-segmented-btn"
                         >
-                          {m.shortLabel ? (
-                            <>
-                              <span className="hidden sm:inline">{m.label}</span>
-                              <span className="sm:hidden">{m.shortLabel}</span>
-                            </>
-                          ) : (
-                            m.label
-                          )}
+                          <ModeIcon size={11} className="shrink-0" aria-hidden="true" />
+                          <span>{m.label}</span>
                         </button>
-                      ))}
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleToggleDockCollapsed}
+                    aria-expanded={false}
+                    aria-label="Déployer le panneau de contrôle Explorateur"
+                    title="Déployer le panneau de contrôle"
+                    className="pi-btn-secondary inline-flex items-center gap-1 h-[26px] px-2 text-[11px]"
+                  >
+                    <ChevronDown size={13} aria-hidden="true" />
+                    <span>Déployer</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="pi-dock-animate-in flex flex-col gap-1.5">
+                {/* Rangée 1 (Contexte principal + Commandes Dock unifiées sur une seule ligne Desktop) */}
+                <div className="flex flex-col lg:flex-row lg:items-center gap-1.5">
+                  <div className="flex-1 min-w-0">
+                    <PredictionSelectorsBar
+                      leagues={indexPayload?.leagues || []}
+                      selectedSlug={selectedSlug}
+                      onSelectLeague={handleSelectLeague}
+                      visibleMatches={temporallyVisibleMatches}
+                      allMatchesCount={leagueMatches.length}
+                      selectedMatchId={filters.matchId}
+                      onSelectMatch={(matchId) => handleChangeFilter('matchId', matchId)}
+                      predictionCountsByMatch={predictionCountsByMatch}
+                      matchOverlaysByMatchId={matchOverlaysByMatchId}
+                      loadingLeague={loadingLeague}
+                      leagueLoaded={Boolean(leaguePayload)}
+                      nowMs={nowMs}
+                      onOpenChange={setSelectorDropdownOpen}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between lg:justify-end gap-1.5 shrink-0">
+                    {leaguePayload && (
+                      <span
+                        className="font-mono tabular-nums text-[10.5px] text-[var(--pi-text-muted)] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] whitespace-nowrap"
+                        title={`${leaguePayload.match_count} match(s) · ${flattenedLeagueItems.length} prédictions dans la ligue`}
+                      >
+                        {leaguePayload.match_count}m · {flattenedLeagueItems.length}p
+                      </span>
+                    )}
+                    {leaguePayload && hasLeagueProfile && (
+                      <PiDisclosureButton
+                        expanded={showLeagueContext}
+                        onClick={() => setShowLeagueContext((prev) => !prev)}
+                        className="hidden xl:inline-flex px-1.5 py-0.5 text-[10.5px] h-[26px]"
+                      >
+                        Profil
+                      </PiDisclosureButton>
+                    )}
+
+                    <span className="pi-cmd-sep hidden lg:inline-block" aria-hidden="true" />
+
+                    <div
+                      role="radiogroup"
+                      aria-label="Mode du panneau de contrôle"
+                      className="pi-segmented-group"
+                    >
+                      {[
+                        { id: 'pinned', label: 'Épinglé', icon: Pin, title: 'Épinglé : le panneau reste toujours visible pendant le défilement' },
+                        { id: 'auto', label: 'Auto', icon: Zap, title: 'Automatique : se replie au défilement descendant et réapparaît au défilement ascendant' },
+                        { id: 'manual', label: 'Manuel', icon: Hand, title: 'Manuel : repli et déploiement uniquement sur action manuelle' }
+                      ].map((m) => {
+                        const ModeIcon = m.icon;
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            role="radio"
+                            title={m.title}
+                            aria-label={`Mode ${m.label}`}
+                            aria-checked={dockMode === m.id}
+                            data-selected={dockMode === m.id ? 'true' : 'false'}
+                            data-active={dockMode === m.id ? 'true' : 'false'}
+                            onClick={() => handleSelectDockMode(m.id)}
+                            className="pi-segmented-btn"
+                          >
+                            <ModeIcon size={11} className="shrink-0" aria-hidden="true" />
+                            <span className="hidden sm:inline">{m.label}</span>
+                          </button>
+                        );
+                      })}
                     </div>
 
-                    <PiSecondaryButton
+                    <button
+                      type="button"
                       onClick={handleToggleDockCollapsed}
                       aria-expanded
                       aria-label="Replier le panneau de contrôle Explorateur"
-                      className="px-2 py-0.5 text-[11px]"
+                      title="Replier le panneau de contrôle"
+                      className="pi-icon-btn shrink-0"
                     >
-                      <ChevronUp size={13} />
-                      <span className="hidden sm:inline">Replier</span>
-                    </PiSecondaryButton>
+                      <ChevronUp size={14} aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
-
-                <PredictionSelectorsBar
-                  leagues={indexPayload?.leagues || []}
-                  selectedSlug={selectedSlug}
-                  onSelectLeague={handleSelectLeague}
-                  visibleMatches={temporallyVisibleMatches}
-                  allMatchesCount={leagueMatches.length}
-                  selectedMatchId={filters.matchId}
-                  onSelectMatch={(matchId) => handleChangeFilter('matchId', matchId)}
-                  predictionCountsByMatch={predictionCountsByMatch}
-                  matchOverlaysByMatchId={matchOverlaysByMatchId}
-                  loadingLeague={loadingLeague}
-                  leagueLoaded={Boolean(leaguePayload)}
-                  nowMs={nowMs}
-                  onOpenChange={setSelectorDropdownOpen}
-                />
 
                 <PredictionFiltersBar
                   filters={filters}

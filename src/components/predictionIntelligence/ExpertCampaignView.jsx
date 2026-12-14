@@ -9,7 +9,7 @@ import {
   Search,
   ShieldAlert
 } from 'lucide-react';
-import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import {
   filterCoverageMatches,
   resolveCanonicalMatchIdentity,
@@ -21,6 +21,7 @@ import {
   PiFilterChip,
   PiInspectButton,
   PiOperationalBadge,
+  PiResolvedMatchIdentity,
   PiSecondaryButton,
   PiTechnicalButton,
   PiWarningBadge,
@@ -36,7 +37,7 @@ export const COVERAGE_STATUS_META = {
   },
   SEALED_NOT_COMPOSED: {
     label: 'SEALED_NOT_COMPOSED',
-    shortLabel: 'Scellé non comp.',
+    shortLabel: 'Scellé non composé',
     tone: 'warning',
     description: 'Revue experte scellée, en attente de composition A/B/C.'
   },
@@ -128,53 +129,14 @@ function CoverageStatusPill({ status }) {
 }
 
 function MatchIdentityCell({ identity, rawMatchId }) {
-  if (identity.status === 'RESOLVED' && identity.matchup) {
-    const kickoffLabel = formatUtcShortDateTime(identity.kickoffUtc);
-    return (
-      <div className="flex items-center gap-2 min-w-0">
-        {identity.homeTeam && (
-          <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-            <TeamLogo teamName={identity.homeTeam} league={identity.league} size="xs" />
-            {identity.awayTeam && <TeamLogo teamName={identity.awayTeam} league={identity.league} size="xs" />}
-          </div>
-        )}
-        <div className="min-w-0">
-          <div className="font-semibold text-[var(--pi-text-primary)] truncate" title={identity.matchup}>
-            {identity.matchup}
-          </div>
-          {kickoffLabel && (
-            <div className="text-[10.5px] text-[var(--pi-text-muted)] font-mono tabular-nums">
-              {kickoffLabel}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  if (identity.status === 'AMBIGUOUS_COLLISION') {
-    return (
-      <div className="min-w-0">
-        <div className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400">
-          <AlertTriangle size={12} className="shrink-0" />
-          <span>Collision d&apos;identité canonique</span>
-        </div>
-        <div className="font-mono text-[10.5px] text-[var(--pi-text-muted)] break-all" title={identity.conflictingMatchups.join(' / ')}>
-          {rawMatchId}
-        </div>
-      </div>
-    );
-  }
-
+  const kickoffLabel = identity?.status === 'RESOLVED' ? formatUtcShortDateTime(identity.kickoffUtc) : null;
   return (
-    <div className="min-w-0">
-      <div className="text-[11px] font-semibold text-[var(--pi-text-secondary)]">
-        Identité non résolue
-      </div>
-      <div className="font-mono text-[10.5px] text-[var(--pi-text-muted)] break-all">
-        {rawMatchId || '—'}
-      </div>
-    </div>
+    <PiResolvedMatchIdentity
+      identity={identity}
+      rawMatchId={rawMatchId}
+      kickoffLabel={kickoffLabel}
+      size="xs"
+    />
   );
 }
 
@@ -282,7 +244,7 @@ export function ExpertCampaignView({
     },
     {
       key: 'SEALED_NOT_COMPOSED',
-      title: 'Scellés non comp.',
+      title: 'Scellés non composés',
       count: sealedNotComposed,
       denomLabel: `/ ${inScope} scope`,
       sub: 'En attente de composition',
@@ -355,17 +317,17 @@ export function ExpertCampaignView({
                 onClick={() => setStatusFilter((prev) => (prev === tile.key ? 'ALL' : tile.key))}
                 className="pi-kpi-tile text-left px-3 py-2.5 flex flex-col gap-1 min-w-0"
               >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] truncate">
+                <div className="flex items-start justify-between gap-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)] leading-snug break-words">
                     {tile.title}
                   </span>
-                  {tile.icon}
+                  <span className="shrink-0 mt-0.5">{tile.icon}</span>
                 </div>
-                <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
+                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-mono tabular-nums">
                   <span className="text-lg font-extrabold text-[var(--pi-text-primary)]">{tile.count}</span>
-                  <span className="text-[10.5px] text-[var(--pi-text-muted)] truncate">{tile.denomLabel}</span>
+                  <span className="text-[10.5px] text-[var(--pi-text-muted)]">{tile.denomLabel}</span>
                 </div>
-                <div className="text-[10.5px] text-[var(--pi-text-muted)] truncate">{tile.sub}</div>
+                <div className="text-[10.5px] text-[var(--pi-text-muted)] leading-snug">{tile.sub}</div>
               </button>
             );
           })}

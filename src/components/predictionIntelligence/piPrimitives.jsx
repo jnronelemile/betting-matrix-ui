@@ -10,6 +10,7 @@ import {
   X
 } from 'lucide-react';
 import { PI_DOMAIN_META } from '../../utils/predictionIntelligencePresentation';
+import { TeamLogo } from '../../utils/teamLogos';
 
 /**
  * WEB-017 Phase A — Primitives visuelles internes Prediction Intelligence (PI)
@@ -74,6 +75,7 @@ export function PiTabButton({
   active = false,
   count = null,
   shortLabel = null,
+  alwaysShowCount = false,
   children,
   className = '',
   ...props
@@ -84,7 +86,7 @@ export function PiTabButton({
       role="tab"
       aria-selected={active}
       data-active={active ? 'true' : 'false'}
-      className={`pi-tab-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap ${className}`.trim()}
+      className={`pi-tab-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap shrink-0 ${className}`.trim()}
       {...props}
     >
       {shortLabel ? (
@@ -96,7 +98,9 @@ export function PiTabButton({
         <span>{children}</span>
       )}
       {count !== null && count !== undefined && (
-        <span className="pi-tab-count hidden md:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold leading-none">
+        <span
+          className={`pi-tab-count ${alwaysShowCount ? 'inline-flex' : 'hidden md:inline-flex'} items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold leading-none`}
+        >
           {count}
         </span>
       )}
@@ -116,10 +120,10 @@ export function PiFilterChip({
       type="button"
       aria-pressed={selected}
       data-selected={selected ? 'true' : 'false'}
-      className={`pi-filter-chip inline-flex items-center gap-1.5 px-2.5 py-1 text-[11.5px] leading-tight whitespace-nowrap ${className}`.trim()}
+      className={`pi-filter-chip inline-flex items-center gap-1 px-2 py-0.5 text-[11px] leading-tight whitespace-nowrap ${className}`.trim()}
       {...props}
     >
-      {selected && <Check size={12} strokeWidth={2.75} className="shrink-0" aria-hidden="true" />}
+      {selected && <Check size={11} strokeWidth={2.75} className="shrink-0" aria-hidden="true" />}
       <span>{children}</span>
       {selected && removable && <X size={11} strokeWidth={2.5} className="shrink-0 opacity-80" aria-hidden="true" />}
     </button>
@@ -312,5 +316,101 @@ export function PiNativeProbability({ valueText, rawTitle = undefined, className
     <span className={`pi-prob-value ${className}`.trim()} title={rawTitle}>
       {valueText}
     </span>
+  );
+}
+
+/**
+ * Paire de logos d'équipes harmonisée (WEB-017 Phase D) :
+ * espacement suffisant sans chevauchement, alignement et taille cohérents,
+ * réutilisation stricte de TeamLogo (fallback déterministe intégré si logo indisponible).
+ */
+export function PiMatchupLogos({ homeTeam, awayTeam, league = null, size = 'xs', className = '' }) {
+  if (!homeTeam && !awayTeam) return null;
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 shrink-0 ${className}`.trim()}
+      aria-hidden="true"
+    >
+      {homeTeam && <TeamLogo teamName={homeTeam} league={league} size={size} className="shrink-0" />}
+      {awayTeam && <TeamLogo teamName={awayTeam} league={league} size={size} className="shrink-0" />}
+    </span>
+  );
+}
+
+/**
+ * Affichage canonique unifié d'une identité de match (WEB-017 Phase D) :
+ * - RESOLVED : logos espacés + nom de match lisible (+ ligue / horaire optionnels)
+ * - AMBIGUOUS_COLLISION : avertissement explicite + match_id brut (sans reconstruction)
+ * - UNRESOLVED : libellé explicite + match_id brut (sans reconstruction)
+ */
+export function PiResolvedMatchIdentity({
+  identity,
+  rawMatchId = '',
+  leagueLabel = null,
+  kickoffLabel = null,
+  size = 'xs',
+  compact = false,
+  titleClassName = '',
+  className = ''
+}) {
+  if (identity?.status === 'RESOLVED' && identity.matchup) {
+    return (
+      <div className={`flex items-center gap-2 min-w-0 ${className}`.trim()}>
+        <PiMatchupLogos
+          homeTeam={identity.homeTeam}
+          awayTeam={identity.awayTeam}
+          league={identity.league}
+          size={size}
+        />
+        <div className="min-w-0 flex-1">
+          <div className={compact ? 'flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0' : 'min-w-0'}>
+            <span
+              className={`font-semibold text-[var(--pi-text-primary)] ${compact ? 'truncate' : 'block truncate'} ${titleClassName}`.trim()}
+              title={identity.matchup}
+            >
+              {identity.matchup}
+            </span>
+            {compact && leagueLabel && (
+              <span className="text-[11px] text-[var(--pi-text-muted)] shrink-0">{leagueLabel}</span>
+            )}
+          </div>
+          {!compact && (leagueLabel || kickoffLabel) && (
+            <div className="text-[10.5px] text-[var(--pi-text-muted)] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              {leagueLabel && <span>{leagueLabel}</span>}
+              {leagueLabel && kickoffLabel && <span aria-hidden="true">·</span>}
+              {kickoffLabel && <span className="font-mono tabular-nums">{kickoffLabel}</span>}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (identity?.status === 'AMBIGUOUS_COLLISION') {
+    const conflicts = Array.isArray(identity.conflictingMatchups)
+      ? identity.conflictingMatchups.join(' / ')
+      : '';
+    return (
+      <div className={`min-w-0 ${className}`.trim()}>
+        <div className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400">
+          <AlertTriangle size={12} className="shrink-0" aria-hidden="true" />
+          <span>Collision d&apos;identité canonique</span>
+        </div>
+        <div className="font-mono text-[10.5px] text-[var(--pi-text-muted)] break-all" title={conflicts || rawMatchId}>
+          {rawMatchId || identity.matchId || '—'}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`min-w-0 ${className}`.trim()}>
+      <div className="text-[11px] font-semibold text-[var(--pi-text-secondary)]">
+        Identité non résolue
+      </div>
+      <div className="font-mono text-[10.5px] text-[var(--pi-text-muted)] break-all">
+        {rawMatchId || identity?.matchId || 'Match non renseigné'}
+      </div>
+    </div>
   );
 }

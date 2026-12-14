@@ -6,7 +6,7 @@ import {
   ShieldAlert,
   X
 } from 'lucide-react';
-import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
 import {
   formatPlainProbabilityPercent,
@@ -25,6 +25,7 @@ import {
   PiAnalyticalBadge,
   PiDisclosureButton,
   PiFilterChip,
+  PiMatchupLogos,
   PiNativeProbability,
   PiOperationalBadge,
   PiSecondaryButton,
@@ -221,17 +222,19 @@ export function ExpertReviewDrawer({
                 Revue Experte Scellée
               </span>
               <PiOperationalBadge tone="none">Autorité : NONE</PiOperationalBadge>
-              {review?.awaiting_composition && <PiWarningBadge>SEALED_NOT_COMPOSED</PiWarningBadge>}
+              {review?.awaiting_composition && (
+                <PiWarningBadge title="SEALED_NOT_COMPOSED">Scellé non composé</PiWarningBadge>
+              )}
             </div>
 
             {matchIdentity?.status === 'RESOLVED' && matchIdentity.matchup ? (
               <div className="mt-1.5 flex items-center gap-2 min-w-0">
-                {matchIdentity.homeTeam && (
-                  <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-                    <TeamLogo teamName={matchIdentity.homeTeam} league={leagueName} size="xs" />
-                    {matchIdentity.awayTeam && <TeamLogo teamName={matchIdentity.awayTeam} league={leagueName} size="xs" />}
-                  </div>
-                )}
+                <PiMatchupLogos
+                  homeTeam={matchIdentity.homeTeam}
+                  awayTeam={matchIdentity.awayTeam}
+                  league={leagueName}
+                  size="xs"
+                />
                 <h2 className="text-sm font-extrabold text-[var(--pi-text-primary)] truncate" title={matchIdentity.matchup}>
                   {matchIdentity.matchup}
                 </h2>

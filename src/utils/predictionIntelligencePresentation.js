@@ -1266,3 +1266,59 @@ export function sortReviewJudgmentsBySignal(judgments) {
     return probB - probA;
   });
 }
+
+/**
+ * WEB-017 Phase D — Libellés présentationnels lisibles pour les états techniques N1–N3.
+ * Les codes natifs exacts restent strictement inchangés dans les données et en N4.
+ */
+const DISCOVERY_ADMISSION_LABELS = Object.freeze({
+  SELECTED: 'SELECTED (Voie C)',
+  QUALIFIED: 'QUALIFIED · Abstention',
+  REFUSED: 'Refusée (REFUSED)',
+  EXPIRED_AFTER_SELECTION: 'Expirée après sélection',
+  NO_DISCOVERY_ADMISSION: 'Aucune admission C'
+});
+
+/**
+ * Retourne un libellé lisible pour une décision d'admission Voie C.
+ * Préserve la distinction sémantique : Absence d'admission ≠ refus, Qualification ≠ sélection.
+ */
+export function formatDiscoveryAdmissionLabel(decision) {
+  if (!decision || typeof decision !== 'string') return 'Aucune admission C';
+  return DISCOVERY_ADMISSION_LABELS[decision] || formatEnumLabel(decision);
+}
+
+const EXPERT_CONFRONTATION_LABELS = Object.freeze({
+  STRONG_SUPPORT: 'Soutien fort',
+  CONDITIONAL_SUPPORT: 'Soutien conditionnel',
+  MIXED_OR_FRAGILE: 'Mixte / Fragile',
+  CONTRADICTED: 'Contredit',
+  INSUFFICIENT_EVIDENCE: 'Preuves insuffisantes',
+  PREFERS_ALTERNATIVE: 'Préfère une alternative',
+  NOT_REVIEWED: 'Non revu'
+});
+
+/**
+ * Retourne un libellé lisible pour un statut de confrontation experte (Catalogue B).
+ */
+export function formatExpertConfrontationLabel(code) {
+  if (!code || typeof code !== 'string') return 'Non revu';
+  return EXPERT_CONFRONTATION_LABELS[code] || formatEnumLabel(code);
+}
+
+const DISCOVERY_REASON_LABELS = Object.freeze({
+  DIRECTIONAL_CONFLICT: 'Conflit directionnel',
+  DISCOVERY_MARKET_UNSUPPORTED: 'Marché non supporté en découverte',
+  PI_DISCOVERY_EXACT_KS_ADMISSION_UNAVAILABLE: 'Admission KS exacte indisponible',
+  UNDER_FRAGILE_TO_VOLUME_ACCELERATION: 'Under fragile à l’accélération de volume',
+  PI_DISCOVERY_MULTIPLE_QUALIFIED_IN_FAMILY: 'Plusieurs candidats qualifiés dans la même famille'
+});
+
+/**
+ * Retourne un libellé lisible pour un motif d'abstention ou de refus Voie C,
+ * le code natif exact restant exposé en infobulle et dans les sections N4.
+ */
+export function formatDiscoveryReasonLabel(reason) {
+  if (!reason || typeof reason !== 'string') return '—';
+  return DISCOVERY_REASON_LABELS[reason] || formatEnumLabel(reason);
+}

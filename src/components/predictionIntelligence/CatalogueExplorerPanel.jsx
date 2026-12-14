@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Database, Download, Search } from 'lucide-react';
+import { getLeagueDisplayName } from '../../utils/teamLogos';
 import { formatEnumLabel } from '../../utils/predictionIntelligenceLoader';
 import {
+  formatDiscoveryAdmissionLabel,
+  formatExpertConfrontationLabel,
   formatPlainProbabilityPercent,
   formatReadableMarketLabel,
   mapTierToAnalyticalTone
@@ -17,6 +20,7 @@ import {
   PiNativeProbability,
   PiOperationalBadge,
   PiPrimaryButton,
+  PiResolvedMatchIdentity,
   PiSecondaryButton,
   PiWarningBadge,
   PiWell
@@ -86,20 +90,30 @@ function CatalogueAdmissionBadge({ lane, item }) {
   }
 
   const decision = item.discovery_admission?.decision || null;
-  if (!decision) {
+  if (!decision || decision === 'NO_DISCOVERY_ADMISSION') {
     return (
-      <span className="text-[10.5px] font-mono text-[var(--pi-text-dim)]">
-        NO_DISCOVERY_ADMISSION
+      <span
+        className="inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-medium border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)] whitespace-nowrap"
+        title="NO_DISCOVERY_ADMISSION — Absence d'admission C (distinct d'un refus)"
+      >
+        {formatDiscoveryAdmissionLabel('NO_DISCOVERY_ADMISSION')}
       </span>
     );
   }
   if (decision === 'SELECTED') {
-    return <PiLocalProposalBadge>SELECTED (Voie C)</PiLocalProposalBadge>;
+    return <PiLocalProposalBadge title={decision}>{formatDiscoveryAdmissionLabel(decision)}</PiLocalProposalBadge>;
   }
   if (decision === 'QUALIFIED') {
-    return <PiWarningBadge>QUALIFIED · Abstention</PiWarningBadge>;
+    return <PiWarningBadge title={decision}>{formatDiscoveryAdmissionLabel(decision)}</PiWarningBadge>;
   }
-  return <PiOperationalBadge tone="refuse">{decision}</PiOperationalBadge>;
+  if (decision === 'EXPIRED_AFTER_SELECTION') {
+    return (
+      <PiWarningBadge title={decision}>
+        {formatDiscoveryAdmissionLabel(decision)}
+      </PiWarningBadge>
+    );
+  }
+  return <PiOperationalBadge tone="refuse" title={decision}>{formatDiscoveryAdmissionLabel(decision)}</PiOperationalBadge>;
 }
 
 function CatalogueExpertVerdict({ lane, item }) {
@@ -316,7 +330,7 @@ export function CatalogueExplorerPanel({
             <option value="ALL">{lane === 'b' ? 'Confrontation : Toutes' : 'Découverte C : Toutes'}</option>
             {statusOptions.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {lane === 'b' ? formatExpertConfrontationLabel(s) : formatDiscoveryAdmissionLabel(s)}
               </option>
             ))}
           </select>
@@ -367,10 +381,14 @@ export function CatalogueExplorerPanel({
                     <React.Fragment key={rowKey}>
                       <tr className="pi-table-row align-top">
                         <td className="py-2.5 px-3 max-w-[460px]">
-                          <div className="font-semibold text-[var(--pi-text-primary)]">
-                            {identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : ev.match_id}
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--pi-text-secondary)]">
+                          <PiResolvedMatchIdentity
+                            identity={identity}
+                            rawMatchId={ev.match_id}
+                            leagueLabel={identity.league ? getLeagueDisplayName(identity.league) : null}
+                            size="xs"
+                            compact
+                          />
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--pi-text-secondary)]">
                             <span>{formatReadableMarketLabel(ev.market)}</span>
                             <span className="font-mono text-[10.5px] text-[var(--pi-text-primary)]">
                               · {ev.side} {ev.direction}{ev.line !== null && ev.line !== undefined ? ` ${ev.line}` : ''}
@@ -425,6 +443,14 @@ export function CatalogueExplorerPanel({
                                 <span>origin : {origin}</span>
                                 <span>review : {item.review_status || '—'}</span>
                                 <span>admission : {item.admission || '—'}</span>
+                                {lane === 'c' && (
+                                  <span>
+                                    discovery_admission : {item.discovery_admission?.decision || 'NO_DISCOVERY_ADMISSION'}
+                                  </span>
+                                )}
+                                {lane === 'b' && item.expert_confrontation && (
+                                  <span>expert_confrontation : {item.expert_confrontation}</span>
+                                )}
                                 {item.bet_id && <span>bet_id : {item.bet_id}</span>}
                               </div>
                               <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -468,10 +494,14 @@ export function CatalogueExplorerPanel({
               return (
                 <div key={rowKey} className="p-3 flex flex-col gap-2">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-[var(--pi-text-primary)]">
-                        {identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : ev.match_id}
-                      </div>
+                    <div className="min-w-0 flex-1 flex flex-col gap-1">
+                      <PiResolvedMatchIdentity
+                        identity={identity}
+                        rawMatchId={ev.match_id}
+                        leagueLabel={identity.league ? getLeagueDisplayName(identity.league) : null}
+                        size="xs"
+                        compact
+                      />
                       <div className="text-[11px] text-[var(--pi-text-secondary)]">
                         {formatReadableMarketLabel(ev.market)} ·{' '}
                         <span className="font-mono text-[10.5px]">
@@ -512,7 +542,11 @@ export function CatalogueExplorerPanel({
 
                   {detailOpen && (
                     <PiWell className="p-2 font-mono text-[10px] text-[var(--pi-text-muted)] flex flex-col gap-1 break-all">
-                      <div>stage : {ev.probabilistic_stage || '—'} · review : {item.review_status || '—'}</div>
+                      <div>
+                        stage : {ev.probabilistic_stage || '—'} · review : {item.review_status || '—'}
+                        {lane === 'c' && ` · discovery_admission : ${item.discovery_admission?.decision || 'NO_DISCOVERY_ADMISSION'}`}
+                        {lane === 'b' && item.expert_confrontation && ` · expert_confrontation : ${item.expert_confrontation}`}
+                      </div>
                       <div>cutoff_elig : {String(item.eligible_at_generation_cutoff)} · consult_elig : {String(item.eligible_at_consultation)} · outside_hub : {String(item.outside_verified_hub_pool)}</div>
                       {item.hub && (
                         <div className="pt-1 border-t border-[var(--pi-border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-1">

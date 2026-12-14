@@ -5,7 +5,7 @@ import {
   Layers,
   ShieldAlert
 } from 'lucide-react';
-import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import {
   buildPortfolioViewModel,
   normalizeTicketV2Leg,
@@ -20,7 +20,9 @@ import {
   PiDisclosureButton,
   PiFilterChip,
   PiLocalProposalBadge,
+  PiMatchupLogos,
   PiOperationalBadge,
+  PiResolvedMatchIdentity,
   PiSecondaryButton,
   PiTechnicalButton,
   PiWarningBadge,
@@ -84,6 +86,9 @@ export function PortfolioIntelligenceView({
       if (entry?.ticket_id && firstLeg) {
         map.set(entry.ticket_id, {
           matchup: firstLeg.matchup || firstLeg.matchId,
+          homeTeam: firstLeg.homeTeam || '',
+          awayTeam: firstLeg.awayTeam || '',
+          league: firstLeg.league || null,
           marketLabel: firstLeg.marketLabel,
           selectionSummary: firstLeg.selectionSummary,
           legCount: entry.ticket.legs.length
@@ -390,21 +395,17 @@ export function PortfolioIntelligenceView({
                           }}
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-w-0">
-                            <div className="flex items-center gap-2 min-w-0">
-                              {identity.homeTeam && (
-                                <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-                                  <TeamLogo teamName={identity.homeTeam} league={identity.league} size="xs" />
-                                  {identity.awayTeam && <TeamLogo teamName={identity.awayTeam} league={identity.league} size="xs" />}
-                                </div>
-                              )}
-                              <div className="min-w-0">
-                                <div className="font-bold text-[var(--pi-text-primary)] truncate">
-                                  {identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : exp.match_id}
-                                </div>
-                                <div className="text-[11px] text-[var(--pi-text-secondary)]">
-                                  {identity.league ? `${getLeagueDisplayName(identity.league)} · ` : ''}
-                                  {formatReadableMarketLabel(exp.market)} ({exp.side} {exp.direction})
-                                </div>
+                            <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                              <PiResolvedMatchIdentity
+                                identity={identity}
+                                rawMatchId={exp.match_id}
+                                leagueLabel={identity.league ? getLeagueDisplayName(identity.league) : null}
+                                size="xs"
+                                compact
+                                titleClassName="font-bold"
+                              />
+                              <div className="text-[11px] text-[var(--pi-text-secondary)]">
+                                {formatReadableMarketLabel(exp.market)} ({exp.side} {exp.direction})
                               </div>
                             </div>
 
@@ -482,17 +483,26 @@ export function PortfolioIntelligenceView({
                           <div key={m.ticketId} className="px-2.5 py-2 flex items-start justify-between gap-2 min-w-0">
                             <div className="min-w-0 flex-1">
                               {summary ? (
-                                <>
-                                  <div className="font-semibold text-[var(--pi-text-primary)] truncate">
-                                    {summary.matchup}
+                                <div className="flex items-start gap-2 min-w-0">
+                                  <PiMatchupLogos
+                                    homeTeam={summary.homeTeam}
+                                    awayTeam={summary.awayTeam}
+                                    league={summary.league}
+                                    size="xs"
+                                    className="mt-0.5"
+                                  />
+                                  <div className="min-w-0 flex-1">
+                                    <div className="font-semibold text-[var(--pi-text-primary)] truncate">
+                                      {summary.matchup}
+                                    </div>
+                                    <div className="text-[10.5px] text-[var(--pi-text-secondary)] truncate">
+                                      {summary.marketLabel}{summary.selectionSummary ? ` · ${summary.selectionSummary}` : ''}
+                                    </div>
+                                    <div className="font-mono text-[9.5px] text-[var(--pi-text-dim)] truncate" title={m.ticketId}>
+                                      {m.ticketId}
+                                    </div>
                                   </div>
-                                  <div className="text-[10.5px] text-[var(--pi-text-secondary)] truncate">
-                                    {summary.marketLabel}{summary.selectionSummary ? ` · ${summary.selectionSummary}` : ''}
-                                  </div>
-                                  <div className="font-mono text-[9.5px] text-[var(--pi-text-dim)] truncate" title={m.ticketId}>
-                                    {m.ticketId}
-                                  </div>
-                                </>
+                                </div>
                               ) : (
                                 <div className="font-mono text-[10.5px] font-semibold text-[var(--pi-text-primary)] break-all">
                                   {m.ticketId}
@@ -606,12 +616,15 @@ export function PortfolioIntelligenceView({
                         <div className="pi-well pi-divider-list max-h-72 overflow-y-auto custom-scrollbar">
                           {(showAllMatches ? activeGen.topReusedMatches : activeGen.topReusedMatches.slice(0, 15)).map((m) => {
                             const identity = resolveCanonicalMatchIdentity(matchRegistry, m.matchId);
-                            const label = identity.status === 'RESOLVED' && identity.matchup ? identity.matchup : m.matchId;
                             return (
                               <div key={m.matchId} className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] min-w-0">
-                                <span className="truncate text-[var(--pi-text-primary)]" title={`${label} (${m.matchId})`}>
-                                  {label}
-                                </span>
+                                <PiResolvedMatchIdentity
+                                  identity={identity}
+                                  rawMatchId={m.matchId}
+                                  size="xs"
+                                  compact
+                                  className="flex-1"
+                                />
                                 <span className="font-mono tabular-nums font-bold text-[var(--pi-text-primary)] shrink-0">
                                   {m.count}×
                                 </span>
