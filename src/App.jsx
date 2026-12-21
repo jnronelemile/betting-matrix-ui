@@ -4,6 +4,8 @@ import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
 import TicketsView from './components/dashboard/TicketsView';
 import { FavoritesView } from './components/favorites/FavoritesView';
+import { PredictionLightView } from './components/predictionIntelligence/PredictionLightView';
+import { discoverPiDatasets } from './utils/piLightLoader';
 import { PredictionIntelligenceView } from './components/predictionIntelligence/PredictionIntelligenceView';
 import { AdvancedFilterDrawer } from './components/filters/AdvancedFilterDrawer';
 import { BatchDateBar } from './components/filters/BatchDateBar';
@@ -49,7 +51,16 @@ export default function App() {
     totalMatchesCount,
     totalTicketsCount
   } = useFavorites();
-  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites' | 'prediction_intelligence'
+  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites' | 'prediction_intelligence' | 'prediction_intelligence_light'
+
+  const [piDatasets, setPiDatasets] = useState({ advanced: null, light: null });
+  useEffect(() => {
+    let active = true;
+    discoverPiDatasets(undefined, (key, value) => {
+      if (active) setPiDatasets(prev => ({ ...prev, [key]: value }));
+    });
+    return () => { active = false; };
+  }, []);
 
   const [sidebarOpen, setSidebarOpen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : false);
   const [matchListOpen, setMatchListOpen] = useState(true);
@@ -708,7 +719,7 @@ export default function App() {
             </button>
 
             {/* 4. Bouton encadré : Prediction Intelligence (WEB-013) */}
-            <button
+            {piDatasets.advanced?.index && piDatasets.advanced.index?.schema_version !== 'pi_light_web_index/1.0' && <button
               type="button"
               onClick={() => {
                 setCurrentMainView('prediction_intelligence');
@@ -729,7 +740,35 @@ export default function App() {
                 <Brain size={15} className="text-emerald-500 shrink-0" />
                 <span className="truncate">Prediction Intelligence</span>
               </div>
-            </button>
+            </button>}
+            {piDatasets.advanced?.error && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence : {piDatasets.advanced.error}</div>}
+            {piDatasets.advanced?.index?.schema_version === 'pi_light_web_index/1.0' && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence Advanced : index Light au mauvais emplacement.</div>}
+            {piDatasets.light?.index && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentMainView('prediction_intelligence_light');
+                  setSelectedMatch(null);
+                  if (window.innerWidth < 1024) {
+                    setSidebarOpen(false);
+                  }
+                }}
+                className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
+                  currentMainView === 'prediction_intelligence_light'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 shadow-xs font-bold'
+                    : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+                }`}
+                aria-label="Accéder à Prediction Intelligence Light"
+                aria-current={currentMainView === 'prediction_intelligence_light' ? 'page' : undefined}
+                title="Prediction Intelligence Light (P3)"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <Brain size={15} className="text-emerald-500 shrink-0" />
+                  <span className="truncate">Prediction Intelligence Light</span>
+                </div>
+              </button>
+            )}
+            {piDatasets.light?.error && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence Light : {piDatasets.light.error}</div>}
           </nav>
 
           <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5 px-2">Matrices Actives</div>
@@ -969,6 +1008,27 @@ export default function App() {
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-700 dark:text-amber-400">
                         <Star size={14} className="text-amber-500 fill-amber-500" />
                         <span>ESPACE PERSONNEL • MES FAVORIS ({totalFavoritesCount})</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrentMainView('matrix');
+                          if (selectedLeague.id === 'TICKETS') setSelectedLeague(availableLeagues[0] || ALL_LEAGUES_DEFAULT);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
+                      >
+                        <span>← Retour à la Matrice ({sessionData?.matches?.length || 0} matchs)</span>
+                      </button>
+                    </div>
+                  ) : currentMainView === 'prediction_intelligence' || currentMainView === 'prediction_intelligence_light' ? (
+                    <div className="hidden lg:flex flex-1 items-center gap-3 min-w-0">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        <Brain size={14} className="text-emerald-500" />
+                        <span>
+                          {currentMainView === 'prediction_intelligence_light'
+                            ? 'PREDICTION INTELLIGENCE LIGHT • P3'
+                            : 'PREDICTION INTELLIGENCE • ANALYST'}
+                        </span>
                       </div>
                       <button
                         type="button"
@@ -1545,6 +1605,25 @@ export default function App() {
                 />
               </div>
             </>
+          ) : currentMainView === 'prediction_intelligence_light' ? (
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-4 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
+              {piDatasets.light?.error ? (
+                <div role="alert" className="text-sm text-rose-500">{piDatasets.light.error}</div>
+              ) : piDatasets.light?.index ? (
+                <PredictionLightView
+                  index={piDatasets.light.index}
+                  coreSession={{
+                    loading,
+                    sessionId: sessionMetadata?.sessionId || null,
+                    runId: sessionMetadata?.runId || null,
+                    attemptId: sessionMetadata?.attemptId || null,
+                    sourceMatrixSha256: sessionMetadata?.sourceMatrixSha256 || null
+                  }}
+                />
+              ) : (
+                <div role="status" className="text-sm text-slate-500">Dataset Prediction Intelligence Light indisponible.</div>
+              )}
+            </div>
           ) : currentMainView === 'prediction_intelligence' ? (
             <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-4 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
               <PredictionIntelligenceView
