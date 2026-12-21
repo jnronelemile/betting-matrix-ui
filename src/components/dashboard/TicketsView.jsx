@@ -12,7 +12,9 @@ import {
   getTicketFamilyMeta,
   isValidNumericMetric,
   formatProbabilityMetric,
-  formatOddsMetric
+  formatOddsMetric,
+  formatScoreEvMetric,
+  formatKickoffExplicit
 } from '../../utils/ticketIdentifier';
 import {
   INITIAL_TICKET_FILTERS,
