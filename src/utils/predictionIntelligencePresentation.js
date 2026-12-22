@@ -130,8 +130,8 @@ export function getSeriesBadgeMeta(signalState) {
   }
 }
 
-export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = false, inChoixFinaux = false) {
-  if (inChoixFinaux) {
+export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = undefined, inChoixFinaux = undefined) {
+  if (inChoixFinaux === true) {
     if (alignmentCategory === 'RETAINED_WITH_MECHANISTIC_FRAGILITY') {
       return {
         label: 'CHOIX_FINAUX · Fragile',
@@ -157,7 +157,7 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
       };
     case 'EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT':
       return {
-        label: inValidatedPool ? 'Pool · Exclu par règle Post-Inférence' : 'Exclu par règle Post-Inférence',
+        label: inValidatedPool === true ? 'Pool · Exclu par règle Post-Inférence' : 'Exclu par règle Post-Inférence',
         className: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30'
       };
     case 'EXCLUDED_BY_OPERATIONAL_RESTRICTION':
@@ -177,7 +177,7 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
       };
     case 'NOT_SELECTED_CONSISTENT':
       return {
-        label: inValidatedPool ? 'Pool · Non retenu' : 'Non retenu',
+        label: inValidatedPool === true ? 'Pool · Non retenu' : 'Non retenu',
         className: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
       };
     case 'POST_INFERENCE_NOT_AVAILABLE':
@@ -197,6 +197,208 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = fal
  * Normalise une prédiction issue soit d'un fichier ligue, soit d'un extrait de `run_summary.json`
  * pour l'affichage dans l'Inspecteur sans inventer ni recalculer de champs.
  */
+/**
+ * Synthèse strictement factuelle et non additive des preuves analytiques publiées.
+ * Préserve la distinction entre absent (null/undefined), vide ([]), false et numérique 0.
+ * Aucun score composite ni double comptage entre sources susceptibles de se recouvrir.
+ */
+export function getAnalyticalEvidenceSummary({
+  supportProfile = null,
+  seriesEvidence = null,
+  supportingMechanisms = undefined,
+  fragilities = undefined
+} = {}) {
+  const prof = supportProfile && typeof supportProfile === 'object' ? supportProfile : null;
+  const se = seriesEvidence && typeof seriesEvidence === 'object' ? seriesEvidence : null;
+
+  const modelSupport =
+    typeof prof?.model_support === 'boolean' ? prof.model_support : null;
+  const seriesState =
+    typeof prof?.series_state === 'string' && prof.series_state
+      ? prof.series_state
+      : typeof se?.signal_state === 'string' && se.signal_state
+        ? se.signal_state
+        : null;
+
+  const rawCounts = se?.counts;
+  const hasAnyCount =
+    rawCounts &&
+    typeof rawCounts === 'object' &&
+    ['favorable', 'neutral', 'unfavorable', 'missing'].some(
+      (k) => typeof rawCounts[k] === 'number' && Number.isFinite(rawCounts[k])
+    );
+  const seriesCounts = hasAnyCount
+    ? {
+        favorable: typeof rawCounts.favorable === 'number' && Number.isFinite(rawCounts.favorable) ? rawCounts.favorable : null,
+        neutral: typeof rawCounts.neutral === 'number' && Number.isFinite(rawCounts.neutral) ? rawCounts.neutral : null,
+        unfavorable: typeof rawCounts.unfavorable === 'number' && Number.isFinite(rawCounts.unfavorable) ? rawCounts.unfavorable : null,
+        missing: typeof rawCounts.missing === 'number' && Number.isFinite(rawCounts.missing) ? rawCounts.missing : null
+      }
+    : null;
+
+  const hasTextualMechanismsArray = Array.isArray(supportingMechanisms);
+  const textualMechanismsCount = hasTextualMechanismsArray ? supportingMechanisms.length : null;
+  const hasFragilitiesArray = Array.isArray(fragilities);
+  const fragilitiesCount = hasFragilitiesArray ? fragilities.length : null;
+
+  const documentedFragility =
+    typeof prof?.documented_fragility === 'boolean' ? prof.documented_fragility : null;
+  const seriesDirectionalConflict =
+    typeof prof?.series_directional_conflict === 'boolean' ? prof.series_directional_conflict : null;
+
+  const hasCounterSignalsArray = Array.isArray(prof?.counter_signals);
+  const counterSignalsCount = hasCounterSignalsArray ? prof.counter_signals.length : null;
+  const hasLimitationsArray = Array.isArray(prof?.limitations);
+  const limitationsCount = hasLimitationsArray ? prof.limitations.length : null;
+
+  const hasSeriesProof = Boolean(prof?.series_proof && typeof prof.series_proof === 'object');
+  const hasL5Context = Boolean(
+    prof?.l5_line_context &&
+      typeof prof.l5_line_context === 'object' &&
+      Object.keys(prof.l5_line_context).length > 0
+  );
+  const hasH2hContext = Boolean(
+    prof?.h2h_context &&
+      typeof prof.h2h_context === 'object' &&
+      Object.keys(prof.h2h_context).length > 0
+  );
+
+  const parameterAvailability =
+    typeof prof?.parameter_availability === 'string' && prof.parameter_availability
+      ? prof.parameter_availability
+      : null;
+
+  return {
+    modelSupport,
+    seriesState,
+    seriesCounts,
+    hasTextualMechanismsArray,
+    textualMechanismsCount,
+    hasFragilitiesArray,
+    fragilitiesCount,
+    documentedFragility,
+    seriesDirectionalConflict,
+    hasCounterSignalsArray,
+    counterSignalsCount,
+    hasLimitationsArray,
+    limitationsCount,
+    hasSeriesProof,
+    hasL5Context,
+    hasH2hContext,
+    parameterAvailability,
+    rationale: typeof prof?.rationale === 'string' && prof.rationale ? prof.rationale : null,
+    dependencyNote: typeof prof?.dependency_note === 'string' && prof.dependency_note ? prof.dependency_note : null,
+    disclaimer: typeof prof?.disclaimer === 'string' && prof.disclaimer ? prof.disclaimer : null
+  };
+}
+
+/**
+ * Résout strictement la probabilité native de domination volumétrique HOME > AWAY
+ * (`P(X_HOME > X_AWAY)`, issue de `Prop_Bets/PROP_HOME_MORE_*`) pour une prédiction H2H.
+ * Ne calcule jamais de complément (1 - P) et ne l'assimile jamais à la domination exclusive AWAY.
+ */
+export function resolveH2hHomeDominanceProbability(item) {
+  const fromVolDom = item?.series_evidence?.h2h_volume_dominance?.home_probability;
+  if (typeof fromVolDom === 'number' && Number.isFinite(fromVolDom)) {
+    return {
+      probability: fromVolDom,
+      source: 'series_evidence.h2h_volume_dominance.home_probability'
+    };
+  }
+  const fromCtx = item?.epistemic_breakdown?.analytical_support_profile?.h2h_context?.home_probability;
+  if (typeof fromCtx === 'number' && Number.isFinite(fromCtx)) {
+    return {
+      probability: fromCtx,
+      source: 'analytical_support_profile.h2h_context.home_probability'
+    };
+  }
+  return { probability: null, source: null };
+}
+
+const H2H_MARKET_TO_FAMILY = Object.freeze({
+  H2H_SHOTS: 'SHOTS',
+  H2H_SOT: 'SOT',
+  H2H_CORNERS: 'CORNERS',
+  H2H_THROWS: 'THROWS'
+});
+
+/**
+ * Indexe les probabilités natives H2H (`P(X_HOME > X_AWAY)`) par `match_id` puis `statFamily`
+ * (`SHOTS`, `SOT`, `CORNERS`, `THROWS` si publié) à partir des matchs déjà chargés en mémoire.
+ * Strictement invariant aux filtres actifs, aucun recalcul ni inversion de direction.
+ */
+export function buildLeagueH2hHomeDominanceMap(matches) {
+  const byMatchId = new Map();
+  if (!Array.isArray(matches)) return byMatchId;
+  for (const match of matches) {
+    if (!match?.match_id) continue;
+    const famMap = new Map();
+    const families = match?.market_families || {};
+    for (const famObj of Object.values(families)) {
+      const preds = Array.isArray(famObj)
+        ? famObj
+        : Array.isArray(famObj?.predictions)
+          ? famObj.predictions
+          : Object.values(famObj || {}).flatMap((v) => (Array.isArray(v) ? v : []));
+      for (const pred of preds) {
+        const fam = H2H_MARKET_TO_FAMILY[pred?.market];
+        if (!fam || famMap.has(fam)) continue;
+        const resolved = resolveH2hHomeDominanceProbability(pred);
+        if (typeof resolved.probability === 'number' && Number.isFinite(resolved.probability)) {
+          famMap.set(fam, resolved.probability);
+        }
+      }
+    }
+    if (famMap.size > 0) {
+      byMatchId.set(match.match_id, famMap);
+    }
+  }
+  return byMatchId;
+}
+
+/**
+ * Résout l'indicateur visuel `H2H %` (transformation purement informative pour l'affichage,
+ * sans jamais modifier les probabilités natives, qualifications ou décisions).
+ * - `TEAM_STATS_AWAY` ou `H2H_STATS` (`AWAY`) → `1 - p`, représentant `P(AWAY >= HOME)`.
+ * - `TEAM_STATS_HOME`, `MATCH_TOTAL` ou `H2H_STATS` (`HOME`) → `p = P(HOME > AWAY)`.
+ * Arrondi intermédiaire à 1e-6 pour éviter toute dérive flottante IEEE-754 aux bornes 45 % / 55 %.
+ */
+export function resolveH2hDisplayIndicator({
+  homeProbability,
+  sectionKind,
+  entityOrSide
+} = {}) {
+  if (typeof homeProbability !== 'number' || !Number.isFinite(homeProbability)) {
+    return {
+      probability: null,
+      mode: 'UNAVAILABLE',
+      color: 'gray',
+      percentText: '—'
+    };
+  }
+
+  const isAwayView =
+    sectionKind === 'TEAM_STATS_AWAY' ||
+    (sectionKind === 'H2H_STATS' && entityOrSide === 'AWAY');
+
+  const rawValue = isAwayView ? 1 - homeProbability : homeProbability;
+  const clamped = Math.min(1, Math.max(0, Math.round(rawValue * 1e6) / 1e6));
+
+  const color =
+    clamped > 0.55
+      ? 'green'
+      : clamped >= 0.45
+        ? 'yellow'
+        : 'red';
+
+  return {
+    probability: clamped,
+    mode: isAwayView ? 'AWAY_GTE_HOME' : 'HOME_GT_AWAY',
+    color,
+    percentText: formatPlainProbabilityPercent(clamped)
+  };
+}
+
 export function normalizeInspectorItem(item) {
   if (!item) return null;
   const isSummaryExtract = !item.epistemic_breakdown && ('qualitative_tier' in item || 'alignment_category' in item);
@@ -212,19 +414,24 @@ export function normalizeInspectorItem(item) {
   const tier = supportProfile.qualitative_tier || item.qualitative_tier || 'INSUFFICIENT_EVIDENCE';
 
   const postInf = item.post_inference_confrontation || {
-    attempt_id: item.attempt_id ?? null,
-    in_validated_pool: item.in_validated_pool ?? (item.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'),
-    in_choix_finaux: Boolean(item.in_choix_finaux),
-    bet_id: item.bet_id ?? null,
-    post_inference_type: item.post_inference_type ?? null,
-    streak_status: item.streak_status ?? null,
-    exclusion_rule_source: item.exclusion_rule_source ?? null,
+    attempt_id: item.attempt_id !== undefined ? item.attempt_id : undefined,
+    in_validated_pool:
+      item.in_validated_pool !== undefined
+        ? item.in_validated_pool
+        : item.alignment_category === 'IN_VALIDATED_POOL_NOT_IN_CHOIX_FINAUX'
+          ? true
+          : undefined,
+    in_choix_finaux: item.in_choix_finaux !== undefined ? item.in_choix_finaux : undefined,
+    bet_id: item.bet_id !== undefined ? item.bet_id : undefined,
+    post_inference_type: item.post_inference_type !== undefined ? item.post_inference_type : undefined,
+    streak_status: item.streak_status !== undefined ? item.streak_status : undefined,
+    exclusion_rule_source: item.exclusion_rule_source !== undefined ? item.exclusion_rule_source : undefined,
     alignment_category: item.alignment_category || 'POST_INFERENCE_NOT_AVAILABLE',
     explanation: item.post_inference_explanation || ''
   };
 
   const ops = item.operational_eligibility || {
-    actionable_in_standard_production: Boolean(item.actionable),
+    actionable_in_standard_production: item.actionable !== undefined ? item.actionable : undefined,
     restriction_reasons: Array.isArray(item.restriction_reasons) ? item.restriction_reasons : []
   };
 
@@ -277,8 +484,12 @@ export const ANALYTICAL_FILTER_PRESETS = Object.freeze([
   {
     id: 'series_convergence',
     label: 'Convergence Series',
-    description: 'Signal Series favorable + au moins 1 mécanisme de soutien',
-    patch: { seriesSignalStates: ['FAVORABLE_SIGNAL'], minSupportingMechanisms: 1 }
+    description: 'model_support = true ET signal Series favorable (toutes familles, sans exiger supporting_mechanisms)',
+    patch: {
+      seriesSignalStates: ['FAVORABLE_SIGNAL'],
+      modelSupport: 'TRUE',
+      minSupportingMechanisms: null
+    }
   },
   {
     id: 'high_nominal_fragile',
@@ -497,6 +708,20 @@ export function buildActiveFilterChips(filters) {
   if (f.marketScope !== 'ALL') {
     chips.push({ key: 'marketScope', label: `Catégorie : ${formatEnumLabel(f.marketScope)}`, resetValue: 'ALL' });
   }
+  if (Array.isArray(f.engineRanks) && f.engineRanks.length > 0) {
+    const sortedRanks = [...new Set(f.engineRanks.map((r) => Number(r)).filter((r) => Number.isInteger(r)))].sort(
+      (a, b) => a - b
+    );
+    if (sortedRanks.length > 0) {
+      const rankLabel =
+        sortedRanks.length === 1 && sortedRanks[0] === 1
+          ? 'Rang moteur : Top 1'
+          : sortedRanks.length === 2 && sortedRanks[0] === 1 && sortedRanks[1] === 2
+            ? 'Rang moteur : Top 2'
+            : `Rang moteur : ${sortedRanks.join(', ')}`;
+      chips.push({ key: 'engineRanks', label: rankLabel, resetValue: [] });
+    }
+  }
   if (f.side !== 'ALL') {
     chips.push({ key: 'side', label: `Côté : ${f.side}`, resetValue: 'ALL' });
   }
@@ -516,6 +741,15 @@ export function buildActiveFilterChips(filters) {
       resetValue: []
     });
   }
+  if (f.modelSupport && f.modelSupport !== 'ALL') {
+    const msLabel =
+      f.modelSupport === 'TRUE'
+        ? 'Oui (true)'
+        : f.modelSupport === 'FALSE'
+          ? 'Non (false)'
+          : 'Absent';
+    chips.push({ key: 'modelSupport', label: `Soutien modèle : ${msLabel}`, resetValue: 'ALL' });
+  }
   if (f.probMin !== null && f.probMin !== undefined) {
     chips.push({ key: 'probMin', label: `Prob >= ${Math.round(Number(f.probMin) * 100)}%`, resetValue: null });
   }
@@ -523,7 +757,11 @@ export function buildActiveFilterChips(filters) {
     chips.push({ key: 'probMax', label: `Prob <= ${Math.round(Number(f.probMax) * 100)}%`, resetValue: null });
   }
   if (f.minSupportingMechanisms !== null && f.minSupportingMechanisms !== undefined) {
-    chips.push({ key: 'minSupportingMechanisms', label: `Soutien min : ${f.minSupportingMechanisms}`, resetValue: null });
+    chips.push({
+      key: 'minSupportingMechanisms',
+      label: `Mécanismes textuels min : ${f.minSupportingMechanisms}`,
+      resetValue: null
+    });
   }
   if (f.maxFragilities !== null && f.maxFragilities !== undefined) {
     chips.push({
@@ -649,6 +887,7 @@ export function countAdvancedActiveFilters(filters) {
   if (f.line !== 'ALL') count++;
   if (f.qualitativeTier !== 'ALL') count++;
   if (Array.isArray(f.qualitativeTiers) && f.qualitativeTiers.length > 0) count++;
+  if (f.modelSupport && f.modelSupport !== 'ALL') count++;
   if (f.probMin !== null && f.probMin !== undefined) count++;
   if (f.probMax !== null && f.probMax !== undefined) count++;
   if (f.minSupportingMechanisms !== null && f.minSupportingMechanisms !== undefined) count++;
@@ -669,6 +908,7 @@ export function countAdvancedActiveFilters(filters) {
   if (f.alignmentCategory !== 'ALL') count++;
   if (f.inValidatedPoolOnly) count++;
   if (f.inChoixFinauxOnly) count++;
+  if (Array.isArray(f.engineRanks) && f.engineRanks.length > 0) count++;
   if (String(f.teamQuery || '').trim()) count++;
   return count;
 }
@@ -952,4 +1192,353 @@ export function buildFeRelayComparisonModel(feRelay, market = '') {
     mode: 'RAW',
     raw: feRelay
   };
+}
+
+/**
+ * WEB-017 Phase A — Registre sémantique pur des domaines analytiques PI.
+ * Aucun calcul métier : libellés et codes d'identification visuelle uniquement.
+ */
+export const PI_DOMAIN_META = Object.freeze({
+  det: { id: 'det', code: 'D', label: 'Analyse déterministe' },
+  pi: { id: 'pi', code: 'PI', label: 'Prediction Intelligence' },
+  fi: { id: 'fi', code: 'F', label: 'Football Intelligence' },
+  expert: { id: 'expert', code: 'E', label: 'Intelligence experte' },
+  postinf: { id: 'postinf', code: 'P', label: 'Post-Inférence' },
+  tickets: { id: 'tickets', code: 'T', label: 'Tickets & Découvertes' },
+  risk: { id: 'risk', code: 'R', label: 'Risk Manager' },
+  portfolio: { id: 'portfolio', code: 'W', label: 'Portefeuille & Expositions' },
+  diag: { id: 'diag', code: 'Q', label: 'Diagnostics quantitatifs' },
+  audit: { id: 'audit', code: 'A', label: 'Provenance & Audit' }
+});
+
+/**
+ * Mappe un palier épistémique natif vers le ton sémantique de `PiAnalyticalBadge`.
+ */
+export function mapTierToAnalyticalTone(tier) {
+  switch (tier) {
+    case 'STRONG_SUPPORT':
+    case 'SUPPORTED':
+      return 'strong';
+    case 'CONDITIONAL_SUPPORT':
+      return 'conditional';
+    case 'MIXED_OR_FRAGILE':
+      return 'fragile';
+    case 'CONTRADICTED':
+      return 'contradicted';
+    case 'INSUFFICIENT_EVIDENCE':
+    default:
+      return 'insufficient';
+  }
+}
+
+/**
+ * Mappe une décision opérationnelle native (hors propositions locales B/C) vers le ton de `PiOperationalBadge`.
+ */
+export function mapAlignmentToOperationalTone(alignmentCategory, inChoixFinaux = undefined) {
+  if (inChoixFinaux === true) return 'retain';
+  switch (alignmentCategory) {
+    case 'RETAINED_WITH_CONVERGENT_SUPPORT':
+    case 'RETAINED_WITH_MECHANISTIC_FRAGILITY':
+      return 'retain';
+    case 'EXCLUDED_BY_POST_INFERENCE_RULE_DESPITE_SUPPORT':
+    case 'EXCLUDED_BY_OPERATIONAL_RESTRICTION':
+      return 'refuse';
+    default:
+      return 'none';
+  }
+}
+
+/**
+ * Déduplique uniquement les chaînes strictement identiques (après trim()),
+ * sans jamais fusionner ni altérer deux motifs ou signaux distincts.
+ */
+export function deduplicateExactStrings(items) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of items) {
+    if (typeof item !== 'string') {
+      out.push(item);
+      continue;
+    }
+    const normalized = item.trim();
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    out.push(item);
+  }
+  return out;
+}
+
+/**
+ * Métadonnées purement présentationnelles des 4 niveaux de l'inspecteur PI.
+ */
+export function getInspectorLevelMeta() {
+  return [
+    { id: 'N1', code: 'N1', label: 'Lecture immédiate' },
+    { id: 'N2', code: 'N2', label: 'Explication analytique' },
+    { id: 'N3', code: 'N3', label: 'Diagnostic approfondi' },
+    { id: 'N4', code: 'N4', label: 'Technique & Audit' }
+  ];
+}
+
+/**
+ * Formate une probabilité native en affichage sobre sans ornement (ex. "76.0 %").
+ * Aucun recalcul probabiliste.
+ */
+export function formatPlainProbabilityPercent(prob) {
+  if (typeof prob !== 'number' || !Number.isFinite(prob)) {
+    return 'N/A';
+  }
+  return `${(prob * 100).toFixed(1)} %`;
+}
+
+export const ENGINE_RANK_VALUES = Object.freeze([1, 2, 3, 4]);
+
+const ENGINE_TOTAL_MARKET_TO_FAMILY = Object.freeze({
+  TOTAL_SHOTS: 'SHOTS',
+  TOTAL_SOT: 'SOT',
+  TOTAL_CORNERS: 'CORNERS',
+  TOTAL_THROWS: 'THROWS'
+});
+
+/**
+ * Construit le classement descriptif natif « Rang moteur » des 4 familles statistiques MATCH TOTAL
+ * (SHOTS, SOT, CORNERS, THROWS) à partir des probabilités sources OVER de dépassement de référence
+ * (identiques à Prop_Bets.PROB_OVER_MEDIAN_* dans TabTactical.jsx).
+ *
+ * Priorité 1 : réutilisation directe du classement natif `match_total_overview.directional_ranking.directions.OVER.entries`.
+ * Priorité 2 (compatibilité historique prediction_analyst_star/1.0) : tri descriptif décroissant des probabilités
+ * natives `TOTAL_*` (entity_or_side === 'MATCH', direction === 'OVER') avec préservation stricte des égalités
+ * (1, 1, 3, 4) et exclusion sans imputation des probabilités manquantes.
+ */
+export function buildMatchEngineFamilyRankMap(match) {
+  const familyMap = new Map();
+  if (!match || typeof match !== 'object') return familyMap;
+
+  const nativeOverEntries = match?.match_total_overview?.directional_ranking?.directions?.OVER?.entries;
+  const nativeUnavailable = match?.match_total_overview?.directional_ranking?.directions?.OVER?.unavailable_families;
+
+  if (Array.isArray(nativeOverEntries) && nativeOverEntries.length > 0) {
+    for (const entry of nativeOverEntries) {
+      const fam = entry?.family;
+      if (!fam || !['SHOTS', 'SOT', 'CORNERS', 'THROWS'].includes(fam)) continue;
+      if (Number.isInteger(entry.rank) && typeof entry.probability === 'number' && Number.isFinite(entry.probability)) {
+        familyMap.set(fam, {
+          family: fam,
+          rank: entry.rank,
+          tied: Boolean(entry.tied),
+          probability: entry.probability,
+          line: entry.line ?? null,
+          status: 'RANKED',
+          source: 'NATIVE_DIRECTIONAL_OVER'
+        });
+      }
+    }
+    if (Array.isArray(nativeUnavailable)) {
+      for (const fam of nativeUnavailable) {
+        if (fam && !familyMap.has(fam)) {
+          familyMap.set(fam, {
+            family: fam,
+            rank: null,
+            tied: false,
+            probability: null,
+            line: null,
+            status: 'UNAVAILABLE',
+            source: 'NATIVE_DIRECTIONAL_OVER'
+          });
+        }
+      }
+    }
+    if (familyMap.size > 0) return familyMap;
+  }
+
+  // Fallback historique : tri descriptif décroissant des probabilités natives TOTAL_* OVER (sans recalcul)
+  const candidates = [];
+  const seen = new Set();
+  const families = match?.market_families || {};
+  for (const famObj of Object.values(families)) {
+    const preds = Array.isArray(famObj?.predictions) ? famObj.predictions : [];
+    for (const pred of preds) {
+      if (pred?.entity_or_side !== 'MATCH' || pred?.direction !== 'OVER') continue;
+      const fam = ENGINE_TOTAL_MARKET_TO_FAMILY[pred?.market];
+      if (!fam || seen.has(fam)) continue;
+      seen.add(fam);
+      if (typeof pred.probability === 'number' && Number.isFinite(pred.probability)) {
+        candidates.push({
+          family: fam,
+          probability: pred.probability,
+          line: pred.line ?? null
+        });
+      }
+    }
+  }
+
+  // Tri décroissant strict sur la probabilité source brute (avant arrondi d'affichage)
+  candidates.sort((a, b) => b.probability - a.probability);
+
+  for (let i = 0; i < candidates.length; i++) {
+    const curr = candidates[i];
+    const prev = i > 0 ? candidates[i - 1] : null;
+    const isTiedWithPrev = prev !== null && curr.probability === prev.probability;
+    const rank = isTiedWithPrev ? familyMap.get(prev.family).rank : i + 1;
+    const next = i + 1 < candidates.length ? candidates[i + 1] : null;
+    const isTiedWithNext = next !== null && curr.probability === next.probability;
+
+    familyMap.set(curr.family, {
+      family: curr.family,
+      rank,
+      tied: isTiedWithPrev || isTiedWithNext,
+      probability: curr.probability,
+      line: curr.line,
+      status: 'RANKED',
+      source: 'DESCRIPTIVE_OVER_SORT'
+    });
+  }
+
+  return familyMap;
+}
+
+/**
+ * Indexe les rangs moteur par match_id sur l'ensemble des matchs complets d'une ligue.
+ * Calculé une seule fois sur les matchs complets : strictement invariant aux filtres actifs.
+ */
+export function buildLeagueEngineRankMap(matches) {
+  const byMatchId = new Map();
+  if (!Array.isArray(matches)) return byMatchId;
+  for (const match of matches) {
+    if (!match?.match_id) continue;
+    const rankMap = buildMatchEngineFamilyRankMap(match);
+    if (rankMap.size > 0) {
+      byMatchId.set(match.match_id, rankMap);
+    }
+  }
+  return byMatchId;
+}
+
+const PORTFOLIO_FAMILY_LABELS = Object.freeze({
+  TSTAT: 'Team Statistics',
+  PTOT: 'Prop Totaux',
+  TG: 'Team Goals',
+  CB: 'Classique Buts',
+  PH2H: 'Prop H2H',
+  C1X2: 'Classique 1X2',
+  CONTR: 'Contrarien',
+  UNKNOWN: 'Non classé'
+});
+
+/**
+ * Retourne un libellé lisible pour un code de famille statistique du portefeuille,
+ * en conservant le code natif exact.
+ */
+export function getPortfolioFamilyLabel(familyCode) {
+  if (!familyCode || typeof familyCode !== 'string') return 'Non classé';
+  const clean = familyCode.trim();
+  const label = PORTFOLIO_FAMILY_LABELS[clean];
+  return label ? `${label} (${clean})` : clean;
+}
+
+/**
+ * Formate un horodatage ISO UTC en lecture compacte (ex. "13 déc. · 05:00 UTC").
+ * Retourne null si la date est absente ou invalide (aucune reconstruction depuis match_id).
+ */
+export function formatUtcShortDateTime(isoUtc) {
+  if (!isoUtc || typeof isoUtc !== 'string') return null;
+  const date = new Date(isoUtc);
+  if (Number.isNaN(date.getTime())) return null;
+  const day = date.getUTCDate();
+  const months = ['jan.', 'fév.', 'mar.', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sep.', 'oct.', 'nov.', 'déc.'];
+  const month = months[date.getUTCMonth()] || '';
+  const hh = String(date.getUTCHours()).padStart(2, '0');
+  const mm = String(date.getUTCMinutes()).padStart(2, '0');
+  return `${day} ${month} · ${hh}:${mm} UTC`;
+}
+
+const EXPERT_SUPPORT_PRIORITY = Object.freeze({
+  STRONG_SUPPORT: 0,
+  CONDITIONAL_SUPPORT: 1,
+  CONTRADICTED: 2,
+  MIXED_OR_FRAGILE: 3,
+  INSUFFICIENT_EVIDENCE: 4
+});
+
+/**
+ * Trie optionnellement les jugements d'une revue experte par priorité de signal
+ * (soutiens forts, contradictions majeures non résolues, soutiens conditionnels, etc.)
+ * sans modifier aucune donnée native.
+ */
+export function sortReviewJudgmentsBySignal(judgments) {
+  const list = Array.isArray(judgments) ? judgments : [];
+  return [...list].sort((a, b) => {
+    const aStrong = a?.support === 'STRONG_SUPPORT' ? 0 : 1;
+    const bStrong = b?.support === 'STRONG_SUPPORT' ? 0 : 1;
+    if (aStrong !== bStrong) return aStrong - bStrong;
+
+    const aContra = a?.major_contradiction_unresolved === true ? 0 : 1;
+    const bContra = b?.major_contradiction_unresolved === true ? 0 : 1;
+    if (aContra !== bContra) return aContra - bContra;
+
+    const pA = EXPERT_SUPPORT_PRIORITY[a?.support] ?? 9;
+    const pB = EXPERT_SUPPORT_PRIORITY[b?.support] ?? 9;
+    if (pA !== pB) return pA - pB;
+
+    const probA = typeof a?.event?.probability === 'number' && Number.isFinite(a.event.probability) ? a.event.probability : -1;
+    const probB = typeof b?.event?.probability === 'number' && Number.isFinite(b.event.probability) ? b.event.probability : -1;
+    return probB - probA;
+  });
+}
+
+/**
+ * WEB-017 Phase D — Libellés présentationnels lisibles pour les états techniques N1–N3.
+ * Les codes natifs exacts restent strictement inchangés dans les données et en N4.
+ */
+const DISCOVERY_ADMISSION_LABELS = Object.freeze({
+  SELECTED: 'SELECTED (Voie C)',
+  QUALIFIED: 'QUALIFIED · Abstention',
+  REFUSED: 'Refusée (REFUSED)',
+  EXPIRED_AFTER_SELECTION: 'Expirée après sélection',
+  NO_DISCOVERY_ADMISSION: 'Aucune admission C'
+});
+
+/**
+ * Retourne un libellé lisible pour une décision d'admission Voie C.
+ * Préserve la distinction sémantique : Absence d'admission ≠ refus, Qualification ≠ sélection.
+ */
+export function formatDiscoveryAdmissionLabel(decision) {
+  if (!decision || typeof decision !== 'string') return 'Aucune admission C';
+  return DISCOVERY_ADMISSION_LABELS[decision] || formatEnumLabel(decision);
+}
+
+const EXPERT_CONFRONTATION_LABELS = Object.freeze({
+  STRONG_SUPPORT: 'Soutien fort',
+  CONDITIONAL_SUPPORT: 'Soutien conditionnel',
+  MIXED_OR_FRAGILE: 'Mixte / Fragile',
+  CONTRADICTED: 'Contredit',
+  INSUFFICIENT_EVIDENCE: 'Preuves insuffisantes',
+  PREFERS_ALTERNATIVE: 'Préfère une alternative',
+  NOT_REVIEWED: 'Non revu'
+});
+
+/**
+ * Retourne un libellé lisible pour un statut de confrontation experte (Catalogue B).
+ */
+export function formatExpertConfrontationLabel(code) {
+  if (!code || typeof code !== 'string') return 'Non revu';
+  return EXPERT_CONFRONTATION_LABELS[code] || formatEnumLabel(code);
+}
+
+const DISCOVERY_REASON_LABELS = Object.freeze({
+  DIRECTIONAL_CONFLICT: 'Conflit directionnel',
+  DISCOVERY_MARKET_UNSUPPORTED: 'Marché non supporté en découverte',
+  PI_DISCOVERY_EXACT_KS_ADMISSION_UNAVAILABLE: 'Admission KS exacte indisponible',
+  UNDER_FRAGILE_TO_VOLUME_ACCELERATION: 'Under fragile à l’accélération de volume',
+  PI_DISCOVERY_MULTIPLE_QUALIFIED_IN_FAMILY: 'Plusieurs candidats qualifiés dans la même famille'
+});
+
+/**
+ * Retourne un libellé lisible pour un motif d'abstention ou de refus Voie C,
+ * le code natif exact restant exposé en infobulle et dans les sections N4.
+ */
+export function formatDiscoveryReasonLabel(reason) {
+  if (!reason || typeof reason !== 'string') return '—';
+  return DISCOVERY_REASON_LABELS[reason] || formatEnumLabel(reason);
 }

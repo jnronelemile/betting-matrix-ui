@@ -98,24 +98,32 @@ export function BatchDateBar({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={`
-          relative flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-[10px] font-bold transition-all shadow-sm select-none
+          relative h-9 lg:h-8 flex items-center gap-1 sm:gap-1.5 px-2 lg:px-2.5 rounded-lg border text-[11px] font-semibold transition-colors select-none
           ${selectedDate !== 'ALL'
-            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/50'
-            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'}
+            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/70 text-emerald-700 dark:text-emerald-300'
+            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'}
         `}
         title="Ouvrir le calendrier du batch"
         aria-expanded={isOpen}
       >
         <Calendar
-          size={13}
-          className={selectedDate !== 'ALL' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}
+          size={14}
+          className={selectedDate !== 'ALL' ? 'text-emerald-600 dark:text-emerald-400 shrink-0' : 'text-slate-400 shrink-0'}
         />
-        <span className="font-bold tracking-tight uppercase">{getTriggerLabel()}</span>
+        <span className="font-bold tracking-tight uppercase whitespace-nowrap">{getTriggerLabel()}</span>
+        <span
+          className={`text-[10px] font-mono font-bold px-1 rounded leading-tight shrink-0 ${
+            selectedDate !== 'ALL'
+              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+              : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+          }`}
+        >
+          {getTriggerCount()}
+        </span>
         <ChevronDown
           size={12}
-          className={`text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
-        <CountBadge count={getTriggerCount()} isSelected={selectedDate !== 'ALL'} />
       </button>
 
       {/* Floating Calendar Popover */}
@@ -123,8 +131,8 @@ export function BatchDateBar({
         <div
           className={`
             ${isMobile
-              ? 'fixed left-3 right-3 top-[68px] max-w-[340px] mx-auto z-50'
-              : 'absolute top-full mt-2.5 left-0 z-50 w-72 sm:w-80'}
+              ? 'fixed left-3 right-3 top-[60px] max-w-[340px] mx-auto z-50'
+              : 'absolute top-full mt-2 left-0 z-50 w-72 sm:w-80'}
             bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl
             border border-slate-200 dark:border-slate-800 shadow-2xl p-3.5
             animate-in fade-in duration-150

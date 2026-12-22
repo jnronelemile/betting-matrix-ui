@@ -1047,6 +1047,20 @@ export function resolveFinalPicks(pred, predictions, indexes) {
   return candidates;
 }
 
+async function computeBytesSha256Hex(bytes) {
+  if (!bytes || !(bytes instanceof Uint8Array)) return null;
+  const subtle = globalThis?.crypto?.subtle;
+  if (!subtle || typeof subtle.digest !== 'function') return null;
+  try {
+    const hashBuffer = await subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  } catch {
+    return null;
+  }
+}
+
 export async function loadTitaniumV2Session(options = {}) {
   const fetchFn = options.fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
   if (!fetchFn) {
@@ -1090,12 +1104,24 @@ export async function loadTitaniumV2Session(options = {}) {
   }
 
   let predictionsRaw = [];
+  let sourceMatrixSha256 = null;
   try {
     const predRes = await fetchFn(`/data/titanium_v2/predictions/${predFileName}`);
     if (!predRes.ok) {
       throw new Error(`Failed to load predictions matrix (${predRes.status})`);
     }
-    predictionsRaw = await predRes.json();
+    if (typeof predRes.arrayBuffer === 'function') {
+      const buf = await predRes.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      sourceMatrixSha256 = await computeBytesSha256Hex(bytes);
+      predictionsRaw = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+    } else if (typeof predRes.text === 'function') {
+      const text = await predRes.text();
+      sourceMatrixSha256 = await computeBytesSha256Hex(new TextEncoder().encode(text));
+      predictionsRaw = JSON.parse(text);
+    } else {
+      predictionsRaw = await predRes.json();
+    }
     if (!Array.isArray(predictionsRaw)) {
       if (Array.isArray(predictionsRaw.matches)) {
         predictionsRaw = predictionsRaw.matches;
@@ -1345,6 +1371,23 @@ export async function loadTitaniumV2Session(options = {}) {
     }))
   ];
 
+  const assembledAttemptId =
+    ticketProvenance.assembled === 'VERIFIED' &&
+    typeof ticketsAssembled?.metadata?.attempt_id === 'string' &&
+    ticketsAssembled.metadata.attempt_id.trim()
+      ? ticketsAssembled.metadata.attempt_id.trim()
+      : null;
+  const finalsAttemptId =
+    ticketProvenance.finals === 'VERIFIED' &&
+    typeof ticketsFinals?.attempt_id === 'string' &&
+    ticketsFinals.attempt_id.trim()
+      ? ticketsFinals.attempt_id.trim()
+      : null;
+  const verifiedAttemptId =
+    assembledAttemptId && finalsAttemptId
+      ? (assembledAttemptId === finalsAttemptId ? assembledAttemptId : null)
+      : (assembledAttemptId || finalsAttemptId || null);
+
   return {
     matches: enrichedMatches,
     leagues: dynamicLeagues,
@@ -1357,6 +1400,9 @@ export async function loadTitaniumV2Session(options = {}) {
       sessionId: predSessionId,
       runId: predRunId,
       sourceMatrix: predFileName,
+      sourceMatrixSha256,
+      attemptId: verifiedAttemptId,
+      attemptIdProvenance: verifiedAttemptId ? 'VERIFIED_TICKET_ARTIFACTS' : 'UNAVAILABLE',
       seriesTopology,
       predictionsCount: enrichedMatches.length,
       leaguesCount: uniqueLeagueNames.length,

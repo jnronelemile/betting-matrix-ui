@@ -1,0 +1,935 @@
+/* ==========================================================================
+ * WEB-017 Phase A — Design System Prediction Intelligence (PI)
+ * Palette : Obsidian & Cobalt Quant V2 (avec amendements chromatiques)
+ * Isolation stricte : 100 % scopé sous .pi-terminal (Light) et .dark .pi-terminal (Dark)
+ * Aucune règle globale — aucun impact hors Prediction Intelligence.
+ * ========================================================================== */
+
+.pi-terminal {
+  /* 9 niveaux de surfaces — Light Mode (Panneau #F4F7FC != Carte #FFFFFF != Well #EBF1F8) */
+  --pi-bg-canvas: #DCE5F0;
+  --pi-bg-shell: #E8EFF8;
+  --pi-bg-panel: #F4F7FC;
+  --pi-bg-card: #FFFFFF;
+  --pi-bg-well: #EBF1F8;
+  --pi-bg-table-head: #E6EEF8;
+  --pi-bg-row-alt: #F9FBFE;
+  --pi-bg-row-hover: #E5F1FE;
+  --pi-bg-row-selected: #D5ECFF;
+  --pi-bg-inspector: #F7FAFE;
+  --pi-bg-control: #FFFFFF;
+  --pi-bg-control-hover: #EDF2FA;
+
+  /* Bordures sélectives */
+  --pi-border-subtle: #CFDCEB;
+  --pi-border-strong: #B0C3DA;
+  --pi-border-inspector: #9BB4D1;
+
+  /* Textes (contraste WCAG AA vérifié) */
+  --pi-text-primary: #0F172A;
+  --pi-text-secondary: #29384D;
+  --pi-text-muted: #50647F;
+  --pi-text-dim: #64748B;
+
+  /* Rôles interactifs différenciés (Light Mode + amendements obligatoires) */
+  --pi-tab-active: #0284C7;
+  --pi-tab-active-bg: #FFFFFF;
+  --pi-tab-count-active-bg: rgba(2, 132, 199, 0.14);
+
+  --pi-filter-active-bg: #E6F7F4;
+  --pi-filter-active-hover: #CCFBF1;
+  --pi-filter-active-text: #0F766E;
+  --pi-filter-active-bd: #14B8A6;
+  --pi-filter-active-bd-hover: #0F766E;
+  --pi-filter-inactive-bg: #E7EFF8;
+  --pi-filter-inactive-hover: #DCE7F5;
+  --pi-filter-inactive-bd: #C4D4E6;
+
+  --pi-cta-bg: #2563EB;
+  --pi-cta-hover: #1D4ED8;
+  --pi-cta-text: #FFFFFF;
+
+  --pi-inspect-bg: #7C3AED;
+  --pi-inspect-hover: #6D28D9;
+  --pi-inspect-bd: #6D28D9;
+  --pi-inspect-text: #FFFFFF;
+  --pi-inspect-focus: #6D28D9;
+
+  --pi-ext-bg: #334155;
+  --pi-ext-hover: #1E293B;
+  --pi-ext-text: #FFFFFF;
+
+  --pi-tech-bg: #E8EFF8;
+  --pi-tech-hover: #DCE6F4;
+  --pi-tech-bd: #B6C7DC;
+  --pi-tech-text: #475569;
+
+  /* Identification des 10 domaines analytiques (accent + lavis léger) */
+  --pi-dom-det: #2563EB;       --pi-dom-det-wash: rgba(37, 99, 235, 0.07);
+  --pi-dom-pi: #0284C7;        --pi-dom-pi-wash: rgba(2, 132, 199, 0.07);
+  --pi-dom-fi: #0D9488;        --pi-dom-fi-wash: rgba(13, 148, 136, 0.08);
+  --pi-dom-expert: #7C3AED;    --pi-dom-expert-wash: rgba(124, 58, 237, 0.08);
+  --pi-dom-postinf: #4F46E5;   --pi-dom-postinf-wash: rgba(79, 70, 229, 0.08);
+  --pi-dom-tickets: #4338CA;   --pi-dom-tickets-wash: rgba(67, 56, 202, 0.08);
+  --pi-dom-risk: #E11D48;      --pi-dom-risk-wash: rgba(225, 29, 72, 0.07);
+  --pi-dom-portfolio: #D97706; --pi-dom-portfolio-wash: rgba(217, 119, 6, 0.08);
+  --pi-dom-diag: #0891B2;      --pi-dom-diag-wash: rgba(8, 145, 178, 0.08);
+  --pi-dom-audit: #64748B;     --pi-dom-audit-wash: rgba(100, 116, 139, 0.07);
+
+  /* Statuts analytiques (pilules non opérationnelles) */
+  --pi-st-strong-text: #047857; --pi-st-strong-bg: #D1FAE5; --pi-st-strong-bd: #6EE7B7;
+  --pi-st-cond-text: #0E7490;   --pi-st-cond-bg: #CFFAFE;   --pi-st-cond-bd: #67E8F9;
+  --pi-st-frag-text: #B45309;   --pi-st-frag-bg: #FEF3C7;   --pi-st-frag-bd: #FCD34D;
+  --pi-st-contra-text: #BE123C; --pi-st-contra-bg: #FFE4E6; --pi-st-contra-bd: #FDA4AF;
+  --pi-st-insuff-text: #475569; --pi-st-insuff-bg: #E2E8F0; --pi-st-insuff-bd: #CBD5E1;
+
+  /* Avertissements scientifiques & épistémiques */
+  --pi-warn-text: #92400E;
+  --pi-warn-bg: #FEF3C7;
+  --pi-warn-bd: #F59E0B;
+
+  /* Décisions opérationnelles natives (strictement distinctes du soutien analytique) */
+  --pi-op-retain-text: #065F46; --pi-op-retain-bg: #A7F3D0; --pi-op-retain-bd: #059669;
+  --pi-op-refuse-text: #991B1B; --pi-op-refuse-bg: #FECACA; --pi-op-refuse-bd: #DC2626;
+  --pi-op-none-text: #334155;   --pi-op-none-bg: #E2E8F0;   --pi-op-none-bd: #94A3B8;
+
+  /* Propositions locales B/C (strictement distinctes des décisions opérationnelles natives) */
+  --pi-prop-text: #3730A3;
+  --pi-prop-bg: #E0E7FF;
+  --pi-prop-bd: #6366F1;
+
+  /* Élévations discrètes */
+  --pi-shadow-panel: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --pi-shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --pi-shadow-inspector: -8px 0 24px rgba(15, 23, 42, 0.10);
+  --pi-focus-ring: #0284C7;
+
+  background-color: var(--pi-bg-canvas);
+  color: var(--pi-text-primary);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* ==========================================================================
+ * Dark Mode — Obsidian & Cobalt Quant V2 (.dark sur <html>)
+ * ========================================================================== */
+.dark .pi-terminal {
+  --pi-bg-canvas: #05080F;
+  --pi-bg-shell: #0B111E;
+  --pi-bg-panel: #121C2E;
+  --pi-bg-card: #1A263C;
+  --pi-bg-well: #0C1322;
+  --pi-bg-table-head: #0E1626;
+  --pi-bg-row-alt: #152136;
+  --pi-bg-row-hover: #1E2E4A;
+  --pi-bg-row-selected: #162E50;
+  --pi-bg-inspector: #162238;
+  --pi-bg-control: #1E2C45;
+  --pi-bg-control-hover: #273959;
+
+  --pi-border-subtle: #20304B;
+  --pi-border-strong: #32486D;
+  --pi-border-inspector: #3B5580;
+
+  --pi-text-primary: #F8FAFC;
+  --pi-text-secondary: #D4DFEE;
+  --pi-text-muted: #93A8C4;
+  --pi-text-dim: #647B9A;
+
+  --pi-tab-active: #38BDF8;
+  --pi-tab-active-bg: #1B2D4A;
+  --pi-tab-count-active-bg: rgba(56, 189, 248, 0.22);
+
+  /* Politique chromatique sobre & professionnelle (référence Master Hub) */
+  --pi-filter-active-bg: #103431;
+  --pi-filter-active-hover: #16453F;
+  --pi-filter-active-text: #5EEAD4;
+  --pi-filter-active-bd: #23776B;
+  --pi-filter-active-bd-hover: #2DD4BF;
+  --pi-filter-inactive-bg: #1B2840;
+  --pi-filter-inactive-hover: #243554;
+  --pi-filter-inactive-bd: #2E4264;
+
+  --pi-cta-bg: #2563EB;
+  --pi-cta-hover: #1D4ED8;
+  --pi-cta-text: #FFFFFF;
+
+  /* Amendement : Inspection violette Hover #6D28D9 / texte #FFFFFF */
+  --pi-inspect-bg: #7C3AED;
+  --pi-inspect-hover: #6D28D9;
+  --pi-inspect-bd: #A78BFA;
+  --pi-inspect-text: #FFFFFF;
+  --pi-inspect-focus: #C4B5FD;
+
+  --pi-ext-bg: #475569;
+  --pi-ext-hover: #64748B;
+  --pi-ext-text: #F8FAFC;
+
+  --pi-tech-bg: #172133;
+  --pi-tech-hover: #1E2C45;
+  --pi-tech-bd: #334563;
+  --pi-tech-text: #94A3B8;
+
+  --pi-dom-det: #60A5FA;       --pi-dom-det-wash: rgba(96, 165, 250, 0.08);
+  --pi-dom-pi: #38BDF8;        --pi-dom-pi-wash: rgba(56, 189, 248, 0.08);
+  --pi-dom-fi: #2DD4BF;        --pi-dom-fi-wash: rgba(45, 212, 191, 0.09);
+  --pi-dom-expert: #A78BFA;    --pi-dom-expert-wash: rgba(167, 139, 250, 0.10);
+  --pi-dom-postinf: #818CF8;   --pi-dom-postinf-wash: rgba(129, 140, 248, 0.09);
+  --pi-dom-tickets: #6366F1;   --pi-dom-tickets-wash: rgba(99, 102, 241, 0.09);
+  --pi-dom-risk: #FB7185;      --pi-dom-risk-wash: rgba(251, 113, 133, 0.09);
+  --pi-dom-portfolio: #F59E0B; --pi-dom-portfolio-wash: rgba(245, 158, 11, 0.09);
+  --pi-dom-diag: #22D3EE;      --pi-dom-diag-wash: rgba(34, 211, 238, 0.09);
+  --pi-dom-audit: #94A3B8;     --pi-dom-audit-wash: rgba(148, 163, 184, 0.07);
+
+  --pi-st-strong-text: #34D399; --pi-st-strong-bg: rgba(16, 185, 129, 0.16); --pi-st-strong-bd: rgba(52, 211, 153, 0.38);
+  --pi-st-cond-text: #22D3EE;   --pi-st-cond-bg: rgba(6, 182, 212, 0.16);    --pi-st-cond-bd: rgba(34, 211, 238, 0.38);
+  --pi-st-frag-text: #FBBF24;   --pi-st-frag-bg: rgba(245, 158, 11, 0.16);   --pi-st-frag-bd: rgba(251, 191, 36, 0.40);
+  --pi-st-contra-text: #FB7185; --pi-st-contra-bg: rgba(244, 63, 94, 0.17);  --pi-st-contra-bd: rgba(251, 113, 133, 0.42);
+  --pi-st-insuff-text: #CBD5E1; --pi-st-insuff-bg: rgba(148, 163, 184, 0.15);--pi-st-insuff-bd: rgba(148, 163, 184, 0.30);
+
+  --pi-warn-text: #FDE68A;
+  --pi-warn-bg: rgba(245, 158, 11, 0.15);
+  --pi-warn-bd: rgba(245, 158, 11, 0.44);
+
+  --pi-op-retain-text: #34D399; --pi-op-retain-bg: rgba(16, 185, 129, 0.18); --pi-op-retain-bd: #10B981;
+  --pi-op-refuse-text: #FCA5A5; --pi-op-refuse-bg: rgba(239, 68, 68, 0.20);  --pi-op-refuse-bd: #EF4444;
+  --pi-op-none-text: #CBD5E1;   --pi-op-none-bg: rgba(100, 116, 139, 0.18);  --pi-op-none-bd: #64748B;
+
+  --pi-prop-text: #C7D2FE;
+  --pi-prop-bg: rgba(99, 102, 241, 0.22);
+  --pi-prop-bd: #6366F1;
+
+  --pi-shadow-panel: 0 3px 14px rgba(0, 0, 0, 0.38);
+  --pi-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --pi-shadow-inspector: -12px 0 34px rgba(0, 0, 0, 0.55);
+  --pi-focus-ring: #38BDF8;
+}
+
+/* ==========================================================================
+ * Surfaces PI (terminal quantitatif minimaliste : séparation nette, zéro surcharge)
+ * ========================================================================== */
+.pi-terminal .pi-shell {
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+}
+
+.pi-terminal .pi-panel {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+}
+
+.pi-terminal .pi-card {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.pi-terminal .pi-well {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 6px;
+}
+
+.pi-terminal .pi-inspector-surface {
+  background-color: var(--pi-bg-inspector);
+  border: 1px solid var(--pi-border-strong);
+  box-shadow: var(--pi-shadow-inspector);
+}
+
+.pi-terminal .pi-row-selected {
+  background-color: var(--pi-bg-row-selected) !important;
+  box-shadow: inset 3px 0 0 var(--pi-tab-active);
+}
+
+/* ==========================================================================
+ * Surfaces de domaines sobres (sans bandes décoratives ni dégradés superflus)
+ * ========================================================================== */
+.pi-terminal .pi-domain-det,
+.pi-terminal .pi-domain-pi,
+.pi-terminal .pi-domain-fi,
+.pi-terminal .pi-domain-expert,
+.pi-terminal .pi-domain-postinf,
+.pi-terminal .pi-domain-tickets,
+.pi-terminal .pi-domain-risk,
+.pi-terminal .pi-domain-portfolio,
+.pi-terminal .pi-domain-diag,
+.pi-terminal .pi-domain-audit {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+}
+
+/* ==========================================================================
+ * Composants interactifs PI (6 états : default, hover, active, selected, focus, disabled)
+ * ========================================================================== */
+.pi-terminal .pi-tab-list {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.pi-terminal .pi-tab-btn {
+  color: var(--pi-text-muted);
+  border-radius: 7px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.pi-terminal .pi-tab-btn:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-tab-btn[aria-selected="true"],
+.pi-terminal .pi-tab-btn[data-active="true"] {
+  background-color: var(--pi-tab-active-bg);
+  color: var(--pi-text-primary);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 -2.5px 0 var(--pi-tab-active);
+}
+.pi-terminal .pi-tab-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-tab-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pi-terminal .pi-tab-count {
+  font-variant-numeric: tabular-nums;
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-muted);
+}
+.pi-terminal .pi-tab-btn[aria-selected="true"] .pi-tab-count,
+.pi-terminal .pi-tab-btn[data-active="true"] .pi-tab-count {
+  background-color: var(--pi-tab-count-active-bg);
+  color: var(--pi-tab-active);
+}
+
+/* Filtre sélectionné / non sélectionné — géométrie rectangulaire sobre (WEB-017 Phase D) */
+.pi-terminal .pi-filter-chip {
+  background-color: var(--pi-filter-inactive-bg);
+  color: var(--pi-text-secondary);
+  border: 1px solid var(--pi-filter-inactive-bd);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+.pi-terminal .pi-filter-chip:hover:not(:disabled):not([aria-pressed="true"]):not([data-selected="true"]) {
+  background-color: var(--pi-filter-inactive-hover);
+  border-color: var(--pi-border-strong);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-filter-chip[aria-pressed="true"],
+.pi-terminal .pi-filter-chip[data-selected="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+  font-weight: 700;
+}
+.pi-terminal .pi-filter-chip[aria-pressed="true"]:hover:not(:disabled),
+.pi-terminal .pi-filter-chip[data-selected="true"]:hover:not(:disabled) {
+  background-color: var(--pi-filter-active-hover);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd-hover);
+}
+.pi-terminal .pi-filter-chip:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-filter-chip:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Action principale (CTA Cobalt — sobre, sans halo lumineux) */
+.pi-terminal .pi-btn-primary {
+  background-color: var(--pi-cta-bg);
+  color: var(--pi-cta-text);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.pi-terminal .pi-btn-primary:hover:not(:disabled) {
+  background-color: var(--pi-cta-hover);
+}
+.pi-terminal .pi-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.pi-terminal .pi-btn-primary:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-primary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Action secondaire */
+.pi-terminal .pi-btn-secondary {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.pi-terminal .pi-btn-secondary:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+}
+.pi-terminal .pi-btn-secondary:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-btn-secondary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Inspection analytique (Violet #7C3AED, Hover #6D28D9 / #FFFFFF — sans halo) */
+.pi-terminal .pi-btn-inspect {
+  background-color: var(--pi-inspect-bg);
+  color: var(--pi-inspect-text);
+  border: 1px solid var(--pi-inspect-bd);
+  border-radius: 6px;
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+.pi-terminal .pi-btn-inspect:hover:not(:disabled) {
+  background-color: var(--pi-inspect-hover);
+  color: #FFFFFF;
+}
+.pi-terminal .pi-btn-inspect:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.pi-terminal .pi-btn-inspect:focus-visible {
+  outline: 2px solid var(--pi-inspect-focus);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-inspect:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Navigation externe (Ardoise contrastée + flèche) */
+.pi-terminal .pi-btn-external {
+  background-color: var(--pi-ext-bg);
+  color: var(--pi-ext-text);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 7px;
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+.pi-terminal .pi-btn-external:hover:not(:disabled) {
+  background-color: var(--pi-ext-hover);
+}
+.pi-terminal .pi-btn-external:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+.pi-terminal .pi-btn-external:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Contrôle de dépliage */
+.pi-terminal .pi-btn-disclosure {
+  background-color: transparent;
+  color: var(--pi-text-secondary);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.pi-terminal .pi-btn-disclosure:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-btn-disclosure:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-btn-disclosure:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Contrôle technique Niveau 4 (discret, pointillé, monospace) */
+.pi-terminal .pi-btn-tech {
+  background-color: var(--pi-tech-bg);
+  color: var(--pi-tech-text);
+  border: 1px dashed var(--pi-tech-bd);
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.pi-terminal .pi-btn-tech:hover:not(:disabled) {
+  background-color: var(--pi-tech-hover);
+  color: var(--pi-text-primary);
+  border-color: var(--pi-text-muted);
+}
+.pi-terminal .pi-btn-tech[aria-expanded="true"]:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border-style: solid;
+  border-color: var(--pi-border-strong);
+}
+.pi-terminal .pi-btn-tech:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-btn-tech:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+ * Badges : séparation stricte Analytique / Opérationnel / Proposition B-C / Alerte
+ * ========================================================================== */
+.pi-terminal .pi-badge-analytical {
+  border-radius: 9999px;
+  border-width: 1px;
+  border-style: solid;
+  font-weight: 700;
+}
+.pi-terminal .pi-badge-analytical[data-tone="strong"] { color: var(--pi-st-strong-text); background-color: var(--pi-st-strong-bg); border-color: var(--pi-st-strong-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="conditional"] { color: var(--pi-st-cond-text); background-color: var(--pi-st-cond-bg); border-color: var(--pi-st-cond-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="fragile"] { color: var(--pi-st-frag-text); background-color: var(--pi-st-frag-bg); border-color: var(--pi-st-frag-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="contradicted"] { color: var(--pi-st-contra-text); background-color: var(--pi-st-contra-bg); border-color: var(--pi-st-contra-bd); }
+.pi-terminal .pi-badge-analytical[data-tone="insufficient"] { color: var(--pi-st-insuff-text); background-color: var(--pi-st-insuff-bg); border-color: var(--pi-st-insuff-bd); }
+
+.pi-terminal .pi-badge-op {
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pi-terminal .pi-badge-op[data-tone="retain"] { color: var(--pi-op-retain-text); background-color: var(--pi-op-retain-bg); border-color: var(--pi-op-retain-bd); }
+.pi-terminal .pi-badge-op[data-tone="refuse"] { color: var(--pi-op-refuse-text); background-color: var(--pi-op-refuse-bg); border-color: var(--pi-op-refuse-bd); }
+.pi-terminal .pi-badge-op[data-tone="none"] { color: var(--pi-op-none-text); background-color: var(--pi-op-none-bg); border-color: var(--pi-op-none-bd); }
+
+/* Proposition locale B/C — jamais assimilée à une décision opérationnelle native */
+.pi-terminal .pi-badge-proposal {
+  border-radius: 5px;
+  border: 1px dashed var(--pi-prop-bd);
+  background-color: var(--pi-prop-bg);
+  color: var(--pi-prop-text);
+  font-weight: 700;
+}
+
+.pi-terminal .pi-badge-warning {
+  border-radius: 6px;
+  border: 1px solid var(--pi-warn-bd);
+  background-color: var(--pi-warn-bg);
+  color: var(--pi-warn-text);
+  font-weight: 700;
+}
+
+/* Probabilité native : toujours neutre, jamais colorée automatiquement en vert */
+.pi-terminal .pi-prob-value {
+  color: var(--pi-text-primary);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+ * WEB-017 Phase B1 — Contrôles Explorateur, Popovers & Collapsible Control Dock
+ * ========================================================================== */
+.pi-terminal .pi-control-field {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 8px;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.pi-terminal .pi-control-field:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+}
+.pi-terminal .pi-control-field:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+.pi-terminal .pi-control-field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pi-terminal .pi-control-field[data-active="true"] {
+  border-color: var(--pi-filter-active-bd);
+  box-shadow: 0 0 0 1px var(--pi-filter-active-bd);
+}
+
+.pi-terminal .pi-popover-surface {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-inspector);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+}
+
+.pi-terminal .pi-dock-surface {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+}
+
+.pi-terminal .pi-dock-mode-group {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.pi-terminal .pi-dock-mode-btn {
+  color: var(--pi-text-muted);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.pi-terminal .pi-dock-mode-btn:hover:not(:disabled) {
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-primary);
+}
+.pi-terminal .pi-dock-mode-btn[aria-checked="true"],
+.pi-terminal .pi-dock-mode-btn[data-active="true"] {
+  background-color: var(--pi-tab-active-bg);
+  color: var(--pi-tab-active);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+.pi-terminal .pi-dock-mode-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+@keyframes piDockReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pi-terminal .pi-dock-animate-in {
+  animation: piDockReveal 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-terminal .pi-dock-animate-in {
+    animation: none;
+  }
+  .pi-terminal .pi-tab-btn,
+  .pi-terminal .pi-filter-chip,
+  .pi-terminal .pi-btn-primary,
+  .pi-terminal .pi-btn-secondary,
+  .pi-terminal .pi-btn-inspect,
+  .pi-terminal .pi-btn-external,
+  .pi-terminal .pi-btn-disclosure,
+  .pi-terminal .pi-btn-tech,
+  .pi-terminal .pi-control-field,
+  .pi-terminal .pi-dock-mode-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+ * WEB-017 Phase B2 — Tables comparatives, Niveaux Inspecteur & Split View
+ * ========================================================================== */
+.pi-terminal .pi-table-head {
+  background-color: var(--pi-bg-table-head);
+  color: var(--pi-text-muted);
+  border-bottom: 1px solid var(--pi-border-subtle);
+}
+
+.pi-terminal .pi-table-row {
+  transition: background-color 120ms ease;
+}
+
+.pi-terminal .pi-table-row:nth-child(even) {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.pi-terminal .pi-table-row:hover {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.pi-terminal .pi-level-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pi-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pi-terminal .pi-split-inspector {
+  position: sticky;
+  z-index: 20;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+ * WEB-017 Phase C — Campagne Experte, Inspecteur Expert, Tickets & Portefeuille
+ * Surfaces plates, hiérarchie par typographie & séparateurs fins, zéro halo.
+ * ========================================================================== */
+.pi-terminal .pi-kpi-tile {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.pi-terminal .pi-kpi-tile:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-row-hover);
+}
+.pi-terminal .pi-kpi-tile[data-active="true"] {
+  background-color: var(--pi-filter-active-bg);
+  border-color: var(--pi-filter-active-bd);
+}
+.pi-terminal .pi-kpi-tile:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 2px;
+}
+
+.pi-terminal .pi-divider-list > * + * {
+  border-top: 1px solid var(--pi-border-subtle);
+}
+
+.pi-terminal .pi-drawer-panel {
+  background-color: var(--pi-bg-inspector);
+  border-color: var(--pi-border-inspector);
+  color: var(--pi-text-primary);
+  box-shadow: var(--pi-shadow-inspector);
+}
+
+.pi-terminal .pi-baseline-surface {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-op-retain-bd);
+  border-radius: 10px;
+}
+
+.pi-terminal .pi-proposal-card {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.pi-terminal .pi-gen-row {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.pi-terminal .pi-gen-row:hover {
+  background-color: var(--pi-bg-row-hover);
+  border-color: var(--pi-border-strong);
+}
+.pi-terminal .pi-gen-row[data-selected="true"] {
+  background-color: var(--pi-bg-row-selected);
+  border-color: var(--pi-tab-active);
+  box-shadow: inset 3px 0 0 var(--pi-tab-active);
+}
+.pi-terminal .pi-gen-row:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.pi-terminal .pi-coverage-bar {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Navigation principale PI persistante au scroll (opaque, flush sous la barre globale, zéro halo) */
+.pi-terminal {
+  --pi-scroll-pad-top: 12px;
+}
+@media (min-width: 640px) {
+  .pi-terminal {
+    --pi-scroll-pad-top: 16px;
+  }
+}
+
+.pi-terminal .pi-sticky-nav {
+  top: calc(-1 * var(--pi-scroll-pad-top));
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 10px;
+}
+
+/* WEB-017 Phase D — Sous-onglets Tickets & Catalogues :
+ * Une seule ligne sur Desktop, défilement horizontal interne maîtrisé sur Mobile (0 overflow global). */
+.pi-terminal .pi-subtab-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.pi-terminal .pi-subtab-list::-webkit-scrollbar {
+  height: 4px;
+}
+.pi-terminal .pi-subtab-list::-webkit-scrollbar-thumb {
+  background-color: var(--pi-border-strong);
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+ * WEB-017 Phase D — Control Dock quantitatif compact & Filtres avancés élargis
+ * ========================================================================== */
+.pi-terminal .pi-dock-surface .pi-control-field {
+  height: 30px;
+  border-radius: 4px;
+}
+
+.pi-terminal .pi-segmented-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 4px;
+  padding: 1px;
+  gap: 1px;
+}
+
+.pi-terminal .pi-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--pi-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pi-terminal .pi-segmented-btn:hover:not(:disabled):not([data-selected="true"]):not([aria-pressed="true"]) {
+  background-color: var(--pi-filter-inactive-hover);
+  color: var(--pi-text-primary);
+}
+
+.pi-terminal .pi-segmented-btn[data-selected="true"],
+.pi-terminal .pi-segmented-btn[aria-pressed="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+  font-weight: 700;
+}
+
+.pi-terminal .pi-segmented-btn[data-selected="true"]:hover:not(:disabled),
+.pi-terminal .pi-segmented-btn[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--pi-filter-active-hover);
+  border-color: var(--pi-filter-active-bd-hover);
+}
+
+.pi-terminal .pi-segmented-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.pi-terminal .pi-segmented-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pi-terminal .pi-cmd-sep {
+  width: 1px;
+  height: 18px;
+  background-color: var(--pi-border-subtle);
+  flex-shrink: 0;
+}
+
+.pi-terminal .pi-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-secondary);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pi-terminal .pi-icon-btn:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+  border-color: var(--pi-border-strong);
+  color: var(--pi-text-primary);
+}
+
+.pi-terminal .pi-icon-btn:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+/* Navigation latérale des Filtres avancés (Desktop) */
+.pi-terminal .pi-adv-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--pi-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pi-terminal .pi-adv-nav-item:hover:not([data-active="true"]) {
+  background-color: var(--pi-bg-row-hover);
+  color: var(--pi-text-primary);
+}
+
+.pi-terminal .pi-adv-nav-item[data-active="true"] {
+  background-color: var(--pi-bg-row-selected);
+  color: var(--pi-text-primary);
+  border-color: var(--pi-tab-active);
+  box-shadow: inset 2px 0 0 var(--pi-tab-active);
+  font-weight: 700;
+}
+
+.pi-terminal .pi-adv-nav-item:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.pi-terminal .pi-adv-input {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 4px;
+  background-color: var(--pi-bg-control);
+  border: 1px solid var(--pi-border-strong);
+  color: var(--pi-text-primary);
+  font-size: 12px;
+  transition: border-color 120ms ease;
+}
+
+.pi-terminal .pi-adv-input:focus {
+  outline: none;
+  border-color: var(--pi-focus-ring);
+}

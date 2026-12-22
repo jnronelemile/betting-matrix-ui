@@ -7,8 +7,24 @@
  */
 
 import { ESTIMATED_LIVE_WINDOW_MINUTES } from './matchSchedule.js';
+import { areSessionsCompatible, normalizeSourceMatrix } from './titaniumLoader.js';
 
 export const PREDICTION_INTELLIGENCE_BASE_URL = '/data/titanium_v2/prediction_intelligence';
+
+export const LEGACY_PI_CONTRACT_FAMILY = 'LEGACY_ANALYST_V1';
+export const CONSOLIDATED_PI_CONTRACT_FAMILY = 'CONSOLIDATED_RUN_V1';
+
+export const LEGACY_PI_SCHEMAS = Object.freeze({
+  index: 'prediction_analyst_index/1.0',
+  summary: 'prediction_analyst_summary/1.0',
+  league: 'prediction_analyst_league/1.0'
+});
+
+export const CONSOLIDATED_PI_SCHEMAS = Object.freeze({
+  index: 'pi_run_consolidated_index/1.0',
+  summary: 'pi_run_consolidated_summary/1.0',
+  league: 'pi_run_consolidated_league/1.0'
+});
 
 export const STATISTICAL_MARKET_FAMILIES = Object.freeze([
   'match_statistical_totals_and_h2h',
@@ -133,6 +149,7 @@ export const INITIAL_PI_FILTERS = Object.freeze({
   line: 'ALL',
   qualitativeTier: 'ALL',
   qualitativeTiers: [],
+  modelSupport: 'ALL',
   probMin: null,
   probMax: null,
   minSupportingMechanisms: null,
@@ -152,7 +169,8 @@ export const INITIAL_PI_FILTERS = Object.freeze({
   restrictionReason: 'ALL',
   alignmentCategory: 'ALL',
   inValidatedPoolOnly: false,
-  inChoixFinauxOnly: false
+  inChoixFinauxOnly: false,
+  engineRanks: []
 });
 
 const memoryCache = {
@@ -162,6 +180,19 @@ const memoryCache = {
   inFlight: new Map()
 };
 
+const cacheInvalidationListeners = new Set();
+
+/**
+ * Enregistre un hook d'invalidation de cache secondaire (sans import circulaire).
+ */
+export function registerPredictionIntelligenceCacheInvalidator(listener) {
+  if (typeof listener !== 'function') return () => {};
+  cacheInvalidationListeners.add(listener);
+  return () => {
+    cacheInvalidationListeners.delete(listener);
+  };
+}
+
 /**
  * Réinitialise les caches mémoire (utile en test ou lors d'un rafraîchissement).
  */
@@ -170,6 +201,51 @@ export function clearPredictionIntelligenceCache() {
   memoryCache.summaryByKey.clear();
   memoryCache.leagueByKey.clear();
   memoryCache.inFlight.clear();
+  for (const listener of cacheInvalidationListeners) {
+    try {
+      listener(null);
+    } catch {
+      // Ne pas interrompre la réinitialisation du cache principal
+    }
+  }
+}
+
+/**
+ * Invalide le cache Prediction Intelligence pour une baseUrl donnée (ou tout le cache si omis).
+ */
+export function invalidatePredictionIntelligenceCache(baseUrl = null) {
+  if (!baseUrl) {
+    clearPredictionIntelligenceCache();
+    return;
+  }
+  const cleanBase = normalizeBaseUrl(baseUrl);
+  for (const key of Array.from(memoryCache.indexByBaseUrl.keys())) {
+    if (key === cleanBase || key.startsWith(`${cleanBase}::`)) {
+      memoryCache.indexByBaseUrl.delete(key);
+    }
+  }
+  for (const key of Array.from(memoryCache.summaryByKey.keys())) {
+    if (key.startsWith(`${cleanBase}::`)) {
+      memoryCache.summaryByKey.delete(key);
+    }
+  }
+  for (const key of Array.from(memoryCache.leagueByKey.keys())) {
+    if (key.startsWith(`${cleanBase}::`)) {
+      memoryCache.leagueByKey.delete(key);
+    }
+  }
+  for (const key of Array.from(memoryCache.inFlight.keys())) {
+    if (key.includes(`::${cleanBase}`)) {
+      memoryCache.inFlight.delete(key);
+    }
+  }
+  for (const listener of cacheInvalidationListeners) {
+    try {
+      listener(cleanBase);
+    } catch {
+      // Ne pas interrompre l'invalidation du cache principal
+    }
+  }
 }
 
 function normalizeBaseUrl(baseUrl) {
@@ -228,14 +304,203 @@ export function isSafeRelativeArtifactPath(relPath, kind) {
   return false;
 }
 
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isValidSha256Hex(value) {
+  return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value.trim());
+}
+
+export function detectContractFamily(schemaVersion, kind) {
+  if (!isNonEmptyString(schemaVersion)) return null;
+  if (schemaVersion === LEGACY_PI_SCHEMAS[kind]) return LEGACY_PI_CONTRACT_FAMILY;
+  if (schemaVersion === CONSOLIDATED_PI_SCHEMAS[kind]) return CONSOLIDATED_PI_CONTRACT_FAMILY;
+  return null;
+}
+
 /**
- * Valide le contrat structurel de `prediction_intelligence/index.json`.
+ * Extrait les identités natives d'un artefact PI sans jamais écraser ni fusionner
+ * `analysis_id`, `source_analysis_id` et `consolidation_id`.
+ */
+export function getPublicationIdentity(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return {
+      contractFamily: null,
+      runId: null,
+      publicationId: null,
+      analysisId: null,
+      sourceAnalysisId: null,
+      consolidationId: null,
+      attemptId: null,
+      matrixSha256: null
+    };
+  }
+  const family =
+    detectContractFamily(payload.schema_version, 'index') ||
+    detectContractFamily(payload.schema_version, 'summary') ||
+    detectContractFamily(payload.schema_version, 'league');
+
+  if (family === CONSOLIDATED_PI_CONTRACT_FAMILY) {
+    const consolidationId = isNonEmptyString(payload.consolidation_id) ? payload.consolidation_id.trim() : null;
+    const sourceAnalysisId = isNonEmptyString(payload.source_analysis_id) ? payload.source_analysis_id.trim() : null;
+    const attemptId = isNonEmptyString(payload.attempt_id)
+      ? payload.attempt_id.trim()
+      : isNonEmptyString(payload.post_inference_binding?.attempt_id)
+        ? payload.post_inference_binding.attempt_id.trim()
+        : null;
+    const matrixSha256 = isValidSha256Hex(payload.matrix_sha256)
+      ? payload.matrix_sha256.trim().toLowerCase()
+      : isValidSha256Hex(payload.sources?.matrix?.sha256)
+        ? payload.sources.matrix.sha256.trim().toLowerCase()
+        : null;
+    return {
+      contractFamily: family,
+      runId: isNonEmptyString(payload.run_id) ? payload.run_id.trim() : null,
+      publicationId: consolidationId,
+      analysisId: null,
+      sourceAnalysisId,
+      consolidationId,
+      attemptId,
+      matrixSha256
+    };
+  }
+
+  const analysisId = isNonEmptyString(payload.analysis_id) ? payload.analysis_id.trim() : null;
+  const attemptId = isNonEmptyString(payload.post_inference_binding?.attempt_id)
+    ? payload.post_inference_binding.attempt_id.trim()
+    : null;
+  const matrixSha256 = isValidSha256Hex(payload.sources?.matrix?.sha256)
+    ? payload.sources.matrix.sha256.trim().toLowerCase()
+    : isValidSha256Hex(payload.post_inference_binding?.matrix_provenance_sha)
+      ? payload.post_inference_binding.matrix_provenance_sha.trim().toLowerCase()
+      : null;
+
+  return {
+    contractFamily: family,
+    runId: isNonEmptyString(payload.run_id) ? payload.run_id.trim() : null,
+    publicationId: analysisId,
+    analysisId,
+    sourceAnalysisId: null,
+    consolidationId: null,
+    attemptId,
+    matrixSha256
+  };
+}
+
+/**
+ * Normalise `index.json` (ancien ou consolidé) pour la couche de présentation
+ * en conservant l'objet brut et toutes les identités distinctes.
+ */
+export function normalizePredictionIntelligenceIndex(indexPayload) {
+  if (!indexPayload || typeof indexPayload !== 'object' || Array.isArray(indexPayload)) return null;
+  const identity = getPublicationIdentity(indexPayload);
+  const isConsolidated = identity.contractFamily === CONSOLIDATED_PI_CONTRACT_FAMILY;
+  const matchCount = Number.isInteger(indexPayload.match_count)
+    ? indexPayload.match_count
+    : Number.isInteger(indexPayload.counts?.run_matches)
+      ? indexPayload.counts.run_matches
+      : null;
+
+  return {
+    raw: indexPayload,
+    schemaVersion: indexPayload.schema_version ?? null,
+    contractFamily: identity.contractFamily,
+    isConsolidated,
+    runId: identity.runId,
+    publicationId: identity.publicationId,
+    analysisId: identity.analysisId,
+    sourceAnalysisId: identity.sourceAnalysisId,
+    consolidationId: identity.consolidationId,
+    attemptId: identity.attemptId,
+    matrixFile: isNonEmptyString(indexPayload.sources?.matrix?.file) ? indexPayload.sources.matrix.file.trim() : null,
+    matrixSha256: identity.matrixSha256,
+    classification: indexPayload.classification ?? null,
+    decisionAuthority: indexPayload.decision_authority ?? null,
+    matchCount,
+    leagues: Array.isArray(indexPayload.leagues) ? indexPayload.leagues : [],
+    postInferenceBinding:
+      indexPayload.post_inference_binding && typeof indexPayload.post_inference_binding === 'object'
+        ? indexPayload.post_inference_binding
+        : null,
+    consultationUtc: isNonEmptyString(indexPayload.consultation_utc) ? indexPayload.consultation_utc.trim() : null,
+    campaignScopeId: isNonEmptyString(indexPayload.campaign_scope_id) ? indexPayload.campaign_scope_id.trim() : null,
+    counts: indexPayload.counts && typeof indexPayload.counts === 'object' ? indexPayload.counts : null
+  };
+}
+
+/**
+ * Normalise `run_summary.json` (ancien ou consolidé) pour la couche de présentation
+ * sans jamais modifier ni recalculer les données analytiques.
+ */
+export function normalizePredictionIntelligenceSummary(summaryPayload, indexPayload = null) {
+  if (!summaryPayload || typeof summaryPayload !== 'object' || Array.isArray(summaryPayload)) return null;
+  const identity = getPublicationIdentity(summaryPayload);
+  const isConsolidated = identity.contractFamily === CONSOLIDATED_PI_CONTRACT_FAMILY;
+  const analystSource = isConsolidated ? (summaryPayload.source_run_summary || {}) : summaryPayload;
+  const normIndex = indexPayload ? normalizePredictionIntelligenceIndex(indexPayload) : null;
+
+  const postInferenceBinding =
+    (summaryPayload.post_inference_binding && typeof summaryPayload.post_inference_binding === 'object'
+      ? summaryPayload.post_inference_binding
+      : null) ||
+    (analystSource.post_inference_binding && typeof analystSource.post_inference_binding === 'object'
+      ? analystSource.post_inference_binding
+      : null) ||
+    normIndex?.postInferenceBinding ||
+    null;
+
+  const matrixSource = summaryPayload.sources?.matrix || analystSource.sources?.matrix || null;
+  const matrixFile = isNonEmptyString(matrixSource?.file)
+    ? matrixSource.file.trim()
+    : normIndex?.matrixFile || null;
+  const matrixSha256 = isValidSha256Hex(matrixSource?.sha256)
+    ? matrixSource.sha256.trim().toLowerCase()
+    : identity.matrixSha256 || normIndex?.matrixSha256 || null;
+
+  return {
+    raw: summaryPayload,
+    schemaVersion: summaryPayload.schema_version ?? null,
+    contractFamily: identity.contractFamily,
+    isConsolidated,
+    runId: identity.runId,
+    publicationId: identity.publicationId,
+    analysisId: identity.analysisId,
+    sourceAnalysisId: identity.sourceAnalysisId,
+    consolidationId: identity.consolidationId,
+    attemptId: identity.attemptId || (isNonEmptyString(postInferenceBinding?.attempt_id) ? postInferenceBinding.attempt_id.trim() : null),
+    classification: summaryPayload.classification ?? null,
+    decisionAuthority: summaryPayload.decision_authority ?? null,
+    matchCount: Number.isInteger(summaryPayload.match_count) ? summaryPayload.match_count : normIndex?.matchCount ?? null,
+    leagueCount: Number.isInteger(summaryPayload.league_count) ? summaryPayload.league_count : normIndex?.leagues?.length ?? null,
+    matrixFile,
+    matrixSha256,
+    postInferenceBinding,
+    disclaimer: analystSource.disclaimer ?? summaryPayload.disclaimer ?? null,
+    coverageAndMechanisms: analystSource.coverage_and_mechanisms || {},
+    wellSupportedCandidates: Array.isArray(analystSource.well_supported_candidates) ? analystSource.well_supported_candidates : [],
+    fragileOrContradictedHighNominal: Array.isArray(analystSource.fragile_or_contradicted_high_nominal)
+      ? analystSource.fragile_or_contradicted_high_nominal
+      : [],
+    postInferenceDivergences: Array.isArray(analystSource.post_inference_divergences) ? analystSource.post_inference_divergences : [],
+    informationalLimits: Array.isArray(analystSource.informational_limits) ? analystSource.informational_limits : [],
+    campaignWarnings: Array.isArray(summaryPayload.pi_campaign_summary?.warnings) ? summaryPayload.pi_campaign_summary.warnings : [],
+    consultationUtc: isNonEmptyString(summaryPayload.pi_campaign_summary?.consultation_utc)
+      ? summaryPayload.pi_campaign_summary.consultation_utc.trim()
+      : normIndex?.consultationUtc || null
+  };
+}
+
+/**
+ * Valide le contrat structurel de `prediction_intelligence/index.json`
+ * (compatible dual-schema `prediction_analyst_index/1.0` et `pi_run_consolidated_index/1.0`).
  */
 export function validatePredictionIntelligenceIndex(indexPayload) {
   if (!indexPayload || typeof indexPayload !== 'object' || Array.isArray(indexPayload)) {
     return { valid: false, code: 'INVALID_INDEX', reason: 'index.json absent ou non-objet JSON.' };
   }
-  if (indexPayload.schema_version !== 'prediction_analyst_index/1.0') {
+  const family = detectContractFamily(indexPayload.schema_version, 'index');
+  if (!family) {
     return {
       valid: false,
       code: 'INVALID_SCHEMA_VERSION',
@@ -256,28 +521,55 @@ export function validatePredictionIntelligenceIndex(indexPayload) {
       reason: `decision_authority invalide (${indexPayload.decision_authority ?? 'absent'}).`
     };
   }
-  if (typeof indexPayload.run_id !== 'string' || !indexPayload.run_id.trim()) {
+  if (!isNonEmptyString(indexPayload.run_id)) {
     return { valid: false, code: 'MISSING_RUN_ID', reason: 'run_id manquant dans index.json.' };
   }
-  if (typeof indexPayload.analysis_id !== 'string' || !indexPayload.analysis_id.trim()) {
-    return { valid: false, code: 'MISSING_ANALYSIS_ID', reason: 'analysis_id manquant dans index.json.' };
+
+  if (family === LEGACY_PI_CONTRACT_FAMILY) {
+    if (!isNonEmptyString(indexPayload.analysis_id)) {
+      return { valid: false, code: 'MISSING_ANALYSIS_ID', reason: 'analysis_id manquant dans index.json.' };
+    }
+    if (!indexPayload.post_inference_binding || typeof indexPayload.post_inference_binding !== 'object') {
+      return { valid: false, code: 'MISSING_POST_INFERENCE_BINDING', reason: 'post_inference_binding manquant dans index.json.' };
+    }
+  } else {
+    if (!isNonEmptyString(indexPayload.consolidation_id)) {
+      return { valid: false, code: 'MISSING_CONSOLIDATION_ID', reason: 'consolidation_id manquant dans index.json consolidé.' };
+    }
+    if (!isNonEmptyString(indexPayload.source_analysis_id)) {
+      return { valid: false, code: 'MISSING_SOURCE_ANALYSIS_ID', reason: 'source_analysis_id manquant dans index.json consolidé.' };
+    }
+    if (!isValidSha256Hex(indexPayload.matrix_sha256)) {
+      return { valid: false, code: 'INVALID_MATRIX_SHA256', reason: 'matrix_sha256 absent ou invalide dans index.json consolidé.' };
+    }
+    if (!('attempt_id' in indexPayload) || (indexPayload.attempt_id !== null && !isNonEmptyString(indexPayload.attempt_id))) {
+      return { valid: false, code: 'MISSING_ATTEMPT_ID', reason: 'attempt_id absent ou invalide dans index.json consolidé.' };
+    }
+    if (!isNonEmptyString(indexPayload.consultation_utc)) {
+      return { valid: false, code: 'MISSING_CONSULTATION_UTC', reason: 'consultation_utc manquant dans index.json consolidé.' };
+    }
+    if (
+      !indexPayload.counts ||
+      typeof indexPayload.counts !== 'object' ||
+      !Number.isInteger(indexPayload.counts.run_matches) ||
+      indexPayload.counts.run_matches < 0
+    ) {
+      return { valid: false, code: 'INVALID_COUNTS', reason: 'counts.run_matches absent ou invalide dans index.json consolidé.' };
+    }
   }
-  if (!indexPayload.post_inference_binding || typeof indexPayload.post_inference_binding !== 'object') {
-    return { valid: false, code: 'MISSING_POST_INFERENCE_BINDING', reason: 'post_inference_binding manquant dans index.json.' };
-  }
+
   if (!indexPayload.summary || !isSafeRelativeArtifactPath(indexPayload.summary.path, 'summary')) {
     return { valid: false, code: 'INVALID_SUMMARY_PATH', reason: 'Chemin summary invalide dans index.json.' };
   }
   if (!Array.isArray(indexPayload.leagues) || indexPayload.leagues.length === 0) {
     return { valid: false, code: 'INVALID_LEAGUES_LIST', reason: 'Liste leagues absente ou vide dans index.json.' };
   }
+  let leaguesMatchSum = 0;
   for (const entry of indexPayload.leagues) {
     if (
       !entry ||
-      typeof entry.league !== 'string' ||
-      !entry.league.trim() ||
-      typeof entry.slug !== 'string' ||
-      !entry.slug.trim() ||
+      !isNonEmptyString(entry.league) ||
+      !isNonEmptyString(entry.slug) ||
       !isSafeRelativeArtifactPath(entry.path, 'league') ||
       !Number.isInteger(entry.match_count) ||
       entry.match_count < 0
@@ -288,8 +580,16 @@ export function validatePredictionIntelligenceIndex(indexPayload) {
         reason: `Entrée de ligue invalide dans index.json (${entry?.slug ?? 'inconnu'}).`
       };
     }
+    leaguesMatchSum += entry.match_count;
   }
-  return { valid: true };
+  if (family === CONSOLIDATED_PI_CONTRACT_FAMILY && leaguesMatchSum !== indexPayload.counts.run_matches) {
+    return {
+      valid: false,
+      code: 'MATCH_COUNT_MISMATCH',
+      reason: `counts.run_matches (${indexPayload.counts.run_matches}) incohérent avec la somme des ligues (${leaguesMatchSum}).`
+    };
+  }
+  return { valid: true, contractFamily: family };
 }
 
 /**
@@ -299,7 +599,8 @@ export function validatePredictionIntelligenceSummary(summaryPayload, indexPaylo
   if (!summaryPayload || typeof summaryPayload !== 'object' || Array.isArray(summaryPayload)) {
     return { valid: false, code: 'INVALID_SUMMARY', reason: 'run_summary.json absent ou non-objet JSON.' };
   }
-  if (summaryPayload.schema_version !== 'prediction_analyst_summary/1.0') {
+  const family = detectContractFamily(summaryPayload.schema_version, 'summary');
+  if (!family) {
     return {
       valid: false,
       code: 'INVALID_SCHEMA_VERSION',
@@ -320,55 +621,227 @@ export function validatePredictionIntelligenceSummary(summaryPayload, indexPaylo
       reason: `decision_authority summary invalide (${summaryPayload.decision_authority ?? 'absent'}).`
     };
   }
+  if (!isNonEmptyString(summaryPayload.run_id)) {
+    return { valid: false, code: 'MISSING_RUN_ID', reason: 'run_id manquant dans run_summary.json.' };
+  }
+
   if (indexPayload) {
+    const indexFamily = detectContractFamily(indexPayload.schema_version, 'index');
+    if (indexFamily && indexFamily !== family) {
+      return {
+        valid: false,
+        code: 'CONTRACT_FAMILY_MISMATCH',
+        reason: `Famille de contrat divergente entre index.json (${indexFamily}) et run_summary.json (${family}).`
+      };
+    }
     if (summaryPayload.run_id !== indexPayload.run_id) {
       return { valid: false, code: 'RUN_ID_MISMATCH', reason: 'run_id divergent entre index.json et run_summary.json.' };
     }
-    if (summaryPayload.analysis_id !== indexPayload.analysis_id) {
-      return { valid: false, code: 'ANALYSIS_ID_MISMATCH', reason: 'analysis_id divergent entre index.json et run_summary.json.' };
+  }
+
+  if (family === LEGACY_PI_CONTRACT_FAMILY) {
+    if (!isNonEmptyString(summaryPayload.analysis_id)) {
+      return { valid: false, code: 'MISSING_ANALYSIS_ID', reason: 'analysis_id manquant dans run_summary.json.' };
     }
-    const idxAttempt = indexPayload.post_inference_binding?.attempt_id ?? null;
-    const sumAttempt = summaryPayload.post_inference_binding?.attempt_id ?? null;
-    if (idxAttempt && sumAttempt && idxAttempt !== sumAttempt) {
-      return { valid: false, code: 'ATTEMPT_ID_MISMATCH', reason: 'attempt_id Post-Inférence divergent entre index.json et run_summary.json.' };
+    if (indexPayload) {
+      if (summaryPayload.analysis_id !== indexPayload.analysis_id) {
+        return { valid: false, code: 'ANALYSIS_ID_MISMATCH', reason: 'analysis_id divergent entre index.json et run_summary.json.' };
+      }
+      const idxAttempt = indexPayload.post_inference_binding?.attempt_id ?? null;
+      const sumAttempt = summaryPayload.post_inference_binding?.attempt_id ?? null;
+      if (idxAttempt && sumAttempt && idxAttempt !== sumAttempt) {
+        return { valid: false, code: 'ATTEMPT_ID_MISMATCH', reason: 'attempt_id Post-Inférence divergent entre index.json et run_summary.json.' };
+      }
+    }
+    if (
+      !summaryPayload.coverage_and_mechanisms ||
+      !Array.isArray(summaryPayload.well_supported_candidates) ||
+      !Array.isArray(summaryPayload.fragile_or_contradicted_high_nominal) ||
+      !Array.isArray(summaryPayload.post_inference_divergences) ||
+      !Array.isArray(summaryPayload.informational_limits)
+    ) {
+      return { valid: false, code: 'INCOMPLETE_SUMMARY', reason: 'Blocs requis manquants dans run_summary.json.' };
+    }
+    return { valid: true, contractFamily: family };
+  }
+
+  // Contrat consolidé pi_run_consolidated_summary/1.0
+  if (!isNonEmptyString(summaryPayload.consolidation_id)) {
+    return { valid: false, code: 'MISSING_CONSOLIDATION_ID', reason: 'consolidation_id manquant dans run_summary.json consolidé.' };
+  }
+  if (!isNonEmptyString(summaryPayload.source_analysis_id)) {
+    return { valid: false, code: 'MISSING_SOURCE_ANALYSIS_ID', reason: 'source_analysis_id manquant dans run_summary.json consolidé.' };
+  }
+  if (!summaryPayload.post_inference_binding || typeof summaryPayload.post_inference_binding !== 'object') {
+    return { valid: false, code: 'MISSING_POST_INFERENCE_BINDING', reason: 'post_inference_binding manquant dans run_summary.json consolidé.' };
+  }
+  const sourceSummary = summaryPayload.source_run_summary;
+  if (!sourceSummary || typeof sourceSummary !== 'object' || Array.isArray(sourceSummary)) {
+    return { valid: false, code: 'INCOMPLETE_SUMMARY', reason: 'source_run_summary manquant dans run_summary.json consolidé.' };
+  }
+  if (sourceSummary.schema_version !== LEGACY_PI_SCHEMAS.summary) {
+    return {
+      valid: false,
+      code: 'INVALID_SOURCE_SUMMARY_SCHEMA',
+      reason: `source_run_summary.schema_version invalide (${sourceSummary.schema_version ?? 'absent'}).`
+    };
+  }
+  if (sourceSummary.classification !== 'ANALYTICAL_DECISION_SUPPORT_ONLY') {
+    return {
+      valid: false,
+      code: 'INVALID_CLASSIFICATION',
+      reason: `source_run_summary.classification invalide (${sourceSummary.classification ?? 'absent'}).`
+    };
+  }
+  if (sourceSummary.decision_authority !== 'NONE') {
+    return {
+      valid: false,
+      code: 'INVALID_DECISION_AUTHORITY',
+      reason: `source_run_summary.decision_authority invalide (${sourceSummary.decision_authority ?? 'absent'}).`
+    };
+  }
+  if (sourceSummary.run_id !== summaryPayload.run_id) {
+    return { valid: false, code: 'RUN_ID_MISMATCH', reason: 'run_id divergent entre run_summary.json et source_run_summary.' };
+  }
+  if (sourceSummary.analysis_id !== summaryPayload.source_analysis_id) {
+    return {
+      valid: false,
+      code: 'SOURCE_ANALYSIS_ID_MISMATCH',
+      reason: 'source_run_summary.analysis_id divergent de source_analysis_id.'
+    };
+  }
+  const sumAttempt = summaryPayload.post_inference_binding?.attempt_id ?? null;
+  if (sourceSummary.post_inference_binding && typeof sourceSummary.post_inference_binding === 'object') {
+    const srcAttempt = sourceSummary.post_inference_binding.attempt_id ?? null;
+    if (srcAttempt !== sumAttempt) {
+      return {
+        valid: false,
+        code: 'ATTEMPT_ID_MISMATCH',
+        reason: `attempt_id divergent entre run_summary.json (${sumAttempt ?? 'null'}) et source_run_summary (${srcAttempt ?? 'null'}).`
+      };
     }
   }
   if (
-    !summaryPayload.coverage_and_mechanisms ||
-    !Array.isArray(summaryPayload.well_supported_candidates) ||
-    !Array.isArray(summaryPayload.fragile_or_contradicted_high_nominal) ||
-    !Array.isArray(summaryPayload.post_inference_divergences) ||
-    !Array.isArray(summaryPayload.informational_limits)
+    !sourceSummary.coverage_and_mechanisms ||
+    !Array.isArray(sourceSummary.well_supported_candidates) ||
+    !Array.isArray(sourceSummary.fragile_or_contradicted_high_nominal) ||
+    !Array.isArray(sourceSummary.post_inference_divergences) ||
+    !Array.isArray(sourceSummary.informational_limits)
   ) {
-    return { valid: false, code: 'INCOMPLETE_SUMMARY', reason: 'Blocs requis manquants dans run_summary.json.' };
+    return { valid: false, code: 'INCOMPLETE_SUMMARY', reason: 'Blocs requis manquants dans source_run_summary.' };
   }
-  return { valid: true };
+
+  if (indexPayload) {
+    if (summaryPayload.consolidation_id !== indexPayload.consolidation_id) {
+      return { valid: false, code: 'CONSOLIDATION_ID_MISMATCH', reason: 'consolidation_id divergent entre index.json et run_summary.json.' };
+    }
+    if (summaryPayload.source_analysis_id !== indexPayload.source_analysis_id) {
+      return { valid: false, code: 'SOURCE_ANALYSIS_ID_MISMATCH', reason: 'source_analysis_id divergent entre index.json et run_summary.json.' };
+    }
+    const idxAttempt = indexPayload.attempt_id ?? null;
+    if (idxAttempt !== sumAttempt) {
+      return {
+        valid: false,
+        code: 'ATTEMPT_ID_MISMATCH',
+        reason: `attempt_id divergent entre index.json (${idxAttempt ?? 'null'}) et run_summary.json (${sumAttempt ?? 'null'}).`
+      };
+    }
+    const idxSha = isValidSha256Hex(indexPayload.matrix_sha256) ? indexPayload.matrix_sha256.toLowerCase() : null;
+    const sumMatSha = isValidSha256Hex(summaryPayload.sources?.matrix?.sha256)
+      ? summaryPayload.sources.matrix.sha256.toLowerCase()
+      : null;
+    const bindMatSha = isValidSha256Hex(summaryPayload.post_inference_binding?.matrix_provenance_sha)
+      ? summaryPayload.post_inference_binding.matrix_provenance_sha.toLowerCase()
+      : null;
+    if (idxSha && sumMatSha && idxSha !== sumMatSha) {
+      return { valid: false, code: 'MATRIX_SHA256_MISMATCH', reason: 'matrix_sha256 divergent entre index.json et sources.matrix.' };
+    }
+    if (idxSha && bindMatSha && idxSha !== bindMatSha) {
+      return { valid: false, code: 'MATRIX_SHA256_MISMATCH', reason: 'matrix_sha256 divergent entre index.json et post_inference_binding.' };
+    }
+    if (
+      Number.isInteger(summaryPayload.match_count) &&
+      Number.isInteger(indexPayload.counts?.run_matches) &&
+      summaryPayload.match_count !== indexPayload.counts.run_matches
+    ) {
+      return {
+        valid: false,
+        code: 'MATCH_COUNT_MISMATCH',
+        reason: `match_count divergent entre index.json (${indexPayload.counts.run_matches}) et run_summary.json (${summaryPayload.match_count}).`
+      };
+    }
+  }
+
+  return { valid: true, contractFamily: family };
 }
 
 /**
- * Valide un fichier `leagues/<slug>.json`.
- * Note contractuelle : `classification`, `decision_authority` et `post_inference_binding`
- * sont portés par index.json et run_summary.json, pas par la racine des fichiers de ligue.
+ * Valide un fichier `leagues/<slug>.json` (ancien ou consolidé).
  */
 export function validatePredictionIntelligenceLeague(leaguePayload, indexPayload, leagueEntry) {
   if (!leaguePayload || typeof leaguePayload !== 'object' || Array.isArray(leaguePayload)) {
     return { valid: false, code: 'INVALID_LEAGUE', reason: 'Fichier ligue absent ou non-objet JSON.' };
   }
-  if (leaguePayload.schema_version !== 'prediction_analyst_league/1.0') {
+  const family = detectContractFamily(leaguePayload.schema_version, 'league');
+  if (!family) {
     return {
       valid: false,
       code: 'INVALID_SCHEMA_VERSION',
       reason: `schema_version ligue invalide (${leaguePayload.schema_version ?? 'absent'}).`
     };
   }
+  if (!isNonEmptyString(leaguePayload.run_id)) {
+    return { valid: false, code: 'MISSING_RUN_ID', reason: 'run_id manquant dans le fichier ligue.' };
+  }
+
   if (indexPayload) {
+    const indexFamily = detectContractFamily(indexPayload.schema_version, 'index');
+    if (indexFamily && indexFamily !== family) {
+      return {
+        valid: false,
+        code: 'CONTRACT_FAMILY_MISMATCH',
+        reason: `Famille de contrat divergente entre index.json (${indexFamily}) et le fichier de ligue (${family}).`
+      };
+    }
     if (leaguePayload.run_id !== indexPayload.run_id) {
       return { valid: false, code: 'RUN_ID_MISMATCH', reason: 'run_id divergent entre index.json et le fichier de ligue.' };
     }
-    if (leaguePayload.analysis_id !== indexPayload.analysis_id) {
-      return { valid: false, code: 'ANALYSIS_ID_MISMATCH', reason: 'analysis_id divergent entre index.json et le fichier de ligue.' };
+    if (family === LEGACY_PI_CONTRACT_FAMILY) {
+      if (leaguePayload.analysis_id !== indexPayload.analysis_id) {
+        return { valid: false, code: 'ANALYSIS_ID_MISMATCH', reason: 'analysis_id divergent entre index.json et le fichier de ligue.' };
+      }
+    } else {
+      if (!isNonEmptyString(leaguePayload.consolidation_id) || leaguePayload.consolidation_id !== indexPayload.consolidation_id) {
+        return {
+          valid: false,
+          code: 'CONSOLIDATION_ID_MISMATCH',
+          reason: 'consolidation_id absent ou divergent entre index.json et le fichier de ligue.'
+        };
+      }
+      if (!isNonEmptyString(leaguePayload.source_analysis_id) || leaguePayload.source_analysis_id !== indexPayload.source_analysis_id) {
+        return {
+          valid: false,
+          code: 'SOURCE_ANALYSIS_ID_MISMATCH',
+          reason: 'source_analysis_id absent ou divergent entre index.json et le fichier de ligue.'
+        };
+      }
+      if (indexPayload.attempt_id && leaguePayload.attempt_id !== indexPayload.attempt_id) {
+        return {
+          valid: false,
+          code: 'ATTEMPT_ID_MISMATCH',
+          reason: `attempt_id racine divergent dans la ligue (${leaguePayload.attempt_id} != ${indexPayload.attempt_id}).`
+        };
+      }
+    }
+  } else if (family === CONSOLIDATED_PI_CONTRACT_FAMILY) {
+    if (!isNonEmptyString(leaguePayload.consolidation_id)) {
+      return { valid: false, code: 'MISSING_CONSOLIDATION_ID', reason: 'consolidation_id manquant dans le fichier ligue consolidé.' };
+    }
+    if (!isNonEmptyString(leaguePayload.source_analysis_id)) {
+      return { valid: false, code: 'MISSING_SOURCE_ANALYSIS_ID', reason: 'source_analysis_id manquant dans le fichier ligue consolidé.' };
     }
   }
+
   if (leagueEntry) {
     if (leaguePayload.league_slug !== leagueEntry.slug || leaguePayload.league !== leagueEntry.league) {
       return {
@@ -387,9 +860,11 @@ export function validatePredictionIntelligenceLeague(leaguePayload, indexPayload
   }
 
   const expectedAttemptId =
-    indexPayload?.post_inference_binding?.status === 'VERIFIED'
-      ? indexPayload.post_inference_binding.attempt_id || null
-      : null;
+    family === CONSOLIDATED_PI_CONTRACT_FAMILY
+      ? (isNonEmptyString(indexPayload?.attempt_id) ? indexPayload.attempt_id.trim() : null)
+      : indexPayload?.post_inference_binding?.status === 'VERIFIED'
+        ? indexPayload.post_inference_binding.attempt_id || null
+        : null;
 
   for (const match of leaguePayload.matches) {
     const families = match?.market_families;
@@ -428,7 +903,155 @@ export function validatePredictionIntelligenceLeague(leaguePayload, indexPayload
     }
   }
 
-  return { valid: true };
+  return { valid: true, contractFamily: family };
+}
+
+/**
+ * Contrôle fail-closed d'identité entre la session Core (`titaniumLoader.js`) et Prediction Intelligence.
+ * Distingue strictement correspondance nominale, preuve SHA-256 effective, divergence avérée
+ * et preuve indisponible (`PARTIAL_UNVERIFIABLE`), sans jamais inventer d'identité.
+ */
+export function verifyCorePiSessionCompatibility(coreSession, indexPayload, summaryPayload = null) {
+  const normIndex = indexPayload?.raw ? indexPayload : normalizePredictionIntelligenceIndex(indexPayload);
+  const normSummary = summaryPayload?.raw ? summaryPayload : normalizePredictionIntelligenceSummary(summaryPayload, indexPayload);
+
+  if (!normIndex) {
+    return {
+      status: 'MISMATCH',
+      code: 'PI_INDEX_UNAVAILABLE',
+      reasons: ['Index Prediction Intelligence absent ou non normalisable.'],
+      verifiedFields: [],
+      unverifiableFields: [],
+      matrixNameMatched: false,
+      matrixSha256Verified: false
+    };
+  }
+
+  if (!coreSession || coreSession.loading) {
+    return {
+      status: 'PENDING',
+      code: 'CORE_SESSION_PENDING',
+      reasons: ['Session Core en cours de chargement.'],
+      verifiedFields: [],
+      unverifiableFields: [],
+      matrixNameMatched: false,
+      matrixSha256Verified: false
+    };
+  }
+
+  const verifiedFields = [];
+  const unverifiableFields = [];
+  const mismatches = [];
+  let matrixNameMatched = false;
+  let matrixSha256Verified = false;
+
+  // 1. RUN ID (strict canonical match)
+  const coreSessionId = isNonEmptyString(coreSession.sessionId) ? coreSession.sessionId.trim() : '';
+  const coreRunId = isNonEmptyString(coreSession.runId) ? coreSession.runId.trim() : '';
+  if (coreSessionId || coreRunId) {
+    if (!normIndex.runId || !areSessionsCompatible(normIndex.runId, coreSessionId, coreRunId)) {
+      mismatches.push({
+        code: 'CORE_PI_RUN_MISMATCH',
+        reason: `RUN incompatible entre Core (${coreSessionId || coreRunId}) et Prediction Intelligence (${normIndex.runId || 'absent'}).`
+      });
+    } else {
+      verifiedFields.push('run_id');
+    }
+  } else {
+    unverifiableFields.push('run_id');
+  }
+
+  // 2. Matrice — correspondance nominale (source_matrix)
+  const coreMatrixName = isNonEmptyString(coreSession.sourceMatrix) ? normalizeSourceMatrix(coreSession.sourceMatrix) : '';
+  const piMatrixName = isNonEmptyString(normSummary?.matrixFile || normIndex.matrixFile)
+    ? normalizeSourceMatrix(normSummary?.matrixFile || normIndex.matrixFile)
+    : '';
+  if (coreMatrixName && piMatrixName) {
+    if (coreMatrixName !== piMatrixName) {
+      mismatches.push({
+        code: 'CORE_PI_MATRIX_NAME_MISMATCH',
+        reason: `Fichier matrice incompatible entre Core (${coreMatrixName}) et PI (${piMatrixName}).`
+      });
+    } else {
+      matrixNameMatched = true;
+      verifiedFields.push('source_matrix');
+    }
+  } else {
+    unverifiableFields.push('source_matrix');
+  }
+
+  // 3. Matrice — identité cryptographique SHA-256 des octets réellement chargés
+  const coreMatrixSha = isValidSha256Hex(coreSession.sourceMatrixSha256)
+    ? coreSession.sourceMatrixSha256.trim().toLowerCase()
+    : null;
+  const piMatrixSha = normIndex.matrixSha256 || normSummary?.matrixSha256 || null;
+  if (coreMatrixSha && piMatrixSha) {
+    if (coreMatrixSha !== piMatrixSha) {
+      mismatches.push({
+        code: 'CORE_PI_MATRIX_SHA256_MISMATCH',
+        reason: `Empreinte SHA-256 de la matrice divergente entre Core (${coreMatrixSha.slice(0, 12)}…) et PI (${piMatrixSha.slice(0, 12)}…).`
+      });
+    } else {
+      matrixSha256Verified = true;
+      verifiedFields.push('matrix_sha256');
+    }
+  } else {
+    unverifiableFields.push('matrix_sha256');
+  }
+
+  // 4. Tentative (attempt_id) — uniquement lorsque validée côté Core et présente côté PI
+  const coreAttemptId = isNonEmptyString(coreSession.attemptId) ? coreSession.attemptId.trim() : null;
+  const piAttemptId =
+    normIndex.attemptId ||
+    (normSummary?.postInferenceBinding?.status === 'VERIFIED' && isNonEmptyString(normSummary.postInferenceBinding.attempt_id)
+      ? normSummary.postInferenceBinding.attempt_id.trim()
+      : null);
+  if (coreAttemptId && piAttemptId) {
+    if (coreAttemptId !== piAttemptId) {
+      mismatches.push({
+        code: 'CORE_PI_ATTEMPT_MISMATCH',
+        reason: `Tentative incompatible entre Core (${coreAttemptId}) et PI (${piAttemptId}).`
+      });
+    } else {
+      verifiedFields.push('attempt_id');
+    }
+  } else {
+    unverifiableFields.push('attempt_id');
+  }
+
+  if (mismatches.length > 0) {
+    return {
+      status: 'MISMATCH',
+      code: mismatches[0].code,
+      reasons: mismatches.map((m) => m.reason),
+      verifiedFields,
+      unverifiableFields,
+      matrixNameMatched,
+      matrixSha256Verified
+    };
+  }
+
+  if (unverifiableFields.length > 0) {
+    return {
+      status: 'PARTIAL_UNVERIFIABLE',
+      code: 'CORE_PI_PARTIAL_UNVERIFIABLE',
+      reasons: [`Preuve(s) non vérifiable(s) : ${unverifiableFields.join(', ')}.`],
+      verifiedFields,
+      unverifiableFields,
+      matrixNameMatched,
+      matrixSha256Verified
+    };
+  }
+
+  return {
+    status: 'VERIFIED',
+    code: 'CORE_PI_VERIFIED',
+    reasons: [],
+    verifiedFields,
+    unverifiableFields: [],
+    matrixNameMatched,
+    matrixSha256Verified
+  };
 }
 
 async function fetchJsonValidated(url, validator, fetchFn, signal) {
@@ -450,20 +1073,26 @@ async function fetchJsonValidated(url, validator, fetchFn, signal) {
 export async function loadPredictionIntelligenceIndex({
   baseUrl = PREDICTION_INTELLIGENCE_BASE_URL,
   fetchFn = globalThis.fetch,
-  signal
+  signal,
+  forceRefresh = false,
+  sessionKey = null
 } = {}) {
   const cleanBase = normalizeBaseUrl(baseUrl);
-  if (memoryCache.indexByBaseUrl.has(cleanBase)) {
-    return memoryCache.indexByBaseUrl.get(cleanBase);
+  const indexCacheKey = sessionKey ? `${cleanBase}::${sessionKey}` : cleanBase;
+
+  if (forceRefresh) {
+    memoryCache.indexByBaseUrl.delete(indexCacheKey);
+  } else if (memoryCache.indexByBaseUrl.has(indexCacheKey)) {
+    return memoryCache.indexByBaseUrl.get(indexCacheKey);
   }
 
-  const flightKey = `index::${cleanBase}`;
-  let pending = memoryCache.inFlight.get(flightKey);
+  const flightKey = `index::${indexCacheKey}${forceRefresh ? `::refresh::${Date.now()}` : ''}`;
+  let pending = forceRefresh ? null : memoryCache.inFlight.get(flightKey);
   if (!pending) {
     const url = `${cleanBase}/index.json`;
     pending = fetchJsonValidated(url, validatePredictionIntelligenceIndex, fetchFn, undefined)
       .then((payload) => {
-        memoryCache.indexByBaseUrl.set(cleanBase, payload);
+        memoryCache.indexByBaseUrl.set(indexCacheKey, payload);
         return payload;
       })
       .finally(() => {
@@ -480,7 +1109,7 @@ export async function loadPredictionIntelligenceIndex({
  */
 export async function loadPredictionIntelligenceSummary(
   indexPayload,
-  { baseUrl = PREDICTION_INTELLIGENCE_BASE_URL, fetchFn = globalThis.fetch, signal } = {}
+  { baseUrl = PREDICTION_INTELLIGENCE_BASE_URL, fetchFn = globalThis.fetch, signal, forceRefresh = false } = {}
 ) {
   const idxCheck = validatePredictionIntelligenceIndex(indexPayload);
   if (!idxCheck.valid) {
@@ -489,14 +1118,17 @@ export async function loadPredictionIntelligenceSummary(
 
   const cleanBase = normalizeBaseUrl(baseUrl);
   const relPath = indexPayload.summary.path;
-  const cacheKey = `${cleanBase}::${indexPayload.run_id}::${indexPayload.analysis_id}::${relPath}`;
+  const { publicationId } = getPublicationIdentity(indexPayload);
+  const cacheKey = `${cleanBase}::${indexPayload.run_id}::${publicationId}::${relPath}`;
 
-  if (memoryCache.summaryByKey.has(cacheKey)) {
+  if (forceRefresh) {
+    memoryCache.summaryByKey.delete(cacheKey);
+  } else if (memoryCache.summaryByKey.has(cacheKey)) {
     return memoryCache.summaryByKey.get(cacheKey);
   }
 
-  const flightKey = `summary::${cacheKey}`;
-  let pending = memoryCache.inFlight.get(flightKey);
+  const flightKey = `summary::${cacheKey}${forceRefresh ? `::refresh::${Date.now()}` : ''}`;
+  let pending = forceRefresh ? null : memoryCache.inFlight.get(flightKey);
   if (!pending) {
     const url = `${cleanBase}/${relPath}`;
     pending = fetchJsonValidated(
@@ -550,7 +1182,8 @@ export async function loadPredictionIntelligenceLeague(
   }
 
   const cleanBase = normalizeBaseUrl(baseUrl);
-  const cacheKey = `${cleanBase}::${indexPayload.run_id}::${indexPayload.analysis_id}::${leagueEntry.slug}`;
+  const { publicationId } = getPublicationIdentity(indexPayload);
+  const cacheKey = `${cleanBase}::${indexPayload.run_id}::${publicationId}::${leagueEntry.slug}`;
 
   if (memoryCache.leagueByKey.has(cacheKey)) {
     return memoryCache.leagueByKey.get(cacheKey);
@@ -779,10 +1412,14 @@ export function flattenLeaguePredictions(leaguePayload) {
 /**
  * Filtre une liste aplatie de prédictions selon les critères actifs.
  */
-export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs = Date.now()) {
+export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs = Date.now(), options = null) {
   if (!Array.isArray(items)) return [];
   const f = { ...INITIAL_PI_FILTERS, ...filters };
   const query = String(f.teamQuery || '').trim().toLowerCase();
+  const engineRankByMatchId = options?.engineRankByMatchId || null;
+  const activeEngineRanks = Array.isArray(f.engineRanks)
+    ? f.engineRanks.map((r) => Number(r)).filter((r) => Number.isInteger(r) && r >= 1 && r <= 4)
+    : [];
 
   return items.filter((item) => {
     if (f.matchId !== 'ALL' && item._matchId !== f.matchId) return false;
@@ -795,6 +1432,18 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
 
     if (f.statFamily !== 'ALL' && item._statFamily !== f.statFamily) return false;
     if (f.marketScope !== 'ALL' && item._marketScope !== f.marketScope) return false;
+
+    if (activeEngineRanks.length > 0) {
+      if (item._marketScope !== 'MATCH_TOTAL') return false;
+      const rankEntry = engineRankByMatchId?.get(item._matchId)?.get(item._statFamily);
+      const itemRank =
+        rankEntry && Number.isInteger(rankEntry.rank)
+          ? rankEntry.rank
+          : Number.isInteger(item._engineFamilyRank)
+            ? item._engineFamilyRank
+            : null;
+      if (itemRank === null || !activeEngineRanks.includes(itemRank)) return false;
+    }
     if (f.side !== 'ALL' && item.entity_or_side !== f.side) return false;
     if (f.direction !== 'ALL' && item.direction !== f.direction) return false;
 
@@ -810,6 +1459,13 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
     if (f.qualitativeTier !== 'ALL' && tier !== f.qualitativeTier) return false;
     if (Array.isArray(f.qualitativeTiers) && f.qualitativeTiers.length > 0 && !f.qualitativeTiers.includes(tier)) {
       return false;
+    }
+
+    if (f.modelSupport && f.modelSupport !== 'ALL') {
+      const ms = item.epistemic_breakdown?.analytical_support_profile?.model_support;
+      if (f.modelSupport === 'TRUE' && ms !== true) return false;
+      if (f.modelSupport === 'FALSE' && ms !== false) return false;
+      if (f.modelSupport === 'ABSENT' && ms !== undefined && ms !== null) return false;
     }
 
     const hasProbMin = f.probMin !== null && f.probMin !== undefined && Number.isFinite(Number(f.probMin));
@@ -900,9 +1556,8 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
       if (!analyticalHaystack.includes(analyticalQuery)) return false;
     }
 
-    const actionable = Boolean(ops.actionable_in_standard_production);
-    if (f.operationalStatus === 'ACTIONABLE' && !actionable) return false;
-    if (f.operationalStatus === 'RESTRICTED' && actionable) return false;
+    if (f.operationalStatus === 'ACTIONABLE' && ops.actionable_in_standard_production !== true) return false;
+    if (f.operationalStatus === 'RESTRICTED' && ops.actionable_in_standard_production !== false) return false;
 
     if (f.restrictionReason !== 'ALL') {
       const reasons = item.operational_eligibility?.restriction_reasons || [];
@@ -919,8 +1574,8 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
       return false;
     }
 
-    if (f.inValidatedPoolOnly && !conf.in_validated_pool) return false;
-    if (f.inChoixFinauxOnly && !conf.in_choix_finaux) return false;
+    if (f.inValidatedPoolOnly && conf.in_validated_pool !== true) return false;
+    if (f.inChoixFinauxOnly && conf.in_choix_finaux !== true) return false;
 
     if (query) {
       const haystack = [
