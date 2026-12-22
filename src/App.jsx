@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock, Brain } from 'lucide-react';
+import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock, BrainCircuit } from 'lucide-react';
 import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
 import TicketsView from './components/dashboard/TicketsView';
@@ -61,6 +61,14 @@ export default function App() {
     });
     return () => { active = false; };
   }, []);
+
+  const hasPiAdvanced = Boolean(
+    piDatasets.advanced?.index &&
+    piDatasets.advanced.index?.schema_version !== 'pi_light_web_index/1.0'
+  );
+  const hasPiLight = Boolean(piDatasets.light?.index);
+  const isHubActive = currentMainView === 'hub' || (currentMainView === 'matrix' && selectedLeague.id === 'TICKETS');
+  const isMatrixView = currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS';
 
   const [sidebarOpen, setSidebarOpen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : false);
   const [matchListOpen, setMatchListOpen] = useState(true);
@@ -492,7 +500,7 @@ export default function App() {
   // Mode compact pour les filtres rapides (« Signaux ») si l'espace est contraint ou si un panneau est ouvert
   const shouldUseCompactSignals = useMemo(() => {
     if (sidebarOpen || matchListOpen) return true;
-    if (windowWidth < 1380) return true;
+    if (windowWidth < 1560) return true;
     return false;
   }, [sidebarOpen, matchListOpen, windowWidth]);
 
@@ -594,44 +602,44 @@ export default function App() {
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-30 lg:hidden backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-black/60 z-[55] lg:hidden backdrop-blur-sm transition-opacity"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar (Leagues Menu) */}
       <aside className={`
-        fixed lg:static inset-y-0 left-0 z-40
+        fixed lg:static inset-y-0 left-0 z-[60] lg:z-40
         bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex flex-col
         transition-all duration-300 ease-in-out shadow-2xl lg:shadow-none
         ${sidebarOpen
           ? 'translate-x-0 w-72 sm:w-80 lg:w-64 xl:w-72 border-r opacity-100'
           : '-translate-x-full lg:translate-x-0 w-72 lg:w-0 border-r lg:border-r-0 opacity-100 lg:opacity-0 lg:overflow-hidden'}
       `}>
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20 shadow-inner shrink-0">
-              <Terminal className="text-emerald-600 dark:text-emerald-400" size={20} />
+        <div className="px-3 py-2 lg:h-[50px] flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="bg-emerald-500/10 p-1.5 rounded-md border border-emerald-500/20 shrink-0">
+              <Terminal className="text-emerald-600 dark:text-emerald-400" size={16} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-bold text-sm text-slate-900 dark:text-slate-100 tracking-wide truncate">ColdBetdrox Lab</h1>
-              <p className="text-[10px] text-slate-500 font-mono tracking-widest uppercase truncate">TITANIUM Terminal</p>
+              <h1 className="font-bold text-[13px] leading-tight text-slate-900 dark:text-slate-100 tracking-wide truncate">ColdBetdrox Lab</h1>
+              <p className="text-[9px] leading-tight text-slate-500 font-mono tracking-widest uppercase truncate">TITANIUM Terminal</p>
             </div>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors ml-2 shrink-0"
+            className="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors ml-2 shrink-0"
             aria-label="Fermer le menu"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-2 sm:p-2.5 custom-scrollbar">
           {/* Navigation Espaces de travail */}
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 px-2">Navigation</div>
-          <nav className="flex flex-col gap-1.5 mb-4">
-            {/* 1. Toutes les Ligues (Repositionné en tête de navigation) */}
+          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 px-2">Navigation</div>
+          <nav className="flex flex-col gap-0.5 mb-2.5">
+            {/* 1. Toutes les Ligues */}
             {availableLeagues.find(l => l.id === 'ALL') && (
               <button
                 type="button"
@@ -645,24 +653,25 @@ export default function App() {
                     setSidebarOpen(false);
                   }
                 }}
+                aria-current={currentMainView === 'matrix' && selectedLeague.id === 'ALL' ? 'page' : undefined}
                 className={`
-                  flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all text-left min-h-[44px]
+                  w-full h-9 lg:h-[34px] flex items-center justify-between px-2.5 rounded-lg text-xs transition-colors text-left border
                   ${currentMainView === 'matrix' && selectedLeague.id === 'ALL'
-                    ? 'bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-bold shadow-sm ring-1 ring-slate-200 dark:ring-slate-700/50'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 font-medium'}
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold'
+                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'}
                 `}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-base shrink-0">🌍</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-sm leading-none shrink-0">🌍</span>
                   <span className="truncate">Toutes les Ligues</span>
                 </div>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300 shrink-0">
+                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 leading-none">
                   {sessionData?.matches?.length || 0}
                 </span>
               </button>
             )}
 
-            {/* 2. Bouton encadré : Mes favoris (Zone A) */}
+            {/* 2. Favoris */}
             <button
               type="button"
               onClick={() => {
@@ -672,28 +681,29 @@ export default function App() {
                   setSidebarOpen(false);
                 }
               }}
-              className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
+              aria-current={currentMainView === 'favorites' ? 'page' : undefined}
+              className={`w-full h-9 lg:h-[34px] flex items-center justify-between px-2.5 rounded-lg text-xs transition-colors text-left border ${
                 currentMainView === 'favorites'
-                  ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/40 shadow-xs font-bold'
-                  : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30 font-semibold'
+                  : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
               }`}
               aria-label="Accéder à Mes favoris"
-              title={`Mes favoris (${totalFavoritesCount} enregistrés)`}
+              title={`Favoris (${totalFavoritesCount} enregistrés)`}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Star size={15} className={currentMainView === 'favorites' ? 'text-amber-500 fill-amber-500 shrink-0' : 'text-amber-500 shrink-0'} />
-                <span className="truncate">Mes favoris</span>
-                <span className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full border shrink-0 ${
-                  currentMainView === 'favorites'
-                    ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-                }`}>
-                  {totalFavoritesCount}
-                </span>
+                <Star size={14} className={currentMainView === 'favorites' ? 'text-amber-500 fill-amber-500 shrink-0' : 'text-amber-500 shrink-0'} />
+                <span className="truncate">Favoris</span>
               </div>
+              <span className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded leading-none shrink-0 ${
+                currentMainView === 'favorites'
+                  ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+                  : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }`}>
+                {totalFavoritesCount}
+              </span>
             </button>
 
-            {/* 3. Bouton encadré : Master Hub (Zone A) */}
+            {/* 3. Master HUB */}
             <button
               type="button"
               onClick={() => {
@@ -704,46 +714,52 @@ export default function App() {
                   setSidebarOpen(false);
                 }
               }}
-              className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
-                currentMainView === 'hub' || selectedLeague.id === 'TICKETS'
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 shadow-xs font-bold'
-                  : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+              aria-current={isHubActive ? 'page' : undefined}
+              className={`w-full h-9 lg:h-[34px] flex items-center px-2.5 rounded-lg text-xs transition-colors text-left border ${
+                isHubActive
+                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold'
+                  : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
               }`}
-              aria-label="Accéder au Master Hub"
-              title="Master Hub (Tickets & Sélections TITANIUM)"
+              aria-label="Master Hub"
+              title="Master HUB (Tickets & Sélections TITANIUM)"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Trophy size={15} className="text-emerald-500 shrink-0" />
-                <span className="truncate">Master Hub</span>
+                <Trophy size={14} className="text-emerald-500 shrink-0" />
+                <span className="truncate">Master HUB</span>
               </div>
             </button>
 
-            {/* 4. Bouton encadré : Prediction Intelligence (WEB-013) */}
-            {piDatasets.advanced?.index && piDatasets.advanced.index?.schema_version !== 'pi_light_web_index/1.0' && <button
-              type="button"
-              onClick={() => {
-                setCurrentMainView('prediction_intelligence');
-                setSelectedMatch(null);
-                if (window.innerWidth < 1024) {
-                  setSidebarOpen(false);
-                }
-              }}
-              className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
-                currentMainView === 'prediction_intelligence'
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 shadow-xs font-bold'
-                  : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
-              }`}
-              aria-label="Accéder à Prediction Intelligence"
-              title="Prediction Intelligence (Analyst V1)"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <Brain size={15} className="text-emerald-500 shrink-0" />
-                <span className="truncate">Prediction Intelligence</span>
-              </div>
-            </button>}
-            {piDatasets.advanced?.error && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence : {piDatasets.advanced.error}</div>}
-            {piDatasets.advanced?.index?.schema_version === 'pi_light_web_index/1.0' && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence Advanced : index Light au mauvais emplacement.</div>}
-            {piDatasets.light?.index && (
+            {/* 4. PI Advanced */}
+            {hasPiAdvanced && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentMainView('prediction_intelligence');
+                  setSelectedMatch(null);
+                  if (window.innerWidth < 1024) {
+                    setSidebarOpen(false);
+                  }
+                }}
+                aria-current={currentMainView === 'prediction_intelligence' ? 'page' : undefined}
+                className={`w-full h-9 lg:h-[34px] flex items-center px-2.5 rounded-lg text-xs transition-colors text-left border ${
+                  currentMainView === 'prediction_intelligence'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold'
+                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                }`}
+                aria-label="Accéder à PI Advanced"
+                title="Prediction Intelligence Advanced (Analyst)"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <BrainCircuit size={14} className="text-emerald-500 shrink-0" />
+                  <span className="truncate">PI Advanced</span>
+                </div>
+              </button>
+            )}
+            {piDatasets.advanced?.error && <div role="alert" className="text-xs text-rose-500 px-2">Prediction Intelligence : {piDatasets.advanced.error}</div>}
+            {piDatasets.advanced?.index?.schema_version === 'pi_light_web_index/1.0' && <div role="alert" className="text-xs text-rose-500 px-2">Prediction Intelligence Advanced : index Light au mauvais emplacement.</div>}
+
+            {/* 5. PI Light */}
+            {hasPiLight && (
               <button
                 type="button"
                 onClick={() => {
@@ -753,39 +769,39 @@ export default function App() {
                     setSidebarOpen(false);
                   }
                 }}
-                className={`w-full min-h-[44px] flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border ${
-                  currentMainView === 'prediction_intelligence_light'
-                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 shadow-xs font-bold'
-                    : 'bg-white/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
-                }`}
-                aria-label="Accéder à Prediction Intelligence Light"
                 aria-current={currentMainView === 'prediction_intelligence_light' ? 'page' : undefined}
+                className={`w-full h-9 lg:h-[34px] flex items-center px-2.5 rounded-lg text-xs transition-colors text-left border ${
+                  currentMainView === 'prediction_intelligence_light'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold'
+                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                }`}
+                aria-label="Accéder à PI Light"
                 title="Prediction Intelligence Light (P3)"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Brain size={15} className="text-emerald-500 shrink-0" />
-                  <span className="truncate">Prediction Intelligence Light</span>
+                  <Zap size={14} className="text-emerald-500 shrink-0" />
+                  <span className="truncate">PI Light</span>
                 </div>
               </button>
             )}
-            {piDatasets.light?.error && <div role="alert" className="text-xs text-rose-500">Prediction Intelligence Light : {piDatasets.light.error}</div>}
+            {piDatasets.light?.error && <div role="alert" className="text-xs text-rose-500 px-2">Prediction Intelligence Light : {piDatasets.light.error}</div>}
           </nav>
 
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5 px-2">Matrices Actives</div>
-          <nav className="flex flex-col gap-1.5">
+          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 px-2">Matrices Actives</div>
+          <nav className="flex flex-col gap-1">
             {/* Categorized League Groups */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {groupedLeagues.map(group => {
                 const isSelectedInGroup = currentMainView === 'matrix' && group.leagues.some(l => l.id === selectedLeague.id);
                 const isCollapsed = Boolean(collapsedGroups[group.id]) && !isSelectedInGroup;
                 const groupMatchCount = group.leagues.reduce((acc, l) => acc + (leagueMatchCounts[l.code] || 0), 0);
 
                 return (
-                  <div key={group.id} className="flex flex-col rounded-xl overflow-hidden border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/50 dark:bg-slate-900/40">
+                  <div key={group.id} className="flex flex-col rounded-lg overflow-hidden border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/50 dark:bg-slate-900/40">
                     <button
                       type="button"
                       onClick={() => setCollapsedGroups(prev => ({ ...prev, [group.id]: !isCollapsed }))}
-                      className="flex items-center justify-between px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors bg-slate-100/50 dark:bg-slate-800/30"
+                      className="flex items-center justify-between px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors bg-slate-100/50 dark:bg-slate-800/30"
                       title={group.description}
                       aria-expanded={!isCollapsed}
                     >
@@ -799,7 +815,7 @@ export default function App() {
                     </button>
 
                     {!isCollapsed && (
-                      <div className="flex flex-col gap-1 p-1.5 pt-1">
+                      <div className="flex flex-col gap-0.5 p-1">
                         {group.leagues.map(league => {
                           const mCount = leagueMatchCounts[league.code] || 0;
                           const displayName = getLeagueDisplayName(league.name || league.code);
@@ -818,13 +834,13 @@ export default function App() {
                               }}
                               title={countryLabel ? `${displayName} (${countryLabel})` : displayName}
                               className={`
-                                flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all text-left
+                                flex items-center justify-between px-2 py-1.5 min-h-[34px] rounded-md text-xs transition-colors text-left border
                                 ${currentMainView === 'matrix' && selectedLeague.id === league.id
-                                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold border border-emerald-500/30 shadow-2xs'
-                                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-200 font-medium'}
+                                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border-emerald-500/30'
+                                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-200 font-medium'}
                               `}
                             >
-                              <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="flex items-center gap-2 min-w-0">
                                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                                   <LeagueLogo league={league.code || league.name} size="sm" />
                                 </div>
@@ -837,7 +853,7 @@ export default function App() {
                                   )}
                                 </div>
                               </div>
-                              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 shrink-0 ml-2">
+                              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 shrink-0 ml-2 leading-none">
                                 {mCount}
                               </span>
                             </button>
@@ -852,7 +868,7 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+        <div className="px-3 py-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1 shrink-0">
           <div className="flex items-center gap-2 text-[10px] text-slate-500 font-mono">
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
             SYSTÈME EN LIGNE
@@ -869,23 +885,23 @@ export default function App() {
           transition-all duration-300 ease-out transform
           ${headerVisible && lastScrollY.current > 200 ? 'translate-y-0' : '-translate-y-full'}
         `}>
-          <div className="h-16 flex items-center justify-between px-2.5 sm:px-4 gap-2">
-             <div className="flex items-center gap-2 shrink-0">
+          <div className="h-14 flex items-center justify-between px-2.5 sm:px-3.5 gap-1.5">
+             <div className="flex items-center gap-1.5 shrink-0">
                 <button
-                  className="text-slate-500 dark:text-slate-400 p-2 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
+                  className="h-9 w-9 flex items-center justify-center text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
                   onClick={() => setSidebarOpen(true)}
                   aria-label="Menu"
                 >
-                  <Menu size={18} />
+                  <Menu size={16} />
                 </button>
                 <div className="hidden sm:flex flex-col">
-                  <h1 className="font-bold text-xs text-slate-900 dark:text-slate-100 tracking-tight">ColdBetdrox</h1>
-                  <p className="text-[8px] text-emerald-500 font-mono tracking-widest uppercase">Live Matrix</p>
+                  <h1 className="font-bold text-xs text-slate-900 dark:text-slate-100 tracking-tight leading-tight">ColdBetdrox</h1>
+                  <p className="text-[8px] text-emerald-500 font-mono tracking-widest uppercase leading-tight">Live Matrix</p>
                 </div>
              </div>
 
-             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {(currentMainView !== 'matrix' || selectedLeague.id === 'TICKETS') && (
+             <div className="flex items-center gap-1.5 shrink-0">
+                {!isMatrixView && (
                   <button
                     type="button"
                     onClick={() => {
@@ -895,9 +911,9 @@ export default function App() {
                       }
                       setSidebarOpen(false);
                     }}
-                    className="min-h-[44px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 transition-colors"
+                    className="h-9 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 transition-colors"
                   >
-                    ← Matchs
+                    ← Matrice ({sessionData?.matches?.length || 0})
                   </button>
                 )}
                 <button
@@ -907,17 +923,18 @@ export default function App() {
                     setSelectedMatch(null);
                     setSidebarOpen(false);
                   }}
-                  className={`min-h-[44px] flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${
+                  aria-current={currentMainView === 'favorites' ? 'page' : undefined}
+                  className={`h-9 flex items-center gap-1 px-2 rounded-lg text-[11px] font-semibold uppercase tracking-wide border transition-colors ${
                     currentMainView === 'favorites'
-                      ? 'bg-amber-500 border-amber-400 text-white shadow-[0_0_12px_rgba(245,158,11,0.4)]'
-                      : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
+                      ? 'bg-amber-500 border-amber-400 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-300'
                   }`}
                   aria-label="Mes favoris"
                 >
-                  <Star size={13} className={currentMainView === 'favorites' ? 'fill-white text-white' : 'text-amber-500'} />
+                  <Star size={14} className={currentMainView === 'favorites' ? 'fill-white text-white' : 'text-amber-500'} />
                   <span>FAV</span>
-                  <span className={`text-[9px] font-mono font-bold px-1 rounded-full ${
-                    currentMainView === 'favorites' ? 'bg-white/20 text-white' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+                  <span className={`text-[9px] font-mono font-bold px-1 rounded ${
+                    currentMainView === 'favorites' ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                   }`}>
                     {totalFavoritesCount}
                   </span>
@@ -930,17 +947,18 @@ export default function App() {
                     setSelectedMatch(null);
                     setSidebarOpen(false);
                   }}
-                  className={`min-h-[44px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${
-                    currentMainView === 'hub' || selectedLeague.id === 'TICKETS'
-                      ? 'bg-emerald-600 border-emerald-500 text-white shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-                      : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
+                  aria-current={isHubActive ? 'page' : undefined}
+                  className={`h-9 flex items-center gap-1 px-2 rounded-lg text-[11px] font-semibold uppercase tracking-wide border transition-colors ${
+                    isHubActive
+                      ? 'bg-emerald-600 border-emerald-500 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-300'
                   }`}
                   aria-label="Master Hub"
                 >
-                  <Trophy size={14} className={selectedLeague.id === 'TICKETS' || currentMainView === 'hub' ? 'animate-bounce' : ''} />
+                  <Trophy size={14} className={isHubActive ? 'text-white' : 'text-emerald-500'} />
                   <span>HUB</span>
                 </button>
-                {currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS' && (
+                {isMatrixView && (
                   <>
                     <BatchDateBar
                       availableDates={availableDates}
@@ -952,114 +970,107 @@ export default function App() {
                     />
                     <button
                       type="button"
-                      className="text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 p-2 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
+                      className="h-9 w-9 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
                       onClick={() => {
                         mobileSearchInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         mobileSearchInputRef.current?.focus();
                       }}
                       aria-label="Recherche"
                     >
-                      <Search size={18} />
+                      <Search size={15} />
                     </button>
                   </>
                 )}
                 <button
                   onClick={toggleTheme}
-                  className="text-slate-500 dark:text-slate-400 p-2 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
+                  className="h-9 w-9 flex items-center justify-center text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200/80 dark:border-slate-700/80"
                   aria-label="Thème"
                 >
-                  {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                  {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
                 </button>
              </div>
           </div>
         </div>
 
         {/* Static Header Section (Scrolls naturally) */}
-        <header className="relative z-40 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <header className="relative z-40 shrink-0 bg-white dark:bg-slate-900 transition-colors duration-300">
           {/* Desktop Header & Mobile Static Top Part */}
           <div className="border-b border-slate-200 dark:border-slate-800">
-            <div className="h-16 flex items-center justify-between px-2.5 sm:px-4 lg:px-6 gap-2 sm:gap-4">
-              <div className="flex items-center gap-2 lg:gap-4 shrink-0">
+            <div className="h-14 lg:h-[49px] flex items-center justify-between px-2.5 sm:px-3.5 lg:px-4 gap-1.5 lg:gap-2">
+              <div className="flex items-center gap-1.5 shrink-0">
                     <button
-                      className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors bg-white dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      className="h-9 w-9 lg:h-8 lg:w-8 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 flex items-center justify-center"
                       onClick={() => setSidebarOpen(!sidebarOpen)}
                       aria-label="Basculer le menu"
                     >
-                      <Menu size={18} />
+                      <Menu size={15} />
                     </button>
                     {selectedLeague.id !== 'TICKETS' && (
                       <button
-                        className="hidden lg:flex text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors bg-slate-50 dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm min-w-[44px] min-h-[44px] items-center justify-center"
+                        className="hidden lg:flex h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors bg-slate-50/70 dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 items-center justify-center"
                         onClick={() => setMatchListOpen(!matchListOpen)}
                         aria-label="Basculer la liste des matchs"
                       >
-                        {matchListOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
+                        {matchListOpen ? <PanelLeftClose size={15} /> : <PanelLeftOpen size={15} />}
                       </button>
                     )}
-                    <div className="hidden xl:flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-widest bg-slate-50 dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800">
-                      <Activity size={12} className="text-emerald-600 dark:text-emerald-500" />
-                      <span>Engine <span className="text-emerald-600 dark:text-emerald-400 font-mono ml-1">ACTIVE</span></span>
+                    <div
+                      className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-slate-200/70 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/50 text-[10px] font-mono uppercase tracking-wider shrink-0"
+                      title={error ? `Erreur moteur : ${error}` : loading ? 'Chargement de la session TITANIUM' : 'Moteur TITANIUM actif'}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          error
+                            ? 'bg-rose-500'
+                            : loading
+                              ? 'bg-amber-500 animate-pulse'
+                              : 'bg-emerald-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <Activity
+                        size={12}
+                        className={
+                          error
+                            ? 'text-rose-500 shrink-0'
+                            : loading
+                              ? 'text-amber-500 shrink-0'
+                              : 'text-emerald-600 dark:text-emerald-400 shrink-0'
+                        }
+                      />
+                      <span className="text-slate-500 dark:text-slate-400">ENGINE</span>
+                      <span
+                        className={`font-semibold ${
+                          error
+                            ? 'text-rose-600 dark:text-rose-400'
+                            : loading
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-emerald-600 dark:text-emerald-400'
+                        }`}
+                      >
+                        {error ? 'ERROR' : loading ? 'SYNC' : 'ACTIVE'}
+                      </span>
                     </div>
                   </div>
 
                   {/* Desktop Integrated Navigation (Hidden on Mobile) */}
-                  {currentMainView === 'favorites' ? (
-                    <div className="hidden lg:flex flex-1 items-center gap-3 min-w-0">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-700 dark:text-amber-400">
-                        <Star size={14} className="text-amber-500 fill-amber-500" />
-                        <span>ESPACE PERSONNEL • MES FAVORIS ({totalFavoritesCount})</span>
-                      </div>
+                  {!isMatrixView ? (
+                    <div className="hidden lg:flex flex-1 items-center gap-1.5 min-w-0">
                       <button
                         type="button"
                         onClick={() => {
                           setCurrentMainView('matrix');
                           if (selectedLeague.id === 'TICKETS') setSelectedLeague(availableLeagues[0] || ALL_LEAGUES_DEFAULT);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
+                        className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11px] font-semibold bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 transition-colors shrink-0"
+                        title="Retourner à la Matrice des matchs"
                       >
-                        <span>← Retour à la Matrice ({sessionData?.matches?.length || 0} matchs)</span>
-                      </button>
-                    </div>
-                  ) : currentMainView === 'prediction_intelligence' || currentMainView === 'prediction_intelligence_light' ? (
-                    <div className="hidden lg:flex flex-1 items-center gap-3 min-w-0">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                        <Brain size={14} className="text-emerald-500" />
-                        <span>
-                          {currentMainView === 'prediction_intelligence_light'
-                            ? 'PREDICTION INTELLIGENCE LIGHT • P3'
-                            : 'PREDICTION INTELLIGENCE • ANALYST'}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCurrentMainView('matrix');
-                          if (selectedLeague.id === 'TICKETS') setSelectedLeague(availableLeagues[0] || ALL_LEAGUES_DEFAULT);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
-                      >
-                        <span>← Retour à la Matrice ({sessionData?.matches?.length || 0} matchs)</span>
-                      </button>
-                    </div>
-                  ) : selectedLeague.id === 'TICKETS' || currentMainView === 'hub' ? (
-                    <div className="hidden lg:flex flex-1 items-center gap-3 min-w-0">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                        <Trophy size={14} className="text-emerald-500" />
-                        <span>MASTER HUB • TICKETS & SÉLECTIONS TITANIUM</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCurrentMainView('matrix');
-                          setSelectedLeague(availableLeagues[0] || ALL_LEAGUES_DEFAULT);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
-                      >
-                        <span>← Retour à la Matrice ({sessionData?.matches?.length || 0} matchs)</span>
+                        <span aria-hidden="true">←</span>
+                        <span>Matrice ({sessionData?.matches?.length || 0})</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="hidden lg:flex flex-1 items-center gap-2 sm:gap-3 min-w-0">
+                    <div className="hidden lg:flex flex-1 items-center gap-1.5 min-w-0">
                       {/* BatchDateBar (Position Historique Préservée) */}
                       <BatchDateBar
                         availableDates={availableDates}
@@ -1069,19 +1080,19 @@ export default function App() {
                         totalMatchesCount={leagueMatches.length}
                       />
 
-                      <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 shrink-0" />
+                      <div className="h-4 w-px bg-slate-200/80 dark:bg-slate-800 shrink-0" />
 
-                      {/* Filtres Rapides : Mode direct (4 boutons) ou Mode compact (« Signaux ») */}
+                      {/* Filtres Rapides : Mode direct ou Mode compact (« Signaux ») */}
                       {shouldUseCompactSignals ? (
                         <div className="relative" ref={signalsDropdownRef}>
                           <button
                             ref={signalsTriggerBtnRef}
                             type="button"
                             onClick={() => setIsSignalsDropdownOpen(prev => !prev)}
-                            className={`min-h-[44px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                            className={`h-8 flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors ${
                               activeSignalsCount > 0
-                                ? 'bg-purple-600 border-purple-500 text-white shadow-xs'
-                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                                ? 'bg-purple-600 border-purple-500 text-white'
+                                : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                             }`}
                             aria-expanded={isSignalsDropdownOpen}
                             aria-haspopup="true"
@@ -1090,16 +1101,16 @@ export default function App() {
                             <Zap size={14} className={activeSignalsCount > 0 ? 'text-white' : 'text-purple-500'} />
                             <span>Signaux</span>
                             {activeSignalsCount > 0 && (
-                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-white/25 text-white font-black">
+                              <span className="px-1 rounded-full text-[9px] font-mono bg-white/25 text-white font-bold leading-tight">
                                 {activeSignalsCount}
                               </span>
                             )}
                             <ChevronDown size={12} className={`transition-transform duration-150 ${isSignalsDropdownOpen ? 'rotate-180' : ''}`} />
                           </button>
 
-                          {/* Popover Liste des 4 Signaux */}
+                          {/* Popover Liste des Signaux */}
                           {isSignalsDropdownOpen && (
-                            <div role="menu" className="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-2 z-50 space-y-1 animate-in fade-in zoom-in-95 duration-150">
+                            <div role="menu" className="absolute left-0 top-full mt-1.5 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-2 z-50 space-y-1 animate-in fade-in zoom-in-95 duration-150">
                               <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                                 <span>Signaux Moteur</span>
                                 <span>{activeSignalsCount} actif{activeSignalsCount > 1 ? 's' : ''}</span>
@@ -1112,7 +1123,7 @@ export default function App() {
                                   onClick={sig.toggle}
                                   disabled={sig.disabled}
                                   title={sig.title || sig.longLabel}
-                                  className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left ${
+                                  className={`w-full min-h-[36px] flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors text-left ${
                                     sig.disabled
                                       ? 'opacity-40 cursor-not-allowed text-slate-400'
                                       : sig.active
@@ -1141,12 +1152,12 @@ export default function App() {
                               onClick={sig.toggle}
                               disabled={sig.disabled}
                               title={sig.title || sig.longLabel}
-                              className={`min-h-[44px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 transition-all ${
+                              className={`h-8 flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-semibold border shrink-0 transition-colors ${
                                 sig.disabled
-                                  ? 'opacity-40 cursor-not-allowed bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
+                                  ? 'opacity-40 cursor-not-allowed bg-slate-50 dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-400'
                                   : sig.active
                                     ? sig.activeDirectClass
-                                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                                    : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                               }`}
                             >
                               {sig.icon}
@@ -1159,8 +1170,8 @@ export default function App() {
                     </div>
                   )}
 
-                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
-                    {(currentMainView !== 'matrix' || selectedLeague.id === 'TICKETS') && (
+                  <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                    {!isMatrixView && (
                       <button
                         type="button"
                         onClick={() => {
@@ -1169,36 +1180,156 @@ export default function App() {
                             setSelectedLeague(availableLeagues[0] || ALL_LEAGUES_DEFAULT);
                           }
                         }}
-                        className="min-h-[44px] lg:hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 transition-colors"
+                        className="h-9 lg:hidden px-2 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 transition-colors"
                       >
-                        ← Matchs
+                        ← Matrice ({sessionData?.matches?.length || 0})
                       </button>
                     )}
 
-                    {/* 1. Bouton FILTRES (Adjacent à FAV et HUB) */}
-                    {currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS' && (
+                    {/* Outils contextuels Matrix */}
+                    {isMatrixView && (
+                      <>
+                        {/* FILTRES */}
+                        <button
+                          type="button"
+                          onClick={() => setIsFilterDrawerOpen(true)}
+                          className={`h-9 lg:h-8 min-w-[36px] lg:min-w-0 flex items-center justify-center gap-1.5 px-2 lg:px-2.5 rounded-lg text-[11px] font-semibold border transition-colors ${
+                            activeFiltersCount > 0
+                              ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600'
+                              : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                          }`}
+                          title="Ouvrir les dimensions analytiques (Filtres avancés)"
+                          aria-label="Filtres avancés"
+                        >
+                          <Filter size={14} className={activeFiltersCount > 0 ? 'text-slate-700 dark:text-slate-200' : 'text-slate-500 dark:text-slate-400'} />
+                          <span className="hidden sm:inline lg:hidden xl:inline">FILTRES</span>
+                          {activeFiltersCount > 0 && (
+                            <span className="px-1 rounded-full text-[9px] font-mono bg-emerald-500 text-white font-bold leading-tight">
+                              {activeFiltersCount}
+                            </span>
+                          )}
+                        </button>
+
+                        {/* Mobile BatchDateBar */}
+                        <div className="lg:hidden">
+                          <BatchDateBar
+                            availableDates={availableDates}
+                            selectedDate={selectedDate}
+                            onSelectDate={setSelectedDate}
+                            dateCounts={dateCounts}
+                            totalMatchesCount={leagueMatches.length}
+                            isMobile={true}
+                          />
+                        </div>
+
+                        {/* Recherche Repliable (Desktop uniquement) */}
+                        <div className="hidden lg:block relative" ref={searchContainerRef}>
+                          <button
+                            ref={searchTriggerBtnRef}
+                            type="button"
+                            onClick={() => setSearchPopoverOpen(prev => !prev)}
+                            className={`h-8 w-8 flex items-center justify-center rounded-lg border transition-colors relative ${
+                              searchQuery.trim() !== '' || searchPopoverOpen
+                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/40'
+                                : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                            }`}
+                            aria-label="Rechercher une équipe"
+                            aria-expanded={searchPopoverOpen}
+                            title={searchQuery.trim() ? `Recherche active : "${searchQuery}"` : "Rechercher une équipe"}
+                          >
+                            <Search size={15} />
+                            {searchQuery.trim() !== '' && (
+                              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900 animate-pulse" />
+                            )}
+                          </button>
+
+                          {/* Popover ancré */}
+                          {searchPopoverOpen && (
+                            <div className="fixed left-3 right-3 top-[60px] max-w-[340px] mx-auto sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-72 md:w-80 sm:max-w-[calc(100vw-24px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                              <div className="relative flex items-center">
+                                <Search size={15} className="absolute left-3 text-slate-400 dark:text-slate-500" />
+                                <input
+                                  ref={searchInputRef}
+                                  type="text"
+                                  placeholder="Chercher une équipe..."
+                                  value={searchQuery}
+                                  onChange={(e) => setSearchQuery(e.target.value)}
+                                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg py-2 pl-9 pr-8 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all font-mono"
+                                />
+                                {searchQuery && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setSearchQuery('');
+                                      searchInputRef.current?.focus();
+                                    }}
+                                    className="absolute right-2 p-1 text-slate-400 hover:text-rose-500 transition-colors"
+                                    aria-label="Effacer la recherche"
+                                  >
+                                    <X size={14} />
+                                  </button>
+                                )}
+                              </div>
+                              <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-400 font-mono">
+                                <span>Touche Esc pour fermer</span>
+                                {searchQuery && (
+                                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                                    {filteredMatches.length} match{filteredMatches.length > 1 ? 's' : ''}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="hidden lg:block h-4 w-px bg-slate-200/80 dark:bg-slate-800 shrink-0" />
+                      </>
+                    )}
+
+                    {/* Accès permanents : PI Advanced & PI Light */}
+                    {hasPiAdvanced && (
                       <button
                         type="button"
-                        onClick={() => setIsFilterDrawerOpen(true)}
-                        className={`min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                          activeFiltersCount > 0
-                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 shadow-xs'
-                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        onClick={() => {
+                          setCurrentMainView('prediction_intelligence');
+                          setSelectedMatch(null);
+                          if (window.innerWidth < 1024) setSidebarOpen(false);
+                        }}
+                        aria-current={currentMainView === 'prediction_intelligence' ? 'page' : undefined}
+                        className={`hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors shrink-0 ${
+                          currentMainView === 'prediction_intelligence'
+                            ? 'bg-emerald-600 border-emerald-500 text-white'
+                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                         }`}
-                        title="Ouvrir les dimensions analytiques (Filtres avancés)"
-                        aria-label="Filtres avancés"
+                        title="Prediction Intelligence Advanced (Analyst)"
                       >
-                        <Filter size={14} className={activeFiltersCount > 0 ? 'text-slate-700 dark:text-slate-200' : 'text-slate-500 dark:text-slate-400'} />
-                        <span className="hidden sm:inline">FILTRES</span>
-                        {activeFiltersCount > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-emerald-500 text-white font-black">
-                            {activeFiltersCount}
-                          </span>
-                        )}
+                        <BrainCircuit size={14} className={currentMainView === 'prediction_intelligence' ? 'text-white shrink-0' : 'text-emerald-500 shrink-0'} />
+                        <span>PI Advanced</span>
                       </button>
                     )}
 
-                    {/* 2. Bouton MES FAVORIS */}
+                    {hasPiLight && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrentMainView('prediction_intelligence_light');
+                          setSelectedMatch(null);
+                          if (window.innerWidth < 1024) setSidebarOpen(false);
+                        }}
+                        aria-current={currentMainView === 'prediction_intelligence_light' ? 'page' : undefined}
+                        className={`hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors shrink-0 ${
+                          currentMainView === 'prediction_intelligence_light'
+                            ? 'bg-emerald-600 border-emerald-500 text-white'
+                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                        }`}
+                        title="Prediction Intelligence Light (P3)"
+                      >
+                        <Zap size={14} className={currentMainView === 'prediction_intelligence_light' ? 'text-white shrink-0' : 'text-emerald-500 shrink-0'} />
+                        <span>PI Light</span>
+                      </button>
+                    )}
+
+                    {/* FAV */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1206,17 +1337,18 @@ export default function App() {
                         setSelectedMatch(null);
                         if (window.innerWidth < 1024) setSidebarOpen(false);
                       }}
-                      className={`min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-all ${
+                      aria-current={currentMainView === 'favorites' ? 'page' : undefined}
+                      className={`h-9 lg:h-8 min-w-[36px] lg:min-w-0 flex items-center justify-center gap-1.5 px-2 lg:px-2.5 rounded-lg text-[11px] font-semibold uppercase tracking-wide border transition-colors shrink-0 ${
                         currentMainView === 'favorites'
-                          ? 'bg-amber-500 border-amber-400 text-white shadow-xs'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-400/50'
+                          ? 'bg-amber-500 border-amber-400 text-white'
+                          : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-400/50'
                       }`}
-                      title={`Mes favoris (${totalFavoritesCount} enregistrés)`}
+                      title={`Favoris (${totalFavoritesCount} enregistrés)`}
                       aria-label={`Mes favoris (${totalFavoritesCount})`}
                     >
-                      <Star size={14} className={currentMainView === 'favorites' ? 'fill-white text-white' : 'text-amber-500 fill-amber-500'} />
+                      <Star size={14} className={currentMainView === 'favorites' ? 'fill-white text-white shrink-0' : 'text-amber-500 fill-amber-500 shrink-0'} />
                       <span className="hidden sm:inline">FAV</span>
-                      <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                      <span className={`text-[10px] font-mono font-bold px-1 rounded leading-tight ${
                         currentMainView === 'favorites'
                           ? 'bg-white/25 text-white'
                           : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
@@ -1225,7 +1357,7 @@ export default function App() {
                       </span>
                     </button>
 
-                    {/* 3. Bouton MASTER HUB */}
+                    {/* HUB */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1234,102 +1366,29 @@ export default function App() {
                         setSelectedMatch(null);
                         if (window.innerWidth < 1024) setSidebarOpen(false);
                       }}
-                      className={`min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-all ${
-                        currentMainView === 'hub' || selectedLeague.id === 'TICKETS'
-                          ? 'bg-emerald-600 border-emerald-500 text-white shadow-xs'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50'
+                      aria-current={isHubActive ? 'page' : undefined}
+                      className={`h-9 lg:h-8 min-w-[36px] lg:min-w-0 flex items-center justify-center gap-1.5 px-2 lg:px-2.5 rounded-lg text-[11px] font-semibold uppercase tracking-wide border transition-colors shrink-0 ${
+                        isHubActive
+                          ? 'bg-emerald-600 border-emerald-500 text-white'
+                          : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50'
                       }`}
-                      title="Master Hub (Tickets & Sélections TITANIUM)"
+                      title="Master HUB (Tickets & Sélections TITANIUM)"
                       aria-label="Master Hub"
                     >
-                      <Trophy size={14} className={selectedLeague.id === 'TICKETS' || currentMainView === 'hub' ? 'text-white' : 'text-emerald-500'} />
+                      <Trophy size={14} className={isHubActive ? 'text-white shrink-0' : 'text-emerald-500 shrink-0'} />
                       <span className="hidden sm:inline">HUB</span>
                     </button>
 
-                    {/* 4. Mobile BatchDateBar (affiché sur mobile quand non-tickets) */}
-                    {currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS' && (
-                      <div className="lg:hidden">
-                        <BatchDateBar
-                          availableDates={availableDates}
-                          selectedDate={selectedDate}
-                          onSelectDate={setSelectedDate}
-                          dateCounts={dateCounts}
-                          totalMatchesCount={leagueMatches.length}
-                          isMobile={true}
-                        />
-                      </div>
-                    )}
+                    <div className="hidden lg:block h-4 w-px bg-slate-200/80 dark:bg-slate-800 shrink-0" />
 
-                    {/* 5. Recherche Repliable (Icône Loupe avec Popover Ancré - Desktop uniquement) */}
-                    {currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS' && (
-                      <div className="hidden lg:block relative" ref={searchContainerRef}>
-                        <button
-                          ref={searchTriggerBtnRef}
-                          type="button"
-                          onClick={() => setSearchPopoverOpen(prev => !prev)}
-                          className={`w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border transition-all relative ${
-                            searchQuery.trim() !== '' || searchPopoverOpen
-                              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-xs'
-                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
-                          }`}
-                          aria-label="Rechercher une équipe"
-                          aria-expanded={searchPopoverOpen}
-                          title={searchQuery.trim() ? `Recherche active : "${searchQuery}"` : "Rechercher une équipe"}
-                        >
-                          <Search size={16} />
-                          {searchQuery.trim() !== '' && (
-                            <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900 animate-pulse" />
-                          )}
-                        </button>
-
-                        {/* Popover ancré */}
-                        {searchPopoverOpen && (
-                          <div className="fixed left-3 right-3 top-[68px] max-w-[340px] mx-auto sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72 md:w-80 sm:max-w-[calc(100vw-24px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
-                            <div className="relative flex items-center">
-                              <Search size={15} className="absolute left-3 text-slate-400 dark:text-slate-500" />
-                              <input
-                                ref={searchInputRef}
-                                type="text"
-                                placeholder="Chercher une équipe..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl py-2 pl-9 pr-8 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all font-mono"
-                              />
-                              {searchQuery && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setSearchQuery('');
-                                    searchInputRef.current?.focus();
-                                  }}
-                                  className="absolute right-2 p-1 text-slate-400 hover:text-rose-500 transition-colors"
-                                  aria-label="Effacer la recherche"
-                                >
-                                  <X size={14} />
-                                </button>
-                              )}
-                            </div>
-                            <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-400 font-mono">
-                              <span>Touche Esc pour fermer</span>
-                              {searchQuery && (
-                                <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                                  {filteredMatches.length} match{filteredMatches.length > 1 ? 's' : ''}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* 6. Thème Toggle */}
+                    {/* Thème Toggle */}
                     <button
                       type="button"
                       onClick={toggleTheme}
-                      className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs"
+                      className="h-9 w-9 lg:h-8 lg:w-8 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors bg-white dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shrink-0"
                       aria-label="Changer de thème"
                     >
-                      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+                      {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
                     </button>
                   </div>
             </div>
