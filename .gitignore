@@ -28,3 +28,6 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+
+# Oversized local diagnostic dataset (>100 MB GitHub limit, not yet consumed by Web)
+public/data/titanium_v2/series_v9_diagnostic/contextual_series_evidence.json
