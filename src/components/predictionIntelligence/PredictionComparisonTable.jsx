@@ -142,12 +142,32 @@ function H2hDominanceCell({ probability, sectionKind, entityOrSide, homeTeam, aw
         ? `P(AWAY >= HOME) : complément non strict de P(HOME > AWAY) — ${awayTeam || 'Extérieur'} >= ${homeTeam || 'Domicile'} (${indicator.percentText})`
         : `P(HOME > AWAY) indisponible (${homeTeam || 'Domicile'} vs ${awayTeam || 'Extérieur'})`;
 
+  const isMatchTotal = sectionKind === 'MATCH_TOTAL';
+  const clampedPct = hasProb ? Math.min(100, Math.max(0, indicator.probability * 100)) : 0;
+
   return (
     <div
       className="flex flex-col items-center justify-center gap-0.5 max-w-[64px] mx-auto leading-none"
       title={tooltip}
     >
-      <span className={`w-3 h-3 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+      {isMatchTotal ? (
+        <div
+          className={`relative w-[42px] h-[4px] rounded-full overflow-hidden shrink-0 ${
+            hasProb ? 'bg-slate-200 dark:bg-slate-700/80' : 'bg-slate-300 dark:bg-slate-600/80'
+          }`}
+          aria-hidden="true"
+        >
+          {hasProb && (
+            <div
+              className={`h-full rounded-full ${dotClass}`}
+              style={{ width: `${clampedPct.toFixed(1)}%` }}
+            />
+          )}
+          <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-slate-400/80 dark:bg-slate-300/60" />
+        </div>
+      ) : (
+        <span className={`w-3 h-3 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+      )}
       <span
         className="font-mono tabular-nums text-[10px] font-normal text-slate-400 leading-none whitespace-nowrap text-center"
       >

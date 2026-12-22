@@ -309,9 +309,14 @@ try {
     assert.ok(html.split(awayPct).length - 1 >= 4, `Attendu >= 4 occurrences de ${awayPct} (AWAY desktop+mobile)`);
     assert.ok(html.includes('P(HOME &gt; AWAY)'), 'Infobulle HOME > AWAY attendue');
     assert.ok(html.includes('P(AWAY &gt;= HOME)'), 'Infobulle AWAY >= HOME attendue');
-    assert.ok(html.includes('bg-amber-400'), 'Pastille jaune attendue pour 45% <= p <= 55%');
+    assert.ok(html.includes('bg-amber-400'), 'Pastille jaune attendue dans TEAM_STATS_* / H2H_STATS pour 45% <= p <= 55%');
+    assert.ok(html.includes('w-3 h-3 rounded-full'), 'Pastille 12x12 px conservée hors MATCH_TOTAL');
+    assert.ok(html.includes('w-[42px] h-[4px]'), 'Mini-barre 42x4 px attendue dans MATCH_TOTAL');
+    assert.ok(!html.includes('bg-sky-500/80'), 'Le remplissage bleu statique doit être supprimé');
+    assert.ok(html.includes('h-full rounded-full bg-amber-400'), 'Couleur dynamique de resolveH2hDisplayIndicator attendue sur la mini-barre MATCH_TOTAL');
+    assert.ok(html.includes('left-1/2 -translate-x-1/2 w-px'), 'Repère vertical à 50 % attendu dans MATCH_TOTAL');
     if (throwsRow && !h2hHomeDominanceByMatchId.get(match0.match_id)?.has('THROWS')) {
-      assert.ok(html.includes('bg-slate-400'), 'Pastille grise attendue si H2H THROWS indisponible');
+      assert.ok(html.includes('bg-slate-300 dark:bg-slate-600/80'), 'Barre grise attendue si H2H THROWS indisponible dans MATCH_TOTAL');
       assert.ok(html.includes('P(HOME &gt; AWAY) indisponible'));
     }
     assert.ok(html.includes('sout.') && html.includes('frag.'), 'Format compact sout. · frag. conservé hors Series counts');
