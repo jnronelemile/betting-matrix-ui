@@ -24,9 +24,12 @@ import {
   getTierBadgeMeta,
   getSeriesBadgeMeta,
   getAlignmentSummaryMeta,
+  getAnalyticalEvidenceSummary,
   groupPredictionsForComparison,
   mapTierToAnalyticalTone,
-  mapAlignmentToOperationalTone
+  mapAlignmentToOperationalTone,
+  resolveH2hDisplayIndicator,
+  resolveH2hHomeDominanceProbability
 } from '../../utils/predictionIntelligencePresentation';
 import {
   PiAnalyticalBadge,
@@ -98,8 +101,15 @@ const COVERAGE_VARIANT = {
   OUTSIDE_SCOPE: 'default'
 };
 
+const ENGINE_RANK_SECTION_KINDS = new Set([
+  'MATCH_TOTAL',
+  'H2H_STATS',
+  'TEAM_STATS_HOME',
+  'TEAM_STATS_AWAY'
+]);
+
 function resolveMatchEngineRank(sectionKind, matchId, item, engineRankByMatchId) {
-  if (sectionKind !== 'MATCH_TOTAL' || !engineRankByMatchId) return null;
+  if (!ENGINE_RANK_SECTION_KINDS.has(sectionKind) || !engineRankByMatchId) return null;
   const matchRankMap = engineRankByMatchId.get(matchId);
   if (!matchRankMap || !item?._statFamily) return null;
   const entry = matchRankMap.get(item._statFamily);
@@ -107,6 +117,44 @@ function resolveMatchEngineRank(sectionKind, matchId, item, engineRankByMatchId)
     return null;
   }
   return entry;
+}
+
+const H2H_DOT_COLOR_CLASS = {
+  green: 'bg-emerald-500',
+  yellow: 'bg-amber-400',
+  red: 'bg-rose-500',
+  gray: 'bg-slate-400 dark:bg-slate-500'
+};
+
+function H2hDominanceCell({ probability, sectionKind, entityOrSide, homeTeam, awayTeam }) {
+  const indicator = resolveH2hDisplayIndicator({
+    homeProbability: probability,
+    sectionKind,
+    entityOrSide
+  });
+  const dotClass = H2H_DOT_COLOR_CLASS[indicator.color] || H2H_DOT_COLOR_CLASS.gray;
+  const hasProb = indicator.probability !== null;
+
+  const tooltip =
+    indicator.mode === 'HOME_GT_AWAY'
+      ? `P(HOME > AWAY) : ${homeTeam || 'Domicile'} > ${awayTeam || 'Extérieur'} (${indicator.percentText})`
+      : indicator.mode === 'AWAY_GTE_HOME'
+        ? `P(AWAY >= HOME) : complément non strict de P(HOME > AWAY) — ${awayTeam || 'Extérieur'} >= ${homeTeam || 'Domicile'} (${indicator.percentText})`
+        : `P(HOME > AWAY) indisponible (${homeTeam || 'Domicile'} vs ${awayTeam || 'Extérieur'})`;
+
+  return (
+    <div
+      className="flex flex-col items-center justify-center gap-0.5 max-w-[64px] mx-auto leading-none"
+      title={tooltip}
+    >
+      <span className={`w-3 h-3 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+      <span
+        className="font-mono tabular-nums text-[10px] font-normal text-slate-400 leading-none whitespace-nowrap text-center"
+      >
+        {indicator.percentText}
+      </span>
+    </div>
+  );
 }
 
 function EngineRankCell({ rankEntry }) {
@@ -177,6 +225,7 @@ export function PredictionComparisonTable({
   singleMatchSelected = false,
   matchOverlaysByMatchId = null,
   engineRankByMatchId = null,
+  h2hHomeDominanceByMatchId = null,
   compact = false
 }) {
   const groupedMatches = useMemo(
@@ -192,9 +241,9 @@ export function PredictionComparisonTable({
     );
   }
 
-  const desktopGridWithRank = compact
-    ? 'md:grid-cols-[minmax(112px,1.25fr)_48px_minmax(66px,0.72fr)_minmax(58px,0.62fr)_minmax(106px,1.05fr)_minmax(66px,0.68fr)_minmax(108px,1.02fr)_14px] gap-1.5'
-    : 'md:grid-cols-[minmax(155px,1.4fr)_76px_minmax(92px,0.82fr)_minmax(84px,0.75fr)_minmax(142px,1.15fr)_minmax(90px,0.75fr)_minmax(140px,1.1fr)_20px] gap-2.5';
+  const desktopGridWithRankAndH2h = compact
+    ? 'md:grid-cols-[minmax(104px,1.15fr)_44px_58px_minmax(58px,0.62fr)_minmax(54px,0.58fr)_minmax(98px,0.98fr)_minmax(60px,0.64fr)_minmax(98px,0.96fr)_14px] gap-1.5'
+    : 'md:grid-cols-[minmax(145px,1.35fr)_68px_64px_minmax(82px,0.75fr)_minmax(76px,0.7fr)_minmax(130px,1.1fr)_minmax(84px,0.72fr)_minmax(132px,1.05fr)_20px] gap-2';
   const desktopGridNoRank = compact
     ? 'md:grid-cols-[minmax(124px,1.35fr)_minmax(68px,0.75fr)_minmax(60px,0.65fr)_minmax(112px,1.1fr)_minmax(70px,0.72fr)_minmax(116px,1.08fr)_14px] gap-1.5'
     : 'md:grid-cols-[minmax(175px,1.5fr)_minmax(96px,0.85fr)_minmax(88px,0.78fr)_minmax(150px,1.2fr)_minmax(96px,0.78fr)_minmax(150px,1.15fr)_20px] gap-2.5';
@@ -279,12 +328,13 @@ export function PredictionComparisonTable({
               </div>
             )}
 
-            {/* Sous-sections distinctes : MATCH TOTAL (avec Rang moteur), H2H, TEAM STATS, CLASSIQUES (sans colonne vide) */}
+            {/* Sous-sections distinctes : MATCH TOTAL, H2H, TEAM STATS (Rang moteur + H2H %), CLASSIQUES */}
             <div className="flex flex-col divide-y divide-[var(--pi-border-subtle)]">
               {matchGroup.sections.map((section) => {
                 const theme = SECTION_THEME[section.kind] || SECTION_THEME.CLASSIC;
-                const hasEngineRankCol = section.kind === 'MATCH_TOTAL';
-                const sectionGridClass = hasEngineRankCol ? desktopGridWithRank : desktopGridNoRank;
+                const hasEngineRankCol = ENGINE_RANK_SECTION_KINDS.has(section.kind);
+                const hasH2hDominanceCol = ENGINE_RANK_SECTION_KINDS.has(section.kind);
+                const sectionGridClass = hasEngineRankCol ? desktopGridWithRankAndH2h : desktopGridNoRank;
 
                 return (
                   <div key={section.id}>
@@ -309,13 +359,24 @@ export function PredictionComparisonTable({
                     >
                       <div>Marché / Cible</div>
                       {hasEngineRankCol && (
-                        <div className="text-center leading-tight" title="Classement descriptif des familles MATCH TOTAL selon les probabilités sources OVER du moteur">
+                        <div
+                          className="text-center leading-tight"
+                          title="Classement descriptif natif des familles statistiques du match selon les probabilités sources OVER du moteur"
+                        >
                           Rang moteur
+                        </div>
+                      )}
+                      {hasH2hDominanceCol && (
+                        <div
+                          className="text-center leading-tight"
+                          title={`HOME : P(HOME > AWAY) · AWAY : P(AWAY >= HOME) (${matchGroup.homeTeam || 'Domicile'} vs ${matchGroup.awayTeam || 'Extérieur'})`}
+                        >
+                          H2H %
                         </div>
                       )}
                       <div>Dir. &amp; Ligne</div>
                       <div className="text-right">Prob. native</div>
-                      <div>Soutien</div>
+                      <div title="Appréciation qualitative non calibrée">Soutien</div>
                       <div>Series</div>
                       <div>Post-Inférence</div>
                       <div />
@@ -339,6 +400,53 @@ export function PredictionComparisonTable({
                         const opsTone = mapAlignmentToOperationalTone(postInf.alignment_category, postInf.in_choix_finaux);
                         const supCount = item.supporting_mechanisms?.length || 0;
                         const fragCount = item.fragilities_and_contradictions?.length || 0;
+                        const evSum = getAnalyticalEvidenceSummary({
+                          supportProfile: item.epistemic_breakdown?.analytical_support_profile,
+                          seriesEvidence: item.series_evidence,
+                          supportingMechanisms: item.supporting_mechanisms,
+                          fragilities: item.fragilities_and_contradictions
+                        });
+                        const h2hProbFromMap = hasH2hDominanceCol
+                          ? h2hHomeDominanceByMatchId?.get(matchGroup.matchId)?.get(item._statFamily)
+                          : undefined;
+                        const h2hHomeProb = hasH2hDominanceCol
+                          ? typeof h2hProbFromMap === 'number' && Number.isFinite(h2hProbFromMap)
+                            ? h2hProbFromMap
+                            : resolveH2hHomeDominanceProbability(item).probability
+                          : null;
+
+                        // Ligne 2 compacte (2 à 3 petits compteurs max), distinguant strictement contextes Series et mécanismes textuels
+                        const supportCompactCounters = evSum.seriesCounts
+                          ? [
+                              `${evSum.seriesCounts.favorable ?? '—'} fav.`,
+                              `${evSum.seriesCounts.unfavorable ?? '—'} déf.`,
+                              ...(fragCount > 0
+                                ? [`${fragCount} frag.`]
+                                : evSum.seriesCounts.neutral !== null && evSum.seriesCounts.neutral > 0
+                                  ? [`${evSum.seriesCounts.neutral} neu.`]
+                                  : [])
+                            ]
+                          : [
+                              `${evSum.hasTextualMechanismsArray ? evSum.textualMechanismsCount : '—'} sout.`,
+                              `${evSum.hasFragilitiesArray ? evSum.fragilitiesCount : '—'} frag.`
+                            ];
+                        const supportCompactLine = supportCompactCounters.join(' · ');
+
+                        const seriesCountsTitle = evSum.seriesCounts
+                          ? `Contextes Series — Favorable : ${evSum.seriesCounts.favorable ?? 'absent'}, Neutre : ${evSum.seriesCounts.neutral ?? 'absent'}, Défavorable : ${evSum.seriesCounts.unfavorable ?? 'absent'}, Manquant : ${evSum.seriesCounts.missing ?? 'absent'}`
+                          : '';
+                        const proofTitleParts = [
+                          `Soutien modèle (model_support) : ${evSum.modelSupport === null ? 'absent' : String(evSum.modelSupport)}`,
+                          seriesCountsTitle || null,
+                          evSum.hasTextualMechanismsArray ? `Mécanismes textuels (supporting_mechanisms) : ${supCount}` : 'Mécanismes textuels : absent',
+                          evSum.hasFragilitiesArray ? `Fragilités listées : ${fragCount}` : 'Fragilités listées : absent',
+                          evSum.documentedFragility !== null ? `documented_fragility : ${String(evSum.documentedFragility)}` : null,
+                          evSum.seriesDirectionalConflict === true ? 'Conflit directionnel Series actif' : null,
+                          evSum.counterSignalsCount > 0 ? `Contre-signaux : ${evSum.counterSignalsCount}` : null,
+                          evSum.limitationsCount > 0 ? `Limitations : ${evSum.limitationsCount}` : null,
+                          evSum.hasSeriesProof ? 'Preuve Series exacte disponible' : null
+                        ].filter(Boolean);
+                        const proofTooltip = proofTitleParts.join(' · ');
                         const isSelected = selectedPredictionKey === item.prediction_key;
                         const isFocused = focusedPredictionKey === item.prediction_key;
                         const hasRelay = Boolean(item.series_evidence?.fe_relay);
@@ -387,6 +495,16 @@ export function PredictionComparisonTable({
                                 </div>
                               )}
 
+                              {hasH2hDominanceCol && (
+                                <H2hDominanceCell
+                                  probability={h2hHomeProb}
+                                  sectionKind={section.kind}
+                                  entityOrSide={item.entity_or_side}
+                                  homeTeam={matchGroup.homeTeam}
+                                  awayTeam={matchGroup.awayTeam}
+                                />
+                              )}
+
                               <div className="font-mono text-[11px] font-semibold text-[var(--pi-text-secondary)] truncate">
                                 {item.direction}{item.line !== null && item.line !== undefined ? ` ${item.line}` : ''}
                               </div>
@@ -399,7 +517,7 @@ export function PredictionComparisonTable({
                                 {plainProbText}
                               </div>
 
-                              {/* Soutien qualitatif (typographie sobre sans badge encombrant) */}
+                              {/* Soutien qualitatif compact (badge qualitatif + 2-3 compteurs max) */}
                               <div className="min-w-0 flex flex-col gap-0.5">
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <span
@@ -415,8 +533,11 @@ export function PredictionComparisonTable({
                                     {tierMeta.label}
                                   </span>
                                 </div>
-                                <span className="text-[10px] font-mono text-[var(--pi-text-muted)] truncate">
-                                  {supCount} sout. · {fragCount} frag.
+                                <span
+                                  className="text-[10px] font-mono text-[var(--pi-text-muted)] truncate"
+                                  title={proofTooltip}
+                                >
+                                  {supportCompactLine}
                                 </span>
                               </div>
 
@@ -434,6 +555,14 @@ export function PredictionComparisonTable({
                                     title="Relais DATASET_TEAMS_AGG_L5 disponible"
                                   >
                                     · L5
+                                  </span>
+                                )}
+                                {!hasRelay && evSum.hasSeriesProof && (
+                                  <span
+                                    className="text-[9.5px] font-mono text-[var(--pi-text-muted)] shrink-0"
+                                    title="Preuve Series exacte (series_proof) disponible"
+                                  >
+                                    · Preuve
                                   </span>
                                 )}
                               </div>
@@ -528,9 +657,21 @@ export function PredictionComparisonTable({
                                 >
                                   {tierMeta.label}
                                 </span>
-                                <span className="font-mono text-[var(--pi-text-muted)]">
-                                  {supCount} sout. · {fragCount} frag.
+                                <span
+                                  className="font-mono text-[var(--pi-text-muted)]"
+                                  title={proofTooltip}
+                                >
+                                  {supportCompactLine}
                                 </span>
+                                {hasH2hDominanceCol && (
+                                  <H2hDominanceCell
+                                    probability={h2hHomeProb}
+                                    sectionKind={section.kind}
+                                    entityOrSide={item.entity_or_side}
+                                    homeTeam={matchGroup.homeTeam}
+                                    awayTeam={matchGroup.awayTeam}
+                                  />
+                                )}
                                 <span
                                   className="font-semibold"
                                   style={{ color: SERIES_TEXT_COLOR[seriesState] || 'var(--pi-text-muted)' }}

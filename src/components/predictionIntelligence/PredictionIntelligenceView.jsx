@@ -36,6 +36,7 @@ import {
 import {
   buildActiveFilterChips,
   buildLeagueEngineRankMap,
+  buildLeagueH2hHomeDominanceMap,
   groupPredictionsForComparison,
   parseMatchupTeams
 } from '../../utils/predictionIntelligencePresentation';
@@ -672,6 +673,12 @@ export function PredictionIntelligenceView({
   // Classement descriptif natif « Rang moteur » des 4 familles MATCH TOTAL (calculé sur les matchs complets : invariant aux filtres)
   const engineRankByMatchId = useMemo(
     () => buildLeagueEngineRankMap(leagueMatches),
+    [leagueMatches]
+  );
+
+  // Probabilités natives H2H P(HOME > AWAY) indexées par match_id + statFamily (invariant aux filtres)
+  const h2hHomeDominanceByMatchId = useMemo(
+    () => buildLeagueH2hHomeDominanceMap(leagueMatches),
     [leagueMatches]
   );
 
@@ -1850,6 +1857,7 @@ export function PredictionIntelligenceView({
                   singleMatchSelected={filters.matchId !== 'ALL'}
                   matchOverlaysByMatchId={matchOverlaysByMatchId}
                   engineRankByMatchId={engineRankByMatchId}
+                  h2hHomeDominanceByMatchId={h2hHomeDominanceByMatchId}
                 />
               </div>
 
@@ -1912,6 +1920,7 @@ export function PredictionIntelligenceView({
               singleMatchSelected={filters.matchId !== 'ALL'}
               matchOverlaysByMatchId={matchOverlaysByMatchId}
               engineRankByMatchId={engineRankByMatchId}
+              h2hHomeDominanceByMatchId={h2hHomeDominanceByMatchId}
             />
           )}
 

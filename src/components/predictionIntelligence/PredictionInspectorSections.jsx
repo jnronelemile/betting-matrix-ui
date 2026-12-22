@@ -25,6 +25,7 @@ import {
   formatRecentValues,
   buildSeriesDiagnosticTableModel,
   buildFeRelayComparisonModel,
+  getAnalyticalEvidenceSummary,
   mapTierToAnalyticalTone,
   mapAlignmentToOperationalTone,
   deduplicateExactStrings,
@@ -235,14 +236,329 @@ export function InspectorPrimaryBlock({ norm, summaryPayload = null, onInspectIn
 }
 
 /**
- * Niveau 2 — Explication analytique : Mécanismes de soutien & Fragilités (déduplication exacte uniquement).
+ * Synthèse partagée PI Advanced / PI Light des champs de `analytical_support_profile` / `analyst_python`.
+ * Préserve strictement la distinction entre absent (null/undefined), vide ([]), false et true.
+ * Ne fusionne jamais `documented_fragility: false` avec une absence de limitations.
+ */
+export function AnalyticalSupportProfileSummary({
+  supportProfile = null,
+  seriesStateFallback = null,
+  compact = false
+}) {
+  if (!supportProfile || typeof supportProfile !== 'object') return null;
+
+  const summary = getAnalyticalEvidenceSummary({
+    supportProfile,
+    seriesEvidence: seriesStateFallback ? { signal_state: seriesStateFallback } : null
+  });
+  const seriesMeta = summary.seriesState ? getSeriesBadgeMeta(summary.seriesState) : null;
+  const counterSignals = deduplicateExactStrings(
+    Array.isArray(supportProfile.counter_signals) ? supportProfile.counter_signals : []
+  );
+  const limitations = deduplicateExactStrings(
+    Array.isArray(supportProfile.limitations) ? supportProfile.limitations : []
+  );
+
+  return (
+    <div className="flex flex-col gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <PiAnalyticalBadge
+          tone={
+            summary.modelSupport === true
+              ? 'strong'
+              : summary.modelSupport === false
+                ? 'contradicted'
+                : 'insufficient'
+          }
+          title={`model_support = ${summary.modelSupport === null ? 'absent' : String(summary.modelSupport)}`}
+          className={compact ? 'text-[10px]' : ''}
+        >
+          Modèle : {summary.modelSupport === true ? 'Oui' : summary.modelSupport === false ? 'Non' : 'Absent'}
+        </PiAnalyticalBadge>
+
+        {seriesMeta ? (
+          <span
+            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${seriesMeta.className}`}
+            title={`series_state = ${summary.seriesState}`}
+          >
+            Series : {seriesMeta.label}
+          </span>
+        ) : (
+          <PiAnalyticalBadge tone="insufficient" className={compact ? 'text-[10px]' : ''}>
+            Series : Absent
+          </PiAnalyticalBadge>
+        )}
+
+        {summary.documentedFragility !== null && (
+          <PiAnalyticalBadge
+            tone={summary.documentedFragility ? 'fragile' : 'insufficient'}
+            title={
+              summary.documentedFragility
+                ? 'documented_fragility = true'
+                : 'documented_fragility = false (ne signifie pas absence absolue de limitations ou de contre-signaux)'
+            }
+            className={compact ? 'text-[10px]' : ''}
+          >
+            Fragilité doc. : {summary.documentedFragility ? 'Oui' : 'Non'}
+          </PiAnalyticalBadge>
+        )}
+
+        {summary.seriesDirectionalConflict === true && (
+          <PiWarningBadge title="series_directional_conflict = true">
+            Conflit directionnel Series
+          </PiWarningBadge>
+        )}
+
+        {summary.parameterAvailability && (
+          <span
+            className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono text-[10px] text-[var(--pi-text-secondary)]"
+            title={`parameter_availability = ${summary.parameterAvailability}`}
+          >
+            {summary.parameterAvailability}
+          </span>
+        )}
+      </div>
+
+      {summary.rationale && (
+        <p className="text-[11.5px] leading-relaxed text-[var(--pi-text-primary)]">
+          {summary.rationale}
+        </p>
+      )}
+
+      {counterSignals.length > 0 && (
+        <div className="rounded border border-rose-500/30 bg-rose-500/5 p-2 space-y-1">
+          <div className="text-[10px] font-bold uppercase text-rose-700 dark:text-rose-300">
+            Contre-signaux ({counterSignals.length})
+          </div>
+          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[var(--pi-text-secondary)]">
+            {counterSignals.map((sig, i) => (
+              <li key={i}>{sig}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {limitations.length > 0 && (
+        <div className="rounded border border-amber-500/30 bg-amber-500/5 p-2 space-y-1">
+          <div className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">
+            Limitations documentées ({limitations.length})
+          </div>
+          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[var(--pi-text-secondary)]">
+            {limitations.map((lim, i) => (
+              <li key={i}>{lim}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {summary.dependencyNote && (
+        <p className="text-[10.5px] text-[var(--pi-text-muted)] italic leading-snug">
+          {summary.dependencyNote}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Tableau partagé PI Advanced / PI Light des preuves Series exactes (`series_proof`).
+ */
+export function SeriesProofTable({ seriesProof }) {
+  if (!seriesProof || typeof seriesProof !== 'object') return null;
+
+  const home = seriesProof.sides?.home || null;
+  const away = seriesProof.sides?.away || null;
+  const pOverText =
+    typeof seriesProof.p_over === 'number' && Number.isFinite(seriesProof.p_over)
+      ? formatPlainProbabilityPercent(seriesProof.p_over)
+      : '—';
+
+  const sideRows = [
+    { id: 'home', label: 'Domicile', data: home },
+    { id: 'away', label: 'Extérieur', data: away }
+  ].filter((r) => r.data);
+
+  return (
+    <div className="overflow-x-auto rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)] text-[10.5px]">
+      <div className="px-2.5 py-1.5 bg-[var(--pi-bg-table-head)] border-b border-[var(--pi-border-subtle)] flex flex-wrap items-center justify-between gap-1.5">
+        <span className="font-bold uppercase tracking-wider text-[9.5px] text-[var(--pi-text-secondary)]">
+          Preuve Series ({seriesProof.scope || '—'} · {seriesProof.family || '—'})
+        </span>
+        <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">
+          {seriesProof.status || '—'}
+          {seriesProof.evidence_mode ? ` · ${seriesProof.evidence_mode}` : ''}
+        </span>
+      </div>
+
+      <div className="px-2.5 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[10px] text-[var(--pi-text-secondary)] border-b border-[var(--pi-border-subtle)]">
+        <span>Réf. : <strong className="text-[var(--pi-text-primary)]">{formatNullableField(seriesProof.reference)}</strong></span>
+        <span>Ligne : <strong className="text-[var(--pi-text-primary)]">{formatNullableField(seriesProof.line)}</strong></span>
+        <span>P(Over) : <strong className="text-[var(--pi-text-primary)]">{pOverText}</strong></span>
+      </div>
+
+      {sideRows.length > 0 && (
+        <table className="w-full text-left border-collapse font-mono">
+          <thead>
+            <tr className="pi-table-head text-[9.5px] font-bold uppercase tracking-wider">
+              <th className="py-1 px-2">Côté</th>
+              <th className="py-1 px-2 text-right">Over / Under</th>
+              <th className="py-1 px-2 text-right">Obs.</th>
+              <th className="py-1 px-2">Tendance</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--pi-border-subtle)]">
+            {sideRows.map(({ id, label, data }) => (
+              <tr key={id}>
+                <td className="py-1 px-2 font-sans font-semibold text-[var(--pi-text-primary)]">{label}</td>
+                <td className="py-1 px-2 text-right text-[var(--pi-text-primary)]">
+                  {formatNullableField(data.counts?.over)} / {formatNullableField(data.counts?.under)}
+                </td>
+                <td className="py-1 px-2 text-right text-[var(--pi-text-muted)]">
+                  {formatNullableField(data.observations)}
+                </td>
+                <td className="py-1 px-2 font-sans text-[var(--pi-text-secondary)]">
+                  {data.trend?.direction
+                    ? `${data.trend.direction} (${formatNullableField(data.trend.successes)}/${formatNullableField(data.trend.window)})`
+                    : data.reason || '—'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Tableau partagé du contexte de ligne L5 (`l5_line_context`).
+ */
+export function L5LineContextTable({ l5LineContext }) {
+  if (!l5LineContext || typeof l5LineContext !== 'object') return null;
+
+  const rows = [
+    { id: 'for', label: 'Équipe (Pour L5)', data: l5LineContext.team_l5_for },
+    { id: 'conceded', label: 'Adversaire (Concédé L5)', data: l5LineContext.opponent_l5_conceded }
+  ].filter((r) => r.data && typeof r.data === 'object');
+
+  if (rows.length === 0) return null;
+
+  return (
+    <div className="overflow-x-auto rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)] text-[10.5px]">
+      <div className="px-2.5 py-1.5 bg-[var(--pi-bg-table-head)] border-b border-[var(--pi-border-subtle)] flex items-center justify-between gap-2">
+        <span className="font-bold uppercase tracking-wider text-[9.5px] text-[var(--pi-text-secondary)]">
+          Contexte L5 ligne
+        </span>
+        {rows[0].data.source && (
+          <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">{rows[0].data.source}</span>
+        )}
+      </div>
+      <table className="w-full text-left border-collapse font-mono">
+        <thead>
+          <tr className="pi-table-head text-[9.5px] font-bold uppercase tracking-wider">
+            <th className="py-1 px-2">Série</th>
+            <th className="py-1 px-2 text-right">WMA</th>
+            <th className="py-1 px-2 text-right">Succès / Obs.</th>
+            <th className="py-1 px-2">Valeurs</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[var(--pi-border-subtle)]">
+          {rows.map(({ id, label, data }) => (
+            <tr key={id}>
+              <td className="py-1 px-2 font-sans font-semibold text-[var(--pi-text-primary)]">{label}</td>
+              <td className="py-1 px-2 text-right text-[var(--pi-text-primary)]">{formatMetricNum(data.wma)}</td>
+              <td className="py-1 px-2 text-right text-[var(--pi-text-secondary)]">
+                {formatNullableField(data.successes)} / {formatNullableField(data.observations)}
+              </td>
+              <td className="py-1 px-2 text-[var(--pi-text-muted)]">
+                {formatRecentValues(data.values)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * Carte partagée du contexte H2H (`h2h_context`).
+ */
+export function H2hContextCard({ h2hContext }) {
+  if (!h2hContext || typeof h2hContext !== 'object') return null;
+
+  const ev = h2hContext.evidence || {};
+  const contrasts = ev.contrasts || null;
+  const probText =
+    typeof h2hContext.home_probability === 'number' && Number.isFinite(h2hContext.home_probability)
+      ? formatPlainProbabilityPercent(h2hContext.home_probability)
+      : '—';
+
+  return (
+    <div className="rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)] p-2.5 flex flex-col gap-1.5 text-[10.5px]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <span className="font-bold uppercase tracking-wider text-[9.5px] text-[var(--pi-text-secondary)]">
+          Contexte H2H
+        </span>
+        <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">
+          {h2hContext.status || '—'}
+          {h2hContext.pit_status ? ` · ${h2hContext.pit_status}` : ''}
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[10px] text-[var(--pi-text-secondary)]">
+        <span>P(Dom.) : <strong className="text-[var(--pi-text-primary)]">{probText}</strong></span>
+        {h2hContext.probabilistic_stage && <span>Étape : {h2hContext.probabilistic_stage}</span>}
+        {ev.unique_observations !== undefined && (
+          <span>Obs. uniques : <strong className="text-[var(--pi-text-primary)]">{formatNullableField(ev.unique_observations)}</strong></span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1 font-mono text-[9.5px]">
+        {['v0', 'v1', 'v2', 'v3'].map((k) => {
+          const item = ev[k];
+          if (!item || typeof item !== 'object') return null;
+          return (
+            <span
+              key={k}
+              className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)]"
+            >
+              {k.toUpperCase()} : {item.state || '—'}
+            </span>
+          );
+        })}
+      </div>
+
+      {contrasts && (
+        <div className="font-mono text-[10px] text-[var(--pi-text-muted)]">
+          Contrastes : prod. {formatNullableField(contrasts.production)} · conc. {formatNullableField(contrasts.concession)} · dom. {formatNullableField(contrasts.dominance)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Niveau 2 — Explication analytique : Profil de soutien, Mécanismes de soutien & Fragilités (déduplication exacte uniquement).
  */
 export function InspectorMechanismsSection({ norm, twoColumns = false }) {
   const supporting = deduplicateExactStrings(norm.supportingMechanisms);
   const fragilities = deduplicateExactStrings(norm.fragilities);
 
   return (
-    <div className={twoColumns ? 'grid grid-cols-1 lg:grid-cols-2 gap-3' : 'flex flex-col gap-2.5'}>
+    <div className="flex flex-col gap-2.5">
+      {norm.supportProfile && Object.keys(norm.supportProfile).length > 0 && (
+        <PiDomainCard domain="det" title="Profil de soutien analytique (non calibré)">
+          <div className="p-3">
+            <AnalyticalSupportProfileSummary
+              supportProfile={norm.supportProfile}
+              seriesStateFallback={norm.seriesEvidence?.signal_state || null}
+            />
+          </div>
+        </PiDomainCard>
+      )}
+
+      <div className={twoColumns ? 'grid grid-cols-1 lg:grid-cols-2 gap-3' : 'flex flex-col gap-2.5'}>
       <PiDomainCard
         domain="det"
         title="Mécanismes de soutien"
@@ -308,6 +624,7 @@ export function InspectorMechanismsSection({ norm, twoColumns = false }) {
           )}
         </div>
       </PiDomainCard>
+      </div>
     </div>
   );
 }
@@ -437,6 +754,10 @@ export function InspectorSeriesAndRelaySection({ norm }) {
               </tbody>
             </table>
           </PiWell>
+        )}
+
+        {norm.supportProfile?.series_proof && (
+          <SeriesProofTable seriesProof={norm.supportProfile.series_proof} />
         )}
 
         {/* Tableau comparatif Relais L5 — Format 1 : Team Stats */}
@@ -1174,10 +1495,9 @@ export function InspectorTechnicalAccordion({ norm, showTechnical, onToggle }) {
             </div>
           )}
 
-          {norm.supportProfile.rationale && (
+          {norm.supportProfile?.disclaimer && (
             <div className="text-[11px] text-[var(--pi-text-muted)] pt-1 border-t border-[var(--pi-border-subtle)]">
-              <strong className="text-[var(--pi-text-secondary)]">Rationale qualitatif :</strong> {norm.supportProfile.rationale}
-              {norm.supportProfile.disclaimer ? ` — ${norm.supportProfile.disclaimer}` : ''}
+              <strong className="text-[var(--pi-text-secondary)]">Avertissement :</strong> {norm.supportProfile.disclaimer}
             </div>
           )}
         </PiWell>

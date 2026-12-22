@@ -149,6 +149,7 @@ export const INITIAL_PI_FILTERS = Object.freeze({
   line: 'ALL',
   qualitativeTier: 'ALL',
   qualitativeTiers: [],
+  modelSupport: 'ALL',
   probMin: null,
   probMax: null,
   minSupportingMechanisms: null,
@@ -1458,6 +1459,13 @@ export function filterPredictionItems(items, filters = INITIAL_PI_FILTERS, nowMs
     if (f.qualitativeTier !== 'ALL' && tier !== f.qualitativeTier) return false;
     if (Array.isArray(f.qualitativeTiers) && f.qualitativeTiers.length > 0 && !f.qualitativeTiers.includes(tier)) {
       return false;
+    }
+
+    if (f.modelSupport && f.modelSupport !== 'ALL') {
+      const ms = item.epistemic_breakdown?.analytical_support_profile?.model_support;
+      if (f.modelSupport === 'TRUE' && ms !== true) return false;
+      if (f.modelSupport === 'FALSE' && ms !== false) return false;
+      if (f.modelSupport === 'ABSENT' && ms !== undefined && ms !== null) return false;
     }
 
     const hasProbMin = f.probMin !== null && f.probMin !== undefined && Number.isFinite(Number(f.probMin));

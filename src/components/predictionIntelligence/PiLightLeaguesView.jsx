@@ -47,6 +47,12 @@ import {
   sortLightLeagueEvents
 } from '../../utils/piLightFilters';
 import { buildSeriesDiagnosticTableModel } from '../../utils/predictionIntelligencePresentation';
+import {
+  AnalyticalSupportProfileSummary,
+  H2hContextCard,
+  L5LineContextTable,
+  SeriesProofTable
+} from './PredictionInspectorSections';
 import { PiLightAnalyticalFiltersDrawer } from './PiLightAnalyticalFiltersDrawer';
 import { MatchSelectorPopover } from './PredictionSelectorsBar';
 import { TeamLogo } from '../../utils/teamLogos';
@@ -336,7 +342,7 @@ function PiLightEventInspector({
   const comparisons = (event.alternatives?.comparisons || []).map(cid => [cid, judgments?.comparisons?.[cid]]);
   const seriesTable = event.analyst_python?.series_contexts?.length
     ? buildSeriesDiagnosticTableModel({
-        signal_state: event.analyst_python?.series_signal_state || 'AVAILABLE',
+        signal_state: event.analyst_python?.series_state || 'MISSING_DATA',
         contexts: event.analyst_python.series_contexts
       })
     : null;
@@ -582,7 +588,7 @@ function PiLightEventInspector({
           </div>
 
           {event.analyst_python && (
-            <div className="flex flex-col gap-1.5 pt-2 border-t border-[var(--pi-border-subtle)]">
+            <div className="flex flex-col gap-2 pt-2 border-t border-[var(--pi-border-subtle)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--pi-dom-det)]">
                   Préqualification Python P0
@@ -592,36 +598,21 @@ function PiLightEventInspector({
                 </PiAnalyticalBadge>
               </div>
 
-              {event.analyst_python.rationale && (
-                <p className="text-[11.5px] leading-relaxed text-[var(--pi-text-primary)]">
-                  {event.analyst_python.rationale}
-                </p>
+              <AnalyticalSupportProfileSummary
+                supportProfile={event.analyst_python}
+                compact
+              />
+
+              {event.analyst_python.l5_line_context && (
+                <L5LineContextTable l5LineContext={event.analyst_python.l5_line_context} />
               )}
 
-              {Array.isArray(event.analyst_python.limitations) && event.analyst_python.limitations.length > 0 && (
-                <div className="rounded border border-amber-500/30 bg-amber-500/5 p-2 space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">
-                    Limitations documentées P0
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[var(--pi-text-secondary)]">
-                    {event.analyst_python.limitations.map((lim, i) => (
-                      <li key={i}>{lim}</li>
-                    ))}
-                  </ul>
-                </div>
+              {event.analyst_python.h2h_context && (
+                <H2hContextCard h2hContext={event.analyst_python.h2h_context} />
               )}
 
-              {Array.isArray(event.analyst_python.counter_signals) && event.analyst_python.counter_signals.length > 0 && (
-                <div className="rounded border border-rose-500/30 bg-rose-500/5 p-2 space-y-1">
-                  <div className="text-[10px] font-bold uppercase text-rose-700 dark:text-rose-300">
-                    Contre-signaux P0
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[var(--pi-text-secondary)]">
-                    {event.analyst_python.counter_signals.map((sig, i) => (
-                      <li key={i}>{sig}</li>
-                    ))}
-                  </ul>
-                </div>
+              {event.analyst_python.series_proof && (
+                <SeriesProofTable seriesProof={event.analyst_python.series_proof} />
               )}
 
               {seriesTable && seriesTable.contextRows.length > 0 && (

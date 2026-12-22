@@ -197,6 +197,208 @@ export function getAlignmentSummaryMeta(alignmentCategory, inValidatedPool = und
  * Normalise une prédiction issue soit d'un fichier ligue, soit d'un extrait de `run_summary.json`
  * pour l'affichage dans l'Inspecteur sans inventer ni recalculer de champs.
  */
+/**
+ * Synthèse strictement factuelle et non additive des preuves analytiques publiées.
+ * Préserve la distinction entre absent (null/undefined), vide ([]), false et numérique 0.
+ * Aucun score composite ni double comptage entre sources susceptibles de se recouvrir.
+ */
+export function getAnalyticalEvidenceSummary({
+  supportProfile = null,
+  seriesEvidence = null,
+  supportingMechanisms = undefined,
+  fragilities = undefined
+} = {}) {
+  const prof = supportProfile && typeof supportProfile === 'object' ? supportProfile : null;
+  const se = seriesEvidence && typeof seriesEvidence === 'object' ? seriesEvidence : null;
+
+  const modelSupport =
+    typeof prof?.model_support === 'boolean' ? prof.model_support : null;
+  const seriesState =
+    typeof prof?.series_state === 'string' && prof.series_state
+      ? prof.series_state
+      : typeof se?.signal_state === 'string' && se.signal_state
+        ? se.signal_state
+        : null;
+
+  const rawCounts = se?.counts;
+  const hasAnyCount =
+    rawCounts &&
+    typeof rawCounts === 'object' &&
+    ['favorable', 'neutral', 'unfavorable', 'missing'].some(
+      (k) => typeof rawCounts[k] === 'number' && Number.isFinite(rawCounts[k])
+    );
+  const seriesCounts = hasAnyCount
+    ? {
+        favorable: typeof rawCounts.favorable === 'number' && Number.isFinite(rawCounts.favorable) ? rawCounts.favorable : null,
+        neutral: typeof rawCounts.neutral === 'number' && Number.isFinite(rawCounts.neutral) ? rawCounts.neutral : null,
+        unfavorable: typeof rawCounts.unfavorable === 'number' && Number.isFinite(rawCounts.unfavorable) ? rawCounts.unfavorable : null,
+        missing: typeof rawCounts.missing === 'number' && Number.isFinite(rawCounts.missing) ? rawCounts.missing : null
+      }
+    : null;
+
+  const hasTextualMechanismsArray = Array.isArray(supportingMechanisms);
+  const textualMechanismsCount = hasTextualMechanismsArray ? supportingMechanisms.length : null;
+  const hasFragilitiesArray = Array.isArray(fragilities);
+  const fragilitiesCount = hasFragilitiesArray ? fragilities.length : null;
+
+  const documentedFragility =
+    typeof prof?.documented_fragility === 'boolean' ? prof.documented_fragility : null;
+  const seriesDirectionalConflict =
+    typeof prof?.series_directional_conflict === 'boolean' ? prof.series_directional_conflict : null;
+
+  const hasCounterSignalsArray = Array.isArray(prof?.counter_signals);
+  const counterSignalsCount = hasCounterSignalsArray ? prof.counter_signals.length : null;
+  const hasLimitationsArray = Array.isArray(prof?.limitations);
+  const limitationsCount = hasLimitationsArray ? prof.limitations.length : null;
+
+  const hasSeriesProof = Boolean(prof?.series_proof && typeof prof.series_proof === 'object');
+  const hasL5Context = Boolean(
+    prof?.l5_line_context &&
+      typeof prof.l5_line_context === 'object' &&
+      Object.keys(prof.l5_line_context).length > 0
+  );
+  const hasH2hContext = Boolean(
+    prof?.h2h_context &&
+      typeof prof.h2h_context === 'object' &&
+      Object.keys(prof.h2h_context).length > 0
+  );
+
+  const parameterAvailability =
+    typeof prof?.parameter_availability === 'string' && prof.parameter_availability
+      ? prof.parameter_availability
+      : null;
+
+  return {
+    modelSupport,
+    seriesState,
+    seriesCounts,
+    hasTextualMechanismsArray,
+    textualMechanismsCount,
+    hasFragilitiesArray,
+    fragilitiesCount,
+    documentedFragility,
+    seriesDirectionalConflict,
+    hasCounterSignalsArray,
+    counterSignalsCount,
+    hasLimitationsArray,
+    limitationsCount,
+    hasSeriesProof,
+    hasL5Context,
+    hasH2hContext,
+    parameterAvailability,
+    rationale: typeof prof?.rationale === 'string' && prof.rationale ? prof.rationale : null,
+    dependencyNote: typeof prof?.dependency_note === 'string' && prof.dependency_note ? prof.dependency_note : null,
+    disclaimer: typeof prof?.disclaimer === 'string' && prof.disclaimer ? prof.disclaimer : null
+  };
+}
+
+/**
+ * Résout strictement la probabilité native de domination volumétrique HOME > AWAY
+ * (`P(X_HOME > X_AWAY)`, issue de `Prop_Bets/PROP_HOME_MORE_*`) pour une prédiction H2H.
+ * Ne calcule jamais de complément (1 - P) et ne l'assimile jamais à la domination exclusive AWAY.
+ */
+export function resolveH2hHomeDominanceProbability(item) {
+  const fromVolDom = item?.series_evidence?.h2h_volume_dominance?.home_probability;
+  if (typeof fromVolDom === 'number' && Number.isFinite(fromVolDom)) {
+    return {
+      probability: fromVolDom,
+      source: 'series_evidence.h2h_volume_dominance.home_probability'
+    };
+  }
+  const fromCtx = item?.epistemic_breakdown?.analytical_support_profile?.h2h_context?.home_probability;
+  if (typeof fromCtx === 'number' && Number.isFinite(fromCtx)) {
+    return {
+      probability: fromCtx,
+      source: 'analytical_support_profile.h2h_context.home_probability'
+    };
+  }
+  return { probability: null, source: null };
+}
+
+const H2H_MARKET_TO_FAMILY = Object.freeze({
+  H2H_SHOTS: 'SHOTS',
+  H2H_SOT: 'SOT',
+  H2H_CORNERS: 'CORNERS',
+  H2H_THROWS: 'THROWS'
+});
+
+/**
+ * Indexe les probabilités natives H2H (`P(X_HOME > X_AWAY)`) par `match_id` puis `statFamily`
+ * (`SHOTS`, `SOT`, `CORNERS`, `THROWS` si publié) à partir des matchs déjà chargés en mémoire.
+ * Strictement invariant aux filtres actifs, aucun recalcul ni inversion de direction.
+ */
+export function buildLeagueH2hHomeDominanceMap(matches) {
+  const byMatchId = new Map();
+  if (!Array.isArray(matches)) return byMatchId;
+  for (const match of matches) {
+    if (!match?.match_id) continue;
+    const famMap = new Map();
+    const families = match?.market_families || {};
+    for (const famObj of Object.values(families)) {
+      const preds = Array.isArray(famObj)
+        ? famObj
+        : Array.isArray(famObj?.predictions)
+          ? famObj.predictions
+          : Object.values(famObj || {}).flatMap((v) => (Array.isArray(v) ? v : []));
+      for (const pred of preds) {
+        const fam = H2H_MARKET_TO_FAMILY[pred?.market];
+        if (!fam || famMap.has(fam)) continue;
+        const resolved = resolveH2hHomeDominanceProbability(pred);
+        if (typeof resolved.probability === 'number' && Number.isFinite(resolved.probability)) {
+          famMap.set(fam, resolved.probability);
+        }
+      }
+    }
+    if (famMap.size > 0) {
+      byMatchId.set(match.match_id, famMap);
+    }
+  }
+  return byMatchId;
+}
+
+/**
+ * Résout l'indicateur visuel `H2H %` (transformation purement informative pour l'affichage,
+ * sans jamais modifier les probabilités natives, qualifications ou décisions).
+ * - `TEAM_STATS_AWAY` ou `H2H_STATS` (`AWAY`) → `1 - p`, représentant `P(AWAY >= HOME)`.
+ * - `TEAM_STATS_HOME`, `MATCH_TOTAL` ou `H2H_STATS` (`HOME`) → `p = P(HOME > AWAY)`.
+ * Arrondi intermédiaire à 1e-6 pour éviter toute dérive flottante IEEE-754 aux bornes 45 % / 55 %.
+ */
+export function resolveH2hDisplayIndicator({
+  homeProbability,
+  sectionKind,
+  entityOrSide
+} = {}) {
+  if (typeof homeProbability !== 'number' || !Number.isFinite(homeProbability)) {
+    return {
+      probability: null,
+      mode: 'UNAVAILABLE',
+      color: 'gray',
+      percentText: '—'
+    };
+  }
+
+  const isAwayView =
+    sectionKind === 'TEAM_STATS_AWAY' ||
+    (sectionKind === 'H2H_STATS' && entityOrSide === 'AWAY');
+
+  const rawValue = isAwayView ? 1 - homeProbability : homeProbability;
+  const clamped = Math.min(1, Math.max(0, Math.round(rawValue * 1e6) / 1e6));
+
+  const color =
+    clamped > 0.55
+      ? 'green'
+      : clamped >= 0.45
+        ? 'yellow'
+        : 'red';
+
+  return {
+    probability: clamped,
+    mode: isAwayView ? 'AWAY_GTE_HOME' : 'HOME_GT_AWAY',
+    color,
+    percentText: formatPlainProbabilityPercent(clamped)
+  };
+}
+
 export function normalizeInspectorItem(item) {
   if (!item) return null;
   const isSummaryExtract = !item.epistemic_breakdown && ('qualitative_tier' in item || 'alignment_category' in item);
@@ -282,8 +484,12 @@ export const ANALYTICAL_FILTER_PRESETS = Object.freeze([
   {
     id: 'series_convergence',
     label: 'Convergence Series',
-    description: 'Signal Series favorable + au moins 1 mécanisme de soutien',
-    patch: { seriesSignalStates: ['FAVORABLE_SIGNAL'], minSupportingMechanisms: 1 }
+    description: 'model_support = true ET signal Series favorable (toutes familles, sans exiger supporting_mechanisms)',
+    patch: {
+      seriesSignalStates: ['FAVORABLE_SIGNAL'],
+      modelSupport: 'TRUE',
+      minSupportingMechanisms: null
+    }
   },
   {
     id: 'high_nominal_fragile',
@@ -535,6 +741,15 @@ export function buildActiveFilterChips(filters) {
       resetValue: []
     });
   }
+  if (f.modelSupport && f.modelSupport !== 'ALL') {
+    const msLabel =
+      f.modelSupport === 'TRUE'
+        ? 'Oui (true)'
+        : f.modelSupport === 'FALSE'
+          ? 'Non (false)'
+          : 'Absent';
+    chips.push({ key: 'modelSupport', label: `Soutien modèle : ${msLabel}`, resetValue: 'ALL' });
+  }
   if (f.probMin !== null && f.probMin !== undefined) {
     chips.push({ key: 'probMin', label: `Prob >= ${Math.round(Number(f.probMin) * 100)}%`, resetValue: null });
   }
@@ -542,7 +757,11 @@ export function buildActiveFilterChips(filters) {
     chips.push({ key: 'probMax', label: `Prob <= ${Math.round(Number(f.probMax) * 100)}%`, resetValue: null });
   }
   if (f.minSupportingMechanisms !== null && f.minSupportingMechanisms !== undefined) {
-    chips.push({ key: 'minSupportingMechanisms', label: `Soutien min : ${f.minSupportingMechanisms}`, resetValue: null });
+    chips.push({
+      key: 'minSupportingMechanisms',
+      label: `Mécanismes textuels min : ${f.minSupportingMechanisms}`,
+      resetValue: null
+    });
   }
   if (f.maxFragilities !== null && f.maxFragilities !== undefined) {
     chips.push({
@@ -668,6 +887,7 @@ export function countAdvancedActiveFilters(filters) {
   if (f.line !== 'ALL') count++;
   if (f.qualitativeTier !== 'ALL') count++;
   if (Array.isArray(f.qualitativeTiers) && f.qualitativeTiers.length > 0) count++;
+  if (f.modelSupport && f.modelSupport !== 'ALL') count++;
   if (f.probMin !== null && f.probMin !== undefined) count++;
   if (f.probMax !== null && f.probMax !== undefined) count++;
   if (f.minSupportingMechanisms !== null && f.minSupportingMechanisms !== undefined) count++;

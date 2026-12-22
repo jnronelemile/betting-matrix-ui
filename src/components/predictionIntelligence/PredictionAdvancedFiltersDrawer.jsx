@@ -156,6 +156,7 @@ export function PredictionAdvancedFiltersDrawer({
       support:
         (filters.qualitativeTier !== 'ALL' ? 1 : 0) +
         (filters.qualitativeTiers?.length > 0 ? 1 : 0) +
+        (filters.modelSupport && filters.modelSupport !== 'ALL' ? 1 : 0) +
         (filters.minSupportingMechanisms !== null && filters.minSupportingMechanisms !== undefined ? 1 : 0) +
         (filters.maxFragilities !== null && filters.maxFragilities !== undefined ? 1 : 0) +
         (String(filters.analyticalTextQuery || '').trim() ? 1 : 0),
@@ -566,15 +567,35 @@ export function PredictionAdvancedFiltersDrawer({
                   />
                 </DomainSection>
 
-                <DomainSection title="Seuils de mécanismes & fragilités">
+                <DomainSection
+                  title="Soutien du modèle (model_support)"
+                  subtitle="Critère contractuel transversal (utilisé par le preset Convergence Series avec FAVORABLE_SIGNAL)."
+                >
+                  <select
+                    aria-label="Filtrer par soutien du modèle"
+                    value={filters.modelSupport || 'ALL'}
+                    onChange={(e) => onChangeFilter('modelSupport', e.target.value)}
+                    className="pi-adv-input w-full sm:w-64"
+                  >
+                    <option value="ALL">Tous (oui, non et absent)</option>
+                    <option value="TRUE">Soutien modèle : Oui (true)</option>
+                    <option value="FALSE">Soutien modèle : Non (false)</option>
+                    <option value="ABSENT">Soutien modèle : Absent</option>
+                  </select>
+                </DomainSection>
+
+                <DomainSection
+                  title="Mécanismes textuels & fragilités"
+                  subtitle="Filtre indépendant sur les listes textuelles explicites (supporting_mechanisms est laissé vide sur team_statistical_markets)."
+                >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="flex flex-col gap-1 text-[10.5px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
-                      Mécanismes soutien min
+                      Mécanismes textuels min
                       <input
                         type="number"
                         min={0}
                         step={1}
-                        aria-label="Nombre minimal de mécanismes de soutien"
+                        aria-label="Nombre minimal de mécanismes textuels de soutien"
                         value={filters.minSupportingMechanisms ?? ''}
                         onChange={(e) => handleIntBoundChange('minSupportingMechanisms', e.target.value)}
                         placeholder="Ex: 1"
