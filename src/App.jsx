@@ -7,6 +7,8 @@ import { FavoritesView } from './components/favorites/FavoritesView';
 import { PredictionLightView } from './components/predictionIntelligence/PredictionLightView';
 import { discoverPiDatasets } from './utils/piLightLoader';
 import { PredictionIntelligenceView } from './components/predictionIntelligence/PredictionIntelligenceView';
+import { StatisticalIntelligenceView } from './components/statisticalIntelligence/StatisticalIntelligenceView';
+import { probeStatisticalIntelligenceIndex } from './utils/statisticalIntelligenceLoader';
 import { AdvancedFilterDrawer } from './components/filters/AdvancedFilterDrawer';
 import { BatchDateBar } from './components/filters/BatchDateBar';
 import { loadTitaniumV2Session, getLeagueReportUrl, cleanStr } from './utils/titaniumLoader';
@@ -51,14 +53,22 @@ export default function App() {
     totalMatchesCount,
     totalTicketsCount
   } = useFavorites();
-  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites' | 'prediction_intelligence' | 'prediction_intelligence_light'
+  const [currentMainView, setCurrentMainView] = useState('matrix'); // 'matrix' | 'hub' | 'favorites' | 'prediction_intelligence' | 'prediction_intelligence_light' | 'statistical_intelligence'
 
   const [piDatasets, setPiDatasets] = useState({ advanced: null, light: null });
+  const [ss3gDataset, setSs3gDataset] = useState(null);
   useEffect(() => {
     let active = true;
     discoverPiDatasets(undefined, (key, value) => {
       if (active) setPiDatasets(prev => ({ ...prev, [key]: value }));
     });
+    probeStatisticalIntelligenceIndex()
+      .then(index => {
+        if (active) setSs3gDataset(index ? { index } : null);
+      })
+      .catch(err => {
+        if (active) setSs3gDataset({ error: err.message });
+      });
     return () => { active = false; };
   }, []);
 
@@ -67,6 +77,7 @@ export default function App() {
     piDatasets.advanced.index?.schema_version !== 'pi_light_web_index/1.0'
   );
   const hasPiLight = Boolean(piDatasets.light?.index);
+  const hasStatisticalIntelligence = Boolean(ss3gDataset?.index);
   const isHubActive = currentMainView === 'hub' || (currentMainView === 'matrix' && selectedLeague.id === 'TICKETS');
   const isMatrixView = currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS';
 
@@ -785,6 +796,34 @@ export default function App() {
               </button>
             )}
             {piDatasets.light?.error && <div role="alert" className="text-xs text-rose-500 px-2">Prediction Intelligence Light : {piDatasets.light.error}</div>}
+
+            {/* 6. Statistical Intelligence (WEB-019) */}
+            {hasStatisticalIntelligence && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentMainView('statistical_intelligence');
+                  setSelectedMatch(null);
+                  if (window.innerWidth < 1024) {
+                    setSidebarOpen(false);
+                  }
+                }}
+                aria-current={currentMainView === 'statistical_intelligence' ? 'page' : undefined}
+                className={`w-full h-9 lg:h-[34px] flex items-center px-2.5 rounded-lg text-xs transition-colors text-left border ${
+                  currentMainView === 'statistical_intelligence'
+                    ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/30 font-semibold'
+                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                }`}
+                aria-label="Accéder à Statistical Intelligence"
+                title="Statistical Intelligence (SS-3G Shadow · WEB-019)"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <LineChart size={14} className="text-sky-500 shrink-0" />
+                  <span className="truncate">Stat. Intelligence</span>
+                </div>
+              </button>
+            )}
+            {ss3gDataset?.error && <div role="alert" className="text-xs text-rose-500 px-2">Statistical Intelligence : {ss3gDataset.error}</div>}
           </nav>
 
           <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 px-2">Matrices Actives</div>
@@ -1329,6 +1368,27 @@ export default function App() {
                       </button>
                     )}
 
+                    {hasStatisticalIntelligence && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrentMainView('statistical_intelligence');
+                          setSelectedMatch(null);
+                          if (window.innerWidth < 1024) setSidebarOpen(false);
+                        }}
+                        aria-current={currentMainView === 'statistical_intelligence' ? 'page' : undefined}
+                        className={`hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors shrink-0 ${
+                          currentMainView === 'statistical_intelligence'
+                            ? 'bg-sky-600 border-sky-500 text-white'
+                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                        }`}
+                        title="Statistical Intelligence (SS-3G Shadow · WEB-019)"
+                      >
+                        <LineChart size={14} className={currentMainView === 'statistical_intelligence' ? 'text-white shrink-0' : 'text-sky-500 shrink-0'} />
+                        <span>Stat. Intel</span>
+                      </button>
+                    )}
+
                     {/* FAV */}
                     <button
                       type="button"
@@ -1664,6 +1724,28 @@ export default function App() {
                 />
               </div>
             </>
+          ) : currentMainView === 'statistical_intelligence' ? (
+            <div className="flex-1 overflow-y-auto p-2 lg:p-3 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
+              {ss3gDataset?.error ? (
+                <div role="alert" className="text-sm text-rose-500">{ss3gDataset.error}</div>
+              ) : ss3gDataset?.index ? (
+                <StatisticalIntelligenceView
+                  index={ss3gDataset.index}
+                  coreSession={{
+                    loading,
+                    sessionId: sessionMetadata?.sessionId || null,
+                    runId: sessionMetadata?.runId || null,
+                    sourceMatrixSha256: sessionMetadata?.sourceMatrixSha256 || null
+                  }}
+                  coreMatches={sessionData?.matches || []}
+                  piLightIndex={piDatasets.light?.index || null}
+                  piAdvancedIndex={piDatasets.advanced?.index || null}
+                  tpiStatus={tpiSession?.status || null}
+                />
+              ) : (
+                <div role="status" className="text-sm text-slate-500">Dataset Statistical Intelligence indisponible.</div>
+              )}
+            </div>
           ) : currentMainView === 'prediction_intelligence_light' ? (
             <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:pt-4 lg:pb-10 lg:px-8 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
               {piDatasets.light?.error ? (
