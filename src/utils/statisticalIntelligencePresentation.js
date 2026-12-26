@@ -30,6 +30,243 @@ export const COMPARATIVE_COLOR_MODE_META = Object.freeze({
   }
 });
 
+export const COMPRESSION_REGIME_LABELS = Object.freeze({
+  HIGH_PRODUCTION_COMPRESSED_DOWNWARD: 'Production élevée compressée vers le bas',
+  LOW_PRODUCTION_PULLED_UPWARD_TO_MEAN: 'Production faible relevée vers la moyenne',
+  NEAR_ANCHOR_MINIMAL_COMPRESSION: 'Proche de l’ancre (compression minimale)',
+  FALLBACK_TO_LEAGUE_MEAN: 'Repli vers la moyenne ligue'
+});
+
+export function formatCompressionRegimeLabel(code) {
+  if (!code) return 'N/D';
+  return COMPRESSION_REGIME_LABELS[code] || String(code).replace(/_/g, ' ');
+}
+
+export const NATIVE_SCOPE_STATE_META = Object.freeze({
+  APPLICABLE: { label: 'Applicable', badgeClass: 'si-badge-native' },
+  ACTIF: { label: 'Actif', badgeClass: 'si-badge-contextual' },
+  INACTIF: { label: 'Inactif', badgeClass: 'si-badge-historical' },
+  NON_APPLICABLE: { label: 'Non applicable', badgeClass: 'si-badge-derivation' },
+  NON_PRODUIT: { label: 'Non produit', badgeClass: 'si-badge-derivation' },
+  INDISPONIBLE: { label: 'Indisponible', badgeClass: 'si-badge-diagnostic' },
+  STATUT_NON_DEMONTRE: { label: 'Non démontré', badgeClass: 'si-badge-contradiction' }
+});
+
+/**
+ * Human-readable analytical labels for the 14 Native Mechanisms in V9 / SS-3G.
+ * Raw source IDs and V9 role constants are always preserved for tooltips and auditability.
+ */
+export const NATIVE_MECHANISM_META = Object.freeze({
+  additional_tactical_and_l5_mechanisms: {
+    label: 'Mécanismes tactiques & L5 complémentaires',
+    analyticalUtility: 'Contextualisation des duels H2H, de la pression surface et des profils latéraux.'
+  },
+  conversion_mismatch: {
+    label: 'Écart de conversion offensive',
+    analyticalUtility: 'Lecture exploratoire de l’écart entre volume de tirs et efficacité de finition.'
+  },
+  defensive_shield: {
+    label: 'Bouclier défensif',
+    analyticalUtility: 'Indice historique de résistance défensive (neutralisé dans L4).'
+  },
+  elo_and_opponent_quality: {
+    label: 'Elo & difficulté des adversaires',
+    analyticalUtility: 'Mise en contexte de la force relative et du calendrier récent L5.'
+  },
+  home_fortress: {
+    label: 'Forteresse à domicile',
+    analyticalUtility: 'Effet de lieu historique sur les buts (non appliqué aux marchés statistiques).'
+  },
+  justice_and_momentum: {
+    label: 'Justice (xG) & Momentum',
+    analyticalUtility: 'Régime contextuel descriptif pour croiser dynamique de forme et sur/sous-performance.'
+  },
+  match_openness: {
+    label: 'Ouverture du match',
+    analyticalUtility: 'Indicateur de rythme global ; actif sur Corners uniquement si FE-001 est publié.'
+  },
+  passing_proficiency: {
+    label: 'Maîtrise des passes',
+    analyticalUtility: 'Qualité de progression et de circulation de balle (Team Goals / Legacy).'
+  },
+  pressing: {
+    label: 'Intensité de pressing',
+    analyticalUtility: 'Pression haute routée géographiquement sur Goals L4 uniquement.'
+  },
+  set_piece_mismatch: {
+    label: 'Asymétrie sur coups de pied arrêtés',
+    analyticalUtility: 'Lecture exploratoire du danger sur balles arrêtées (Goals L4 uniquement).'
+  },
+  territorial_control: {
+    label: 'Contrôle territorial',
+    analyticalUtility: 'Domination spatiale dans le tiers adverse (composite Goals L4).'
+  },
+  trg_quality: {
+    label: 'Qualité TRG',
+    analyticalUtility: 'Qualité globale d’équipe dédiée au moteur Goals L4.'
+  },
+  wastefulness: {
+    label: 'Gaspillage offensif (stérilité)',
+    analyticalUtility: 'Repérage de volume de tirs élevé à faible conversion (legacy O-Shots / False Fav).'
+  },
+  xpoints_trajectory: {
+    label: 'Trajectoire Expected Points (xPts)',
+    analyticalUtility: 'Dynamique de performance attendue au classement (Goals L4 uniquement).'
+  }
+});
+
+export const NATIVE_MECHANICAL_ROLE_LABELS = Object.freeze({
+  ACTIVE_GOALS_L4_AND_WASTEFULNESS: 'Actif Goals L4 & détection gaspillage',
+  ACTIVE_GOALS_L4_COMPOSITE_AND_WASTEFULNESS: 'Composite Goals L4 & gaspillage',
+  ACTIVE_GOALS_L4_GEO_ROUTED: 'Actif Goals L4 (routage géographique)',
+  ACTIVE_GOALS_L4_HOME_PRIOR_ONLY: 'Prior domicile Goals L4 uniquement',
+  ACTIVE_GOALS_L4_KILL_SWITCH_AND_FE001_CORNERS_GLM: 'Goals L4, Kill-Switch & GLM Corners FE-001',
+  ACTIVE_GOALS_L4_ONLY: 'Actif Goals L4 uniquement',
+  ACTIVE_LEGACY_ANNIHILATION_ONLY_L4_NEUTRALIZED: 'Legacy Annihilation uniquement (neutralisé L4)',
+  ACTIVE_LEGACY_STERILE_O_SHOTS_ELITE_AND_FALSE_FAV: 'Legacy Sterile O-Shots & False Fav',
+  ACTIVE_TEAM_GOALS_ALPHA_AND_ANNIHILATION: 'Alpha Team Goals & Legacy Annihilation',
+  ACTIVE_TRG_AND_1X2_STAGE_TRANSITION_DESCRIPTIVE_FOR_STATS: 'Actif TRG/1X2 · descriptif pour marchés stats',
+  DESCRIPTIVE_CONTEXTUAL_ONLY: 'Descriptif / contextuel uniquement (inactif V9)',
+  MIXED_H2H_ACTIVE_ALPHA_AND_UNUSED_LATENT_FEATURES: 'Mixte : actifs H2H/Alpha + features latentes inutilisées'
+});
+
+export function getNativeMechanismMeta(id, mechanicalRole) {
+  const meta = NATIVE_MECHANISM_META[id];
+  return {
+    label: meta?.label || String(id || '—').replace(/_/g, ' '),
+    analyticalUtility: meta?.analyticalUtility || 'Contexte analytique exploratoire.',
+    v9RoleLabel: NATIVE_MECHANICAL_ROLE_LABELS[mechanicalRole] || String(mechanicalRole || '—').replace(/_/g, ' ')
+  };
+}
+
+export const MD3_SOT_REGIME_LABELS = Object.freeze({
+  ADVERSE_SOT_SUPPRESSION: 'Suppression SOT adverse',
+  JOINT_VOLUME_AND_PRECISION_EXPANSION: 'Expansion conjointe volume & précision',
+  OWN_LOW_ABSOLUTE_SOT: 'Faible volume SOT propre',
+  PRECISION_DEFICIT_OVERRIDES_VOLUME: 'Déficit de précision dominant le volume',
+  PRECISION_DRIVEN_SOT_EXPANSION: 'Expansion SOT tirée par la précision',
+  VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT: 'Expansion portée par le volume malgré déficit de précision'
+});
+
+export function formatMd3SotRegimeLabel(code) {
+  if (!code) return 'N/D';
+  return MD3_SOT_REGIME_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export const SIGNAL_GATE_GRADUATION_META = Object.freeze({
+  L0_ORDINARY: {
+    label: 'L0 · Ordinaire',
+    shortLabel: 'L0 Ordinaire',
+    badgeClass: 'si-badge-historical',
+    description: 'Structure statistique dans la zone ordinaire, sans dépassement de seuil de graduation.'
+  },
+  L1_REMARKABLE_STRUCTURE: {
+    label: 'L1 · Structure remarquable',
+    shortLabel: 'L1 Remarquable',
+    badgeClass: 'si-badge-contextual',
+    description: 'Configuration statistique notable sans convergence complète L2.'
+  },
+  L2_CANDIDATE_SUPER_SIGNAL: {
+    label: 'L2 · Candidat Super Signal',
+    shortLabel: 'L2 Candidat',
+    badgeClass: 'si-badge-native',
+    description: 'Candidat Super Signal satisfaisant les critères exploratoires L2 (non confirmatoire).'
+  },
+  L3_QUALIFIED_SUPER_SIGNAL: {
+    label: 'L3 · Qualifié',
+    shortLabel: 'L3 Qualifié',
+    badgeClass: 'si-badge-published',
+    description: 'Signal qualifié L3 (aucun qualifié au checkpoint de référence).'
+  },
+  INSUFFICIENT_EVIDENCE: {
+    label: 'Preuves insuffisantes',
+    shortLabel: 'Insuffisant',
+    badgeClass: 'si-badge-derivation',
+    description: 'Support historique insuffisant ou opérandes manquants pour graduer.'
+  }
+});
+
+export function getSignalGateGraduationMeta(code) {
+  return (
+    SIGNAL_GATE_GRADUATION_META[code] || {
+      label: String(code || 'N/D').replace(/_/g, ' '),
+      shortLabel: String(code || 'N/D'),
+      badgeClass: 'si-badge-historical',
+      description: 'Statut de graduation issu du contrat signal_gate_audit.'
+    }
+  );
+}
+
+export const SIGNAL_GATE_MECHANISM_LABELS = Object.freeze({
+  ADVERSE_INDUCED_EXPANSION: 'Expansion induite par l’adversaire',
+  ADVERSE_SOT_SUPPRESSION: 'Suppression SOT adverse',
+  ASYMMETRIC_UNILATERAL_CONCENTRATION: 'Concentration unilatérale asymétrique',
+  BILATERAL_COMPRESSION: 'Compression bilatérale',
+  BILATERAL_EXPANSION: 'Expansion bilatérale',
+  CONDITIONAL_ACCURACY_SURGE: 'Surperformance de précision conditionnelle',
+  CONTEXTUAL_DIVERGENCE: 'Divergence contextuelle',
+  HIGH_VOLUME_ORDINARY_ACCURACY: 'Volume élevé · précision ordinaire',
+  INSUFFICIENT_SUPPORT: 'Support insuffisant',
+  JOINT_EXPANSION: 'Expansion conjointe (production + concessions)',
+  JOINT_VOLUME_AND_PRECISION_EXPANSION: 'Expansion conjointe volume & précision',
+  NEUTRAL_OR_MIXED: 'Neutre ou mixte',
+  ORDINARY_PRECISION: 'Précision ordinaire',
+  OWN_LOW_ABSOLUTE_SOT: 'Faible volume SOT propre',
+  OWN_PRODUCTION_REMARKABLE: 'Production propre remarquable',
+  PRECISION_DEFICIT_OVERRIDES_VOLUME: 'Déficit de précision dominant le volume',
+  PRECISION_DRIVEN_SOT_EXPANSION: 'Expansion SOT tirée par la précision',
+  SUPPRESSION: 'Suppression bilatérale / adverse',
+  TEAM_TOTAL_CANCELLATION: 'Annulation Team vs Total (MD-2)',
+  VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT: 'Expansion volume malgré déficit de précision'
+});
+
+export function formatSignalGateMechanismLabel(code) {
+  if (!code || code === '—') return '—';
+  return SIGNAL_GATE_MECHANISM_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export const SIGNAL_GATE_REASON_LABELS = Object.freeze({
+  ADVERSE_SOT_SUPPRESSION_BELOW_P20: 'Suppression SOT adverse sous le 20e centile de référence',
+  ADVERSE_SUPPRESSION_BELOW_P20: 'Suppression adverse sous le 20e centile de référence',
+  COUPLED_SOT_DEEP_LOWER_TAIL_P15: 'SOT couplé dans la queue inférieure profonde (≤ P15)',
+  COUPLED_SOT_DEEP_UPPER_TAIL_P85: 'SOT couplé dans la queue supérieure profonde (≥ P85)',
+  DEEP_LOWER_TAIL_P15: 'Queue inférieure profonde (≤ P15)',
+  DEEP_UPPER_TAIL_P85: 'Queue supérieure profonde (≥ P85)',
+  JOINT_EXPANSION_WITH_HIGH_RATIO_OR_B1_SATURATION: 'Expansion conjointe avec ratio élevé ou cap de saturation B1',
+  JOINT_EXPANSION_WITH_STABILITY_OR_CLOSED_GAME: 'Expansion conjointe avec profil stable ou match fermé',
+  JOINT_EXPANSION_WITH_TERRITORIAL_SUPPORT: 'Expansion conjointe soutenue par la domination territoriale',
+  JOINT_VOLUME_AND_PRECISION_Q4: 'Volume et précision conjointement dans le quartile supérieur (Q4)',
+  NO_GLOBAL_BILATERAL_CONCENTRATION_OR_CANCELLATION_TRIGGER: 'Aucun déclencheur global de concentration bilatérale ou d’annulation',
+  ORDINARY_VOLUME_AND_PRECISION: 'Volume et précision dans la plage ordinaire',
+  PROVISIONAL_Q1_Q4_STRUCTURE_BELOW_L2_TAIL_OR_CONVERGENCE: 'Structure Q1/Q4 provisoire sous le seuil de queue ou de convergence L2',
+  Q4_EXPANSION_WITH_B1_SATURATION_CAP: 'Expansion quartile supérieur (Q4) avec cap de saturation B1 atteint',
+  SOT_REMARKABLE_STRUCTURE_PRESERVED_WITH_RESERVATIONS: 'Structure SOT remarquable conservée avec réserves analytiques',
+  SUPPORT_BELOW_MIN_5_OR_MISSING_OPERANDS: 'Support inférieur au minimum (5 matchs) ou opérandes manquants',
+  SUPPORT_BELOW_MIN_5_OR_MISSING_SOT_PAIRS: 'Support inférieur au minimum (5 matchs) ou paires SOT manquantes',
+  WITHIN_CENTRAL_QUARTILE_BAND: 'Dans la bande centrale des quartiles (Q2–Q3)'
+});
+
+export function formatSignalGateReason(raw) {
+  if (!raw || raw === '—') return '—';
+  if (SIGNAL_GATE_REASON_LABELS[raw]) return SIGNAL_GATE_REASON_LABELS[raw];
+  const s = String(raw);
+  // Translate structured English rationale sentences from signal_gate_audit cleanly while keeping exact numbers
+  let m = s.match(/^(HOME|AWAY) carries >=(\d+)% of expected ([A-Z]+) total \(side rank=([0-9.]+)\)\.?$/);
+  if (m) {
+    return `${m[1]} concentre ≥${m[2]}% du total attendu ${m[3]} (rang côté = ${m[4]}).`;
+  }
+  m = s.match(/^Both sides (above|below) reference with paired_reference_rank=([0-9.]+)\.?$/);
+  if (m) {
+    return `Les deux équipes ${m[1] === 'above' ? 'au-dessus' : 'en dessous'} de la référence (rang apparié = ${m[2]}).`;
+  }
+  m = s.match(/^Substantive opposite-side deltas cancel inside Match Total \(rate=([0-9.]+)\)\.?$/);
+  if (m) {
+    const pct = (parseFloat(m[1]) * 100).toFixed(1);
+    return `Écarts opposés substantiels s’annulant dans le Total du match (taux = ${pct}%).`;
+  }
+  return s;
+}
+
 export const CONDITIONAL_DRIVER_LABELS = Object.freeze({
   B1_SATURATION_CAP_HIT_PRE_COMPRESSION_HIGHER: 'Cap de saturation B1 atteint (moyenne pré-compression plus élevée)',
   CONTEXTUAL_ESTIMATOR_ABOVE_NATIVE_B1_LAMBDA: 'Estimateur contextuel supérieur au λ natif B1',

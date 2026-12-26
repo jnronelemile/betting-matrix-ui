@@ -13,6 +13,10 @@
   --si-sup-equal: #475569;
   --si-sup-warning: #B45309;
   --si-sup-muted: #64748B;
+  /* Dedicated Statistical Reference Anchor tokens (distinct from alerts) */
+  --si-ref-anchor: #B45309;
+  --si-ref-anchor-bg: #FEF3C7;
+  --si-ref-anchor-border: #D97706;
 
   padding: 6px 8px;
   border-radius: 10px;
@@ -31,6 +35,10 @@
   --si-sup-equal: #94A3B8;
   --si-sup-warning: #F59E0B;
   --si-sup-muted: #64748B;
+  /* Dedicated Statistical Reference Anchor tokens (distinct from alerts) */
+  --si-ref-anchor: #FBBF24;
+  --si-ref-anchor-bg: rgba(245, 158, 11, 0.16);
+  --si-ref-anchor-border: rgba(251, 191, 36, 0.55);
 }
 
 .si-lab .si-sticky-col {

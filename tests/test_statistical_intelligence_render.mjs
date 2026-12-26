@@ -58,6 +58,9 @@ try {
   const { SiMatchInvestigationView } = await vite.ssrLoadModule(
     '/src/components/statisticalIntelligence/SiMatchInvestigationView.jsx'
   );
+  const { SiModelDiagnosticsView } = await vite.ssrLoadModule(
+    '/src/components/statisticalIntelligence/SiModelDiagnosticsView.jsx'
+  );
   const { ComparativeHeatmap } = await vite.ssrLoadModule(
     '/src/components/statisticalIntelligence/charts/ComparativeHeatmap.jsx'
   );
@@ -490,7 +493,7 @@ try {
     assert.ok(htmlPartial.includes('N/D'));
   });
 
-  await test('Espace Unified Model Diagnostics : isolation Goals L4 / L3 AUC et jalon J4', () => {
+  await test('Espace Unified Model Diagnostics (0 ligue chargée) : isolation Goals L4 / L3 AUC & budget léger', () => {
     const html = renderToStaticMarkup(
       React.createElement(StatisticalIntelligenceView, {
         index: REAL_INDEX,
@@ -502,8 +505,378 @@ try {
     );
     assert.ok(html.includes('si-space-diagnostics'));
     assert.ok(html.includes('goals_l3_auc_regulator_applicable=false'));
-    assert.ok(html.includes('Chaîne pré-compression MD-1'));
+    assert.ok(html.includes('Aucune ligue n’est préchargée au démarrage'));
     assert.ok(html.includes('J4'));
+  });
+
+  await test('SiModelDiagnosticsView peuplé (J4) : 5 perspectives (Overview, Compression MD-1/MD-3..7, Total/MD-2, Probabilities, Native/Gate)', () => {
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
+    const loadedLeagues = {
+      'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) },
+      'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) }
+    };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+
+    const plMatch = plDoc.matches[0];
+    const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
+    const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
+
+    const feyMatch = erDoc.matches.find(m => m.match_id.includes('FEYENOORD'));
+    const feyRow = joinSummary.rows.find(r => r.matchId === feyMatch.match_id);
+    const feyJoin = joinDetailedSs3gMatchWithCore(feyMatch, coreByMatchId);
+
+    // 1. Overview
+    const htmlOverview = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow,
+        selectedDetailedJoin: plJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: INITIAL_SCANNER_FILTERS,
+        initialPerspective: 'overview'
+      })
+    );
+    assert.ok(htmlOverview.includes('data-testid="si-diag-overview"'));
+    assert.ok(htmlOverview.includes('data-testid="si-diag-overview-matrix"'));
+    assert.ok(htmlOverview.includes('data-testid="si-overview-bullet"'));
+    assert.ok(htmlOverview.includes('goals_l3_auc_regulator_applicable=false'));
+
+    // 2. Compression (MD-1 + Z-Transform + Dumbbell + Bullet + MD-3..7)
+    const htmlComp = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow,
+        selectedDetailedJoin: plJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: { ...INITIAL_SCANNER_FILTERS, family: 'SHOTS' },
+        initialPerspective: 'compression'
+      })
+    );
+    assert.ok(htmlComp.includes('data-testid="si-diag-compression"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-waterfall-home"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-waterfall-away"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-waterfall-home-anchor-line"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-waterfall-home-anchor-legend"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-waterfall-home-anchor-delta"'));
+    assert.ok(htmlComp.includes('Ancre ligue Team B1'));
+    assert.ok(htmlComp.includes('Référence statistique (non une alerte)'));
+    assert.ok(htmlComp.includes('var(--si-ref-anchor)'));
+    assert.ok(htmlComp.includes('stroke-dasharray="6 4"'));
+    assert.ok(htmlComp.includes('paint-order:stroke'));
+    // Vérifier la synchronisation exacte des échelles verticales MD-1 HOME / AWAY
+    const homeYMax = htmlComp.match(/data-testid="si-md1-waterfall-home"[^>]*data-y-max="([^"]+)"/)?.[1];
+    const awayYMax = htmlComp.match(/data-testid="si-md1-waterfall-away"[^>]*data-y-max="([^"]+)"/)?.[1];
+    assert.ok(homeYMax && awayYMax && homeYMax === awayYMax, `Échelles H/A non synchronisées: ${homeYMax} vs ${awayYMax}`);
+    assert.ok(htmlComp.includes('data-testid="si-z-transform-track"'));
+    assert.ok(htmlComp.includes('grandeur sans dimension'));
+    assert.ok(!htmlComp.includes('±2.0σ'), 'Un Z-score est sans dimension et ne doit pas porter le suffixe σ');
+    assert.ok(htmlComp.includes('Écart-type brut / floor (shots/match)'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-dumbbell"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-bullet"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-highlights"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-audit-table"'));
+    assert.ok(htmlComp.includes('data-testid="si-md1-technical-details"'));
+    assert.ok(htmlComp.includes('data-testid="si-md3-md7-grid"'));
+    assert.ok(htmlComp.includes('data-testid="si-md3-matrix"'));
+    assert.ok(htmlComp.includes('data-testid="si-md3-dumbbell"'));
+    assert.ok(htmlComp.includes('data-testid="si-md4-matrix"'));
+    assert.ok(htmlComp.includes('data-testid="si-md5-proportions-matrix"'));
+    assert.ok(htmlComp.includes('data-testid="si-md5-volumes-matrix"'));
+    assert.ok(htmlComp.includes('data-testid="si-md6-matrix"'));
+    assert.ok(htmlComp.includes('data-testid="si-md7-dumbbell"'));
+    assert.ok(htmlComp.includes('data-testid="si-md7-schedule-matrix"'));
+    assert.ok(htmlComp.includes('Horizons &amp; lieux distincts'));
+
+    // 3. Total & H2H (V9_FALLBACK + SHOTS shrink sur Feyenoord + THROWS H2H Non produit)
+    const htmlTotalFey = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: feyRow,
+        selectedDetailedJoin: feyJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: { ...INITIAL_SCANNER_FILTERS, family: 'SHOTS' },
+        initialPerspective: 'total_h2h'
+      })
+    );
+    assert.ok(htmlTotalFey.includes('data-testid="si-md2-waterfall"'));
+    assert.ok(htmlTotalFey.includes('data-testid="si-md2-waterfall-anchor-line"'));
+    assert.ok(htmlTotalFey.includes('data-testid="si-md2-waterfall-anchor-legend"'));
+    assert.ok(htmlTotalFey.includes('Référence Total publiée'));
+    assert.ok(htmlTotalFey.includes('data-testid="si-md2-cancellation-card"'));
+    assert.ok(htmlTotalFey.includes('data-testid="si-shots-prob-correction"'));
+    assert.ok(htmlTotalFey.includes('Shrink appliqué sur V9 B1'));
+
+    const htmlTotalThrows = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow,
+        selectedDetailedJoin: plJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: { ...INITIAL_SCANNER_FILTERS, family: 'THROWS' },
+        initialPerspective: 'total_h2h'
+      })
+    );
+    assert.ok(htmlTotalThrows.includes('NOT_PRODUCED'));
+    assert.ok(htmlTotalThrows.includes('Non produit'));
+
+    // 4. Probabilities (discrete lines + guard)
+    const htmlProb = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow,
+        selectedDetailedJoin: plJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: { ...INITIAL_SCANNER_FILTERS, family: 'CORNERS' },
+        initialPerspective: 'probabilities'
+      })
+    );
+    assert.ok(htmlProb.includes('data-testid="si-probability-curve-chart"'));
+    assert.ok(htmlProb.includes('data-testid="si-prob-lines-table"'));
+    assert.ok(htmlProb.includes('data-testid="si-probability-guard"'));
+
+    // 5. Native Mechanisms & Signal Gate Audit (human-readable labels + [0,1] rank bar + source codes in tooltips/data-*)
+    const htmlNative = renderToStaticMarkup(
+      React.createElement(SiModelDiagnosticsView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow,
+        selectedDetailedJoin: plJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        filters: INITIAL_SCANNER_FILTERS,
+        initialPerspective: 'native_mechanisms'
+      })
+    );
+    assert.ok(htmlNative.includes('data-testid="si-native-scope-matrix"'));
+    assert.ok(htmlNative.includes('data-testid="si-native-mechanisms-table"'));
+    assert.ok(htmlNative.includes('data-testid="si-signal-gate-table"'));
+    assert.ok(htmlNative.includes('data-testid="si-empirical-rank-bar"'));
+    assert.ok(htmlNative.includes('Ouverture du match'));
+    assert.ok(htmlNative.includes('Mécanismes tactiques &amp; L5 complémentaires'));
+    assert.ok(htmlNative.includes('Hypothèse non validée'));
+    assert.ok(htmlNative.includes('data-mechanism-id="match_openness"'));
+    assert.ok(htmlNative.includes('non une probabilité prédictive'));
+    assert.ok(htmlNative.includes('Non applicable'));
+    assert.ok(htmlNative.includes('Non produit'));
+    // Vérifier qu'aucun identifiant technique brut de rôle V9 ne s'affiche en texte visible hors attributs
+    const visibleNativeText = htmlNative.replace(/<[^>]+>/g, ' ');
+    assert.ok(!visibleNativeText.includes('ACTIVE_GOALS_L4_ONLY'));
+    assert.ok(!visibleNativeText.includes('MIXED_H2H_ACTIVE_ALPHA_AND_UNUSED_LATENT_FEATURES'));
+    assert.ok(!visibleNativeText.includes('L0_ORDINARY'));
+    assert.ok(!visibleNativeText.includes('WITHIN_CENTRAL_QUARTILE_BAND'));
+  });
+
+  await test('Stabilité stricte des Hooks React (Rules of Hooks) lors des transitions vide → chargement → ligue A → ligue B → indisponible', () => {
+    const Internals = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+    function traceHooks(Component, props) {
+      const prev = Internals.ReactCurrentDispatcher.current;
+      const hooks = [];
+      Internals.ReactCurrentDispatcher.current = {
+        useState(init) { hooks.push('useState'); return [typeof init === 'function' ? init() : init, () => {}]; },
+        useMemo(cb) { hooks.push('useMemo'); return cb(); },
+        useEffect() { hooks.push('useEffect'); },
+        useCallback(cb) { hooks.push('useCallback'); return cb; },
+        useRef(init) { hooks.push('useRef'); return { current: init }; },
+        useContext() { hooks.push('useContext'); return undefined; },
+        useReducer(r, i) { hooks.push('useReducer'); return [i, () => {}]; },
+        useLayoutEffect() { hooks.push('useLayoutEffect'); }
+      };
+      try {
+        Component(props);
+        return hooks;
+      } finally {
+        Internals.ReactCurrentDispatcher.current = prev;
+      }
+    }
+
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const loadedBoth = {
+      ...loadedPl,
+      'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) }
+    };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+
+    const plMatch = plDoc.matches[0];
+    const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
+    const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
+    const erMatch = erDoc.matches[0];
+    const erRow = joinSummary.rows.find(r => r.matchId === erMatch.match_id);
+    const erJoin = joinDetailedSs3gMatchWithCore(erMatch, coreByMatchId);
+
+    // 1. SiModelDiagnosticsView : 0 ligue -> chargement -> ligue A -> ligue B -> retour vide
+    const diagSeq = [
+      traceHooks(SiModelDiagnosticsView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: null, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: {}, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS
+      }),
+      traceHooks(SiModelDiagnosticsView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: {}, loadingLeaguePath: 'leagues/premierleague.json', filters: INITIAL_SCANNER_FILTERS
+      }),
+      traceHooks(SiModelDiagnosticsView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedPl, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS
+      }),
+      traceHooks(SiModelDiagnosticsView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: erRow, selectedDetailedJoin: erJoin, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedBoth, loadingLeaguePath: '', filters: { ...INITIAL_SCANNER_FILTERS, family: 'CORNERS' }
+      }),
+      traceHooks(SiModelDiagnosticsView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: erRow, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedPl, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS
+      })
+    ];
+    for (let i = 1; i < diagSeq.length; i++) {
+      assert.deepEqual(
+        diagSeq[i],
+        diagSeq[0],
+        `SiModelDiagnosticsView violation Rules of Hooks à la transition #${i} (${diagSeq[0].length} -> ${diagSeq[i].length})`
+      );
+    }
+
+    // 2. SiMatchInvestigationView : 0 ligue -> chargement -> ligue A -> ligue B -> retour vide
+    const invSeq = [
+      traceHooks(SiMatchInvestigationView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: null, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: {}, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS,
+        radarMode: 'statistical_strength', tripleRefMode: TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE
+      }),
+      traceHooks(SiMatchInvestigationView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: {}, loadingLeaguePath: 'leagues/premierleague.json', filters: INITIAL_SCANNER_FILTERS,
+        radarMode: 'statistical_strength', tripleRefMode: TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE
+      }),
+      traceHooks(SiMatchInvestigationView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedPl, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS,
+        radarMode: 'defensive_profile', tripleRefMode: TRIPLE_RADAR_REF_MODES.NATIVE_REFERENCE
+      }),
+      traceHooks(SiMatchInvestigationView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: erRow, selectedDetailedJoin: erJoin, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedBoth, loadingLeaguePath: '', filters: INITIAL_SCANNER_FILTERS,
+        radarMode: 'statistical_strength', tripleRefMode: TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE
+      })
+    ];
+    for (let i = 1; i < invSeq.length; i++) {
+      assert.deepEqual(invSeq[i], invSeq[0], `SiMatchInvestigationView violation Rules of Hooks à la transition #${i}`);
+    }
+
+    // 3. StatisticalIntelligenceView : loadingCore -> erreur validation -> normal
+    const viewSeq = [
+      traceHooks(StatisticalIntelligenceView, {
+        index: REAL_INDEX, coreSession: { ...VALID_CORE_SESSION, loading: true },
+        coreMatches: CORE_MATCHES, initialBootstrap: REAL_BOOTSTRAP
+      }),
+      traceHooks(StatisticalIntelligenceView, {
+        index: REAL_INDEX, coreSession: { ...VALID_CORE_SESSION, sourceMatrixSha256: '0'.repeat(64) },
+        coreMatches: CORE_MATCHES, initialBootstrap: REAL_BOOTSTRAP
+      }),
+      traceHooks(StatisticalIntelligenceView, {
+        index: REAL_INDEX, coreSession: VALID_CORE_SESSION,
+        coreMatches: CORE_MATCHES, initialTab: 'diagnostics', initialBootstrap: REAL_BOOTSTRAP
+      })
+    ];
+    for (let i = 1; i < viewSeq.length; i++) {
+      assert.deepEqual(viewSeq[i], viewSeq[0], `StatisticalIntelligenceView violation Rules of Hooks à la transition #${i}`);
+    }
+
+    // 4. SiScannerView : 0 ligue -> erreur -> ligue A chargée
+    const scannerEmpty = traceHooks(SiScannerView, {
+      index: REAL_INDEX, runReport: REAL_RUN_REPORT, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      allScannerRows: buildScannerRows(joinSummary.rows, {}, {}, INITIAL_SCANNER_FILTERS.metricKind),
+      loadedLeagues: {}, leagueErrors: {}, filters: INITIAL_SCANNER_FILTERS
+    });
+    const scannerErr = traceHooks(SiScannerView, {
+      index: REAL_INDEX, runReport: REAL_RUN_REPORT, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      allScannerRows: buildScannerRows(joinSummary.rows, {}, { 'leagues/premierleague.json': 'HTTP 404' }, INITIAL_SCANNER_FILTERS.metricKind),
+      loadedLeagues: {}, leagueErrors: { 'leagues/premierleague.json': 'HTTP 404' }, filters: INITIAL_SCANNER_FILTERS
+    });
+    const scannerLoaded = traceHooks(SiScannerView, {
+      index: REAL_INDEX, runReport: REAL_RUN_REPORT, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      allScannerRows: buildScannerRows(joinSummary.rows, loadedPl, {}, INITIAL_SCANNER_FILTERS.metricKind),
+      loadedLeagues: loadedPl, leagueErrors: {}, filters: INITIAL_SCANNER_FILTERS
+    });
+    assert.deepEqual(scannerErr, scannerEmpty, 'SiScannerView violation Rules of Hooks sur erreur');
+    assert.deepEqual(scannerLoaded, scannerEmpty, 'SiScannerView violation Rules of Hooks sur chargement');
+  });
+
+  await test('WaterfallChart : ancre au-dessus / proche / en dessous des barres sans écrêtage ni chevauchement', async () => {
+    const { WaterfallChart } = await vite.ssrLoadModule('/src/components/statisticalIntelligence/charts/WaterfallChart.jsx');
+    const steps = [
+      { id: 's1', label: 'Brut', shortLabel: 'Brut', value: 10.0, kind: 'SOURCE' },
+      { id: 's2', label: 'Publié', shortLabel: 'λ B1', value: 12.0, kind: 'PUBLISHED' }
+    ];
+    // Cas 1 : ancre très au-dessus des barres -> doit être incluse dans le domaine Y
+    const htmlAbove = renderToStaticMarkup(
+      React.createElement(WaterfallChart, {
+        steps,
+        unit: 'shots/m',
+        referenceAnchor: 20.0,
+        referenceLabel: 'Ancre ligue Team B1',
+        comparisonValue: 12.0,
+        comparisonLabel: 'λ B1',
+        testId: 'wf-above'
+      })
+    );
+    const yMaxAbove = parseFloat(htmlAbove.match(/data-y-max="([^"]+)"/)?.[1] || '0');
+    assert.ok(yMaxAbove >= 20.0 * 1.15, `Ancre 20.0 écrêtée (yMax=${yMaxAbove})`);
+    assert.ok(htmlAbove.includes('Réf. 20.00'));
+    assert.ok(htmlAbove.includes('-8.00'));
+
+    // Cas 2 : ancre très proche d'une barre -> halo paint-order:stroke & badge dans la gouttière droite
+    const htmlNear = renderToStaticMarkup(
+      React.createElement(WaterfallChart, {
+        steps,
+        unit: 'shots/m',
+        referenceAnchor: 12.05,
+        referenceLabel: 'Ancre ligue Team B1',
+        comparisonValue: 12.0,
+        comparisonLabel: 'λ B1',
+        testId: 'wf-near'
+      })
+    );
+    assert.ok(htmlNear.includes('wf-near-anchor-line'));
+    assert.ok(htmlNear.includes('Réf. 12.05'));
+    assert.ok(htmlNear.includes('paint-order:stroke'));
+
+    // Cas 3 : ancre très basse (en dessous de toutes les barres) -> badge présent et non écrêté
+    const htmlBelow = renderToStaticMarkup(
+      React.createElement(WaterfallChart, {
+        steps,
+        unit: 'shots/m',
+        referenceAnchor: 0.4,
+        referenceLabel: 'Référence Total publiée',
+        comparisonValue: 12.0,
+        comparisonLabel: 'Total publié',
+        testId: 'wf-below'
+      })
+    );
+    assert.ok(htmlBelow.includes('Réf. 0.40'));
+    assert.ok(htmlBelow.includes('+11.60'));
   });
 
   console.log(`=== ${passed} / ${passed} tests réussis ===`);

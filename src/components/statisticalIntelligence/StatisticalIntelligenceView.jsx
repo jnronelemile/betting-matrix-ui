@@ -26,6 +26,7 @@ import {
 } from '../../utils/statisticalIntelligenceScanner';
 import { SiScannerView } from './SiScannerView';
 import { SiMatchInvestigationView } from './SiMatchInvestigationView';
+import { SiModelDiagnosticsView } from './SiModelDiagnosticsView';
 import {
   formatBytesCompact,
   formatContextStatusLabel,
@@ -483,7 +484,7 @@ export function StatisticalIntelligenceView({
             <div className="flex items-center gap-2 font-bold text-[var(--pi-text-primary)]">
               <ShieldCheck size={14} className="text-emerald-500" />
               <span>Provenance cryptographique, Gouvernance &amp; Télémétrie</span>
-              <span className="si-milestone-tag">WEB-019 · J3</span>
+              <span className="si-milestone-tag">WEB-019 · J4</span>
             </div>
             <div className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
               schema={index.schema_version} · engine={index.signal_engine_version} · diagnostic_id={formatShortSha(index.diagnostic_id, 16)}
@@ -836,7 +837,7 @@ export function StatisticalIntelligenceView({
                     active={activeTab === tab.id}
                     shortLabel={tab.shortLabel}
                     onClick={() => {
-                      if (tab.id === 'investigation' && !selectedMatchId) {
+                      if ((tab.id === 'investigation' || tab.id === 'diagnostics') && !selectedMatchId) {
                         const firstLoadedPath = Object.keys(loadedLeagues)[0];
                         const firstMatch = firstLoadedPath ? loadedLeagues[firstLoadedPath]?.doc?.matches?.[0]?.match_id : '';
                         if (firstMatch) setSelectedMatchId(firstMatch);
@@ -959,44 +960,22 @@ export function StatisticalIntelligenceView({
             />
           )}
 
-          {/* SPACE 3: UNIFIED MODEL DIAGNOSTICS (J1 Shell + Epistemic Isolation + J4 Roadmap) */}
+          {/* SPACE 3: UNIFIED MODEL DIAGNOSTICS (J4 Comparative Model Diagnostics Workspace) */}
           {activeTab === 'diagnostics' && (
-            <div className="flex flex-col gap-2" data-testid="si-space-diagnostics">
-              <PiSurfacePanel domain="diag" className="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal size={14} className="text-[var(--pi-dom-diag)] shrink-0" />
-                  <span className="font-bold text-[var(--pi-text-primary)]">
-                    Isolation épistémique Goals vs Marchés Statistiques :
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--pi-text-secondary)]">
-                    goals_l3_auc_regulator_applicable=false
-                  </span>
-                </div>
-                <span className="text-[11px] text-[var(--pi-text-muted)]">
-                  Les multiplicateurs Goals L4 et le régulateur L3 AUC n’agissent jamais sur Prop_Bets / Team_Stat_Markets.
-                </span>
-              </PiSurfacePanel>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
-                {SI_PLANNED_DIMENSIONS.diagnostics.map(dim => (
-                  <PiDomainCard
-                    key={dim.id}
-                    domain="diag"
-                    title={dim.title}
-                    headerRight={<span className="si-milestone-tag">{dim.milestone}</span>}
-                  >
-                    <div className="p-3 flex flex-col gap-1.5 text-[11.5px]">
-                      <p className="text-[var(--pi-text-muted)] leading-snug">{dim.detail}</p>
-                      <div className="text-[10.5px] font-mono text-[var(--pi-text-dim)] pt-1 border-t border-[var(--pi-border-subtle)]">
-                        {selectedDetailedJoin?.ss3gMatch
-                          ? `MD-1..MD-7 disponibles en mémoire (${selectedLedgerRow.matchId}) — vue complète en ${dim.milestone}.`
-                          : `Non implémenté en J1 — livré au jalon ${dim.milestone}.`}
-                      </div>
-                    </div>
-                  </PiDomainCard>
-                ))}
-              </div>
-            </div>
+            <SiModelDiagnosticsView
+              index={index}
+              analyticalDocs={analyticalDocs}
+              selectedLedgerRow={selectedLedgerRow}
+              selectedDetailedJoin={selectedDetailedJoin}
+              visibleLedgerRows={visibleLedgerRows}
+              loadedLeagues={loadedLeagues}
+              loadingLeaguePath={loadingLeaguePath}
+              filters={scannerFilters}
+              onChangeFilters={setScannerFilters}
+              onSelectMatch={handleSelectMatch}
+              onLoadLeague={handleLoadLeague}
+              onOpenInvestigation={() => setActiveTab('investigation')}
+            />
           )}
         </section>
       </div>
