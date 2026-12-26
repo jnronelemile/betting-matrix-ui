@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
   AlertTriangle,
   CheckCircle2,
   Database,
   FileSearch,
-  Layers,
   Loader2,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   ShieldAlert,
   ShieldCheck,
@@ -20,6 +20,11 @@ import {
   joinLedgerWithCoreMatches,
   validateSs3gIndex
 } from '../../utils/statisticalIntelligenceLoader';
+import {
+  buildScannerRows,
+  INITIAL_SCANNER_FILTERS
+} from '../../utils/statisticalIntelligenceScanner';
+import { SiScannerView } from './SiScannerView';
 import {
   formatBytesCompact,
   formatShortSha,
@@ -57,6 +62,7 @@ export function StatisticalIntelligenceView({
   initialBootstrap = null
 }) {
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [railOpen, setRailOpen] = useState(true);
   const [showProvenance, setShowProvenance] = useState(false);
   const [showSourcesTable, setShowSourcesTable] = useState(false);
 
@@ -71,6 +77,8 @@ export function StatisticalIntelligenceView({
   const [loadedLeagues, setLoadedLeagues] = useState({});
   const [loadingLeaguePath, setLoadingLeaguePath] = useState('');
   const [leagueErrors, setLeagueErrors] = useState({});
+  const [batchScanState, setBatchScanState] = useState({ active: false, completed: 0, total: 0 });
+  const [scannerFilters, setScannerFilters] = useState(INITIAL_SCANNER_FILTERS);
 
   const [provenanceDoc, setProvenanceDoc] = useState(null);
   const [provenanceLoading, setProvenanceLoading] = useState(false);
@@ -107,6 +115,8 @@ export function StatisticalIntelligenceView({
     setSelectedMatchId('');
     setLoadedLeagues({});
     setLeagueErrors({});
+    setBatchScanState({ active: false, completed: 0, total: 0 });
+    setScannerFilters(INITIAL_SCANNER_FILTERS);
     setProvenanceDoc(null);
     setProvenanceError(null);
     setStatsSnapshot(clientResult.value ? clientResult.value.getStats() : null);
@@ -174,6 +184,73 @@ export function StatisticalIntelligenceView({
     [clientResult.value, loadedLeagues]
   );
 
+  // Opt-in multi-league bounded scan (maxConcurrency=2) with stale-session epoch protection
+  const handleLoadManyLeagues = useCallback(
+    async pathsToLoad => {
+      if (!clientResult.value || !Array.isArray(pathsToLoad) || pathsToLoad.length === 0) return;
+      const epoch = epochRef.current;
+      setBatchScanState({ active: true, completed: 0, total: pathsToLoad.length });
+      setLeagueErrors(prev => {
+        const next = { ...prev };
+        for (const p of pathsToLoad) delete next[p];
+        return next;
+      });
+      try {
+        const { loaded, errors } = await clientResult.value.loadMany(pathsToLoad, {
+          onProgress: ({ completed, total }) => {
+            if (epoch !== epochRef.current) return;
+            setBatchScanState({ active: true, completed, total });
+          }
+        });
+        if (epoch !== epochRef.current) return;
+        if (Object.keys(loaded).length > 0) {
+          setLoadedLeagues(prev => {
+            const next = { ...prev };
+            for (const [p, doc] of Object.entries(loaded)) {
+              next[p] = { doc, byMatchId: indexSs3gLeagueMatches(doc) };
+            }
+            return next;
+          });
+        }
+        if (Object.keys(errors).length > 0) {
+          setLeagueErrors(prev => ({ ...prev, ...errors }));
+        }
+        setStatsSnapshot(clientResult.value.getStats());
+      } finally {
+        if (epoch === epochRef.current) {
+          setBatchScanState(prev => ({ ...prev, active: false }));
+        }
+      }
+    },
+    [clientResult.value]
+  );
+
+  const handleLoadAllLeagues = useCallback(() => {
+    const missingPaths = (index?.leagues || [])
+      .map(lg => lg.path)
+      .filter(p => !loadedLeagues[p]);
+    return handleLoadManyLeagues(missingPaths);
+  }, [index?.leagues, loadedLeagues, handleLoadManyLeagues]);
+
+  const handleRetryFailedLeagues = useCallback(() => {
+    return handleLoadManyLeagues(Object.keys(leagueErrors));
+  }, [leagueErrors, handleLoadManyLeagues]);
+
+  const handleOpenMatchInTab = useCallback(
+    async (row, targetTab) => {
+      if (!row) return;
+      setSelectedMatchId(row.matchId);
+      if (row.leaguePath) {
+        setSelectedLeaguePath(row.leaguePath);
+        if (!loadedLeagues[row.leaguePath]) {
+          await handleLoadLeague(row.leaguePath);
+        }
+      }
+      setActiveTab(targetTab);
+    },
+    [loadedLeagues, handleLoadLeague]
+  );
+
   // On-demand provenance.json loader
   const handleToggleProvenance = useCallback(async () => {
     const nextOpen = !showProvenance;
@@ -200,6 +277,11 @@ export function StatisticalIntelligenceView({
     if (!bootstrap?.captureLedger) return null;
     return joinLedgerWithCoreMatches(bootstrap.captureLedger, coreMatches, index);
   }, [bootstrap?.captureLedger, coreMatches, index]);
+
+  const allScannerRows = useMemo(() => {
+    if (!joinSummary?.rows) return [];
+    return buildScannerRows(joinSummary.rows, loadedLeagues, leagueErrors, scannerFilters.metricKind);
+  }, [joinSummary?.rows, loadedLeagues, leagueErrors, scannerFilters.metricKind]);
 
   const coreByMatchId = useMemo(() => {
     const map = new Map();
@@ -311,11 +393,7 @@ export function StatisticalIntelligenceView({
 
   const runReport = bootstrap?.runReport || null;
   const analyticalDocs = bootstrap?.analyticalIndex?.documents || {};
-  const gradCounts = runReport?.graduation_summary?.counts_by_graduation_level || {};
   const l3Count = runReport?.graduation_summary?.qualified_l3_signals_count ?? 0;
-  const discovery = runReport?.discovery_outside_legacy_super_signals || {};
-  const continuity = runReport?.graduation_summary?.slice_1_baseline_continuity_totals || {};
-  const nativeFlagsCounts = runReport?.native_super_signals_counts || {};
   const loadedLeaguesCount = Object.keys(loadedLeagues).length;
   const totalLeaguesCount = index?.leagues?.length || 0;
 
@@ -328,7 +406,7 @@ export function StatisticalIntelligenceView({
             <span className="text-xs font-extrabold tracking-tight text-[var(--pi-text-primary)]">
               Statistical Intelligence
             </span>
-            <span className="si-milestone-tag">WEB-019 · J1</span>
+            <span className="si-milestone-tag">WEB-019 · J2</span>
             <span className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
               {parseSs3gRunLabel(index.run_id)}
             </span>
@@ -422,22 +500,37 @@ export function StatisticalIntelligenceView({
       )}
 
       {/* 2. Desktop-First Two-Pane Quantitative Workspace */}
-      <div className="si-workspace-grid">
+      <div className="si-workspace-grid" data-rail-open={railOpen ? 'true' : 'false'}>
         {/* Left Navigation & Quick Match Rail */}
+        {railOpen && (
         <aside className="si-rail" aria-label="Sélecteur ligues et rencontres Statistical Intelligence">
-          <div className="px-2.5 py-2 border-b border-[var(--pi-border-subtle)] flex items-center justify-between gap-2">
-            <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--pi-text-muted)]">
-              Périmètre RUN ({totalLeaguesCount} ligues)
+          <div className="px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex items-center justify-between gap-2">
+            <span
+              className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--pi-text-muted)]"
+              title="Filtre de la liste latérale et chargement unitaire d'une ligue — ne modifie pas le périmètre global du Scanner."
+            >
+              Filtre rail ({totalLeaguesCount} ligues)
             </span>
-            {selectedLeaguePath && (
+            <div className="flex items-center gap-1.5">
+              {selectedLeaguePath && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedLeaguePath('')}
+                  className="text-[10px] font-semibold text-[var(--pi-tab-active)] hover:underline"
+                >
+                  Toutes
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => setSelectedLeaguePath('')}
-                className="text-[10px] font-semibold text-[var(--pi-tab-active)] hover:underline"
+                onClick={() => setRailOpen(false)}
+                className="text-[var(--pi-text-muted)] hover:text-[var(--pi-text-primary)] p-0.5 rounded"
+                title="Replier le rail gauche pour élargir la surface analytique"
+                aria-label="Replier le rail gauche"
               >
-                Toutes
+                <PanelLeftClose size={13} />
               </button>
-            )}
+            </div>
           </div>
 
           {/* Compact League Selector (loads single league strictly on click) */}
@@ -544,22 +637,36 @@ export function StatisticalIntelligenceView({
             )}
           </div>
         </aside>
+        )}
 
         {/* Main Desktop Workspace Column */}
-        <section className="si-main-col min-w-0 flex flex-col gap-2">
-          {/* Sub-navigation 3 Spaces + Compact Source Availability Strip */}
-          <PiSurfacePanel className="px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div role="tablist" aria-label="Espaces Statistical Intelligence" className="flex flex-wrap items-center gap-1">
-              {SI_WORKSPACE_TABS.map(tab => (
-                <PiTabButton
-                  key={tab.id}
-                  active={activeTab === tab.id}
-                  shortLabel={tab.shortLabel}
-                  onClick={() => setActiveTab(tab.id)}
+        <section className="si-main-col min-w-0 flex flex-col gap-1.5">
+          {/* Sub-navigation 3 Spaces + Rail Toggle + Compact Source Availability Strip */}
+          <PiSurfacePanel className="px-2 py-1.5 flex flex-wrap items-center justify-between gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {!railOpen && (
+                <PiSecondaryButton
+                  onClick={() => setRailOpen(true)}
+                  className="px-2 py-1 text-[10.5px]"
+                  title="Afficher le rail de navigation ligues / rencontres"
+                  data-testid="si-open-rail"
                 >
-                  {tab.label}
-                </PiTabButton>
-              ))}
+                  <PanelLeftOpen size={12} />
+                  <span>Rail</span>
+                </PiSecondaryButton>
+              )}
+              <div role="tablist" aria-label="Espaces Statistical Intelligence" className="flex flex-wrap items-center gap-1">
+                {SI_WORKSPACE_TABS.map(tab => (
+                  <PiTabButton
+                    key={tab.id}
+                    active={activeTab === tab.id}
+                    shortLabel={tab.shortLabel}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                  </PiTabButton>
+                ))}
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
@@ -624,123 +731,28 @@ export function StatisticalIntelligenceView({
             </PiSurfacePanel>
           )}
 
-          {/* SPACE 1: STATISTICAL SCANNER (J1 Shell + Live Run Report KPIs + J2 Placeholders) */}
+          {/* SPACE 1: STATISTICAL SCANNER (J2 Comparative Surface) */}
           {activeTab === 'scanner' && (
-            <div className="flex flex-col gap-2" data-testid="si-space-scanner">
-              <div className="si-kpi-grid">
-                <LightMetricTile
-                  label="Matchs RUN"
-                  value={runReport?.matches_total ?? index.leagues.reduce((a, l) => a + l.match_count, 0)}
-                  note={`${runReport?.leagues_total ?? totalLeaguesCount} ligues · 0 ligue préchargée`}
-                />
-                <LightMetricTile
-                  label="Candidats L2"
-                  value={gradCounts.L2_CANDIDATE_SUPER_SIGNAL ?? '—'}
-                  note="UNCALIBRATED_SHADOW"
-                />
-                <LightMetricTile
-                  label="Structures L1"
-                  value={gradCounts.L1_REMARKABLE_STRUCTURE ?? '—'}
-                  note="Remarquables (non L2)"
-                />
-                <LightMetricTile
-                  label="L3 Qualifiés"
-                  value={l3Count}
-                  note="Invariant checkpoint = 0"
-                />
-                <LightMetricTile
-                  label="Hors 6 Flags Natifs"
-                  value={discovery.matches_with_zero_legacy_flags_and_l2_candidates ?? '—'}
-                  note={`sur ${discovery.matches_with_zero_legacy_flags ?? '—'} matchs à 0 flag`}
-                />
-                <LightMetricTile
-                  label="Continuité S1 → S2A"
-                  value={continuity.retained_in_slice_2a_md3 ?? '—'}
-                  note={`+${continuity.new_in_slice_2a_md3 ?? 0} nouv. · -${continuity.retired_from_slice_1 ?? 0} ret.`}
-                />
-              </div>
-
-              {/* Compact Native 6-Flags Parity Strip + League On-Demand Access Table */}
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-2">
-                <PiDomainCard domain="pi" title="Accès sélectif par ligue (SHA-256 · 0 préchargement)" className="xl:col-span-7">
-                  <div className="overflow-x-auto max-h-[340px] custom-scrollbar">
-                    <table className="si-compact-table">
-                      <thead>
-                        <tr>
-                          <th>Ligue</th>
-                          <th>Matchs</th>
-                          <th>Brut</th>
-                          <th>État cache</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {index.leagues.map(lg => {
-                          const isLoaded = Boolean(loadedLeagues[lg.path]);
-                          const isLoading = loadingLeaguePath === lg.path;
-                          const bytes = analyticalDocs[lg.path]?.bytes;
-                          return (
-                            <tr key={lg.path} data-selected={selectedLeaguePath === lg.path ? 'true' : 'false'}>
-                              <td className="font-semibold text-[var(--pi-text-primary)] whitespace-nowrap">
-                                <span className="inline-flex items-center gap-1.5">
-                                  <LeagueLogo league={lg.league} size="xs" />
-                                  {getLeagueDisplayName(lg.league)}
-                                </span>
-                              </td>
-                              <td className="font-mono tabular-nums">{lg.match_count}</td>
-                              <td className="font-mono tabular-nums">{formatBytesCompact(bytes)}</td>
-                              <td>
-                                {isLoaded ? (
-                                  <PiAnalyticalBadge tone="strong">En cache (SHA-256 ✓)</PiAnalyticalBadge>
-                                ) : (
-                                  <PiAnalyticalBadge tone="insufficient">Non chargée</PiAnalyticalBadge>
-                                )}
-                              </td>
-                              <td>
-                                <PiSecondaryButton
-                                  onClick={() => handleLoadLeague(lg.path)}
-                                  disabled={isLoading}
-                                  className="px-2 py-0.5 text-[10.5px]"
-                                >
-                                  {isLoading ? 'Chargement…' : isLoaded ? 'Sélectionner' : 'Charger'}
-                                </PiSecondaryButton>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </PiDomainCard>
-
-                <div className="xl:col-span-5 flex flex-col gap-2">
-                  <PiDomainCard domain="det" title="Parité 6 Super Signals natifs V9">
-                    <div className="p-2.5 grid grid-cols-2 gap-1.5 text-[11px] font-mono">
-                      {Object.entries(nativeFlagsCounts).map(([flag, count]) => (
-                        <PiWell key={flag} className="px-2 py-1.5 flex items-center justify-between gap-2">
-                          <span className="truncate text-[10.5px]" title={flag}>{flag}</span>
-                          <strong className="text-[var(--pi-text-primary)] tabular-nums">{count}</strong>
-                        </PiWell>
-                      ))}
-                    </div>
-                  </PiDomainCard>
-
-                  <PiDomainCard domain="diag" title="Dimensions prévues — Jalon J2 (Statistical Scanner)">
-                    <div className="p-2.5 flex flex-col gap-2">
-                      {SI_PLANNED_DIMENSIONS.scanner.map(dim => (
-                        <PiWell key={dim.id} className="p-2 flex flex-col gap-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11.5px] font-bold text-[var(--pi-text-primary)]">{dim.title}</span>
-                            <span className="si-milestone-tag">{dim.milestone}</span>
-                          </div>
-                          <p className="text-[11px] text-[var(--pi-text-muted)] leading-snug">{dim.detail}</p>
-                        </PiWell>
-                      ))}
-                    </div>
-                  </PiDomainCard>
-                </div>
-              </div>
-            </div>
+            <SiScannerView
+              index={index}
+              runReport={runReport}
+              analyticalDocs={analyticalDocs}
+              allScannerRows={allScannerRows}
+              loadedLeagues={loadedLeagues}
+              leagueErrors={leagueErrors}
+              loadingLeaguePath={loadingLeaguePath}
+              batchScanState={batchScanState}
+              filters={scannerFilters}
+              onChangeFilters={setScannerFilters}
+              onResetFilters={() => setScannerFilters(INITIAL_SCANNER_FILTERS)}
+              selectedMatchId={selectedMatchId}
+              railLeaguePath={selectedLeaguePath}
+              onLoadLeague={handleLoadLeague}
+              onLoadAllLeagues={handleLoadAllLeagues}
+              onRetryFailedLeagues={handleRetryFailedLeagues}
+              onOpenInvestigation={row => handleOpenMatchInTab(row, 'investigation')}
+              onOpenDiagnostics={row => handleOpenMatchInTab(row, 'diagnostics')}
+            />
           )}
 
           {/* SPACE 2: MATCH INVESTIGATION (J1 Shell + Live 1:1 Join Verification + 6 Dimensions Roadmap) */}

@@ -4,6 +4,101 @@
  */
 
 import { LEAGUE_GROUPS, getLeagueGroupId } from './ticketFilters.js';
+import { COMPARATIVE_COLOR_MODES } from './statisticalIntelligenceMetricRegistry.js';
+
+export const COMPARATIVE_COLOR_MODE_META = Object.freeze({
+  [COMPARATIVE_COLOR_MODES.VOLUME_DOMINANCE]: {
+    id: COMPARATIVE_COLOR_MODES.VOLUME_DOMINANCE,
+    label: 'Volume Dominance',
+    shortLabel: 'Volume',
+    description:
+      'Met en évidence l’équipe au volume descriptif supérieur sur les 4 familles (y compris THROWS), sans connotation de qualité ni d’edge.'
+  },
+  [COMPARATIVE_COLOR_MODES.PERFORMANCE_SUPERIORITY]: {
+    id: COMPARATIVE_COLOR_MODES.PERFORMANCE_SUPERIORITY,
+    label: 'Performance Superiority',
+    shortLabel: 'Supériorité',
+    description:
+      'Applique vert/rouge uniquement lorsque l’orientation statistique est justifiée (neutre sur THROWS / CONTEXT_DEPENDENT).'
+  },
+  [COMPARATIVE_COLOR_MODES.MATCHUP_SUPPORT]: {
+    id: COMPARATIVE_COLOR_MODES.MATCHUP_SUPPORT,
+    label: 'Matchup Support',
+    shortLabel: 'Support / Conflits',
+    description:
+      'Compare le soutien contextuel relatif vs référence et signale en ambre les contradictions documentées (MD-2 annulation Total, divergence H2H vs contextuel). Une saturation MD-1 reste une alerte diagnostique distincte.'
+  }
+});
+
+export function formatMetricNum(value, digits = 2) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  return value.toFixed(digits);
+}
+
+export function formatSignedDelta(value, digits = 2) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${value.toFixed(digits)}`;
+}
+
+export function formatRelativePct(ratio) {
+  if (typeof ratio !== 'number' || !Number.isFinite(ratio)) return '—';
+  const pct = ratio * 100;
+  const sign = pct > 0 ? '+' : '';
+  return `${sign}${pct.toFixed(1)}%`;
+}
+
+export function getToneCssVar(tone) {
+  switch (tone) {
+    case 'better':
+      return 'var(--si-sup-better)';
+    case 'worse':
+      return 'var(--si-sup-worse)';
+    case 'equal':
+      return 'var(--si-sup-equal)';
+    case 'warning':
+      return 'var(--si-sup-warning)';
+    default:
+      return 'var(--si-sup-muted)';
+  }
+}
+
+export function getContextSideBadgeMeta(sideCtx) {
+  if (!sideCtx) {
+    return {
+      label: 'N/D',
+      rawJustice: null,
+      rawMomentum: null,
+      isFallbackZero: false,
+      isNonCanonical: false,
+      tone: 'insufficient'
+    };
+  }
+  const j = sideCtx.raw_justice_status || 'MISSING';
+  const m = sideCtx.raw_momentum_status || 'MISSING';
+  const isFallbackZero = Boolean(sideCtx.is_fallback_zero_justice || sideCtx.is_fallback_zero_momentum);
+  const isNonCanonical = sideCtx.is_canonical_15_combo === false;
+  let tone = 'insufficient';
+  if (isFallbackZero || isNonCanonical) {
+    tone = 'fragile';
+  } else if (j === 'UNDERVALUED' && (m === 'FIRE' || m === 'HOT')) {
+    tone = 'strong';
+  } else if (j === 'LUCKY' && (m === 'COLD' || m === 'ICE')) {
+    tone = 'contradicted';
+  } else if (j === 'FAIR' && m === 'NEUTRAL') {
+    tone = 'insufficient';
+  } else {
+    tone = 'conditional';
+  }
+  return {
+    label: `${j} · ${m}`,
+    rawJustice: j,
+    rawMomentum: m,
+    isFallbackZero,
+    isNonCanonical,
+    tone
+  };
+}
 
 export const SI_WORKSPACE_TABS = Object.freeze([
   {

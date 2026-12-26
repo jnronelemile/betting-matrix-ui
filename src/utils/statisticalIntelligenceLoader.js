@@ -466,9 +466,27 @@ export function createStatisticalIntelligenceClient(
     return load('provenance.json');
   }
 
-  async function loadMany(paths = []) {
+  async function loadMany(paths = [], { onProgress } = {}) {
     const unique = [...new Set((paths || []).filter(Boolean))];
-    const settled = await Promise.allSettled(unique.map(p => load(p).then(doc => ({ path: p, doc }))));
+    const total = unique.length;
+    let completed = 0;
+    const settled = await Promise.allSettled(
+      unique.map(p =>
+        load(p).then(
+          doc => {
+            completed += 1;
+            onProgress?.({ completed, total, path: p, ok: true, error: null });
+            return { path: p, doc };
+          },
+          reason => {
+            completed += 1;
+            const message = reason?.message || String(reason);
+            onProgress?.({ completed, total, path: p, ok: false, error: message });
+            throw reason;
+          }
+        )
+      )
+    );
     const loaded = {};
     const errors = {};
     for (let i = 0; i < unique.length; i += 1) {

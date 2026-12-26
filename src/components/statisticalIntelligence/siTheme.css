@@ -5,39 +5,107 @@
  * ========================================================================== */
 
 .pi-terminal.si-lab {
-  padding: 8px 10px;
+  /* Dynamic Comparative Color System — Light Mode (WCAG-tuned contrast) */
+  --si-team-home: #1D4ED8;
+  --si-team-away: #7C3AED;
+  --si-sup-better: #047857;
+  --si-sup-worse: #DC2626;
+  --si-sup-equal: #475569;
+  --si-sup-warning: #B45309;
+  --si-sup-muted: #64748B;
+
+  padding: 6px 8px;
   border-radius: 10px;
   min-height: calc(100vh - 66px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+
+.dark .pi-terminal.si-lab {
+  /* Dynamic Comparative Color System — Dark Mode (Obsidian & Cobalt Quant V2) */
+  --si-team-home: #3B82F6;
+  --si-team-away: #A855F7;
+  --si-sup-better: #10B981;
+  --si-sup-worse: #F43F5E;
+  --si-sup-equal: #94A3B8;
+  --si-sup-warning: #F59E0B;
+  --si-sup-muted: #64748B;
+}
+
+.si-lab .si-sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: var(--pi-bg-card);
+  border-right: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-compact-table thead th.si-sticky-col {
+  z-index: 5;
+  background-color: var(--pi-bg-table-head);
+}
+
+.si-lab .si-compact-table tbody tr:nth-child(even) td.si-sticky-col {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.si-lab .si-compact-table tbody tr:hover td.si-sticky-col {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-compact-table tbody tr[data-selected="true"] td.si-sticky-col {
+  background-color: var(--pi-bg-row-selected);
+}
+
+.si-lab .si-filter-select {
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  color: var(--pi-text-primary);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.si-lab .si-filter-select:focus {
+  outline: none;
+  border-color: var(--pi-tab-active);
 }
 
 .si-lab .si-epistemic-bar {
   background-color: var(--pi-bg-shell);
   border: 1px solid var(--pi-border-subtle);
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 4px 8px;
 }
 
 .si-lab .si-workspace-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
   min-height: 0;
 }
 
 @media (min-width: 1200px) {
   .si-lab .si-workspace-grid {
-    grid-template-columns: 276px minmax(0, 1fr);
+    grid-template-columns: 264px minmax(0, 1fr);
     align-items: start;
+  }
+
+  .si-lab .si-workspace-grid[data-rail-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (min-width: 1600px) {
   .si-lab .si-workspace-grid {
-    grid-template-columns: 304px minmax(0, 1fr);
+    grid-template-columns: 292px minmax(0, 1fr);
+  }
+
+  .si-lab .si-workspace-grid[data-rail-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -78,8 +146,8 @@
   background-color: var(--pi-bg-table-head);
   color: var(--pi-text-muted);
   border-bottom: 1px solid var(--pi-border-strong);
-  padding: 5px 8px;
-  font-size: 10px;
+  padding: 4px 6px;
+  font-size: 9.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -88,7 +156,7 @@
 }
 
 .si-lab .si-compact-table tbody td {
-  padding: 5px 8px;
+  padding: 3.5px 6px;
   border-bottom: 1px solid var(--pi-border-subtle);
   color: var(--pi-text-secondary);
   vertical-align: middle;
@@ -127,7 +195,7 @@
 .si-lab .si-kpi-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
 }
 
 @container si-main (min-width: 640px) {
@@ -140,4 +208,15 @@
   .si-lab .si-kpi-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+
+.si-lab .si-kpi-compact {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 6px;
+  padding: 3px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
