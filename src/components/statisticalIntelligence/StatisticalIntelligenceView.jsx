@@ -25,8 +25,10 @@ import {
   INITIAL_SCANNER_FILTERS
 } from '../../utils/statisticalIntelligenceScanner';
 import { SiScannerView } from './SiScannerView';
+import { SiMatchInvestigationView } from './SiMatchInvestigationView';
 import {
   formatBytesCompact,
+  formatContextStatusLabel,
   formatShortSha,
   formatUtcCompact,
   getCaptureCategoryMeta,
@@ -34,9 +36,10 @@ import {
   groupSs3gLeaguesCanonically,
   parseSs3gRunLabel,
   SI_PLANNED_DIMENSIONS,
-  SI_WORKSPACE_TABS
+  SI_WORKSPACE_TABS,
+  TRIPLE_RADAR_REF_MODES
 } from '../../utils/statisticalIntelligencePresentation';
-import { LeagueLogo, getLeagueDisplayName } from '../../utils/teamLogos';
+import { LeagueLogo, TeamLogo, getLeagueDisplayName } from '../../utils/teamLogos';
 import {
   PiAnalyticalBadge,
   PiDomainCard,
@@ -63,6 +66,7 @@ export function StatisticalIntelligenceView({
 }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [railOpen, setRailOpen] = useState(true);
+  const [railDensity, setRailDensity] = useState('analytical'); // 'analytical' | 'compact'
   const [showProvenance, setShowProvenance] = useState(false);
   const [showSourcesTable, setShowSourcesTable] = useState(false);
 
@@ -79,6 +83,8 @@ export function StatisticalIntelligenceView({
   const [leagueErrors, setLeagueErrors] = useState({});
   const [batchScanState, setBatchScanState] = useState({ active: false, completed: 0, total: 0 });
   const [scannerFilters, setScannerFilters] = useState(INITIAL_SCANNER_FILTERS);
+  const [radarMode, setRadarMode] = useState('statistical_strength');
+  const [tripleRefMode, setTripleRefMode] = useState(TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE);
 
   const [provenanceDoc, setProvenanceDoc] = useState(null);
   const [provenanceLoading, setProvenanceLoading] = useState(false);
@@ -147,10 +153,14 @@ export function StatisticalIntelligenceView({
 
   // On-demand single-league loader (verified SHA-256 + cached)
   const handleLoadLeague = useCallback(
-    async leaguePath => {
+    async (leaguePath, { autoSelectFirst = false } = {}) => {
       if (!clientResult.value || !leaguePath) return null;
       setSelectedLeaguePath(leaguePath);
       if (loadedLeagues[leaguePath]) {
+        if (autoSelectFirst && !selectedMatchId) {
+          const firstMatch = loadedLeagues[leaguePath].doc?.matches?.[0]?.match_id;
+          if (firstMatch) setSelectedMatchId(firstMatch);
+        }
         setStatsSnapshot(clientResult.value.getStats());
         return loadedLeagues[leaguePath];
       }
@@ -168,6 +178,10 @@ export function StatisticalIntelligenceView({
           ...prev,
           [leaguePath]: { doc, byMatchId: indexSs3gLeagueMatches(doc) }
         }));
+        if (autoSelectFirst) {
+          const firstMatch = doc?.matches?.[0]?.match_id;
+          if (firstMatch) setSelectedMatchId(firstMatch);
+        }
         setStatsSnapshot(clientResult.value.getStats());
         return doc;
       } catch (e) {
@@ -181,7 +195,7 @@ export function StatisticalIntelligenceView({
         }
       }
     },
-    [clientResult.value, loadedLeagues]
+    [clientResult.value, loadedLeagues, selectedMatchId]
   );
 
   // Opt-in multi-league bounded scan (maxConcurrency=2) with stale-session epoch protection
@@ -282,6 +296,12 @@ export function StatisticalIntelligenceView({
     if (!joinSummary?.rows) return [];
     return buildScannerRows(joinSummary.rows, loadedLeagues, leagueErrors, scannerFilters.metricKind);
   }, [joinSummary?.rows, loadedLeagues, leagueErrors, scannerFilters.metricKind]);
+
+  const scannerRowByMatchId = useMemo(() => {
+    const map = new Map();
+    for (const r of allScannerRows) map.set(r.matchId, r);
+    return map;
+  }, [allScannerRows]);
 
   const coreByMatchId = useMemo(() => {
     const map = new Map();
@@ -397,72 +417,88 @@ export function StatisticalIntelligenceView({
   const loadedLeaguesCount = Object.keys(loadedLeagues).length;
   const totalLeaguesCount = index?.leagues?.length || 0;
 
+  const formatRailKickoff = iso => {
+    if (!iso || typeof iso !== 'string') return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const hh = String(d.getUTCHours()).padStart(2, '0');
+    const mi = String(d.getUTCMinutes()).padStart(2, '0');
+    return `${dd}/${mm} ${hh}:${mi}`;
+  };
+
+  const resolveNativeFavorite = (ledgerRow, ss3gMatch) => {
+    const dnaFav = ss3gMatch?.statistical_match_dna?.resultant_match_structure?.sporting_favorite_goals_lambda;
+    if (dnaFav === 'HOME' || dnaFav === 'AWAY') return dnaFav;
+    const tp = ledgerRow?.coreMatch?.True_Probabilities;
+    if (tp && typeof tp.Home_Win === 'number' && typeof tp.Away_Win === 'number') {
+      if (tp.Home_Win > tp.Away_Win + 0.03) return 'HOME';
+      if (tp.Away_Win > tp.Home_Win + 0.03) return 'AWAY';
+    }
+    return null;
+  };
+
   return (
     <div className="pi-terminal si-lab" data-testid="statistical-intelligence-workspace">
-      {/* 1. Compact Desktop-First Epistemic & Telemetry Header */}
-      <div className="si-epistemic-bar flex flex-wrap items-center justify-between gap-2">
+      {/* 1. Ultra-Compact Workspace Header (40–44px target on Desktop) */}
+      <header className="si-epistemic-bar flex flex-wrap items-center justify-between gap-2" data-testid="si-compact-header">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-extrabold tracking-tight text-[var(--pi-text-primary)]">
-              Statistical Intelligence
-            </span>
-            <span className="si-milestone-tag">WEB-019 · J2</span>
-            <span className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
-              {parseSs3gRunLabel(index.run_id)}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <PiWarningBadge title="Mode Shadow strictement analytique sans effet décisionnel">
-              ANALYTICAL_SHADOW · NOT_CONFIRMATORY
-            </PiWarningBadge>
-            <PiAnalyticalBadge tone="insufficient" title="Production NO_CHANGE · decision_effect=NONE">
-              decision_effect=NONE · NO_CHANGE
-            </PiAnalyticalBadge>
-            <PiAnalyticalBadge
-              tone={captureMeta.tone}
-              title={captureMeta.description}
-            >
-              {captureMeta.shortLabel} ({prospectiveAdmissibleCount} prospectif)
-            </PiAnalyticalBadge>
-            <PiAnalyticalBadge tone="insufficient" title="Aucun signal L3 qualifié au checkpoint de référence">
-              L3 qualifiés : {l3Count}
-            </PiAnalyticalBadge>
-          </div>
+          <span className="text-[13px] font-bold tracking-tight text-[var(--pi-text-primary)] whitespace-nowrap">
+            Statistical Intelligence
+          </span>
+          <span className="text-[11px] font-medium text-[var(--pi-text-muted)] whitespace-nowrap">
+            {parseSs3gRunLabel(index.run_id)}
+          </span>
+          <span
+            className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)]"
+            title="Couverture des ligues SS-3G chargées en mémoire (0 ligue préchargée au démarrage)"
+          >
+            Ligues <strong className="text-[var(--pi-text-primary)]">{loadedLeaguesCount}/{totalLeaguesCount}</strong>
+          </span>
+          <PiWarningBadge
+            title={`ANALYTICAL_SHADOW · NOT_CONFIRMATORY · decision_effect=NONE · Production NO_CHANGE · L3 qualifiés : ${l3Count}`}
+          >
+            ANALYTICAL_SHADOW · NOT_CONFIRMATORY
+          </PiWarningBadge>
+          <PiAnalyticalBadge
+            tone={captureMeta.tone}
+            title={captureMeta.description}
+          >
+            {captureMeta.shortLabel} ({prospectiveAdmissibleCount} prospectif)
+          </PiAnalyticalBadge>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div
-            className="hidden xl:flex items-center gap-2 px-2 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[10.5px] font-mono tabular-nums text-[var(--pi-text-muted)]"
-            title="Télémétrie d'accès sélectif (0 ligue chargée au démarrage)"
-          >
-            <span>Ligues: <strong className="text-[var(--pi-text-primary)]">{loadedLeaguesCount}/{totalLeaguesCount}</strong></span>
-            <span>·</span>
-            <span>Req: {statsSnapshot?.networkRequests ?? 0}</span>
-            <span>·</span>
-            <span>Cache: {statsSnapshot?.cacheHits ?? 0}</span>
-            <span>·</span>
-            <span>{formatBytesCompact(statsSnapshot?.bytesTransferred ?? 0)}</span>
-          </div>
-
+        <div className="flex items-center gap-1.5 shrink-0">
           <PiTechnicalButton expanded={showProvenance} onClick={handleToggleProvenance}>
             Provenance &amp; Audit
           </PiTechnicalButton>
         </div>
-      </div>
+      </header>
 
-      {/* Expandable Provenance & Audit Panel (provenance.json loaded strictly on demand) */}
+      {/* Expandable Provenance & Audit Panel (governance, telemetry & cryptographic integrity) */}
       {showProvenance && (
-        <PiSurfacePanel domain="audit" className="p-3 text-xs flex flex-col gap-2">
+        <PiSurfacePanel domain="audit" className="p-3 text-xs flex flex-col gap-2" data-testid="si-provenance-panel">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pi-border-subtle)] pb-2">
             <div className="flex items-center gap-2 font-bold text-[var(--pi-text-primary)]">
               <ShieldCheck size={14} className="text-emerald-500" />
-              <span>Provenance cryptographique &amp; Intégrité session</span>
+              <span>Provenance cryptographique, Gouvernance &amp; Télémétrie</span>
+              <span className="si-milestone-tag">WEB-019 · J3</span>
             </div>
             <div className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
               schema={index.schema_version} · engine={index.signal_engine_version} · diagnostic_id={formatShortSha(index.diagnostic_id, 16)}
             </div>
           </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
+            <PiAnalyticalBadge tone="insufficient">decision_effect=NONE</PiAnalyticalBadge>
+            <PiAnalyticalBadge tone="insufficient">Production NO_CHANGE</PiAnalyticalBadge>
+            <PiAnalyticalBadge tone="insufficient">L3 qualifiés : {l3Count}</PiAnalyticalBadge>
+            <span className="px-2 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-muted)]">
+              Req: {statsSnapshot?.networkRequests ?? 0} · Cache: {statsSnapshot?.cacheHits ?? 0} · Volume: {formatBytesCompact(statsSnapshot?.bytesTransferred ?? 0)}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px] font-mono">
             <PiWell className="p-2">
               <div className="text-[10px] uppercase text-[var(--pi-text-muted)]">RUN ID</div>
@@ -576,15 +612,28 @@ export function StatisticalIntelligenceView({
             ))}
           </div>
 
-          {/* Quick Match List from Ledger joined 1:1 with Core V9 */}
-          <div className="px-2.5 py-2 border-b border-[var(--pi-border-subtle)] flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
-              <span>Rencontres ({visibleLedgerRows.length})</span>
-              {joinSummary && (
-                <span className="font-mono text-emerald-500">
-                  Core 1:1 ({joinSummary.matchedCount}/{joinSummary.totalLedgerFixtures})
-                </span>
-              )}
+          {/* Analytical Match List from Ledger joined 1:1 with Core V9 (no extra league fetches!) */}
+          <div className="px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-1 text-[10px]">
+              <span className="font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
+                Rencontres ({visibleLedgerRows.length})
+              </span>
+              <div className="flex items-center gap-1">
+                {joinSummary && (
+                  <span className="font-mono text-[9.5px] text-emerald-500" title="Jointure exacte Core V9">
+                    Core 1:1 ({joinSummary.matchedCount}/{joinSummary.totalLedgerFixtures})
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setRailDensity(d => (d === 'analytical' ? 'compact' : 'analytical'))}
+                  className="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)] hover:border-[var(--pi-tab-active)]"
+                  title="Basculer entre vue Compacte et Analytique enrichie dans le rail"
+                  data-testid="si-rail-density-toggle"
+                >
+                  {railDensity === 'analytical' ? 'Analytique' : 'Compact'}
+                </button>
+              </div>
             </div>
             <div className="relative">
               <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--pi-text-dim)]" />
@@ -598,7 +647,7 @@ export function StatisticalIntelligenceView({
             </div>
           </div>
 
-          <div className="si-rail-scroll custom-scrollbar p-1.5 flex flex-col gap-0.5">
+          <div className="si-rail-scroll custom-scrollbar p-1.5 flex flex-col gap-1" data-testid="si-analytical-match-list" data-density={railDensity}>
             {bootstrapLoading ? (
               <div className="p-3 text-[11px] text-[var(--pi-text-muted)] flex items-center gap-2">
                 <Loader2 size={13} className="animate-spin" />
@@ -607,30 +656,155 @@ export function StatisticalIntelligenceView({
             ) : (
               visibleLedgerRows.map(row => {
                 const isSelected = selectedMatchId === row.matchId;
-                const isLeagueCached = Boolean(row.leaguePath && loadedLeagues[row.leaguePath]);
+                const leagueBundle = row.leaguePath ? loadedLeagues[row.leaguePath] : null;
+                const ss3gMatch = leagueBundle?.byMatchId?.get(row.matchId) || null;
+                const isLoaded = Boolean(ss3gMatch);
+                const sRow = scannerRowByMatchId.get(row.matchId) || null;
+                const parts = (row.fixture || '').split(' vs ');
+                const hName = parts[0]?.trim() || row.fixture;
+                const aName = parts[1]?.trim() || '';
+                const nativeFav = resolveNativeFavorite(row, ss3gMatch);
+                const kickoffStr = formatRailKickoff(row.kickoffUtc);
+
                 return (
                   <button
                     key={row.matchId}
                     type="button"
                     onClick={() => handleSelectMatch(row)}
-                    className={`w-full px-2 py-1.5 rounded text-left border transition-colors flex flex-col gap-0.5 ${
+                    data-match-id={row.matchId}
+                    data-loaded={isLoaded ? 'true' : 'false'}
+                    className={`w-full px-2 py-1.5 rounded-md text-left border transition-colors flex flex-col gap-1 ${
                       isSelected
-                        ? 'bg-[var(--pi-bg-row-selected)] border-[var(--pi-tab-active)]'
-                        : 'border-transparent hover:bg-[var(--pi-bg-row-hover)]'
+                        ? 'bg-[var(--pi-bg-row-selected)] border-[var(--pi-tab-active)] shadow-sm'
+                        : 'border-transparent hover:bg-[var(--pi-bg-row-hover)] hover:border-[var(--pi-border-subtle)]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 text-[11px]">
-                      <span className="font-semibold text-[var(--pi-text-primary)] truncate">
-                        {row.fixture}
+                    {/* Line 1: Readable Team Names stacked with Logos & Rank */}
+                    <div className="flex flex-col gap-0.5 text-[11px] leading-tight">
+                      <div className="flex items-center justify-between gap-1.5 min-w-0">
+                        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                          <TeamLogo teamName={hName} size="xs" className="shrink-0" />
+                          <span className="font-semibold text-[var(--pi-text-primary)] truncate" title={hName}>
+                            {hName}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0 font-mono text-[9px]">
+                          {isLoaded && sRow?.context?.home?.rankGlobal && (
+                            <span className="text-[var(--pi-text-dim)]">#{sRow.context.home.rankGlobal}</span>
+                          )}
+                          {nativeFav === 'HOME' && (
+                            <span
+                              className="px-1 rounded text-[8.5px] font-bold border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)]"
+                              style={{ color: 'var(--si-team-home)' }}
+                              title="Favori sportif natif (Goals λ / True Probabilities) : HOME"
+                            >
+                              Fav.
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-1.5 min-w-0">
+                        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                          <TeamLogo teamName={aName} size="xs" className="shrink-0" />
+                          <span className="font-semibold text-[var(--pi-text-primary)] truncate" title={aName}>
+                            {aName}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0 font-mono text-[9px]">
+                          {isLoaded && sRow?.context?.away?.rankGlobal && (
+                            <span className="text-[var(--pi-text-dim)]">#{sRow.context.away.rankGlobal}</span>
+                          )}
+                          {nativeFav === 'AWAY' && (
+                            <span
+                              className="px-1 rounded text-[8.5px] font-bold border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)]"
+                              style={{ color: 'var(--si-team-away)' }}
+                              title="Favori sportif natif (Goals λ / True Probabilities) : AWAY"
+                            >
+                              Fav.
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Line 2: League + Kickoff + Load Status */}
+                    <div className="flex items-center justify-between gap-1 text-[9.5px] text-[var(--pi-text-muted)]">
+                      <span className="truncate">
+                        {getLeagueDisplayName(row.league)}
+                        {kickoffStr ? ` · ${kickoffStr}` : ''}
                       </span>
-                      {isLeagueCached && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="Données SS-3G en cache" />
+                      {!isLoaded && (
+                        <span className="text-[8.5px] font-mono text-[var(--pi-text-dim)] shrink-0" title="Ligue SS-3G non encore chargée — cliquer pour charger">
+                          Non chargé
+                        </span>
                       )}
                     </div>
-                    <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-[var(--pi-text-muted)]">
-                      <span className="truncate">{getLeagueDisplayName(row.league)}</span>
-                      <span>{row.joinStatus === 'MATCHED' ? 'Core ✓' : row.joinStatus}</span>
-                    </div>
+
+                    {/* Analytical Enrichment Rows (only when railDensity === 'analytical'; ZERO stat market badges) */}
+                    {railDensity === 'analytical' && (
+                      <div className="flex flex-col gap-1 pt-1 border-t border-[var(--pi-border-subtle)]/60">
+                        {isLoaded && sRow ? (
+                          <>
+                            {/* Full Readable Justice · Momentum Labels */}
+                            <div className="flex flex-col gap-0.5 text-[9.5px]">
+                              <div className="flex items-center justify-between gap-1 min-w-0">
+                                <span className="font-semibold shrink-0" style={{ color: 'var(--si-team-home)' }}>HOME</span>
+                                <span className="text-[var(--pi-text-secondary)] truncate">
+                                  {formatContextStatusLabel(sRow.context.home.rawJustice)} · {formatContextStatusLabel(sRow.context.home.rawMomentum)}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between gap-1 min-w-0">
+                                <span className="font-semibold shrink-0" style={{ color: 'var(--si-team-away)' }}>AWAY</span>
+                                <span className="text-[var(--pi-text-secondary)] truncate">
+                                  {formatContextStatusLabel(sRow.context.away.rawJustice)} · {formatContextStatusLabel(sRow.context.away.rawMomentum)}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* L2 / Super Signals / Compact Diagnostic Alerts (no SH/SO/CO/TH badges) */}
+                            {(sRow.l2Count > 0 || sRow.activeLegacyFlags.length > 0 || sRow.md1Alerts.length > 0 || sRow.md2Alerts.length > 0) && (
+                              <div className="flex flex-wrap items-center gap-1 font-mono text-[8.5px]">
+                                {sRow.l2Count > 0 && (
+                                  <span className="px-1.5 py-px rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 font-bold">
+                                    L2: {sRow.l2Count}
+                                  </span>
+                                )}
+                                {sRow.activeLegacyFlags.length > 0 && (
+                                  <span
+                                    className="px-1.5 py-px rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold"
+                                    title={sRow.activeLegacyFlags.join(', ')}
+                                  >
+                                    SS: {sRow.activeLegacyFlags.length}
+                                  </span>
+                                )}
+                                {sRow.md1Alerts.length > 0 && (
+                                  <span
+                                    className="px-1 py-px rounded bg-slate-500/15 text-[var(--pi-text-secondary)] border border-slate-500/30"
+                                    title={`Alerte diagnostique MD-1 : ${sRow.md1Alerts.join(', ')}`}
+                                  >
+                                    MD1: {sRow.md1Alerts.length}
+                                  </span>
+                                )}
+                                {sRow.md2Alerts.length > 0 && (
+                                  <span
+                                    className="px-1 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-bold"
+                                    title={`Annulation asymétrique MD-2 : ${sRow.md2Alerts.join(', ')}`}
+                                  >
+                                    MD2: {sRow.md2Alerts.length}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <div className="flex items-center justify-between text-[9px] text-[var(--pi-text-dim)]">
+                            <span>{sRow?.activeLegacyFlags?.length > 0 ? `Super Signals natifs : ${sRow.activeLegacyFlags.length}` : 'Core prêt'}</span>
+                            <span>Cliquer pour charger</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </button>
                 );
               })
@@ -661,7 +835,14 @@ export function StatisticalIntelligenceView({
                     key={tab.id}
                     active={activeTab === tab.id}
                     shortLabel={tab.shortLabel}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      if (tab.id === 'investigation' && !selectedMatchId) {
+                        const firstLoadedPath = Object.keys(loadedLeagues)[0];
+                        const firstMatch = firstLoadedPath ? loadedLeagues[firstLoadedPath]?.doc?.matches?.[0]?.match_id : '';
+                        if (firstMatch) setSelectedMatchId(firstMatch);
+                      }
+                      setActiveTab(tab.id);
+                    }}
                   >
                     {tab.label}
                   </PiTabButton>
@@ -755,61 +936,27 @@ export function StatisticalIntelligenceView({
             />
           )}
 
-          {/* SPACE 2: MATCH INVESTIGATION (J1 Shell + Live 1:1 Join Verification + 6 Dimensions Roadmap) */}
+          {/* SPACE 2: MATCH INVESTIGATION (J3 Comparative Intelligence Workspace) */}
           {activeTab === 'investigation' && (
-            <div className="flex flex-col gap-2" data-testid="si-space-investigation">
-              <PiSurfacePanel className="p-3 flex flex-wrap items-center justify-between gap-3">
-                {selectedLedgerRow ? (
-                  <>
-                    <LightMatchIdentity
-                      matchup={selectedLedgerRow.fixture}
-                      matchId={selectedLedgerRow.matchId}
-                      league={selectedLedgerRow.league}
-                      kickoffUtc={selectedLedgerRow.kickoffUtc}
-                      size="sm"
-                    />
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <PiAnalyticalBadge tone={selectedDetailedJoin?.status === 'MATCHED' ? 'strong' : 'conditional'}>
-                        Jointure Core V9 : {selectedDetailedJoin?.status || selectedLedgerRow.joinStatus}
-                      </PiAnalyticalBadge>
-                      <PiAnalyticalBadge tone={getCaptureCategoryMeta(selectedLedgerRow.captureCategory).tone}>
-                        {selectedLedgerRow.captureCategory}
-                      </PiAnalyticalBadge>
-                      {selectedDetailedJoin?.ss3gMatch && (
-                        <PiAnalyticalBadge tone="insufficient">
-                          Signaux SS-3G : {selectedDetailedJoin.ss3gMatch.super_signals_enriched?.length ?? 0}
-                        </PiAnalyticalBadge>
-                      )}
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex items-center gap-2 text-xs text-[var(--pi-text-muted)]">
-                    <FileSearch size={15} />
-                    <span>Sélectionnez une rencontre dans le panneau de gauche pour charger sa ligue à la demande et vérifier la jointure exacte Core V9 ↔ SS-3G.</span>
-                  </div>
-                )}
-              </PiSurfacePanel>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-2">
-                {SI_PLANNED_DIMENSIONS.investigation.map(dim => (
-                  <PiDomainCard
-                    key={dim.id}
-                    domain={dim.milestone === 'J5' ? 'expert' : 'pi'}
-                    title={dim.title}
-                    headerRight={<span className="si-milestone-tag">{dim.milestone}</span>}
-                  >
-                    <div className="p-3 flex flex-col gap-1.5 text-[11.5px]">
-                      <p className="text-[var(--pi-text-muted)] leading-snug">{dim.detail}</p>
-                      <div className="text-[10.5px] font-mono text-[var(--pi-text-dim)] pt-1 border-t border-[var(--pi-border-subtle)]">
-                        {selectedDetailedJoin?.ss3gMatch
-                          ? `Données sources prêtes en mémoire (${selectedLedgerRow.matchId}) — restitution complète en ${dim.milestone}.`
-                          : `Non implémenté en J1 — livré au jalon ${dim.milestone}.`}
-                      </div>
-                    </div>
-                  </PiDomainCard>
-                ))}
-              </div>
-            </div>
+            <SiMatchInvestigationView
+              index={index}
+              analyticalDocs={analyticalDocs}
+              selectedLedgerRow={selectedLedgerRow}
+              selectedDetailedJoin={selectedDetailedJoin}
+              visibleLedgerRows={visibleLedgerRows}
+              loadedLeagues={loadedLeagues}
+              loadingLeaguePath={loadingLeaguePath}
+              coreSession={coreSession}
+              filters={scannerFilters}
+              onChangeFilters={setScannerFilters}
+              radarMode={radarMode}
+              onChangeRadarMode={setRadarMode}
+              tripleRefMode={tripleRefMode}
+              onChangeTripleRefMode={setTripleRefMode}
+              onSelectMatch={handleSelectMatch}
+              onLoadLeague={handleLoadLeague}
+              onOpenDiagnostics={() => setActiveTab('diagnostics')}
+            />
           )}
 
           {/* SPACE 3: UNIFIED MODEL DIAGNOSTICS (J1 Shell + Epistemic Isolation + J4 Roadmap) */}

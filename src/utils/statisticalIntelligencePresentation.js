@@ -30,6 +30,59 @@ export const COMPARATIVE_COLOR_MODE_META = Object.freeze({
   }
 });
 
+export const CONDITIONAL_DRIVER_LABELS = Object.freeze({
+  B1_SATURATION_CAP_HIT_PRE_COMPRESSION_HIGHER: 'Cap de saturation B1 atteint (moyenne pré-compression plus élevée)',
+  CONTEXTUAL_ESTIMATOR_ABOVE_NATIVE_B1_LAMBDA: 'Estimateur contextuel supérieur au λ natif B1',
+  HIGH_PRODUCTION_COMPRESSED_DOWNWARD_IN_B1: 'Production élevée compressée vers le bas dans B1',
+  POSITIVE_OPPONENT_CONCESSION_INCREMENT: 'Adversaire concédant davantage que la référence (amplification)',
+  CONTEXTUAL_ESTIMATOR_BELOW_NATIVE_B1_LAMBDA: 'Estimateur contextuel inférieur au λ natif B1',
+  LOW_PRODUCTION_PULLED_UPWARD_TO_MEAN_IN_B1: 'Production faible relevée vers la moyenne dans B1',
+  NEGATIVE_OPPONENT_RESISTANCE_INCREMENT: 'Adversaire concédant moins que la référence (résistance)',
+  RELATIVE_H2H_DOMINANCE_WITHOUT_LAMBDA_ATTAINMENT_SUPPORT: 'Dominance H2H relative sans soutien d’atteinte du λ'
+});
+
+export function getConditionalDriverLabel(code) {
+  if (!code) return '—';
+  return CONDITIONAL_DRIVER_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export function formatContextStatusLabel(rawStatus) {
+  if (!rawStatus) return 'N/D';
+  const map = {
+    UNDERVALUED: 'Undervalued',
+    LUCKY: 'Lucky',
+    FAIR: 'Fair',
+    FIRE: 'Fire',
+    HOT: 'Hot',
+    NEUTRAL: 'Neutral',
+    COLD: 'Cold',
+    ICE: 'Ice'
+  };
+  return map[rawStatus] || String(rawStatus);
+}
+
+/**
+ * Formats a comparative numeric pair with adaptive decimal precision ONLY when
+ * two distinct raw values would otherwise round to the exact same displayed text.
+ * Never introduces any statistical equality threshold; purely truthful display precision.
+ */
+export function formatAdaptiveMetricPair(homeVal, awayVal, defaultDigits = 1, maxDigits = 4) {
+  const hOk = typeof homeVal === 'number' && Number.isFinite(homeVal);
+  const aOk = typeof awayVal === 'number' && Number.isFinite(awayVal);
+  if (!hOk && !aOk) return { hText: 'N/D', aText: 'N/D', digits: defaultDigits };
+  let digits = defaultDigits;
+  if (hOk && aOk && homeVal !== awayVal) {
+    while (digits < maxDigits && homeVal.toFixed(digits) === awayVal.toFixed(digits)) {
+      digits += 1;
+    }
+  }
+  return {
+    hText: hOk ? homeVal.toFixed(digits) : 'N/D',
+    aText: aOk ? awayVal.toFixed(digits) : 'N/D',
+    digits
+  };
+}
+
 export function formatMetricNum(value, digits = 2) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
   return value.toFixed(digits);
@@ -99,6 +152,79 @@ export function getContextSideBadgeMeta(sideCtx) {
     tone
   };
 }
+
+export const RADAR_MODE_META = Object.freeze([
+  {
+    id: 'statistical_strength',
+    label: 'Statistical Strength',
+    shortLabel: 'Force Stat.',
+    description: 'Production propre saison venue normalisée par la référence venue (SHOTS, SOT direct MD-3, CORNERS, THROWS).'
+  },
+  {
+    id: 'offensive_profile',
+    label: 'Offensive Profile',
+    shortLabel: 'Offensif',
+    description: 'Volume offensif propre (SHOTS, SOT, CORNERS), précision conditionnelle C1/C0 et forme L5 WMA rapportés à leurs références.'
+  },
+  {
+    id: 'defensive_profile',
+    label: 'Defensive Profile',
+    shortLabel: 'Défensif',
+    description: 'Concessions propres subies / référence (ratios natifs sans transformation 2 - r). Rayon plus bas = meilleure résistance (LOWER_IS_BETTER).'
+  },
+  {
+    id: 'recent_form_l5',
+    label: 'Recent Form L5',
+    shortLabel: 'Forme L5',
+    description: 'Moyenne pondérée L5 ligue (TARGET_LEAGUE_L5_MIXED_VENUE) rapportée à league_mean_anchor (FE Tactical Gold).'
+  },
+  {
+    id: 'opponent_interaction',
+    label: 'Opponent Interaction',
+    shortLabel: 'Interaction Adv.',
+    description: 'Opportunités concédées par l’adversaire miroir / référence venue (amplification vs résistance par famille).'
+  },
+  {
+    id: 'native_model_profile',
+    label: 'Native Model Profile',
+    shortLabel: 'Modèle Natif B1',
+    description: 'Lambda publié Team B1 (V9) rapporté à son ancre native league_mean_anchor.'
+  },
+  {
+    id: 'contextual_estimate_profile',
+    label: 'Contextual Estimate Profile',
+    shortLabel: 'Contextuel SS-RCS',
+    description: 'Estimateur contextuel (SS-3B / MD-3 / SS-3C / SS-3D) rapporté à sa référence venue (ou common_reference_sot).'
+  },
+  {
+    id: 'pre_compression_profile',
+    label: 'Pre-Compression Profile',
+    shortLabel: 'Pré-Compression',
+    description: 'Moyenne source pré-compression MD-1 rapportée à league_mean_anchor (diagnostic contrefactuel, NON prédiction validée).'
+  }
+]);
+
+export const TRIPLE_RADAR_REF_MODES = Object.freeze({
+  COMMON_REFERENCE: 'COMMON_REFERENCE',
+  NATIVE_REFERENCE: 'NATIVE_REFERENCE'
+});
+
+export const TRIPLE_RADAR_REF_MODE_META = Object.freeze({
+  [TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE]: {
+    id: 'COMMON_REFERENCE',
+    label: 'Common Reference Comparison',
+    shortLabel: 'Référence Commune',
+    description:
+      'Normalise Historical, Native B1 et Contextual par la même référence par famille (venue_reference / direct_reference_mean_sot) sur une échelle synchronisée, après contrôle d’unité.'
+  },
+  [TRIPLE_RADAR_REF_MODES.NATIVE_REFERENCE]: {
+    id: 'NATIVE_REFERENCE',
+    label: 'Native Reference Comparison',
+    shortLabel: 'Références Natives',
+    description:
+      'Conserve l’ancre propre à chaque producteur (venue_reference, league_mean_anchor, direct_reference_mean_sot, common_reference_sot) sans forcer une comparabilité d’échelle.'
+  }
+});
 
 export const SI_WORKSPACE_TABS = Object.freeze([
   {

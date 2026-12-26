@@ -55,8 +55,14 @@ try {
   const { SiScannerView } = await vite.ssrLoadModule(
     '/src/components/statisticalIntelligence/SiScannerView.jsx'
   );
+  const { SiMatchInvestigationView } = await vite.ssrLoadModule(
+    '/src/components/statisticalIntelligence/SiMatchInvestigationView.jsx'
+  );
   const { ComparativeHeatmap } = await vite.ssrLoadModule(
     '/src/components/statisticalIntelligence/charts/ComparativeHeatmap.jsx'
+  );
+  const { ComparativeRadarChart } = await vite.ssrLoadModule(
+    '/src/components/statisticalIntelligence/charts/ComparativeRadarChart.jsx'
   );
   const { DivergingBarChart } = await vite.ssrLoadModule(
     '/src/components/statisticalIntelligence/charts/DivergingBarChart.jsx'
@@ -64,11 +70,14 @@ try {
   const { COMPARATIVE_COLOR_MODES, resolveDynamicComparativeState, METRIC_ORIENTATIONS } = await vite.ssrLoadModule(
     '/src/utils/statisticalIntelligenceMetricRegistry.js'
   );
-  const { indexSs3gLeagueMatches, joinLedgerWithCoreMatches } = await vite.ssrLoadModule(
+  const { indexSs3gLeagueMatches, joinDetailedSs3gMatchWithCore, joinLedgerWithCoreMatches } = await vite.ssrLoadModule(
     '/src/utils/statisticalIntelligenceLoader.js'
   );
   const { buildScannerRows, INITIAL_SCANNER_FILTERS } = await vite.ssrLoadModule(
     '/src/utils/statisticalIntelligenceScanner.js'
+  );
+  const { TRIPLE_RADAR_REF_MODES, formatAdaptiveMetricPair } = await vite.ssrLoadModule(
+    '/src/utils/statisticalIntelligencePresentation.js'
   );
 
   await test('Rendu fail-closed en cas de matrix_sha256 incompatible', () => {
@@ -94,6 +103,7 @@ try {
       })
     );
     assert.ok(html.includes('pi-terminal si-lab'));
+    assert.ok(html.includes('data-testid="si-compact-header"'));
     assert.ok(html.includes('ANALYTICAL_SHADOW'));
     assert.ok(html.includes('NOT_CONFIRMATORY'));
     assert.ok(html.includes('decision_effect=NONE'));
@@ -102,6 +112,9 @@ try {
     assert.ok(html.includes('L3 qualifiés : 0'));
     assert.ok(html.includes('Core 1:1 (146/146)'));
     assert.ok(html.includes('0/16'));
+    assert.ok(html.includes('data-testid="si-analytical-match-list"'));
+    assert.ok(html.includes('data-testid="si-rail-density-toggle"'));
+    assert.ok(html.includes('Non chargé'));
     assert.ok(html.includes('Non chargées:'));
     assert.ok(html.includes('Volume Dominance'));
     assert.ok(html.includes('Performance Superiority'));
@@ -304,7 +317,7 @@ try {
     assert.ok(htmlDiff.includes('Scanner: Toutes'));
   });
 
-  await test('Espace Match Investigation : 6 dimensions explicitement identifiées (J3 / J5)', () => {
+  await test('Espace Match Investigation (0 ligue chargée) : conserve le budget léger & propose la sélection directe', () => {
     const html = renderToStaticMarkup(
       React.createElement(StatisticalIntelligenceView, {
         index: REAL_INDEX,
@@ -315,18 +328,166 @@ try {
       })
     );
     assert.ok(html.includes('si-space-investigation'));
-    for (const label of [
-      'Team Comparison',
-      'Market Comparison',
-      'Match DNA',
-      'Conditional Expressions',
-      'Mechanism Intelligence',
-      'Evidence &amp; Contradictions'
-    ]) {
-      assert.ok(html.includes(label), `Dimension manquante : ${label}`);
-    }
-    assert.ok(html.includes('J3'));
-    assert.ok(html.includes('J5'));
+    assert.ok(html.includes('Aucune ligue n’est préchargée au démarrage'));
+    assert.ok(html.includes('Premier League'));
+  });
+
+  await test('SiMatchInvestigationView peuplé (J3) : Radar P0, Triade Common/Native, Visualisations, Market, Match DNA & Conditional', () => {
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const seriesDoc = JSON.parse(
+      fs.readFileSync(
+        path.resolve('public/data/titanium_v2/series/PREMIERLEAGUE/serie_stats_AFCBournemouth_CoventryCity_2026-12-19.json'),
+        'utf8'
+      )
+    );
+    const loadedLeagues = {
+      'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) }
+    };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+    const ledgerRow = joinSummary.rows.find(r => r.matchId === plDoc.matches[0].match_id);
+    const detailedJoin = joinDetailedSs3gMatchWithCore(plDoc.matches[0], coreByMatchId);
+
+    const htmlCommon = renderToStaticMarkup(
+      React.createElement(SiMatchInvestigationView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: ledgerRow,
+        selectedDetailedJoin: detailedJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        coreSession: VALID_CORE_SESSION,
+        filters: INITIAL_SCANNER_FILTERS,
+        radarMode: 'defensive_profile',
+        tripleRefMode: TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE,
+        initialSeriesState: { matchId: ledgerRow.matchId, status: 'AVAILABLE', doc: seriesDoc, reason: null, url: 'mock' }
+      })
+    );
+
+    assert.ok(htmlCommon.includes('data-testid="si-primary-radar"'));
+    assert.ok(htmlCommon.includes('data-testid="si-radar-focus-toggle"'));
+    assert.ok(htmlCommon.includes('data-testid="si-primary-radar-poly-home"'));
+    assert.ok(htmlCommon.includes('data-testid="si-primary-radar-poly-away"'));
+    assert.ok(htmlCommon.includes('sans transformation'));
+    assert.ok(htmlCommon.includes('data-testid="si-dominance-differential"'));
+    assert.ok(htmlCommon.includes('data-testid="si-comparative-heatmap"'));
+    assert.ok(htmlCommon.includes('data-testid="si-triple-radar-panel" data-ref-mode="COMMON_REFERENCE"'));
+    assert.ok(htmlCommon.includes('data-testid="si-triple-ref-audit"'));
+    assert.ok(htmlCommon.includes('data-testid="si-grouped-bar"'));
+    assert.ok(htmlCommon.includes('data-testid="si-dumbbell-chart"'));
+    assert.ok(htmlCommon.includes('data-testid="si-quantile-plot"'));
+    assert.ok(htmlCommon.includes('data-testid="si-quantile-guard"'));
+    assert.ok(htmlCommon.includes('data-testid="si-time-series-chart"'));
+    assert.ok(htmlCommon.includes('data-testid="si-market-comparison"'));
+    assert.ok(htmlCommon.includes('si-badge-published'));
+    assert.ok(htmlCommon.includes('si-badge-contradiction'));
+    assert.ok(htmlCommon.includes('goals_l3_auc_regulator_applicable=false'));
+    assert.ok(htmlCommon.includes('data-testid="si-match-dna"'));
+    assert.ok(htmlCommon.includes('data-testid="si-dna-l1-matrix"'));
+    assert.ok(htmlCommon.includes('Δ (H−A)'));
+    assert.ok(htmlCommon.includes('pp'));
+    assert.ok(!htmlCommon.includes('w-10 h-1.5'), 'Aucune micro-barre ambiguë ne doit subsister dans L1');
+    assert.ok(htmlCommon.includes('data-testid="si-dna-l2-matrix"'));
+    assert.ok(htmlCommon.includes('data-testid="si-dna-l3-matrix"'));
+    assert.ok(htmlCommon.includes('L4 — Resultant Match Structure'));
+    assert.ok(htmlCommon.includes('data-testid="si-conditional-expressions"'));
+    assert.ok(htmlCommon.includes('λ B1 ='));
+    assert.ok(htmlCommon.includes('Atteinte λ / Dépassement strict'));
+    assert.ok(htmlCommon.includes('Natif B1'));
+    assert.ok(htmlCommon.includes('data-prob-source="NATIVE_PUBLISHED_TEAM_B1"'));
+    assert.ok(htmlCommon.includes('si-badge-native'));
+    // Aucun badge SH:/SO:/CO:/TH: dans le rail analytique
+    assert.ok(!htmlCommon.includes('SH:H') && !htmlCommon.includes('TH:H'));
+
+    // Vérification précision adaptative L1 sur les 3 collisions réelles d'arrondi
+    const p1 = formatAdaptiveMetricPair(11.65, 11.7, 1, 4);
+    assert.equal(p1.hText, '11.65');
+    assert.equal(p1.aText, '11.70');
+    const p2 = formatAdaptiveMetricPair(51.285714285714285, 51.25, 1, 4);
+    assert.equal(p2.hText, '51.29');
+    assert.equal(p2.aText, '51.25');
+    const p3 = formatAdaptiveMetricPair(1.5413, 1.5385, 2, 4);
+    assert.equal(p3.hText, '1.541');
+    assert.equal(p3.aText, '1.538');
+
+    const htmlNative = renderToStaticMarkup(
+      React.createElement(SiMatchInvestigationView, {
+        index: REAL_INDEX,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: ledgerRow,
+        selectedDetailedJoin: detailedJoin,
+        visibleLedgerRows: joinSummary.rows,
+        loadedLeagues,
+        coreSession: VALID_CORE_SESSION,
+        filters: { ...INITIAL_SCANNER_FILTERS, family: 'CORNERS' },
+        radarMode: 'statistical_strength',
+        tripleRefMode: TRIPLE_RADAR_REF_MODES.NATIVE_REFERENCE,
+        initialSeriesState: { matchId: ledgerRow.matchId, status: 'AVAILABLE', doc: seriesDoc, reason: null, url: 'mock' }
+      })
+    );
+    assert.ok(htmlNative.includes('data-ref-mode="NATIVE_REFERENCE"'));
+    assert.ok(htmlNative.includes('league_mean_anchor'));
+    assert.ok(htmlNative.includes('Dérivé non publié'));
+    assert.ok(htmlNative.includes('data-prob-source="ANALYTICAL_MODEL_DERIVATION_NOT_PUBLISHED"'));
+  });
+
+  await test('Rail analytique peuplé : zéro badge marché SH/SO/CO/TH et libellés contextuels complets (non abrégés)', () => {
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const htmlView = renderToStaticMarkup(
+      React.createElement(StatisticalIntelligenceView, {
+        index: REAL_INDEX,
+        coreSession: VALID_CORE_SESSION,
+        coreMatches: CORE_MATCHES,
+        initialTab: 'scanner',
+        initialBootstrap: REAL_BOOTSTRAP
+      })
+    );
+    const listMatch = htmlView.match(/data-testid="si-analytical-match-list"[\s\S]*?<\/aside>/);
+    assert.ok(listMatch);
+    const railHtml = listMatch[0];
+    assert.ok(!railHtml.includes('SH:') && !railHtml.includes('SO:') && !railHtml.includes('CO:') && !railHtml.includes('TH:'));
+    assert.ok(!railHtml.includes('H:LCK') && !railHtml.includes('H:CLD') && !railHtml.includes('H:UND'));
+    assert.ok(plDoc.matches.length === 10);
+  });
+
+  await test('ComparativeRadarChart avec axe manquant : aucun polygone artificiel, aucun point à zéro & N/D explicite', () => {
+    const partialAxes = [
+      {
+        id: 'a1', family: 'SHOTS', label: 'Shots', shortLabel: 'SH', unit: 'shots/match',
+        homeValue: 16, awayValue: 11, homeRef: 14, awayRef: 13, homePlot: 16 / 14, awayPlot: 11 / 13,
+        comparativeState: { status: 'COMPARED', winner: 'HOME', homeTone: 'better', awayTone: 'worse', dominantTone: 'better', delta: 5, note: 'OK' }
+      },
+      {
+        id: 'a2', family: 'SOT', label: 'SOT', shortLabel: 'SOT', unit: 'sot/match',
+        homeValue: null, awayValue: 4.5, homeRef: 4.5, awayRef: 4.5, homePlot: null, awayPlot: 1.0,
+        comparativeState: { status: 'UNAVAILABLE', winner: null, homeTone: 'muted', awayTone: 'muted', dominantTone: 'muted', delta: null, note: 'Manquant' }
+      },
+      {
+        id: 'a3', family: 'CORNERS', label: 'Corners', shortLabel: 'COR', unit: 'corners/match',
+        homeValue: 6, awayValue: 5, homeRef: 5, awayRef: 5, homePlot: 1.2, awayPlot: 1.0,
+        comparativeState: { status: 'COMPARED', winner: 'HOME', homeTone: 'better', awayTone: 'worse', dominantTone: 'better', delta: 1, note: 'OK' }
+      },
+      {
+        id: 'a4', family: 'THROWS', label: 'Throws', shortLabel: 'THR', unit: 'throws/match',
+        homeValue: 20, awayValue: 20, homeRef: 20, awayRef: 20, homePlot: 1.0, awayPlot: 1.0,
+        comparativeState: { status: 'EQUAL', winner: null, homeTone: 'equal', awayTone: 'equal', dominantTone: 'equal', delta: 0, note: 'Égalité' }
+      }
+    ];
+
+    const htmlPartial = renderToStaticMarkup(
+      React.createElement(ComparativeRadarChart, {
+        axes: partialAxes,
+        maxPlotValue: 1.5,
+        testId: 'si-radar-partial'
+      })
+    );
+    // HOME a un axe manquant -> PAS de polygone fermé, segments partiels ouverts uniquement !
+    assert.ok(!htmlPartial.includes('data-testid="si-radar-partial-poly-home"'), 'HOME ne doit pas tracer un polygone fermé avec un axe manquant');
+    assert.ok(htmlPartial.includes('data-testid="si-radar-partial-partial-home"'));
+    // AWAY est complet -> polygone fermé conservé !
+    assert.ok(htmlPartial.includes('data-testid="si-radar-partial-poly-away"'));
+    // N/D explicite affiché
+    assert.ok(htmlPartial.includes('N/D'));
   });
 
   await test('Espace Unified Model Diagnostics : isolation Goals L4 / L3 AUC et jalon J4', () => {

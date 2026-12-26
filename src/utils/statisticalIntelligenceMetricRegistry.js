@@ -337,6 +337,218 @@ export const METRIC_SEMANTIC_REGISTRY = Object.freeze({
     normalizationType: 'RATIO_TO_ANCHOR',
     estimatorCompatibility: ['own_production', 'b1_lambda', 'contextual_estimator'],
     availableInJ2: true
+  },
+  // --- J3 Defensive Own-Concessions & Pre-Compression & L5 WMA Registry Entries ---
+  'SHOTS.own_concessions': {
+    id: 'SHOTS.own_concessions',
+    family: 'SHOTS',
+    kind: 'own_concessions',
+    label: 'Shots — Concessions propres (défense subie)',
+    producer: 'SS_RCS_SERIES',
+    jsonPath: 'family_primitives.SHOTS.orientations.{OPPOSITE_SIDE}.unified.opponent_concessions',
+    unit: 'shots/match',
+    scope: 'TEAM_DEFENSE',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'venue_reference (mirror defender venue)',
+    orientation: METRIC_ORIENTATIONS.LOWER_IS_BETTER,
+    normalizationType: 'NATIVE_RATIO_TO_REF',
+    estimatorCompatibility: ['own_concessions'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Attribué strictement à l’équipe qui subit les tirs (orientation LOWER_IS_BETTER, sans transformation 2 - r).'
+  },
+  'SOT.own_concessions': {
+    id: 'SOT.own_concessions',
+    family: 'SOT',
+    kind: 'own_concessions',
+    label: 'SOT — Concessions propres directes (MD-3)',
+    producer: 'SS_RCS_MD3_DIRECT',
+    jsonPath: 'family_primitives.SOT.orientations.{OPPOSITE_SIDE}.arms.volume_carried_sot_md3.adverse_direct_conceded_mean_sot',
+    unit: 'sot/match',
+    scope: 'TEAM_DEFENSE',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'direct_reference_mean_sot',
+    orientation: METRIC_ORIENTATIONS.LOWER_IS_BETTER,
+    normalizationType: 'NATIVE_RATIO_TO_REF',
+    estimatorCompatibility: ['own_concessions'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Compteur direct MD-3 attribué à l’équipe qui subit les tirs cadrés (LOWER_IS_BETTER).'
+  },
+  'CORNERS.own_concessions': {
+    id: 'CORNERS.own_concessions',
+    family: 'CORNERS',
+    kind: 'own_concessions',
+    label: 'Corners — Concessions propres (défense subie)',
+    producer: 'SS_3C_SERIES',
+    jsonPath: 'family_primitives.CORNERS.orientations.{OPPOSITE_SIDE}.unified.opponent_concessions',
+    unit: 'corners/match',
+    scope: 'TEAM_DEFENSE',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'venue_reference (mirror defender venue)',
+    orientation: METRIC_ORIENTATIONS.LOWER_IS_BETTER,
+    normalizationType: 'NATIVE_RATIO_TO_REF',
+    estimatorCompatibility: ['own_concessions'],
+    availableInJ2: false,
+    availableInJ3: true
+  },
+  'THROWS.own_concessions': {
+    id: 'THROWS.own_concessions',
+    family: 'THROWS',
+    kind: 'own_concessions',
+    label: 'Throws — Concessions propres (contextuel)',
+    producer: 'SS_3D_SERIES',
+    jsonPath: 'family_primitives.THROWS.orientations.{OPPOSITE_SIDE}.unified.opponent_concessions',
+    unit: 'throws/match',
+    scope: 'TEAM_DEFENSE',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'venue_reference (mirror defender venue)',
+    orientation: METRIC_ORIENTATIONS.CONTEXT_DEPENDENT,
+    normalizationType: 'NATIVE_RATIO_TO_REF',
+    estimatorCompatibility: ['own_concessions'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Les touches concédées restent contextuelles (non orientées en Performance Superiority).'
+  },
+  'SHOTS.l5_wma': {
+    id: 'SHOTS.l5_wma',
+    family: 'SHOTS',
+    kind: 'l5_wma',
+    label: 'Shots — Forme récente L5 WMA (Ligue)',
+    producer: 'FE_TACTICAL_GOLD_L5',
+    jsonPath: 'statistical_model_diagnostic.families.SHOTS.{SIDE}.source_production.recent_l5_production.wma_league_l5',
+    unit: 'shots/match',
+    scope: 'TEAM',
+    horizon: 'TARGET_LEAGUE_L5_MIXED_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['l5_wma', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true
+  },
+  'SOT.l5_wma': {
+    id: 'SOT.l5_wma',
+    family: 'SOT',
+    kind: 'l5_wma',
+    label: 'SOT — Forme récente L5 WMA (Ligue)',
+    producer: 'FE_TACTICAL_GOLD_L5',
+    jsonPath: 'statistical_model_diagnostic.families.SOT.{SIDE}.source_production.recent_l5_production.wma_league_l5',
+    unit: 'sot/match',
+    scope: 'TEAM',
+    horizon: 'TARGET_LEAGUE_L5_MIXED_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['l5_wma', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true
+  },
+  'CORNERS.l5_wma': {
+    id: 'CORNERS.l5_wma',
+    family: 'CORNERS',
+    kind: 'l5_wma',
+    label: 'Corners — Forme récente L5 WMA (Ligue)',
+    producer: 'FE_TACTICAL_GOLD_L5',
+    jsonPath: 'statistical_model_diagnostic.families.CORNERS.{SIDE}.source_production.recent_l5_production.wma_league_l5',
+    unit: 'corners/match',
+    scope: 'TEAM',
+    horizon: 'TARGET_LEAGUE_L5_MIXED_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['l5_wma', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true
+  },
+  'THROWS.l5_wma': {
+    id: 'THROWS.l5_wma',
+    family: 'THROWS',
+    kind: 'l5_wma',
+    label: 'Throws — Forme récente L5 WMA (Ligue)',
+    producer: 'FE_TACTICAL_GOLD_L5',
+    jsonPath: 'statistical_model_diagnostic.families.THROWS.{SIDE}.source_production.recent_l5_production.wma_league_l5',
+    unit: 'throws/match',
+    scope: 'TEAM',
+    horizon: 'TARGET_LEAGUE_L5_MIXED_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.CONTEXT_DEPENDENT,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['l5_wma', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true
+  },
+  'SHOTS.pre_compression_raw': {
+    id: 'SHOTS.pre_compression_raw',
+    family: 'SHOTS',
+    kind: 'pre_compression_raw',
+    label: 'Shots — Moyenne source pré-compression (MD-1)',
+    producer: 'FE_TACTICAL_GOLD_PRE_B1',
+    jsonPath: 'statistical_model_diagnostic.families.SHOTS.{SIDE}.lambda_and_compression_md1.counterfactual_pre_compression.raw_source_mean_intensity',
+    unit: 'shots/match',
+    scope: 'TEAM',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['pre_compression_raw', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Intensité contrefactuelle diagnostique pré-compression ; NON une prédiction validée.'
+  },
+  'SOT.pre_compression_raw': {
+    id: 'SOT.pre_compression_raw',
+    family: 'SOT',
+    kind: 'pre_compression_raw',
+    label: 'SOT — Moyenne source pré-compression (MD-1)',
+    producer: 'FE_TACTICAL_GOLD_PRE_B1',
+    jsonPath: 'statistical_model_diagnostic.families.SOT.{SIDE}.lambda_and_compression_md1.counterfactual_pre_compression.raw_source_mean_intensity',
+    unit: 'sot/match',
+    scope: 'TEAM',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['pre_compression_raw', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Intensité contrefactuelle diagnostique pré-compression ; NON une prédiction validée.'
+  },
+  'CORNERS.pre_compression_raw': {
+    id: 'CORNERS.pre_compression_raw',
+    family: 'CORNERS',
+    kind: 'pre_compression_raw',
+    label: 'Corners — Moyenne source pré-compression (MD-1)',
+    producer: 'FE_TACTICAL_GOLD_PRE_B1',
+    jsonPath: 'statistical_model_diagnostic.families.CORNERS.{SIDE}.lambda_and_compression_md1.counterfactual_pre_compression.raw_source_mean_intensity',
+    unit: 'corners/match',
+    scope: 'TEAM',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.HIGHER_IS_BETTER,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['pre_compression_raw', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Intensité contrefactuelle diagnostique pré-compression ; NON une prédiction validée.'
+  },
+  'THROWS.pre_compression_raw': {
+    id: 'THROWS.pre_compression_raw',
+    family: 'THROWS',
+    kind: 'pre_compression_raw',
+    label: 'Throws — Moyenne source pré-compression (MD-1)',
+    producer: 'FE_TACTICAL_GOLD_PRE_B1',
+    jsonPath: 'statistical_model_diagnostic.families.THROWS.{SIDE}.lambda_and_compression_md1.counterfactual_pre_compression.raw_source_mean_intensity',
+    unit: 'throws/match',
+    scope: 'TEAM',
+    horizon: 'CURRENT_SEASON_VENUE',
+    referencePopulation: 'league_mean_anchor (FE Tactical Gold)',
+    orientation: METRIC_ORIENTATIONS.CONTEXT_DEPENDENT,
+    normalizationType: 'RATIO_TO_ANCHOR',
+    estimatorCompatibility: ['pre_compression_raw', 'b1_lambda'],
+    availableInJ2: false,
+    availableInJ3: true,
+    scientificGuard: 'Intensité contrefactuelle diagnostique pré-compression ; NON une prédiction validée.'
   }
 });
 
@@ -390,6 +602,48 @@ export function extractMatchFamilyMetricPair(ss3gMatch, family, metricKind = 'co
         value: isFiniteNum(val) ? val : null,
         ref: isFiniteNum(ref) ? ref : null,
         rank: null
+      };
+    }
+
+    if (metricKind === 'pre_compression_raw') {
+      const val = dSide?.lambda_and_compression_md1?.counterfactual_pre_compression?.raw_source_mean_intensity;
+      const ref = dSide?.anchors_and_standardization?.league_mean_anchor;
+      return {
+        value: isFiniteNum(val) ? val : null,
+        ref: isFiniteNum(ref) ? ref : null,
+        rank: null
+      };
+    }
+
+    if (metricKind === 'l5_wma') {
+      const val = dSide?.source_production?.recent_l5_production?.wma_league_l5;
+      const ref = dSide?.anchors_and_standardization?.league_mean_anchor;
+      return {
+        value: isFiniteNum(val) ? val : null,
+        ref: isFiniteNum(ref) ? ref : null,
+        rank: null
+      };
+    }
+
+    if (metricKind === 'own_concessions') {
+      // STRICT DEFENSIVE ATTRIBUTION:
+      // HOME's own concessions = what AWAY attacks against HOME = orientations.AWAY mirror opponent_concessions!
+      // AWAY's own concessions = what HOME attacks against AWAY = orientations.HOME mirror opponent_concessions!
+      const oppositeSide = side === 'HOME' ? 'AWAY' : 'HOME';
+      const oppOri = fp?.orientations?.[oppositeSide] || null;
+      const oppU = oppOri?.unified || null;
+      if (family === 'SOT') {
+        const md3 = oppOri?.arms?.volume_carried_sot_md3 || null;
+        return {
+          value: isFiniteNum(md3?.adverse_direct_conceded_mean_sot) ? md3.adverse_direct_conceded_mean_sot : null,
+          ref: isFiniteNum(md3?.direct_reference_mean_sot) ? md3.direct_reference_mean_sot : null,
+          rank: null
+        };
+      }
+      return {
+        value: isFiniteNum(oppU?.opponent_concessions) ? oppU.opponent_concessions : null,
+        ref: isFiniteNum(oppU?.venue_reference) ? oppU.venue_reference : null,
+        rank: isFiniteNum(oppU?.concession_empirical_rank) ? oppU.concession_empirical_rank : null
       };
     }
 
@@ -580,11 +834,13 @@ export function resolveDynamicComparativeState({
       };
     }
 
-    // Compare relative excess vs each side's reference when both references are valid positive numbers
+    // Compare relative excess vs each side's reference when both references are valid positive numbers.
+    // Strictly honor LOWER_IS_BETTER (e.g. own defensive concessions, PPDA): lower vs reference = stronger support/resistance!
     const hasRefs = isFiniteNum(homeRef) && homeRef > 0 && isFiniteNum(awayRef) && awayRef > 0;
     const hSupport = hasRefs ? (homeValue - homeRef) / homeRef : homeValue;
     const aSupport = hasRefs ? (awayValue - awayRef) / awayRef : awayValue;
-    const supDiff = hSupport - aSupport;
+    const isLowerBetter = orientation === METRIC_ORIENTATIONS.LOWER_IS_BETTER;
+    const supDiff = isLowerBetter ? aSupport - hSupport : hSupport - aSupport;
 
     if (Math.abs(supDiff) <= equalityEpsilon) {
       return {
@@ -609,9 +865,13 @@ export function resolveDynamicComparativeState({
       delta,
       amplitude,
       relativeSpread,
-      note: hasRefs
-        ? `Soutien contextuel relatif vs référence supérieur côté ${winner} (descriptif, non confirmatoire).`
-        : `Soutien supérieur côté ${winner} (descriptif).`
+      note: isLowerBetter
+        ? hasRefs
+          ? `Résistance défensive relative vs référence supérieure côté ${winner} (LOWER_IS_BETTER, descriptif).`
+          : `Concessions / métrique plus faibles côté ${winner} (LOWER_IS_BETTER, descriptif).`
+        : hasRefs
+          ? `Soutien contextuel relatif vs référence supérieur côté ${winner} (descriptif, non confirmatoire).`
+          : `Soutien supérieur côté ${winner} (descriptif).`
     };
   }
 
