@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   SlidersHorizontal
 } from 'lucide-react';
+import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
 import { SS3G_FAMILIES } from '../../utils/statisticalIntelligenceLoader';
 import {
   buildMd1CompressionComparison,
@@ -27,6 +28,8 @@ import {
   formatAdaptiveMetricPair,
   formatBytesCompact,
   formatCompressionRegimeLabel,
+  formatKickoffTooltip,
+  formatLocalKickoffCompact,
   formatMd3SotRegimeLabel,
   formatMetricNum,
   formatSignalGateMechanismLabel,
@@ -217,8 +220,12 @@ export function SiModelDiagnosticsView({
   initialPerspective = 'overview',
   onSelectMatch,
   onLoadLeague,
-  onOpenInvestigation
+  onOpenInvestigation,
+  stickyDockTop = '44px',
+  dockMode = 'auto',
+  onChangeDockMode
 }) {
+  const [toolbarCompact, setToolbarCompact] = useState(false);
   const [perspective, setPerspective] = useState(initialPerspective);
   const [probSideMode, setProbSideMode] = useState('OVER');
 
@@ -421,19 +428,94 @@ export function SiModelDiagnosticsView({
   const allBulletRows = SS3G_FAMILIES.flatMap(f => md1ByFamily[f]?.bulletRows || []);
   const cornersFe001Active = md2ByFamily?.CORNERS?.effectiveProducer === 'FE001_PUBLISHED';
 
+  const activePerspectiveMeta =
+    DIAGNOSTIC_PERSPECTIVES.find(p => p.id === perspective) || DIAGNOSTIC_PERSPECTIVES[0];
+  const diagCompactSummary = (
+    <>
+      <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-[var(--pi-text-primary)] truncate max-w-[220px]" title={selectedLedgerRow.fixture}>
+        <span className="w-2 h-2 rounded-sm shrink-0" style={{ backgroundColor: 'var(--si-team-home)' }} />
+        <span className="truncate">{homeTeamName}</span>
+        <span className="text-[var(--pi-text-dim)] font-normal">vs</span>
+        <span className="truncate">{awayTeamName}</span>
+        <span className="w-2 h-2 rounded-sm shrink-0" style={{ backgroundColor: 'var(--si-team-away)' }} />
+      </span>
+      <div className="flex items-center gap-0.5 shrink-0">
+        <button
+          type="button"
+          disabled={!navInfo.prev}
+          onClick={() => navInfo.prev && onSelectMatch?.(navInfo.prev)}
+          className="si-icon-action w-[24px] h-[24px]"
+          aria-label="Rencontre précédente"
+        >
+          <ChevronLeft size={12} aria-hidden="true" />
+        </button>
+        <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)] tabular-nums px-0.5">
+          {navInfo.position > 0 ? `${navInfo.position}/${navInfo.total}` : '—'}
+        </span>
+        <button
+          type="button"
+          disabled={!navInfo.next}
+          onClick={() => navInfo.next && onSelectMatch?.(navInfo.next)}
+          className="si-icon-action w-[24px] h-[24px]"
+          aria-label="Rencontre suivante"
+        >
+          <ChevronRight size={12} aria-hidden="true" />
+        </button>
+      </div>
+      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[var(--pi-filter-active-bd)] bg-[var(--pi-filter-active-bg)] text-[var(--pi-filter-active-text)] whitespace-nowrap">
+        {activePerspectiveMeta?.shortLabel || perspective}
+      </span>
+      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-primary)] whitespace-nowrap">
+        {activeFamily} · {activeScope === 'ALL' ? 'Tous' : activeScope}
+      </span>
+      <span className="hidden xl:inline font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 whitespace-nowrap" title="goals_l3_auc_regulator_applicable=false">
+        Goals ≠ Stats
+      </span>
+      <button
+        type="button"
+        onClick={() => onOpenInvestigation?.()}
+        className="si-icon-action"
+        title="Ouvrir Match Investigation"
+        aria-label="Match Investigation"
+      >
+        <FileSearch size={12} aria-hidden="true" />
+      </button>
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-2" data-testid="si-space-diagnostics" data-perspective={perspective}>
-      {/* 1. Sticky Compact Match Control Strip + Internal Perspectives */}
-      <PiSurfacePanel className="px-2.5 py-2 flex flex-col gap-1.5">
+      {/* 1. Adaptive Sticky Match Control Strip + Internal Perspectives (PI Parity) */}
+      <SiAdaptiveToolbar
+        stickyDockTop={stickyDockTop}
+        dockMode={dockMode}
+        onChangeDockMode={onChangeDockMode}
+        compactControlled={toolbarCompact}
+        onChangeCompact={setToolbarCompact}
+        compactSummary={diagCompactSummary}
+        activeFilterCount={activeScope !== 'ALL' ? 1 : 0}
+        testId="si-diagnostics-toolbar"
+        ariaLabel="Contrôles de Unified Model Diagnostics"
+      >
+        <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <LightMatchIdentity
               matchup={selectedLedgerRow.fixture}
               matchId={selectedLedgerRow.matchId}
               league={selectedLedgerRow.league}
-              kickoffUtc={selectedLedgerRow.kickoffUtc}
+              kickoffUtc={null}
               size="sm"
             />
+            {formatLocalKickoffCompact(selectedLedgerRow.kickoffUtc) && (
+              <span
+                className="font-mono text-[10px] text-[var(--pi-text-muted)] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] tabular-nums whitespace-nowrap"
+                title={formatKickoffTooltip(selectedLedgerRow.kickoffUtc)}
+                data-testid="si-diag-kickoff"
+              >
+                {formatLocalKickoffCompact(selectedLedgerRow.kickoffUtc)}
+              </span>
+            )}
             <PiAnalyticalBadge tone="strong">
               goals_l3_auc_regulator_applicable=false
             </PiAnalyticalBadge>
@@ -444,28 +526,30 @@ export function SiModelDiagnosticsView({
           </div>
 
           <div className="flex flex-wrap items-center gap-1 shrink-0">
-            <PiSecondaryButton
+            <button
+              type="button"
               disabled={!navInfo.prev}
               onClick={() => navInfo.prev && onSelectMatch?.(navInfo.prev)}
-              className="px-1.5 py-0.5 text-[10px]"
+              className="si-icon-action"
               aria-label="Rencontre précédente"
             >
-              <ChevronLeft size={12} />
-            </PiSecondaryButton>
+              <ChevronLeft size={13} aria-hidden="true" />
+            </button>
             <span className="font-mono text-[10px] text-[var(--pi-text-muted)] px-1 tabular-nums">
               {navInfo.position > 0 ? `${navInfo.position}/${navInfo.total}` : '—'}
             </span>
-            <PiSecondaryButton
+            <button
+              type="button"
               disabled={!navInfo.next}
               onClick={() => navInfo.next && onSelectMatch?.(navInfo.next)}
-              className="px-1.5 py-0.5 text-[10px]"
+              className="si-icon-action"
               aria-label="Rencontre suivante"
             >
-              <ChevronRight size={12} />
-            </PiSecondaryButton>
+              <ChevronRight size={13} aria-hidden="true" />
+            </button>
             <PiSecondaryButton
               onClick={() => onOpenInvestigation?.()}
-              className="px-2 py-0.5 text-[10px] ml-1"
+              className="si-control-h px-2 text-[10px] ml-1"
               title="Basculer vers Match Investigation en conservant la rencontre et les sélections"
             >
               <FileSearch size={11} />
@@ -519,7 +603,8 @@ export function SiModelDiagnosticsView({
             </div>
           </div>
         </div>
-      </PiSurfacePanel>
+        </div>
+      </SiAdaptiveToolbar>
 
       {/* ==================== PERSPECTIVE 1: OVERVIEW ==================== */}
       {perspective === 'overview' && (
@@ -539,7 +624,7 @@ export function SiModelDiagnosticsView({
 
           {/* 4-Family Executive Transformation Matrix */}
           <PiDomainCard domain="diag" title="Synthèse des transformations moteur — 4 familles statistiques">
-            <div className="p-2 overflow-x-auto">
+            <div className="p-2 si-table-scroll">
               <table className="si-compact-table" data-testid="si-diag-overview-matrix">
                 <thead>
                   <tr>
@@ -837,7 +922,7 @@ export function SiModelDiagnosticsView({
                 ))}
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="si-table-scroll">
                 <table className="si-compact-table" data-testid="si-md1-audit-table">
                   <thead>
                     <tr>
@@ -1511,7 +1596,7 @@ export function SiModelDiagnosticsView({
               />
 
               {/* Exact Line-by-Line Table */}
-              <div className="overflow-x-auto rounded border border-[var(--pi-border-subtle)]">
+              <div className="si-table-scroll rounded border border-[var(--pi-border-subtle)]">
                 <table className="si-compact-table" data-testid="si-prob-lines-table">
                   <thead>
                     <tr>
@@ -1647,7 +1732,7 @@ export function SiModelDiagnosticsView({
               </span>
             }
           >
-            <div className="p-2 overflow-x-auto">
+            <div className="p-2 si-table-scroll">
               <table className="si-compact-table" data-testid="si-native-mechanisms-table">
                 <thead>
                   <tr>
@@ -1731,7 +1816,7 @@ export function SiModelDiagnosticsView({
               </span>
             }
           >
-            <div className="p-2 overflow-x-auto">
+            <div className="p-2 si-table-scroll">
               <table className="si-compact-table" data-testid="si-signal-gate-table">
                 <thead>
                   <tr>

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Database,
   FileSearch,
+  Info,
   Loader2,
   PanelLeftClose,
   PanelLeftOpen,
@@ -30,9 +31,13 @@ import { SiModelDiagnosticsView } from './SiModelDiagnosticsView';
 import {
   formatBytesCompact,
   formatContextStatusLabel,
+  formatKickoffTooltip,
+  formatLocalKickoffCompact,
   formatShortSha,
   formatUtcCompact,
   getCaptureCategoryMeta,
+  getJusticeColorClass,
+  getMomentumColorClass,
   getSourceStatusMeta,
   groupSs3gLeaguesCanonically,
   parseSs3gRunLabel,
@@ -55,6 +60,18 @@ import { LightMatchIdentity, LightMetricTile } from '../predictionIntelligence/P
 import '../predictionIntelligence/piTheme.css';
 import './siTheme.css';
 
+const SI_DOCK_MODE_STORAGE_KEY = 'si_dock_mode_v1';
+
+function readStoredSiDockMode() {
+  if (typeof window === 'undefined' || !window.localStorage) return 'auto';
+  try {
+    const val = window.localStorage.getItem(SI_DOCK_MODE_STORAGE_KEY);
+    return val === 'pinned' || val === 'auto' || val === 'free' ? val : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
 export function StatisticalIntelligenceView({
   index,
   coreSession,
@@ -70,6 +87,20 @@ export function StatisticalIntelligenceView({
   const [railDensity, setRailDensity] = useState('analytical'); // 'analytical' | 'compact'
   const [showProvenance, setShowProvenance] = useState(false);
   const [showSourcesTable, setShowSourcesTable] = useState(false);
+  const [dockMode, setDockMode] = useState(readStoredSiDockMode);
+  const [stickyNavHeight, setStickyNavHeight] = useState(44);
+
+  const handleChangeDockMode = useCallback(nextMode => {
+    const safeMode = nextMode === 'pinned' || nextMode === 'free' ? nextMode : 'auto';
+    setDockMode(safeMode);
+    if (typeof window !== 'undefined' && window.localStorage) {
+      try {
+        window.localStorage.setItem(SI_DOCK_MODE_STORAGE_KEY, safeMode);
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+  }, []);
 
   const [bootstrap, setBootstrap] = useState(initialBootstrap);
   const [bootstrapLoading, setBootstrapLoading] = useState(false);
@@ -93,6 +124,38 @@ export function StatisticalIntelligenceView({
   const [statsSnapshot, setStatsSnapshot] = useState(null);
 
   const epochRef = useRef(0);
+  const leagueSelectionEpochRef = useRef(0);
+  const loadedLeaguesRef = useRef(loadedLeagues);
+  loadedLeaguesRef.current = loadedLeagues;
+  const selectedMatchIdRef = useRef(selectedMatchId);
+  selectedMatchIdRef.current = selectedMatchId;
+  const railLeaguesScrollRef = useRef(null);
+  const railMatchesScrollRef = useRef(null);
+  const prevRailLeagueRef = useRef('');
+  const stickyNavRef = useRef(null);
+
+  // Measure Layer 1 sticky top navigation bar height for flush Layer 2 Adaptive Toolbar docking
+  useEffect(() => {
+    const el = stickyNavRef.current;
+    if (!el || typeof window === 'undefined') return undefined;
+    const measure = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      if (h > 0) setStickyNavHeight(h);
+    };
+    measure();
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(el);
+    }
+    window.addEventListener('resize', measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [activeTab, railOpen]);
+
+  const stickyDockTop = `calc(${stickyNavHeight}px - var(--si-scroll-pad-top, 12px) + 4px)`;
 
   const clientResult = useMemo(() => {
     if (!index) return { error: 'Index SS-3G absent.' };
@@ -114,6 +177,7 @@ export function StatisticalIntelligenceView({
   // Reset state cleanly if bundle/session changes
   useEffect(() => {
     epochRef.current += 1;
+    leagueSelectionEpochRef.current += 1;
     if (!initialBootstrap) {
       setBootstrap(null);
     }
@@ -122,6 +186,7 @@ export function StatisticalIntelligenceView({
     setSelectedMatchId('');
     setLoadedLeagues({});
     setLeagueErrors({});
+    setLoadingLeaguePath('');
     setBatchScanState({ active: false, completed: 0, total: 0 });
     setScannerFilters(INITIAL_SCANNER_FILTERS);
     setProvenanceDoc(null);
@@ -152,20 +217,28 @@ export function StatisticalIntelligenceView({
       });
   }, [clientResult.value, bootstrap]);
 
-  // On-demand single-league loader (verified SHA-256 + cached)
+  // On-demand single-league loader (verified SHA-256 + cached + stale-selection epoch protection)
   const handleLoadLeague = useCallback(
-    async (leaguePath, { autoSelectFirst = false } = {}) => {
+    async (leaguePath, { autoSelectFirst = false, targetMatchId = null } = {}) => {
       if (!clientResult.value || !leaguePath) return null;
+      const sessionEpoch = epochRef.current;
+      const selEpoch = ++leagueSelectionEpochRef.current;
       setSelectedLeaguePath(leaguePath);
-      if (loadedLeagues[leaguePath]) {
-        if (autoSelectFirst && !selectedMatchId) {
-          const firstMatch = loadedLeagues[leaguePath].doc?.matches?.[0]?.match_id;
+      if (targetMatchId) {
+        setSelectedMatchId(targetMatchId);
+      }
+
+      const cached = loadedLeaguesRef.current[leaguePath];
+      if (cached) {
+        if (autoSelectFirst && !targetMatchId && !selectedMatchIdRef.current) {
+          const firstMatch = cached.doc?.matches?.[0]?.match_id;
           if (firstMatch) setSelectedMatchId(firstMatch);
         }
+        setLoadingLeaguePath(cur => (cur === leaguePath ? '' : cur));
         setStatsSnapshot(clientResult.value.getStats());
-        return loadedLeagues[leaguePath];
+        return { doc: cached.doc, stale: false, selEpoch };
       }
-      const epoch = epochRef.current;
+
       setLoadingLeaguePath(leaguePath);
       setLeagueErrors(prev => {
         const next = { ...prev };
@@ -174,30 +247,39 @@ export function StatisticalIntelligenceView({
       });
       try {
         const doc = await clientResult.value.loadLeague(leaguePath);
-        if (epoch !== epochRef.current) return null;
+        if (sessionEpoch !== epochRef.current) return null;
+        // Cache verified document even if user moved on, so returning later is instant
         setLoadedLeagues(prev => ({
           ...prev,
           [leaguePath]: { doc, byMatchId: indexSs3gLeagueMatches(doc) }
         }));
-        if (autoSelectFirst) {
+        setStatsSnapshot(clientResult.value.getStats());
+        // Never allow an older async response to overwrite a newer selection!
+        const isCurrentSelection = selEpoch === leagueSelectionEpochRef.current;
+        if (isCurrentSelection && autoSelectFirst && !targetMatchId) {
           const firstMatch = doc?.matches?.[0]?.match_id;
           if (firstMatch) setSelectedMatchId(firstMatch);
         }
-        setStatsSnapshot(clientResult.value.getStats());
-        return doc;
+        return { doc, stale: !isCurrentSelection, selEpoch };
       } catch (e) {
-        if (epoch !== epochRef.current) return null;
+        if (sessionEpoch !== epochRef.current) return null;
         setLeagueErrors(prev => ({ ...prev, [leaguePath]: e?.message || String(e) }));
         setStatsSnapshot(clientResult.value.getStats());
         return null;
       } finally {
-        if (epoch === epochRef.current) {
+        if (sessionEpoch === epochRef.current && selEpoch === leagueSelectionEpochRef.current) {
           setLoadingLeaguePath(cur => (cur === leaguePath ? '' : cur));
         }
       }
     },
-    [clientResult.value, loadedLeagues, selectedMatchId]
+    [clientResult.value]
   );
+
+  const handleResetRailLeague = useCallback(() => {
+    leagueSelectionEpochRef.current += 1;
+    setSelectedLeaguePath('');
+    setLoadingLeaguePath('');
+  }, []);
 
   // Opt-in multi-league bounded scan (maxConcurrency=2) with stale-session epoch protection
   const handleLoadManyLeagues = useCallback(
@@ -254,16 +336,15 @@ export function StatisticalIntelligenceView({
   const handleOpenMatchInTab = useCallback(
     async (row, targetTab) => {
       if (!row) return;
-      setSelectedMatchId(row.matchId);
       if (row.leaguePath) {
-        setSelectedLeaguePath(row.leaguePath);
-        if (!loadedLeagues[row.leaguePath]) {
-          await handleLoadLeague(row.leaguePath);
-        }
+        const res = await handleLoadLeague(row.leaguePath, { targetMatchId: row.matchId });
+        if (res && res.stale) return;
+      } else {
+        setSelectedMatchId(row.matchId);
       }
       setActiveTab(targetTab);
     },
-    [loadedLeagues, handleLoadLeague]
+    [handleLoadLeague]
   );
 
   // On-demand provenance.json loader
@@ -344,13 +425,48 @@ export function StatisticalIntelligenceView({
   const handleSelectMatch = useCallback(
     async row => {
       if (!row) return;
-      setSelectedMatchId(row.matchId);
       if (row.leaguePath) {
-        setSelectedLeaguePath(row.leaguePath);
-        await handleLoadLeague(row.leaguePath);
+        await handleLoadLeague(row.leaguePath, { targetMatchId: row.matchId });
+      } else {
+        setSelectedMatchId(row.matchId);
       }
     },
     [handleLoadLeague]
+  );
+
+  // Sync rail scroll position: reset match list to top on effective league change & keep active league visible
+  useEffect(() => {
+    if (prevRailLeagueRef.current !== selectedLeaguePath) {
+      prevRailLeagueRef.current = selectedLeaguePath;
+      if (railMatchesScrollRef.current && typeof railMatchesScrollRef.current.scrollTop === 'number') {
+        railMatchesScrollRef.current.scrollTop = 0;
+      }
+    }
+    if (selectedLeaguePath && railLeaguesScrollRef.current && typeof railLeaguesScrollRef.current.querySelector === 'function') {
+      const activeBtn = railLeaguesScrollRef.current.querySelector(
+        `[data-league-path="${selectedLeaguePath.replace(/"/g, '\\"')}"]`
+      );
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }, [selectedLeaguePath, railOpen]);
+
+  const activeRailLeagueObj = useMemo(() => {
+    if (!selectedLeaguePath) return null;
+    return (index?.leagues || []).find(lg => lg.path === selectedLeaguePath) || null;
+  }, [selectedLeaguePath, index?.leagues]);
+
+  const activeRailLeagueLabel = activeRailLeagueObj
+    ? getLeagueDisplayName(activeRailLeagueObj.league)
+    : 'Toutes';
+
+  const selectedMatchOutsideActiveLeague = Boolean(
+    selectedMatchId &&
+      selectedLeaguePath &&
+      selectedLedgerRow &&
+      selectedLedgerRow.leaguePath &&
+      selectedLedgerRow.leaguePath !== selectedLeaguePath
   );
 
   const sourceMatrix = useMemo(
@@ -418,17 +534,6 @@ export function StatisticalIntelligenceView({
   const loadedLeaguesCount = Object.keys(loadedLeagues).length;
   const totalLeaguesCount = index?.leagues?.length || 0;
 
-  const formatRailKickoff = iso => {
-    if (!iso || typeof iso !== 'string') return '';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    const dd = String(d.getUTCDate()).padStart(2, '0');
-    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-    const hh = String(d.getUTCHours()).padStart(2, '0');
-    const mi = String(d.getUTCMinutes()).padStart(2, '0');
-    return `${dd}/${mm} ${hh}:${mi}`;
-  };
-
   const resolveNativeFavorite = (ledgerRow, ss3gMatch) => {
     const dnaFav = ss3gMatch?.statistical_match_dna?.resultant_match_structure?.sporting_favorite_goals_lambda;
     if (dnaFav === 'HOME' || dnaFav === 'AWAY') return dnaFav;
@@ -484,7 +589,7 @@ export function StatisticalIntelligenceView({
             <div className="flex items-center gap-2 font-bold text-[var(--pi-text-primary)]">
               <ShieldCheck size={14} className="text-emerald-500" />
               <span>Provenance cryptographique, Gouvernance &amp; Télémétrie</span>
-              <span className="si-milestone-tag">WEB-019 · J4</span>
+              <span className="si-milestone-tag">WEB-019 · J5</span>
             </div>
             <div className="text-[10.5px] font-mono text-[var(--pi-text-muted)]">
               schema={index.schema_version} · engine={index.signal_engine_version} · diagnostic_id={formatShortSha(index.diagnostic_id, 16)}
@@ -538,10 +643,13 @@ export function StatisticalIntelligenceView({
 
       {/* 2. Desktop-First Two-Pane Quantitative Workspace */}
       <div className="si-workspace-grid" data-rail-open={railOpen ? 'true' : 'false'}>
-        {/* Left Navigation & Quick Match Rail */}
+        {/* Left Navigation & Quick Match Rail (2 independent scrollable panes, fixed non-overlapping headers) */}
         {railOpen && (
         <aside className="si-rail" aria-label="Sélecteur ligues et rencontres Statistical Intelligence">
-          <div className="px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex items-center justify-between gap-2">
+          <div
+            className="si-rail-section-header px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex items-center justify-between gap-2"
+            data-testid="si-rail-leagues-header"
+          >
             <span
               className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--pi-text-muted)]"
               title="Filtre de la liste latérale et chargement unitaire d'une ligue — ne modifie pas le périmètre global du Scanner."
@@ -552,7 +660,7 @@ export function StatisticalIntelligenceView({
               {selectedLeaguePath && (
                 <button
                   type="button"
-                  onClick={() => setSelectedLeaguePath('')}
+                  onClick={handleResetRailLeague}
                   className="text-[10px] font-semibold text-[var(--pi-tab-active)] hover:underline"
                 >
                   Toutes
@@ -570,8 +678,12 @@ export function StatisticalIntelligenceView({
             </div>
           </div>
 
-          {/* Compact League Selector (loads single league strictly on click) */}
-          <div className="p-2 border-b border-[var(--pi-border-subtle)] max-h-[240px] overflow-y-auto custom-scrollbar flex flex-col gap-1.5">
+          {/* Independent Scroll Pane 1: League Selector (loads single league strictly on click) */}
+          <div
+            ref={railLeaguesScrollRef}
+            data-testid="si-rail-leagues-scroll"
+            className="si-rail-leagues-scroll p-2 border-b border-[var(--pi-border-subtle)] custom-scrollbar flex flex-col gap-1.5"
+          >
             {groupedLeagues.map(group => (
               <div key={group.id} className="flex flex-col gap-0.5">
                 <div className="text-[9.5px] font-bold uppercase tracking-wider text-[var(--pi-text-dim)] px-1">
@@ -586,13 +698,17 @@ export function StatisticalIntelligenceView({
                     <button
                       key={lg.path}
                       type="button"
+                      data-league-path={lg.path}
+                      data-selected={isSelected ? 'true' : 'false'}
+                      data-loaded={isLoaded ? 'true' : 'false'}
+                      aria-current={isSelected ? 'true' : undefined}
                       onClick={() => handleLoadLeague(lg.path)}
                       className={`w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded text-[11px] transition-colors text-left border ${
                         isSelected
                           ? 'bg-[var(--pi-bg-row-selected)] border-[var(--pi-tab-active)] text-[var(--pi-text-primary)] font-semibold'
                           : 'border-transparent text-[var(--pi-text-secondary)] hover:bg-[var(--pi-bg-row-hover)]'
                       }`}
-                      title={`${getLeagueDisplayName(lg.league)} · ${lg.match_count} matchs${rawBytes ? ` · ${formatBytesCompact(rawBytes)} brut` : ''}`}
+                      title={`${getLeagueDisplayName(lg.league)} · ${lg.match_count} matchs · ${isLoaded ? 'Chargée (SHA-256 vérifié)' : 'Non chargée'}${rawBytes ? ` · ${formatBytesCompact(rawBytes)} brut` : ''}`}
                     >
                       <span className="flex items-center gap-1.5 min-w-0">
                         <LeagueLogo league={lg.league} size="xs" className="shrink-0" />
@@ -613,18 +729,19 @@ export function StatisticalIntelligenceView({
             ))}
           </div>
 
-          {/* Analytical Match List from Ledger joined 1:1 with Core V9 (no extra league fetches!) */}
-          <div className="px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex flex-col gap-1.5">
+          {/* Fixed Non-Overlapping Header for Matches Pane */}
+          <div
+            className="si-rail-section-header px-2 py-1.5 border-b border-[var(--pi-border-subtle)] flex flex-col gap-1.5"
+            data-testid="si-rail-matches-header"
+          >
             <div className="flex items-center justify-between gap-1 text-[10px]">
-              <span className="font-bold uppercase tracking-wider text-[var(--pi-text-muted)]">
-                Rencontres ({visibleLedgerRows.length})
+              <span
+                className="font-bold uppercase tracking-wider text-[var(--pi-text-muted)] truncate"
+                title={`Rencontres affichées pour : ${activeRailLeagueLabel} (${visibleLedgerRows.length})`}
+              >
+                Rencontres — {activeRailLeagueLabel} ({visibleLedgerRows.length})
               </span>
-              <div className="flex items-center gap-1">
-                {joinSummary && (
-                  <span className="font-mono text-[9.5px] text-emerald-500" title="Jointure exacte Core V9">
-                    Core 1:1 ({joinSummary.matchedCount}/{joinSummary.totalLedgerFixtures})
-                  </span>
-                )}
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={() => setRailDensity(d => (d === 'analytical' ? 'compact' : 'analytical'))}
@@ -636,6 +753,24 @@ export function StatisticalIntelligenceView({
                 </button>
               </div>
             </div>
+            {joinSummary && (
+              <div className="flex items-center justify-between gap-1 text-[9px] font-mono text-[var(--pi-text-muted)]">
+                <span className="text-emerald-600 dark:text-emerald-400" title="Jointure exacte Core V9">
+                  Core 1:1 ({joinSummary.matchedCount}/{joinSummary.totalLedgerFixtures})
+                </span>
+                {selectedMatchOutsideActiveLeague && (
+                  <button
+                    type="button"
+                    onClick={() => handleLoadLeague(selectedLedgerRow.leaguePath, { targetMatchId: selectedMatchId })}
+                    className="text-amber-600 dark:text-amber-400 hover:underline truncate max-w-[140px]"
+                    title={`La rencontre active (${selectedLedgerRow.fixture}) appartient à ${getLeagueDisplayName(selectedLedgerRow.league)} — cliquer pour y revenir.`}
+                    data-testid="si-rail-outside-match-notice"
+                  >
+                    Match actif : {getLeagueDisplayName(selectedLedgerRow.league)}
+                  </button>
+                )}
+              </div>
+            )}
             <div className="relative">
               <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--pi-text-dim)]" />
               <input
@@ -648,11 +783,21 @@ export function StatisticalIntelligenceView({
             </div>
           </div>
 
-          <div className="si-rail-scroll custom-scrollbar p-1.5 flex flex-col gap-1" data-testid="si-analytical-match-list" data-density={railDensity}>
+          {/* Independent Scroll Pane 2: Analytical Match List */}
+          <div
+            ref={railMatchesScrollRef}
+            className="si-rail-scroll custom-scrollbar p-1.5 flex flex-col gap-1"
+            data-testid="si-analytical-match-list"
+            data-density={railDensity}
+          >
             {bootstrapLoading ? (
               <div className="p-3 text-[11px] text-[var(--pi-text-muted)] flex items-center gap-2">
                 <Loader2 size={13} className="animate-spin" />
                 <span>Chargement du registre des rencontres…</span>
+              </div>
+            ) : visibleLedgerRows.length === 0 ? (
+              <div className="p-3 text-[11px] text-[var(--pi-text-muted)] text-center">
+                Aucune rencontre pour ce filtre de rail.
               </div>
             ) : (
               visibleLedgerRows.map(row => {
@@ -665,7 +810,8 @@ export function StatisticalIntelligenceView({
                 const hName = parts[0]?.trim() || row.fixture;
                 const aName = parts[1]?.trim() || '';
                 const nativeFav = resolveNativeFavorite(row, ss3gMatch);
-                const kickoffStr = formatRailKickoff(row.kickoffUtc);
+                const kickoffStr = formatLocalKickoffCompact(row.kickoffUtc);
+                const kickoffTip = formatKickoffTooltip(row.kickoffUtc);
 
                 return (
                   <button
@@ -673,7 +819,9 @@ export function StatisticalIntelligenceView({
                     type="button"
                     onClick={() => handleSelectMatch(row)}
                     data-match-id={row.matchId}
+                    data-selected={isSelected ? 'true' : 'false'}
                     data-loaded={isLoaded ? 'true' : 'false'}
+                    aria-current={isSelected ? 'true' : undefined}
                     className={`w-full px-2 py-1.5 rounded-md text-left border transition-colors flex flex-col gap-1 ${
                       isSelected
                         ? 'bg-[var(--pi-bg-row-selected)] border-[var(--pi-tab-active)] shadow-sm'
@@ -684,7 +832,7 @@ export function StatisticalIntelligenceView({
                     <div className="flex flex-col gap-0.5 text-[11px] leading-tight">
                       <div className="flex items-center justify-between gap-1.5 min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                          <TeamLogo teamName={hName} size="xs" className="shrink-0" />
+                          <TeamLogo teamName={hName} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
                           <span className="font-semibold text-[var(--pi-text-primary)] truncate" title={hName}>
                             {hName}
                           </span>
@@ -707,7 +855,7 @@ export function StatisticalIntelligenceView({
 
                       <div className="flex items-center justify-between gap-1.5 min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                          <TeamLogo teamName={aName} size="xs" className="shrink-0" />
+                          <TeamLogo teamName={aName} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
                           <span className="font-semibold text-[var(--pi-text-primary)] truncate" title={aName}>
                             {aName}
                           </span>
@@ -729,9 +877,9 @@ export function StatisticalIntelligenceView({
                       </div>
                     </div>
 
-                    {/* Line 2: League + Kickoff + Load Status */}
+                    {/* Line 2: League + Local Kickoff + Load Status */}
                     <div className="flex items-center justify-between gap-1 text-[9.5px] text-[var(--pi-text-muted)]">
-                      <span className="truncate">
+                      <span className="truncate" title={kickoffTip || undefined}>
                         {getLeagueDisplayName(row.league)}
                         {kickoffStr ? ` · ${kickoffStr}` : ''}
                       </span>
@@ -747,18 +895,30 @@ export function StatisticalIntelligenceView({
                       <div className="flex flex-col gap-1 pt-1 border-t border-[var(--pi-border-subtle)]/60">
                         {isLoaded && sRow ? (
                           <>
-                            {/* Full Readable Justice · Momentum Labels */}
+                            {/* Full Readable Justice · Momentum Labels (semantic text coloring) */}
                             <div className="flex flex-col gap-0.5 text-[9.5px]">
                               <div className="flex items-center justify-between gap-1 min-w-0">
                                 <span className="font-semibold shrink-0" style={{ color: 'var(--si-team-home)' }}>HOME</span>
-                                <span className="text-[var(--pi-text-secondary)] truncate">
-                                  {formatContextStatusLabel(sRow.context.home.rawJustice)} · {formatContextStatusLabel(sRow.context.home.rawMomentum)}
+                                <span className="truncate" title="Régime contextuel uniquement (aucune recommandation décisionnelle)">
+                                  <span className={getJusticeColorClass(sRow.context.home.rawJustice, sRow.context.home.isFallbackZeroJustice)}>
+                                    {formatContextStatusLabel(sRow.context.home.rawJustice)}
+                                  </span>
+                                  <span className="text-[var(--pi-text-dim)]"> · </span>
+                                  <span className={getMomentumColorClass(sRow.context.home.rawMomentum, sRow.context.home.isFallbackZeroMomentum)}>
+                                    {formatContextStatusLabel(sRow.context.home.rawMomentum)}
+                                  </span>
                                 </span>
                               </div>
                               <div className="flex items-center justify-between gap-1 min-w-0">
                                 <span className="font-semibold shrink-0" style={{ color: 'var(--si-team-away)' }}>AWAY</span>
-                                <span className="text-[var(--pi-text-secondary)] truncate">
-                                  {formatContextStatusLabel(sRow.context.away.rawJustice)} · {formatContextStatusLabel(sRow.context.away.rawMomentum)}
+                                <span className="truncate" title="Régime contextuel uniquement (aucune recommandation décisionnelle)">
+                                  <span className={getJusticeColorClass(sRow.context.away.rawJustice, sRow.context.away.isFallbackZeroJustice)}>
+                                    {formatContextStatusLabel(sRow.context.away.rawJustice)}
+                                  </span>
+                                  <span className="text-[var(--pi-text-dim)]"> · </span>
+                                  <span className={getMomentumColorClass(sRow.context.away.rawMomentum, sRow.context.away.isFallbackZeroMomentum)}>
+                                    {formatContextStatusLabel(sRow.context.away.rawMomentum)}
+                                  </span>
                                 </span>
                               </div>
                             </div>
@@ -816,19 +976,25 @@ export function StatisticalIntelligenceView({
 
         {/* Main Desktop Workspace Column */}
         <section className="si-main-col min-w-0 flex flex-col gap-1.5">
-          {/* Sub-navigation 3 Spaces + Rail Toggle + Compact Source Availability Strip */}
-          <PiSurfacePanel className="px-2 py-1.5 flex flex-wrap items-center justify-between gap-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+          {/* Layer 1 Sticky Top Sub-Navigation (3 Spaces + Rail Toggle + Compact Epistemic Pill + Icon Actions) */}
+          <div
+            ref={stickyNavRef}
+            className="si-sticky-top-nav px-2 py-1.5 flex flex-wrap items-center justify-between gap-1.5"
+            data-testid="si-sticky-top-nav"
+          >
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               {!railOpen && (
-                <PiSecondaryButton
+                <button
+                  type="button"
                   onClick={() => setRailOpen(true)}
-                  className="px-2 py-1 text-[10.5px]"
+                  className="si-icon-action px-1.5"
                   title="Afficher le rail de navigation ligues / rencontres"
+                  aria-label="Afficher le rail de navigation"
                   data-testid="si-open-rail"
                 >
-                  <PanelLeftOpen size={12} />
-                  <span>Rail</span>
-                </PiSecondaryButton>
+                  <PanelLeftOpen size={13} aria-hidden="true" />
+                  <span className="hidden xl:inline">Rail</span>
+                </button>
               )}
               <div role="tablist" aria-label="Espaces Statistical Intelligence" className="flex flex-wrap items-center gap-1">
                 {SI_WORKSPACE_TABS.map(tab => (
@@ -851,22 +1017,47 @@ export function StatisticalIntelligenceView({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <PiSecondaryButton
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span
+                className="hidden 2xl:inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[9.5px] font-bold bg-amber-500/12 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                title={`ANALYTICAL_SHADOW · NOT_CONFIRMATORY · PIT_UNVERIFIED · decision_effect=NONE · Production NO_CHANGE · L3 qualifiés : ${l3Count}`}
+              >
+                SHADOW · NC
+              </span>
+              <button
+                type="button"
+                onClick={handleToggleProvenance}
+                aria-expanded={showProvenance}
+                data-active={showProvenance ? 'true' : 'false'}
+                className="si-icon-action"
+                title="Afficher ou masquer Provenance cryptographique, Gouvernance & Télémétrie"
+                aria-label="Provenance et audit"
+                data-testid="si-nav-provenance-btn"
+              >
+                <Info size={13} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowSourcesTable(prev => !prev)}
                 aria-expanded={showSourcesTable}
-                className="px-2 py-1 text-[11px]"
+                data-active={showSourcesTable ? 'true' : 'false'}
+                className="si-icon-action px-2"
+                title={`Matrice de disponibilité des sources (${sourceMatrix.filter(s => s.status === 'AVAILABLE').length}/${sourceMatrix.length} disponibles)`}
+                aria-label="Disponibilité des sources"
+                data-testid="si-nav-sources-btn"
               >
-                <Database size={12} />
-                <span>Disponibilité des sources ({sourceMatrix.filter(s => s.status === 'AVAILABLE').length}/{sourceMatrix.length})</span>
-              </PiSecondaryButton>
+                <Database size={12} aria-hidden="true" />
+                <span className="font-mono text-[10px]">
+                  {sourceMatrix.filter(s => s.status === 'AVAILABLE').length}/{sourceMatrix.length}
+                </span>
+              </button>
             </div>
-          </PiSurfacePanel>
+          </div>
 
           {/* Explicit Cross-Source Availability Matrix (Mitigation MAJOR-3) */}
           {showSourcesTable && (
             <PiDomainCard domain="audit" title="Matrice de disponibilité & autorité des sources (RUN courant)">
-              <div className="overflow-x-auto">
+              <div className="si-table-scroll">
                 <table className="si-compact-table">
                   <thead>
                     <tr>
@@ -929,6 +1120,9 @@ export function StatisticalIntelligenceView({
               onResetFilters={() => setScannerFilters(INITIAL_SCANNER_FILTERS)}
               selectedMatchId={selectedMatchId}
               railLeaguePath={selectedLeaguePath}
+              stickyDockTop={stickyDockTop}
+              dockMode={dockMode}
+              onChangeDockMode={handleChangeDockMode}
               onLoadLeague={handleLoadLeague}
               onLoadAllLeagues={handleLoadAllLeagues}
               onRetryFailedLeagues={handleRetryFailedLeagues}
@@ -954,6 +1148,9 @@ export function StatisticalIntelligenceView({
               onChangeRadarMode={setRadarMode}
               tripleRefMode={tripleRefMode}
               onChangeTripleRefMode={setTripleRefMode}
+              stickyDockTop={stickyDockTop}
+              dockMode={dockMode}
+              onChangeDockMode={handleChangeDockMode}
               onSelectMatch={handleSelectMatch}
               onLoadLeague={handleLoadLeague}
               onOpenDiagnostics={() => setActiveTab('diagnostics')}
@@ -972,6 +1169,9 @@ export function StatisticalIntelligenceView({
               loadingLeaguePath={loadingLeaguePath}
               filters={scannerFilters}
               onChangeFilters={setScannerFilters}
+              stickyDockTop={stickyDockTop}
+              dockMode={dockMode}
+              onChangeDockMode={handleChangeDockMode}
               onSelectMatch={handleSelectMatch}
               onLoadLeague={handleLoadLeague}
               onOpenInvestigation={() => setActiveTab('investigation')}

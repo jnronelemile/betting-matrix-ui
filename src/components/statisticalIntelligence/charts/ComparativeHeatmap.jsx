@@ -4,10 +4,10 @@ import { evaluateRowFamilyComparison } from '../../../utils/statisticalIntellige
 import { formatMetricNum, formatSignedDelta, getToneCssVar } from '../../../utils/statisticalIntelligencePresentation';
 
 const FAMILY_SHORT = {
-  SHOTS: 'SH',
+  SHOTS: 'SHOTS',
   SOT: 'SOT',
-  CORNERS: 'COR',
-  THROWS: 'THR'
+  CORNERS: 'CORNERS',
+  THROWS: 'THROWS'
 };
 
 /**
@@ -15,6 +15,7 @@ const FAMILY_SHORT = {
  * - Preserves HOME (cobalt) vs AWAY (violet) team identity badges.
  * - Applies Dynamic Comparative Colors (VOLUME_DOMINANCE / PERFORMANCE_SUPERIORITY / MATCHUP_SUPPORT)
  *   per cell, exposing raw values, delta, reference, and MD-1/MD-2 alerts in tooltips.
+ * - Guaranteed non-clipping aligned numeric grid across all 4 families.
  */
 export function ComparativeHeatmap({
   row,
@@ -32,7 +33,7 @@ export function ComparativeHeatmap({
 
   return (
     <div
-      className="grid grid-cols-4 gap-1 min-w-[272px]"
+      className="si-heatmap-grid"
       data-testid="si-comparative-heatmap"
       data-color-mode={colorMode}
     >
@@ -46,7 +47,6 @@ export function ComparativeHeatmap({
         const hasMd2 = row.md2Alerts.includes(fam);
         const hasContradiction = Boolean(pair?.hasContradiction);
 
-        // Determine cell comparative color & proportional subtle tint
         const cellTone =
           state?.status === 'CONTRADICTION'
             ? 'warning'
@@ -71,11 +71,10 @@ export function ComparativeHeatmap({
         const awayNumText = pair?.awayValue !== null && pair?.awayValue !== undefined ? formatMetricNum(pair.awayValue, 1) : 'N/D';
 
         const spread = typeof state?.relativeSpread === 'number' ? state.relativeSpread : 0;
-        // Pure visual opacity scaling (descriptive only, never a scientific threshold)
         const washOpacity =
           cellTone === 'muted' || cellTone === 'equal'
             ? 0.06
-            : Math.min(0.24, 0.08 + spread * 0.45);
+            : Math.min(0.22, 0.07 + spread * 0.42);
 
         const tooltipParts = [
           `${fam} (${pair?.meta?.label || ''})`,
@@ -103,54 +102,22 @@ export function ComparativeHeatmap({
             data-home-tone={state?.homeTone || 'muted'}
             data-away-tone={state?.awayTone || 'muted'}
             data-has-contradiction={hasContradiction ? 'true' : 'false'}
-            className={`relative px-1.5 py-0.5 rounded text-left border transition-colors ${
-              isFocused ? 'ring-1 ring-[var(--pi-tab-active)]' : ''
-            }`}
+            className={`si-heatmap-cell ${isFocused ? 'ring-1 ring-[var(--pi-tab-active)]' : ''}`}
             style={{
-              borderColor: cellTone === 'muted' ? 'var(--pi-border-subtle)' : accentColor,
+              borderColor: cellTone === 'muted' ? 'var(--pi-border-subtle)' : `color-mix(in srgb, ${accentColor} 70%, transparent)`,
               backgroundColor: `color-mix(in srgb, ${accentColor} ${Math.round(washOpacity * 100)}%, var(--pi-bg-card))`
             }}
           >
+            {/* Header line: Family name + Winner identity badge + tiny M1/M2 flags */}
             <div className="flex items-center justify-between gap-1 leading-none">
-              <span className="text-[8.5px] font-mono font-bold text-[var(--pi-text-muted)]">
+              <span className="text-[8.5px] font-mono font-bold tracking-tight text-[var(--pi-text-muted)]">
                 {FAMILY_SHORT[fam]}
               </span>
-              <span
-                className="text-[8.5px] font-mono font-extrabold px-1 rounded"
-                style={{
-                  color: winner ? '#FFFFFF' : 'var(--pi-text-muted)',
-                  backgroundColor: winner ? teamColor : 'var(--pi-bg-well)'
-                }}
-                title={winner ? `Équipe dominante : ${winner}` : 'Aucun côté dominant'}
-              >
-                {winner === 'HOME' ? 'H' : winner === 'AWAY' ? 'A' : state?.status === 'EQUAL' ? '=' : '·'}
-              </span>
-            </div>
-
-            <div className="mt-0.5 flex items-baseline justify-between gap-1 font-mono tabular-nums text-[10.5px] leading-tight">
-              <span
-                data-side="HOME"
-                className={state?.homeTone === 'better' ? 'font-bold' : 'font-medium'}
-                style={{ color: homeValueColor }}
-              >
-                {homeNumText}
-              </span>
-              <span className="text-[8.5px] text-[var(--pi-text-dim)]">/</span>
-              <span
-                data-side="AWAY"
-                className={state?.awayTone === 'better' ? 'font-bold' : 'font-medium'}
-                style={{ color: awayValueColor }}
-              >
-                {awayNumText}
-              </span>
-            </div>
-
-            {(hasMd1 || hasMd2) && (
-              <div className="mt-0.5 flex items-center gap-0.5 leading-none">
+              <span className="inline-flex items-center gap-0.5 shrink-0">
                 {hasMd1 && (
                   <span
                     title="Alerte diagnostique MD-1 (saturation B1, non contradiction)"
-                    className="text-[7.5px] font-mono font-bold px-0.5 rounded bg-slate-500/20 text-[var(--pi-text-secondary)] border border-slate-500/30"
+                    className="text-[7px] font-mono font-bold px-0.5 rounded bg-slate-500/20 text-[var(--pi-text-secondary)] border border-slate-500/30"
                   >
                     M1
                   </span>
@@ -158,13 +125,42 @@ export function ComparativeHeatmap({
                 {hasMd2 && (
                   <span
                     title="Alerte / contradiction MD-2 (annulation asymétrique Total)"
-                    className="text-[7.5px] font-mono font-bold px-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                    className="text-[7px] font-mono font-bold px-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
                   >
                     M2
                   </span>
                 )}
-              </div>
-            )}
+                <span
+                  className="text-[8px] font-mono font-extrabold px-1 py-px rounded leading-none"
+                  style={{
+                    color: winner ? '#FFFFFF' : 'var(--pi-text-muted)',
+                    backgroundColor: winner ? teamColor : 'var(--pi-bg-well)'
+                  }}
+                  title={winner ? `Côté dominant : ${winner}` : 'Aucun côté dominant'}
+                >
+                  {winner === 'HOME' ? 'H' : winner === 'AWAY' ? 'A' : state?.status === 'EQUAL' ? '=' : '·'}
+                </span>
+              </span>
+            </div>
+
+            {/* Strictly aligned HOME / AWAY numeric row (zero overflow/clipping even for 20.5 / 18.5) */}
+            <div className="grid grid-cols-[1fr_auto_1fr] items-baseline gap-0.5 font-mono tabular-nums text-[10.5px] leading-tight">
+              <span
+                data-side="HOME"
+                className={`text-right whitespace-nowrap ${state?.homeTone === 'better' ? 'font-bold' : 'font-medium'}`}
+                style={{ color: homeValueColor }}
+              >
+                {homeNumText}
+              </span>
+              <span className="text-[8.5px] text-[var(--pi-text-dim)]">/</span>
+              <span
+                data-side="AWAY"
+                className={`text-left whitespace-nowrap ${state?.awayTone === 'better' ? 'font-bold' : 'font-medium'}`}
+                style={{ color: awayValueColor }}
+              >
+                {awayNumText}
+              </span>
+            </div>
           </button>
         );
       })}

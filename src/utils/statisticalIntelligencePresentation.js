@@ -353,6 +353,186 @@ export function getToneCssVar(tone) {
   }
 }
 
+/**
+ * J5 Presentation Metadata — Strictly semantic & non-predictive labels
+ */
+export const MULTIPLIER_STATE_META = Object.freeze({
+  AMPLIFICATION: {
+    label: 'Amplification (> 1.00)',
+    shortLabel: 'Amplification',
+    colorVar: 'var(--si-mult-amp)',
+    badgeClass: 'si-badge-mult-amp'
+  },
+  ATTENUATION: {
+    label: 'Atténuation (< 1.00)',
+    shortLabel: 'Atténuation',
+    colorVar: 'var(--si-mult-att)',
+    badgeClass: 'si-badge-mult-att'
+  },
+  NEUTRAL_EXACT: {
+    label: 'Neutre exact (= 1.00)',
+    shortLabel: 'Neutre = 1.00',
+    colorVar: 'var(--si-sup-equal)',
+    badgeClass: 'si-badge-historical'
+  },
+  NEUTRALIZED: {
+    label: 'Neutralisé en L4',
+    shortLabel: 'Neutralisé',
+    colorVar: 'var(--si-sup-warning)',
+    badgeClass: 'si-badge-contradiction'
+  },
+  HOME_ONLY_NA: {
+    label: 'Exclusivement HOME (N/A AWAY)',
+    shortLabel: 'HOME seul.',
+    colorVar: 'var(--si-sup-muted)',
+    badgeClass: 'si-badge-derivation'
+  },
+  ABSENT: {
+    label: 'Absent / Non publié',
+    shortLabel: 'Absent',
+    colorVar: 'var(--si-sup-muted)',
+    badgeClass: 'si-badge-derivation'
+  }
+});
+
+export const EVIDENCE_CELL_STATE_META = Object.freeze({
+  DESCRIPTIVE_SUPPORT: {
+    label: 'Soutien descriptif',
+    shortLabel: 'Soutien',
+    colorVar: 'var(--si-ev-support)',
+    bgVar: 'var(--si-ev-support-bg)'
+  },
+  OPPOSITION: {
+    label: 'Opposition descriptive',
+    shortLabel: 'Opposition',
+    colorVar: 'var(--si-ev-oppose)',
+    bgVar: 'var(--si-ev-oppose-bg)'
+  },
+  DOCUMENTED_CONTRADICTION: {
+    label: 'Contradiction documentée',
+    shortLabel: 'Contradiction',
+    colorVar: 'var(--si-sup-warning)',
+    bgVar: 'var(--si-ev-contra-bg)'
+  },
+  MIXED_CONTEXT: {
+    label: 'Contexte mixte',
+    shortLabel: 'Mixte',
+    colorVar: 'var(--si-ev-mixed)',
+    bgVar: 'var(--si-ev-mixed-bg)'
+  },
+  INFORMATIONAL_DEPENDENCY: {
+    label: 'Dépendance informationnelle',
+    shortLabel: 'Dépendance',
+    colorVar: 'var(--si-ev-dep)',
+    bgVar: 'var(--si-ev-dep-bg)'
+  },
+  NON_COMPARABLE: {
+    label: 'Non comparable',
+    shortLabel: 'Non comp.',
+    colorVar: 'var(--si-sup-muted)',
+    bgVar: 'var(--pi-bg-well)'
+  },
+  INSUFFICIENT_DATA: {
+    label: 'Données insuffisantes / non chargé',
+    shortLabel: 'Insuffisant',
+    colorVar: 'var(--si-sup-muted)',
+    bgVar: 'transparent'
+  }
+});
+
+export const DEPTH_5B_STATUS_META = Object.freeze({
+  CORE_COMPATIBLE: {
+    label: 'Core Compatible (5B)',
+    shortLabel: 'Core 5B',
+    badgeClass: 'si-badge-contextual'
+  },
+  TAIL_EXTENSION_COMPATIBLE: {
+    label: 'Tail Extension Compatible (5B)',
+    shortLabel: 'Tail 5B',
+    badgeClass: 'si-badge-native'
+  },
+  MATERIAL_MECHANISM_CONTRADICTION: {
+    label: 'Contradiction Mécanique (5B)',
+    shortLabel: 'Contradiction',
+    badgeClass: 'si-badge-contradiction'
+  },
+  INSUFFICIENT_EVIDENCE_OR_UNFAVORABLE_PRESSURE: {
+    label: 'Insuffisant / Pression défavorable',
+    shortLabel: 'Insuffisant / Déf.',
+    badgeClass: 'si-badge-historical'
+  },
+  INSUFFICIENT_EVIDENCE: {
+    label: 'Preuves insuffisantes',
+    shortLabel: 'Insuffisant',
+    badgeClass: 'si-badge-derivation'
+  }
+});
+
+export const SIGNAL_ORIGIN_META = Object.freeze({
+  LEGACY_ENRICHED: { label: 'Legacy Enrichi (V9)', shortLabel: 'LEGACY_ENRICHED', badgeClass: 'si-badge-published' },
+  STATISTICAL_CANDIDATE: { label: 'Candidat Statistique', shortLabel: 'STATISTICAL_CANDIDATE', badgeClass: 'si-badge-native' },
+  CROSS_FAMILY_CANDIDATE: { label: 'Candidat Cross-Family', shortLabel: 'CROSS_FAMILY_CANDIDATE', badgeClass: 'si-badge-contextual' }
+});
+
+/**
+ * Human-readable analytical labels for native V9 Super Signal flags (Scanner UX harmonization).
+ * Raw flag codes are ALWAYS preserved as internal values and in title tooltips.
+ */
+export const NATIVE_SUPER_SIGNAL_LABELS = Object.freeze({
+  H_MINUS_25_ANNIHILATION: { label: 'Annihilation (-2.5)', badge: 'Annihilation' },
+  U25_STERILE_DOMINATION: { label: 'Domination stérile (U2.5)', badge: 'Stérile' },
+  O15_ELITE: { label: 'Over 1.5 Élite', badge: 'O1.5 Élite' },
+  O_SHOTS_ELITE: { label: 'Shots Élite', badge: 'Shots Élite' },
+  O_CORNERS_ELITE: { label: 'Corners Élite', badge: 'Corners Élite' },
+  FAV_O25_STORM: { label: 'Tempête offensive (Fav. O2.5)', badge: 'O2.5 Storm' }
+});
+
+export function getNativeSignalLabel(flag, { short = false } = {}) {
+  const meta = NATIVE_SUPER_SIGNAL_LABELS[flag];
+  if (!meta) return flag;
+  return short ? meta.badge : meta.label;
+}
+
+export const SCANNER_SORT_LABELS = Object.freeze({
+  max_asymmetry: 'Plus forte asymétrie',
+  family_asymmetry: 'Asymétrie',
+  family_global: 'Volume global',
+  l2_count: 'Nombre de candidats L2',
+  kickoff: 'Coup d’envoi (horaire)',
+  league: 'Ligue (A→Z)'
+});
+
+export const REGIME_CROSS_READABLE_LABELS = Object.freeze({
+  ALL: 'Tous les croisements',
+  HOME_UNDERVALUED_VS_AWAY_LUCKY: 'Dom. Undervalued × Ext. Lucky',
+  HOME_LUCKY_VS_AWAY_UNDERVALUED: 'Dom. Lucky × Ext. Undervalued',
+  ANY_DISCORDANT: 'Au moins un régime discordant',
+  OPPOSITE_MOMENTUM_EXTREMES: 'Momentum opposés (Fire/Hot × Cold/Ice)',
+  ANY_FALLBACK_OR_NON_CANONICAL: 'Zéro de repli ou hors 15 combos'
+});
+
+export function formatMacroRegimePairLabel(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  if (REGIME_CROSS_READABLE_LABELS[raw]) return REGIME_CROSS_READABLE_LABELS[raw];
+  return raw
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .replace(' X ', ' × ');
+}
+
+export function formatMultiplierFactor(val) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  return val.toFixed(4);
+}
+
+export function formatMultiplierDeltaFrom1(val) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  const d = val - 1.0;
+  const sign = d > 0 ? '+' : '';
+  return `${sign}${(d * 100).toFixed(2)}%`;
+}
+
 export function getContextSideBadgeMeta(sideCtx) {
   if (!sideCtx) {
     return {
@@ -388,6 +568,36 @@ export function getContextSideBadgeMeta(sideCtx) {
     isNonCanonical,
     tone
   };
+}
+
+/**
+ * Semantic text-only color classes for Justice regimes (Dark & Light contrast-tuned).
+ * Represents contextual regimes only — NOT betting recommendations.
+ * Never assigns a favorable color to EARLY_SEASON, fallback zero, or unavailable states.
+ */
+export function getJusticeColorClass(rawStatus, isFallbackZero = false) {
+  if (isFallbackZero) return 'text-[var(--pi-text-dim)] italic';
+  const key = String(rawStatus || '').trim().toUpperCase();
+  if (key === 'UNDERVALUED') return 'text-emerald-700 dark:text-emerald-400 font-semibold';
+  if (key === 'FAIR') return 'text-slate-600 dark:text-slate-400';
+  if (key === 'LUCKY') return 'text-amber-700 dark:text-amber-400 font-semibold';
+  return 'text-[var(--pi-text-dim)] italic';
+}
+
+/**
+ * Semantic text-only color classes for Momentum regimes (Dark & Light contrast-tuned).
+ * Represents contextual regimes only — NOT betting recommendations.
+ * Never assigns a favorable color to EARLY_SEASON, fallback zero, or unavailable states.
+ */
+export function getMomentumColorClass(rawStatus, isFallbackZero = false) {
+  if (isFallbackZero) return 'text-[var(--pi-text-dim)] italic';
+  const key = String(rawStatus || '').trim().toUpperCase();
+  if (key === 'FIRE') return 'text-rose-600 dark:text-rose-400 font-semibold';
+  if (key === 'HOT') return 'text-orange-600 dark:text-orange-400 font-semibold';
+  if (key === 'NEUTRAL') return 'text-slate-600 dark:text-slate-400';
+  if (key === 'COLD') return 'text-blue-600 dark:text-blue-400 font-semibold';
+  if (key === 'ICE') return 'text-cyan-700 dark:text-cyan-300 font-semibold';
+  return 'text-[var(--pi-text-dim)] italic';
 }
 
 export const RADAR_MODE_META = Object.freeze([
@@ -649,6 +859,58 @@ export function formatUtcCompact(iso) {
   const ts = Date.parse(iso);
   if (!Number.isFinite(ts)) return iso;
   return new Date(ts).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+}
+
+export function resolveDisplayTimeZone(timeZone = undefined) {
+  if (typeof timeZone === 'string' && timeZone.trim()) return timeZone.trim();
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+  } catch {
+    return 'Local';
+  }
+}
+
+/**
+ * Presentation-only local kickoff formatter (24h, DST-aware, date-rollover-aware).
+ * Output format: "DD/MM · HH:mm" (no UTC suffix). Never mutates source timestamps.
+ * Falls back to '' for missing or invalid dates.
+ */
+export function formatLocalKickoffCompact(iso, { timeZone = undefined } = {}) {
+  if (typeof iso !== 'string' || !iso.trim()) return '';
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return '';
+  const d = new Date(ts);
+  try {
+    const opts = {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    };
+    if (timeZone) opts.timeZone = timeZone;
+    const parts = new Intl.DateTimeFormat('en-GB', opts).formatToParts(d);
+    const byType = {};
+    for (const p of parts) byType[p.type] = p.value;
+    if (!byType.day || !byType.month || !byType.hour || !byType.minute) return '';
+    return `${byType.day}/${byType.month} · ${byType.hour}:${byType.minute}`;
+  } catch {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${dd}/${mm} · ${hh}:${mi}`;
+  }
+}
+
+/**
+ * Tooltip preserving original UTC timestamp alongside local display time and timezone.
+ */
+export function formatKickoffTooltip(iso, { timeZone = undefined } = {}) {
+  const localText = formatLocalKickoffCompact(iso, { timeZone });
+  if (!localText) return '';
+  const tz = resolveDisplayTimeZone(timeZone);
+  return `Coup d’envoi local : ${localText} (${tz}) · Source UTC : ${formatUtcCompact(iso)}`;
 }
 
 export function parseSs3gRunLabel(runId) {

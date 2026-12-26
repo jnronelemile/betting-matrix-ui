@@ -36,11 +36,15 @@ import {
   COMPARATIVE_COLOR_MODE_META,
   formatAdaptiveMetricPair,
   formatBytesCompact,
+  formatKickoffTooltip,
+  formatLocalKickoffCompact,
   formatMetricNum,
   formatSignedDelta,
   getCaptureCategoryMeta,
   getConditionalDriverLabel,
   getContextSideBadgeMeta,
+  getJusticeColorClass,
+  getMomentumColorClass,
   getToneCssVar,
   RADAR_MODE_META,
   TRIPLE_RADAR_REF_MODE_META,
@@ -64,6 +68,9 @@ import { GroupedBarChart } from './charts/GroupedBarChart';
 import { DumbbellChart } from './charts/DumbbellChart';
 import { QuantilePlot } from './charts/QuantilePlot';
 import { TimeSeriesChart } from './charts/TimeSeriesChart';
+import { SiEvidenceMechanismsView } from './SiEvidenceMechanismsView';
+import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
+import { EVIDENCE_PERSPECTIVES } from '../../utils/statisticalIntelligenceEvidence';
 
 const isFiniteNum = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -90,8 +97,17 @@ export function SiMatchInvestigationView({
   onSelectMatch,
   onLoadLeague,
   onOpenDiagnostics,
-  initialSeriesState = null
+  stickyDockTop = '44px',
+  dockMode = 'auto',
+  onChangeDockMode,
+  initialSeriesState = null,
+  initialInvestigationSection = 'comparative',
+  initialEvidencePerspective = 'convergence',
+  initialSeriesV9State = null
 }) {
+  const [toolbarCompact, setToolbarCompact] = useState(false);
+  const [investigationSection, setInvestigationSection] = useState(initialInvestigationSection);
+  const [evidencePerspective, setEvidencePerspective] = useState(initialEvidencePerspective);
   const [radarFocus, setRadarFocus] = useState(false);
   const [groupedVariant, setGroupedVariant] = useState('prod_vs_concessions');
   const [dumbbellVariant, setDumbbellVariant] = useState('b1_vs_contextual');
@@ -232,6 +248,12 @@ export function SiMatchInvestigationView({
     onChangeFilters?.(prev => ({ ...prev, [key]: value }));
   };
 
+  const handleSelectMatchById = matchIdToSelect => {
+    if (!matchIdToSelect || !onSelectMatch) return;
+    const found = (visibleLedgerRows || []).find(r => r.matchId === matchIdToSelect);
+    if (found) onSelectMatch(found);
+  };
+
   // Empty / Unselected match state (preserves 0-league startup budget)
   if (!selectedLedgerRow || !ss3gMatch) {
     const isSelectedLoading = Boolean(
@@ -308,19 +330,107 @@ export function SiMatchInvestigationView({
     COMPARATIVE_COLOR_MODE_META[activeColorMode] ||
     COMPARATIVE_COLOR_MODE_META[COMPARATIVE_COLOR_MODES.VOLUME_DOMINANCE];
 
+  const invActiveMetricLabel =
+    SCANNER_METRIC_KINDS.find(m => m.id === activeMetricKind)?.label || activeMetricKind;
+  const invCompactSummary = (
+    <>
+      <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-[var(--pi-text-primary)] truncate max-w-[230px]" title={selectedLedgerRow.fixture}>
+        <span className="w-2 h-2 rounded-sm shrink-0" style={{ backgroundColor: 'var(--si-team-home)' }} />
+        <span className="truncate">{homeTeamName}</span>
+        <span className="text-[var(--pi-text-dim)] font-normal">vs</span>
+        <span className="truncate">{awayTeamName}</span>
+        <span className="w-2 h-2 rounded-sm shrink-0" style={{ backgroundColor: 'var(--si-team-away)' }} />
+      </span>
+      <div className="flex items-center gap-0.5 shrink-0">
+        <button
+          type="button"
+          disabled={!navInfo.prev}
+          onClick={() => navInfo.prev && onSelectMatch?.(navInfo.prev)}
+          className="si-icon-action w-[24px] h-[24px]"
+          title={navInfo.prev ? `Précédent : ${navInfo.prev.fixture}` : 'Première rencontre'}
+          aria-label="Rencontre précédente"
+        >
+          <ChevronLeft size={12} aria-hidden="true" />
+        </button>
+        <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)] tabular-nums px-0.5">
+          {navInfo.position > 0 ? `${navInfo.position}/${navInfo.total}` : '—'}
+        </span>
+        <button
+          type="button"
+          disabled={!navInfo.next}
+          onClick={() => navInfo.next && onSelectMatch?.(navInfo.next)}
+          className="si-icon-action w-[24px] h-[24px]"
+          title={navInfo.next ? `Suivant : ${navInfo.next.fixture}` : 'Dernière rencontre'}
+          aria-label="Rencontre suivante"
+        >
+          <ChevronRight size={12} aria-hidden="true" />
+        </button>
+      </div>
+      <PiFilterChip
+        selected={investigationSection === 'comparative'}
+        onClick={() => setInvestigationSection('comparative')}
+        className="si-control-h text-[10px]"
+      >
+        Profile
+      </PiFilterChip>
+      <PiFilterChip
+        selected={investigationSection === 'evidence'}
+        onClick={() => setInvestigationSection('evidence')}
+        className="si-control-h text-[10px]"
+      >
+        Evidence (8)
+      </PiFilterChip>
+      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-primary)] whitespace-nowrap">
+        {focusedFamily === 'ALL' ? '4 fam.' : focusedFamily}
+      </span>
+      <span className="hidden xl:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)] whitespace-nowrap" title={invActiveMetricLabel}>
+        {activeColorMeta.shortLabel}
+      </span>
+      <button
+        type="button"
+        onClick={() => onOpenDiagnostics?.()}
+        className="si-icon-action"
+        title="Ouvrir Unified Model Diagnostics"
+        aria-label="Model Diagnostics"
+      >
+        <SlidersHorizontal size={12} aria-hidden="true" />
+      </button>
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-2" data-testid="si-space-investigation">
-      {/* 1. Sticky Match Header + Persistent Synchronized Controls */}
-      <PiSurfacePanel className="px-2.5 py-2 flex flex-col gap-1.5">
+      {/* 1. Adaptive Sticky Match Header + Synchronized Controls (PI Parity) */}
+      <SiAdaptiveToolbar
+        stickyDockTop={stickyDockTop}
+        dockMode={dockMode}
+        onChangeDockMode={onChangeDockMode}
+        compactControlled={toolbarCompact}
+        onChangeCompact={setToolbarCompact}
+        compactSummary={invCompactSummary}
+        activeFilterCount={focusedFamily !== 'ALL' ? 1 : 0}
+        testId="si-investigation-toolbar"
+        ariaLabel="Contrôles de Match Investigation"
+      >
+        <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <LightMatchIdentity
               matchup={selectedLedgerRow.fixture}
               matchId={selectedLedgerRow.matchId}
               league={selectedLedgerRow.league}
-              kickoffUtc={selectedLedgerRow.kickoffUtc}
+              kickoffUtc={null}
               size="sm"
             />
+            {formatLocalKickoffCompact(selectedLedgerRow.kickoffUtc) && (
+              <span
+                className="font-mono text-[10px] text-[var(--pi-text-muted)] px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] tabular-nums whitespace-nowrap"
+                title={formatKickoffTooltip(selectedLedgerRow.kickoffUtc)}
+                data-testid="si-inv-kickoff"
+              >
+                {formatLocalKickoffCompact(selectedLedgerRow.kickoffUtc)}
+              </span>
+            )}
             <PiAnalyticalBadge tone={selectedDetailedJoin?.status === 'MATCHED' ? 'strong' : 'conditional'}>
               Core 1:1 : {selectedDetailedJoin?.status || selectedLedgerRow.joinStatus}
             </PiAnalyticalBadge>
@@ -333,30 +443,32 @@ export function SiMatchInvestigationView({
           </div>
 
           <div className="flex flex-wrap items-center gap-1 shrink-0">
-            <PiSecondaryButton
+            <button
+              type="button"
               disabled={!navInfo.prev}
               onClick={() => navInfo.prev && onSelectMatch?.(navInfo.prev)}
-              className="px-1.5 py-0.5 text-[10px]"
+              className="si-icon-action"
               title={navInfo.prev ? `Précédent : ${navInfo.prev.fixture}` : 'Première rencontre'}
               aria-label="Rencontre précédente"
             >
-              <ChevronLeft size={12} />
-            </PiSecondaryButton>
+              <ChevronLeft size={13} aria-hidden="true" />
+            </button>
             <span className="font-mono text-[10px] text-[var(--pi-text-muted)] px-1 tabular-nums">
               {navInfo.position > 0 ? `${navInfo.position}/${navInfo.total}` : '—'}
             </span>
-            <PiSecondaryButton
+            <button
+              type="button"
               disabled={!navInfo.next}
               onClick={() => navInfo.next && onSelectMatch?.(navInfo.next)}
-              className="px-1.5 py-0.5 text-[10px]"
+              className="si-icon-action"
               title={navInfo.next ? `Suivant : ${navInfo.next.fixture}` : 'Dernière rencontre'}
               aria-label="Rencontre suivante"
             >
-              <ChevronRight size={12} />
-            </PiSecondaryButton>
+              <ChevronRight size={13} aria-hidden="true" />
+            </button>
             <PiSecondaryButton
               onClick={() => onOpenDiagnostics?.()}
-              className="px-2 py-0.5 text-[10px] ml-1"
+              className="si-control-h px-2 text-[10px] ml-1"
               title="Basculer vers Unified Model Diagnostics en conservant la rencontre et les filtres"
             >
               <SlidersHorizontal size={11} />
@@ -424,8 +536,68 @@ export function SiMatchInvestigationView({
             </span>
           </div>
         </div>
-      </PiSurfacePanel>
 
+        {/* Internal Match Investigation Layer Switcher: Comparative Profile (J3) <-> Evidence & Mechanisms (J5) */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--pi-border-subtle)]"
+          data-testid="si-investigation-layer-bar"
+        >
+          <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Couches d'analyse Match Investigation">
+            <PiFilterChip
+              selected={investigationSection === 'comparative'}
+              onClick={() => setInvestigationSection('comparative')}
+              data-testid="si-layer-comparative"
+            >
+              Comparative Profile (Radar · DNA · Marchés)
+            </PiFilterChip>
+            <PiFilterChip
+              selected={investigationSection === 'evidence'}
+              onClick={() => setInvestigationSection('evidence')}
+              data-testid="si-layer-evidence"
+            >
+              Evidence &amp; Mechanisms (8 perspectives)
+            </PiFilterChip>
+          </div>
+
+          {investigationSection === 'comparative' && (
+            <div className="flex flex-wrap items-center gap-1 text-[9.5px] font-mono">
+              <span className="text-[var(--pi-text-muted)]">Accès direct J5 :</span>
+              {EVIDENCE_PERSPECTIVES.slice(0, 4).map(p => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setEvidencePerspective(p.id);
+                    setInvestigationSection('evidence');
+                  }}
+                  className="px-1.5 py-0.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-secondary)] hover:border-[var(--pi-tab-active)] hover:text-[var(--pi-text-primary)]"
+                >
+                  {p.shortLabel}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        </div>
+      </SiAdaptiveToolbar>
+
+      {/* J5 LAYER: EVIDENCE & MECHANISMS (integrated inside Match Investigation, zero 4th top-level tab) */}
+      {investigationSection === 'evidence' ? (
+        <SiEvidenceMechanismsView
+          selectedLedgerRow={selectedLedgerRow}
+          selectedDetailedJoin={selectedDetailedJoin}
+          loadedLeagues={loadedLeagues}
+          coreSession={coreSession}
+          index={index}
+          focusedFamily={focusedFamily}
+          onChangeFocusedFamily={fam => updateFilter('family', fam)}
+          onSelectMatchById={handleSelectMatchById}
+          activePerspective={evidencePerspective}
+          onChangePerspective={setEvidencePerspective}
+          initialSeriesV9State={initialSeriesV9State}
+        />
+      ) : (
+      <>
       {/* 2. P0 HERO STAGE: Comparative Statistical Radar (8 Modes + Focus Mode) + Dominance Differential & Heatmap */}
       <div
         className="si-inv-hero-grid"
@@ -620,7 +792,15 @@ export function SiMatchInvestigationView({
                 <div className="font-bold truncate" style={{ color: 'var(--si-team-home)' }}>
                   H · {homeTeamName}
                 </div>
-                <div className="text-[var(--pi-text-primary)]">{homeCtxBadge.label}</div>
+                <div title="Régime contextuel uniquement (aucune recommandation décisionnelle)">
+                  <span className={getJusticeColorClass(homeCtxBadge.rawJustice, cc.home?.is_fallback_zero_justice)}>
+                    {homeCtxBadge.rawJustice || 'N/D'}
+                  </span>
+                  <span className="text-[var(--pi-text-dim)]"> · </span>
+                  <span className={getMomentumColorClass(homeCtxBadge.rawMomentum, cc.home?.is_fallback_zero_momentum)}>
+                    {homeCtxBadge.rawMomentum || 'N/D'}
+                  </span>
+                </div>
                 <div className="text-[9px] text-[var(--pi-text-muted)]">
                   Rang #{cc.home?.rank_global ?? '—'} · Elo {formatMetricNum(cc.home?.elo_pre_match, 0)} · Jz {formatSignedDelta(cc.home?.justice_z_score, 2)}
                 </div>
@@ -629,7 +809,15 @@ export function SiMatchInvestigationView({
                 <div className="font-bold truncate" style={{ color: 'var(--si-team-away)' }}>
                   A · {awayTeamName}
                 </div>
-                <div className="text-[var(--pi-text-primary)]">{awayCtxBadge.label}</div>
+                <div title="Régime contextuel uniquement (aucune recommandation décisionnelle)">
+                  <span className={getJusticeColorClass(awayCtxBadge.rawJustice, cc.away?.is_fallback_zero_justice)}>
+                    {awayCtxBadge.rawJustice || 'N/D'}
+                  </span>
+                  <span className="text-[var(--pi-text-dim)]"> · </span>
+                  <span className={getMomentumColorClass(awayCtxBadge.rawMomentum, cc.away?.is_fallback_zero_momentum)}>
+                    {awayCtxBadge.rawMomentum || 'N/D'}
+                  </span>
+                </div>
                 <div className="text-[9px] text-[var(--pi-text-muted)]">
                   Rang #{cc.away?.rank_global ?? '—'} · Elo {formatMetricNum(cc.away?.elo_pre_match, 0)} · Jz {formatSignedDelta(cc.away?.justice_z_score, 2)}
                 </div>
@@ -1039,7 +1227,7 @@ export function SiMatchInvestigationView({
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)]">
+            <div className="si-table-scroll rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)]">
               <table className="si-compact-table" data-testid="si-dna-l1-matrix">
                 <thead>
                   <tr>
@@ -1277,7 +1465,7 @@ export function SiMatchInvestigationView({
             <div className="font-bold text-[var(--pi-text-primary)]">
               L3 — Opponent Interaction (Attaque vs Défense miroir)
             </div>
-            <div className="overflow-x-auto rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)]">
+            <div className="si-table-scroll rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-card)]">
               <table className="si-compact-table" data-testid="si-dna-l3-matrix">
                 <thead>
                   <tr>
@@ -1485,7 +1673,7 @@ export function SiMatchInvestigationView({
                 </div>
 
                 {displayRungs.length > 0 ? (
-                  <div className="overflow-x-auto">
+                  <div className="si-table-scroll">
                     <table className="si-compact-table">
                       <thead>
                         <tr>
@@ -1586,12 +1774,21 @@ export function SiMatchInvestigationView({
               <ShieldCheck size={11} className="inline mr-1 text-emerald-500" />
               {conditionalView.guard || 'Aucune probabilité calibrée recalculée dans React · decision_effect=NONE.'}
             </span>
-            <span className="text-[var(--pi-text-dim)]">
-              Mechanism Intelligence &amp; Evidence/Contradictions détaillés prévus au jalon J5.
-            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setEvidencePerspective('convergence');
+                setInvestigationSection('evidence');
+              }}
+              className="text-[var(--pi-tab-active)] hover:underline font-semibold"
+            >
+              Ouvrir Evidence &amp; Mechanisms (J5) →
+            </button>
           </div>
         </div>
       </PiDomainCard>
+      </>
+      )}
     </div>
   );
 }

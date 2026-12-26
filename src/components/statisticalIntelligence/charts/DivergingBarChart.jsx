@@ -67,7 +67,7 @@ export function DivergingBarChart({
     >
       <span
         data-side="HOME"
-        className={`font-mono tabular-nums text-[10.5px] w-8 text-right shrink-0 ${state.homeTone === 'better' ? 'font-bold' : 'font-medium'}`}
+        className={`font-mono tabular-nums text-[10.5px] w-9 text-right shrink-0 whitespace-nowrap ${state.homeTone === 'better' ? 'font-bold' : 'font-medium'}`}
         style={{ color: homeNumColor }}
       >
         {homeNumText}
@@ -143,7 +143,7 @@ export function DivergingBarChart({
 
       <span
         data-side="AWAY"
-        className={`font-mono tabular-nums text-[10.5px] w-8 text-left shrink-0 ${state.awayTone === 'better' ? 'font-bold' : 'font-medium'}`}
+        className={`font-mono tabular-nums text-[10.5px] w-9 text-left shrink-0 whitespace-nowrap ${state.awayTone === 'better' ? 'font-bold' : 'font-medium'}`}
         style={{ color: awayNumColor }}
       >
         {awayNumText}

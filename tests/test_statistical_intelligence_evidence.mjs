@@ -1,0 +1,405 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {
+  buildComparativeMultipliersProfile,
+  buildCrossFamilyIntelligence,
+  buildCrossMatchScatterDataset,
+  buildEvidenceConvergenceMatrix,
+  buildLineDepthAndContradictions,
+  buildMechanismInteractions,
+  buildNativeMechanismsComparison,
+  buildSeriesVsV9Comparison,
+  buildSuperSignalInspector,
+  DEPENDENCY_CLUSTERS,
+  EVIDENCE_CELL_STATES,
+  MULTIPLIER_STATES
+} from '../src/utils/statisticalIntelligenceEvidence.js';
+import { indexSs3gLeagueMatches } from '../src/utils/statisticalIntelligenceLoader.js';
+import {
+  clearSeriesV9DiagnosticCache,
+  loadSeriesV9DiagnosticForMatch
+} from '../src/utils/seriesV9DiagnosticLoader.js';
+
+console.log('=== WEB-019 J5 Evidence, Mechanisms & Comparative Intelligence Tests ===');
+
+const DATASET_DIR = path.resolve('public/data/titanium_v2/super_signals_ss3g');
+const PRED_DIR = path.resolve('public/data/titanium_v2/predictions');
+const SERIES_V9_DIR = path.resolve('public/data/titanium_v2/series_v9_diagnostic');
+
+const REAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'index.json'), 'utf8'));
+const PRED_FILE = fs.readdirSync(PRED_DIR).find(f => f.endsWith('.json'));
+const CORE_MATCHES = JSON.parse(fs.readFileSync(path.join(PRED_DIR, PRED_FILE), 'utf8'));
+const CORE_BY_ID = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+
+const ALL_MATCHES = [];
+const LOADED_LEAGUES = {};
+for (const lg of REAL_INDEX.leagues) {
+  const doc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, lg.path), 'utf8'));
+  LOADED_LEAGUES[lg.path] = { doc, byMatchId: indexSs3gLeagueMatches(doc) };
+  for (const m of doc.matches || []) ALL_MATCHES.push(m);
+}
+
+let passed = 0;
+async function test(name, fn) {
+  await fn();
+  passed += 1;
+  console.log(`  ✓ ${name}`);
+}
+
+await test('146 matchs : couverture complète des 14 mécanismes natifs, parité Calibration_Diagnostics & Free Kicks ≡ Set Piece', () => {
+  assert.equal(ALL_MATCHES.length, 146);
+  let pressNeutralizedCount = 0;
+  let shieldNeutralizedCount = 0;
+  let trajExactNeutralCount = 0;
+  let freeKicksVerifiedCount = 0;
+  let exactEqualCount = 0;
+  let rounded4dpCount = 0;
+
+  for (const m of ALL_MATCHES) {
+    const core = CORE_BY_ID.get(m.match_id);
+    assert.ok(core, `Core match absent pour ${m.match_id}`);
+
+    const comp = buildNativeMechanismsComparison(m, core);
+    assert.equal(comp.available, true);
+    assert.equal(comp.totalCount, 14, `14 mécanismes attendus pour ${m.match_id}`);
+    assert.equal(comp.perspectives.length, 5);
+
+    // Home Fortress strictly HOME-only (NEVER invents symmetric AWAY value!)
+    const hf = comp.byId.home_fortress;
+    assert.equal(hf.isHomeOnly, true);
+    assert.equal(hf.effectiveAway, null);
+    assert.equal(hf.awayState, MULTIPLIER_STATES.HOME_ONLY_NA);
+
+    // Comparative Multipliers Profile parity with Core V9 Calibration_Diagnostics (distinguishing EXACT_EQUAL vs CONCORDANT_4DP_ROUNDED)
+    const mult = buildComparativeMultipliersProfile(m, core);
+    assert.equal(mult.available, true);
+    assert.equal(mult.pairedRows.length, 5);
+    assert.equal(mult.structuralRows.length, 3);
+    assert.equal(mult.freeKicksMappingVerified, true, `Parité Free Kicks <-> Set Piece échouée sur ${m.match_id}`);
+    freeKicksVerifiedCount += 1;
+
+    for (const r of mult.allRows) {
+      if (!r.isAwayStructuralOnly) {
+        assert.ok(
+          r.calParityHome === 'EXACT_EQUAL' || r.calParityHome === 'CONCORDANT_4DP_ROUNDED',
+          `Parité HOME inattendue (${r.calParityHome}) sur ${m.match_id}/${r.id}`
+        );
+        if (r.calParityHome === 'EXACT_EQUAL') exactEqualCount += 1;
+        if (r.calParityHome === 'CONCORDANT_4DP_ROUNDED') rounded4dpCount += 1;
+      }
+      if (!r.isHomeOnly && !r.isGlobalStructural) {
+        assert.ok(
+          r.calParityAway === 'EXACT_EQUAL' || r.calParityAway === 'CONCORDANT_4DP_ROUNDED',
+          `Parité AWAY inattendue (${r.calParityAway}) sur ${m.match_id}/${r.id}`
+        );
+        if (r.calParityAway === 'EXACT_EQUAL') exactEqualCount += 1;
+        if (r.calParityAway === 'CONCORDANT_4DP_ROUNDED') rounded4dpCount += 1;
+      }
+    }
+
+    const pressRow = mult.pairedRows.find(r => r.id === 'pressing');
+    if (pressRow.isNeutralized) pressNeutralizedCount += 1;
+
+    const shieldRow = mult.structuralRows.find(r => r.id === 'defensive_shield');
+    assert.equal(shieldRow.awayState, MULTIPLIER_STATES.NEUTRALIZED);
+    shieldNeutralizedCount += 1;
+
+    const hfRow = mult.structuralRows.find(r => r.id === 'home_fortress');
+    assert.equal(hfRow.isHomeOnly, true);
+    assert.equal(hfRow.awayFactor, null);
+    assert.equal(hfRow.awayState, MULTIPLIER_STATES.HOME_ONLY_NA);
+
+    const trajRow = mult.pairedRows.find(r => r.id === 'xpoints_trajectory');
+    if (trajRow.homeState === MULTIPLIER_STATES.NEUTRAL_EXACT || trajRow.awayState === MULTIPLIER_STATES.NEUTRAL_EXACT) {
+      trajExactNeutralCount += 1;
+    }
+  }
+
+  assert.equal(freeKicksVerifiedCount, 146);
+  assert.equal(shieldNeutralizedCount, 146);
+  assert.equal(pressNeutralizedCount, 10, '10 matchs LaLiga avec laliga_press_disabled attendus');
+  assert.ok(exactEqualCount > 0 && rounded4dpCount > 0, 'Doit distinguer égalité exacte et concordance après arrondi 4 décimales');
+  assert.ok(trajExactNeutralCount > 0, 'Des facteurs neutres exacts (=1.0000) sur xPoints Trajectory doivent être distingués des neutralisations');
+});
+
+await test('Interactions & Convergence : séparation Goals/Stats, FE-001 borné, 4 clusters non indépendants, zéro H0 ni score composite', () => {
+  assert.equal(DEPENDENCY_CLUSTERS.length, 4);
+
+  const m0 = ALL_MATCHES[0];
+  const core0 = CORE_BY_ID.get(m0.match_id);
+  const inter = buildMechanismInteractions(m0, core0);
+  assert.equal(inter.available, true);
+  assert.equal(inter.rows.length, 12, '12 confrontations mécanismes attendues');
+  assert.ok(inter.dependencyClustersGuard.includes('PAS quatre blocs prouvés statistiquement indépendants'));
+  for (const row of inter.rows) {
+    assert.equal(row.epistemic.hypothesisStatus, 'UNVALIDATED_EXPLORATORY_HYPOTHESIS');
+  }
+
+  const conv = buildEvidenceConvergenceMatrix(m0, core0, null);
+  assert.equal(conv.available, true);
+  assert.equal(conv.rows.length, 12);
+  assert.equal(conv.columns.length, 12);
+  assert.equal('compositeScore' in conv, false, 'Aucun score composite autorisé');
+
+  // Verify ZERO formal H0 notation, ZERO DESCRIPTIVE_SUPPORT on native_mechanisms or non-global md_diagnostics
+  for (const row of conv.rows) {
+    for (const cell of Object.values(row.cells)) {
+      assert.equal(cell.hypothesisRef.includes('H0:'), false, 'Une référence descriptive ne doit pas être présentée comme un test statistique H0');
+    }
+    assert.notEqual(row.cells.native_mechanisms.state, EVIDENCE_CELL_STATES.DESCRIPTIVE_SUPPORT);
+    if (row.scope !== 'GLOBAL') {
+      assert.notEqual(row.cells.md_diagnostics.state, EVIDENCE_CELL_STATES.DESCRIPTIVE_SUPPORT);
+    }
+  }
+
+  // Verify FE-001 Corners exception stays bounded to INFORMATIONAL_DEPENDENCY (never DESCRIPTIVE_SUPPORT, never generalizes to other families)
+  const feCornersMatch = ALL_MATCHES.find(
+    m => m.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.effective_producer === 'FE001_PUBLISHED'
+  );
+  assert.ok(feCornersMatch);
+  const feConv = buildEvidenceConvergenceMatrix(feCornersMatch, CORE_BY_ID.get(feCornersMatch.match_id), null);
+  assert.equal(
+    feConv.rows.find(r => r.id === 'CORNERS_GLOBAL').cells.native_mechanisms.state,
+    EVIDENCE_CELL_STATES.INFORMATIONAL_DEPENDENCY
+  );
+  assert.equal(
+    feConv.rows.find(r => r.id === 'SHOTS_GLOBAL').cells.native_mechanisms.state,
+    EVIDENCE_CELL_STATES.NON_COMPARABLE
+  );
+
+  // SHOTS and SOT stay distinct rows sharing SHOTS_SOT_COUPLED domain
+  const shotsHome = conv.rows.find(r => r.id === 'SHOTS_HOME');
+  const sotHome = conv.rows.find(r => r.id === 'SOT_HOME');
+  assert.ok(shotsHome && sotHome);
+  assert.equal(shotsHome.coupledDomain, 'SHOTS_SOT_COUPLED');
+  assert.equal(sotHome.coupledDomain, 'SHOTS_SOT_COUPLED');
+  assert.equal(shotsHome.cells.native_mechanisms.state, EVIDENCE_CELL_STATES.NON_COMPARABLE);
+  assert.equal(shotsHome.cells.series_vs_v9.state, EVIDENCE_CELL_STATES.INSUFFICIENT_DATA);
+});
+
+await test('Cross-Family Intelligence : SHOTS/SOT couplés, dominances & structures globales sur les 146 matchs', () => {
+  let crossedCount = 0;
+  let homogeneousCount = 0;
+  for (const m of ALL_MATCHES) {
+    const cf = buildCrossFamilyIntelligence(m);
+    assert.equal(cf.available, true);
+    assert.equal(cf.sideMatrices.HOME.length, 4);
+    assert.equal(cf.sideMatrices.AWAY.length, 4);
+    assert.ok(cf.shotsSotGuard.includes('NEVER'));
+    if (cf.dominationPattern === 'CROSSED') crossedCount += 1;
+    if (cf.dominationPattern === 'HOMOGENEOUS') homogeneousCount += 1;
+    // Verify SHOTS + SOT both expanded maps to 1 coupled domain, never 2!
+    for (const side of ['HOME', 'AWAY']) {
+      const pat = cf.simultaneousPatterns[side];
+      if (pat.hasShotsSotCoupledBothExpanded) {
+        assert.equal(
+          pat.distinctExpansionDomains.filter(d => d === 'SHOTS_SOT_COUPLED').length,
+          1
+        );
+      }
+    }
+  }
+  assert.equal(crossedCount, 50);
+  assert.equal(homogeneousCount, 89);
+});
+
+await test('Contradictions & Line Depth 4/5A/5B : Mixed Evidence O/U, conservation des lignes <50% & anomalies synthétiques hors nomenclature', () => {
+  let totalTeamOrientations = 0;
+  let totalMixedPairs = 0;
+  let totalMixedLines = 0;
+  let totalSub50LinesKept = 0;
+  let totalNominalRarityKept = 0;
+
+  for (const m of ALL_MATCHES) {
+    const dc = buildLineDepthAndContradictions(m);
+    assert.equal(dc.available, true);
+    assert.ok(dc.experimental5bGuard.includes('EXPERIMENTAL_CHALLENGER_V1_1'));
+    totalTeamOrientations += dc.summaryCounts.totalTeamOrientations;
+    totalMixedPairs += dc.mixedEvidencePairs.length;
+    totalMixedLines += dc.summaryCounts.mixedOverUnderLinesCount;
+
+    for (const row of dc.lineRows) {
+      if (typeof row.nativeProb === 'number' && row.nativeProb < 0.5) totalSub50LinesKept += 1;
+      if (row.nominalRarity.length > 0) totalNominalRarityKept += 1;
+    }
+  }
+
+  assert.equal(totalTeamOrientations, 1168, '1 168 orientations Team attendues sur 146 matchs');
+  assert.equal(totalMixedPairs, 571, '571 couples Mixed Evidence O/U attendus sur 146 matchs');
+  assert.equal(totalMixedLines, 859, '859 lignes Mixed Evidence O/U distinctes attendues');
+  assert.equal(totalSub50LinesKept, 6424, 'Les 6 424 lignes P < 50% doivent être intégralement conservées');
+  assert.ok(totalNominalRarityKept > 500, 'Les lignes de rareté nominale ne doivent jamais être supprimées');
+
+  // Synthetic test for fallback zeros & non-canonical statuses outside 15 combos
+  const synthMatch = structuredClone(ALL_MATCHES[0]);
+  synthMatch.contextual_confrontation.home.is_fallback_zero_justice = true;
+  synthMatch.contextual_confrontation.home.justice_provenance = 'FALLBACK_EARLY_SEASON';
+  synthMatch.contextual_confrontation.home.is_canonical_15_combo = false;
+  synthMatch.contextual_confrontation.home.raw_justice_status = 'EARLY_SEASON';
+  synthMatch.contextual_confrontation.home.non_canonical_status_semantics = 'EARLY_SEASON preserved verbatim';
+  const synthDc = buildLineDepthAndContradictions(synthMatch);
+  assert.equal(synthDc.contextualAnomalies.length, 2);
+  assert.ok(synthDc.contextualAnomalies.some(a => a.kind === 'FALLBACK_ZERO_JUSTICE'));
+  assert.ok(synthDc.contextualAnomalies.some(a => a.kind === 'NON_CANONICAL_CONTEXT_STATUS'));
+});
+
+await test('Series vs V9 : chargement autoritaire à la demande, compatibilité exacte des événements & indisponibilité explicite', async () => {
+  clearSeriesV9DiagnosticCache();
+  const mockFetch = async url => {
+    const rel = url.replace(/^\/data\/titanium_v2\/series_v9_diagnostic\/?/, '');
+    const fullPath = path.join(SERIES_V9_DIR, rel);
+    if (!fs.existsSync(fullPath)) {
+      return { ok: false, status: 404, headers: new Headers() };
+    }
+    const text = fs.readFileSync(fullPath, 'utf8');
+    return {
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'content-type': 'application/json' }),
+      json: async () => JSON.parse(text)
+    };
+  };
+
+  const m0 = ALL_MATCHES[0];
+  const core0 = CORE_BY_ID.get(m0.match_id);
+  const res = await loadSeriesV9DiagnosticForMatch(core0, {
+    sessionId: REAL_INDEX.run_id,
+    runId: core0.run_id,
+    fetchFn: mockFetch
+  });
+  assert.equal(res.matched, true, `Series↔V9 attendu MATCHED pour ${m0.match_id}`);
+  assert.equal(res.matchDiagnostic.join.pit_status, 'PIT_UNVERIFIED');
+
+  const sv9 = buildSeriesVsV9Comparison(res, m0, { family: 'ALL', side: 'ALL', historyScope: 'ALL', role: 'ALL' });
+  assert.equal(sv9.available, true);
+  assert.ok(sv9.rows.length > 0);
+  assert.equal(sv9.metadata.pitStatus, 'PIT_UNVERIFIED');
+  assert.equal(sv9.metadata.decisionAuthority, 'NONE');
+
+  // Verify every comparable row strictly matches event contract & gapPp = (hist - native) * 100
+  for (const r of sv9.rows) {
+    assert.equal(r.settlementCompatible, true);
+    assert.equal(r.eventCompatible, true);
+    if (r.trendAvailable) {
+      const expectedFreq = r.successes / r.window;
+      assert.ok(Math.abs(r.historicalFreq - expectedFreq) < 1e-12);
+      const expectedNative = r.direction === 'OVER' ? r.nativeProbOver : r.nativeProbUnder;
+      assert.ok(Math.abs(r.nativeProb - expectedNative) < 1e-12, 'Direction probability mismatch');
+      assert.ok(Math.abs(r.gapPp - (expectedFreq - expectedNative) * 100) < 1e-9);
+    } else {
+      assert.equal(r.historicalFreq, null);
+      assert.equal(r.gapPp, null);
+    }
+  }
+
+  // Full 146-match Series↔V9 parity check (exact 6,424 comparisons & 8,771 unavailable entries)
+  let sv9MatchedAll = 0;
+  let sv9CompTotal = 0;
+  let sv9UnavailTotal = 0;
+  for (const m of ALL_MATCHES) {
+    const core = CORE_BY_ID.get(m.match_id);
+    const rAll = await loadSeriesV9DiagnosticForMatch(core, {
+      sessionId: REAL_INDEX.run_id,
+      runId: core.run_id,
+      fetchFn: mockFetch
+    });
+    assert.equal(rAll.matched, true, `Series↔V9 non apparié pour ${m.match_id}`);
+    sv9MatchedAll += 1;
+    const vAll = buildSeriesVsV9Comparison(rAll, m, { family: 'ALL', side: 'ALL', historyScope: 'ALL', role: 'ALL' });
+    sv9CompTotal += vAll.metadata.comparisonCount;
+    sv9UnavailTotal += vAll.metadata.unavailableCount;
+    assert.ok(vAll.guard.includes('Ne pas généraliser'));
+  }
+  assert.equal(sv9MatchedAll, 146);
+  assert.equal(sv9CompTotal, 6424);
+  assert.equal(sv9UnavailTotal, 8771);
+
+  // Verify explicit unavailability on session mismatch
+  const badRes = await loadSeriesV9DiagnosticForMatch(
+    { ...core0, run_id: 'Run_other_session_mismatch', session_id: 'Run_other_session_mismatch' },
+    {
+      sessionId: 'Run_other_session_mismatch',
+      runId: 'Run_other_session_mismatch',
+      fetchFn: mockFetch,
+      bypassCache: true
+    }
+  );
+  assert.equal(badRes.matched, false);
+  assert.equal(badRes.status, 'SESSION_MISMATCH');
+  const sv9Bad = buildSeriesVsV9Comparison(badRes, m0);
+  assert.equal(sv9Bad.available, false);
+  assert.equal(sv9Bad.status, 'SESSION_MISMATCH');
+});
+
+await test('Super Signal Evidence Inspector : L3 dynamique (0 sur référence, non codé en dur), L2 non validé & préservation probabiliste', () => {
+  let totalL3 = 0;
+  let totalL2 = 0;
+  let totalNearMiss = 0;
+
+  // Hash native probabilities before and after all J5 projections to guarantee ZERO mutation
+  const snapshotProbs = () =>
+    crypto
+      .createHash('sha256')
+      .update(
+        JSON.stringify(
+          ALL_MATCHES.map(m => ({
+            id: m.match_id,
+            p: Object.fromEntries(
+              ['SHOTS', 'SOT', 'CORNERS', 'THROWS'].map(f => [
+                f,
+                {
+                  h: m.statistical_model_diagnostic?.families?.[f]?.HOME?.native_lines_published,
+                  a: m.statistical_model_diagnostic?.families?.[f]?.AWAY?.native_lines_published,
+                  g: m.statistical_model_diagnostic?.families?.[f]?.GLOBAL_AND_H2H?.published_probability_over
+                }
+              ])
+            )
+          }))
+        )
+      )
+      .digest('hex');
+
+  const probHashBefore = snapshotProbs();
+
+  for (const m of ALL_MATCHES) {
+    const core = CORE_BY_ID.get(m.match_id);
+    const insp = buildSuperSignalInspector(m);
+    assert.equal(insp.available, true);
+    totalL3 += insp.categoryCounts.L3;
+    totalL2 += insp.categoryCounts.L2;
+    totalNearMiss += insp.categoryCounts.NEAR_MISS;
+
+    // Also run remaining projections to verify immutability
+    buildNativeMechanismsComparison(m, core);
+    buildComparativeMultipliersProfile(m, core);
+    buildMechanismInteractions(m, core);
+    buildEvidenceConvergenceMatrix(m, core, null);
+    buildCrossFamilyIntelligence(m);
+    buildLineDepthAndContradictions(m);
+  }
+
+  const probHashAfter = snapshotProbs();
+  assert.equal(probHashAfter, probHashBefore, 'Mutation de probabilité native détectée !');
+  assert.equal(totalL3, 0, 'L3=0 attendu sur le bundle de référence');
+  assert.ok(totalL2 > 0);
+  assert.equal(totalNearMiss, 17);
+
+  // Verify L3 is dynamically computed (NOT hardcoded to 0!)
+  const synthL3 = structuredClone(ALL_MATCHES[0]);
+  synthL3.super_signals_enriched[0].graduation_level = 'L3_QUALIFIED_SUPER_SIGNAL';
+  const synthInsp = buildSuperSignalInspector(synthL3);
+  assert.equal(synthInsp.categoryCounts.L3, 1, 'L3 doit être calculé dynamiquement depuis les données');
+
+  // Scatter plot dataset coverage across all 146 loaded matches
+  const scatter = buildCrossMatchScatterDataset(LOADED_LEAGUES, 'fcr_home', 'corners_ctx_gap', {
+    totalPopulation: 146,
+    selectedMatchId: ALL_MATCHES[0].match_id
+  });
+  assert.equal(scatter.loadedMatchCount, 146);
+  assert.equal(scatter.plottedCount, 146);
+  assert.equal(scatter.points.filter(p => p.isSelected).length, 1);
+});
+
+console.log(`=== ${passed} / ${passed} tests réussis ===`);

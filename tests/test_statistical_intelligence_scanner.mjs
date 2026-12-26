@@ -486,4 +486,40 @@ await test('Séparation stricte alerte diagnostique MD-1 vs contradiction docume
   assert.ok(throwsPair.contradictionReasons.includes('H2H_VS_CONTEXTUAL_SIDE_DIVERGENCE'));
 });
 
+await test('UX Harmonization parité stricte : Annihilation (32/146), combinaisons, tris et libellés sans altérer les résultats', () => {
+  const loadedLeagues = {};
+  for (const lg of REAL_INDEX.leagues) {
+    const doc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, lg.path), 'utf8'));
+    loadedLeagues[lg.path] = { doc, byMatchId: indexSs3gLeagueMatches(doc) };
+  }
+  const ledger = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'execution_capture_ledger.json'), 'utf8'));
+  const joinSummary = joinLedgerWithCoreMatches(ledger, CORE_MATCHES, REAL_INDEX);
+  const allRows = buildScannerRows(joinSummary.rows, loadedLeagues, {}, 'contextual_estimator');
+
+  // Verify exact owner scenario: 146 loaded, H_MINUS_25_ANNIHILATION + contextual_estimator => 32 matches
+  const annih = filterAndSortScannerRows(allRows, {
+    ...INITIAL_SCANNER_FILTERS,
+    nativeSignal: 'H_MINUS_25_ANNIHILATION',
+    metricKind: 'contextual_estimator'
+  });
+  assert.equal(annih.counts.loadedValid, 146);
+  assert.equal(annih.counts.filteredMatches, 32);
+  assert.equal(annih.matchedRows[0].matchId, '20261220_OLYMPIACOS_PANETOLIKOS');
+  assert.equal(annih.matchedRows[1].matchId, '20261220_PANATHINAIKOS_IRAKLIS');
+  assert.equal(annih.matchedRows[2].matchId, '20261219_EXCELSIORROTTERDAM_AZALKMAAR');
+
+  // Combined filter SHOTS + AWAY + L2 => 36
+  const combo = filterAndSortScannerRows(allRows, {
+    ...INITIAL_SCANNER_FILTERS,
+    family: 'SHOTS',
+    scope: 'AWAY',
+    graduation: 'L2'
+  });
+  assert.equal(combo.counts.filteredMatches, 36);
+
+  // Reset restores 146/146
+  const reset = filterAndSortScannerRows(allRows, INITIAL_SCANNER_FILTERS);
+  assert.equal(reset.counts.filteredMatches, 146);
+});
+
 console.log(`=== ${passed} / ${passed} tests réussis ===`);

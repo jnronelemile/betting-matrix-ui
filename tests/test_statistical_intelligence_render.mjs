@@ -151,7 +151,10 @@ try {
     assert.ok(html.includes('data-testid="si-comparative-heatmap"'));
     assert.ok(html.includes('data-testid="si-diverging-bar"'));
     assert.ok(html.includes('data-testid="si-compact-kpi-strip"'));
-    assert.ok(html.includes('data-testid="si-toggle-controls"'));
+    assert.ok(html.includes('data-testid="si-scanner-toolbar-compact-toggle"'));
+    assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-pinned"'));
+    assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-auto"'));
+    assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-free"'));
     assert.ok(html.includes('Chargées:<strong>10</strong>'));
     assert.ok(html.includes('Non chargées:<strong>136</strong>'));
   });
@@ -877,6 +880,524 @@ try {
     );
     assert.ok(htmlBelow.includes('Réf. 0.40'));
     assert.ok(htmlBelow.includes('+11.60'));
+  });
+
+  await test('SiEvidenceMechanismsView (J5) : rendu complet des 8 perspectives, ScatterPlot & EvidenceConvergenceHeatmap', async () => {
+    const { SiEvidenceMechanismsView } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/SiEvidenceMechanismsView.jsx'
+    );
+    const { ScatterPlot } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/charts/ScatterPlot.jsx'
+    );
+    const { EVIDENCE_PERSPECTIVES, buildCrossMatchScatterDataset } = await vite.ssrLoadModule(
+      '/src/utils/statisticalIntelligenceEvidence.js'
+    );
+    const { loadSeriesV9DiagnosticForMatch } = await vite.ssrLoadModule(
+      '/src/utils/seriesV9DiagnosticLoader.js'
+    );
+
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+    const plMatch = plDoc.matches[0];
+    const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
+    const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
+
+    // Load real Series↔V9 diagnostic for this match to test populated Series vs V9 curve & table
+    const seriesV9Dir = path.resolve('public/data/titanium_v2/series_v9_diagnostic');
+    const mockFetch = async url => {
+      const rel = url.replace(/^\/data\/titanium_v2\/series_v9_diagnostic\/?/, '');
+      const fullPath = path.join(seriesV9Dir, rel);
+      if (!fs.existsSync(fullPath)) return { ok: false, status: 404, headers: new Headers() };
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        json: async () => JSON.parse(fs.readFileSync(fullPath, 'utf8'))
+      };
+    };
+    const realSeriesRes = await loadSeriesV9DiagnosticForMatch(plJoin.coreMatch, {
+      sessionId: REAL_INDEX.run_id,
+      runId: plJoin.coreMatch.run_id,
+      fetchFn: mockFetch
+    });
+    const initialSeriesV9State = { matchId: plRow.matchId, ...realSeriesRes };
+
+    for (const persp of EVIDENCE_PERSPECTIVES) {
+      const html = renderToStaticMarkup(
+        React.createElement(SiEvidenceMechanismsView, {
+          selectedLedgerRow: plRow,
+          selectedDetailedJoin: plJoin,
+          loadedLeagues: loadedPl,
+          coreSession: VALID_CORE_SESSION,
+          index: REAL_INDEX,
+          focusedFamily: 'ALL',
+          activePerspective: persp.id,
+          initialSeriesV9State
+        })
+      );
+      assert.ok(html.includes('data-testid="si-evidence-mechanisms-view"'), `Wrapper manquant pour ${persp.id}`);
+      assert.ok(html.includes(`data-perspective="${persp.id}"`), `Perspective ${persp.id} non active`);
+    }
+
+    // Specific assertions on key J5 surfaces
+    const htmlMech = renderToStaticMarkup(
+      React.createElement(SiEvidenceMechanismsView, {
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, loadedLeagues: loadedPl,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'mechanisms'
+      })
+    );
+    assert.ok(htmlMech.includes('data-testid="si-multipliers-matrix-table"'));
+    assert.ok(htmlMech.includes('data-testid="si-diverging-multipliers-chart"'));
+    assert.ok(htmlMech.includes('data-testid="si-14-mechanisms-inventory"'));
+    assert.ok(htmlMech.includes('HOME seul.'));
+    assert.ok(htmlMech.includes('Free Kicks ≡ Set Piece Mismatch'));
+
+    const htmlSeries = renderToStaticMarkup(
+      React.createElement(SiEvidenceMechanismsView, {
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, loadedLeagues: loadedPl,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'series_v9',
+        initialSeriesV9State
+      })
+    );
+    assert.ok(htmlSeries.includes('data-testid="si-series-v9-curve"'));
+    assert.ok(htmlSeries.includes('data-testid="si-series-v9-table"'));
+    assert.ok(htmlSeries.includes('PIT_UNVERIFIED'));
+
+    // SiMatchInvestigationView integrated mode (zero 4th main tab!)
+    const htmlIntegrated = renderToStaticMarkup(
+      React.createElement(SiMatchInvestigationView, {
+        index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, visibleLedgerRows: joinSummary.rows,
+        loadedLeagues: loadedPl, loadingLeaguePath: '', coreSession: VALID_CORE_SESSION,
+        filters: INITIAL_SCANNER_FILTERS, radarMode: 'statistical_strength',
+        tripleRefMode: TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE,
+        initialInvestigationSection: 'evidence',
+        initialEvidencePerspective: 'convergence'
+      })
+    );
+    assert.ok(htmlIntegrated.includes('data-testid="si-investigation-layer-bar"'));
+    assert.ok(htmlIntegrated.includes('data-testid="si-evidence-convergence-heatmap"'));
+
+    // Standalone ScatterPlot check
+    const ds = buildCrossMatchScatterDataset(loadedPl, 'fcr_home', 'corners_ctx_gap', {
+      totalPopulation: 146, selectedMatchId: plRow.matchId
+    });
+    const htmlScatter = renderToStaticMarkup(
+      React.createElement(ScatterPlot, { dataset: ds, xAxisId: 'fcr_home', yAxisId: 'corners_ctx_gap' })
+    );
+    assert.ok(htmlScatter.includes('data-testid="si-scatter-plot"'));
+    assert.ok(htmlScatter.includes('data-testid="si-scatter-selected-point"'));
+  });
+
+  await test('Stabilité stricte des Hooks React J5 (SiEvidenceMechanismsView & SiMatchInvestigationView sur toutes transitions)', async () => {
+    const { SiEvidenceMechanismsView } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/SiEvidenceMechanismsView.jsx'
+    );
+    const { EVIDENCE_PERSPECTIVES } = await vite.ssrLoadModule(
+      '/src/utils/statisticalIntelligenceEvidence.js'
+    );
+    const Internals = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+    assert.ok(Internals?.ReactCurrentDispatcher);
+
+    function traceHooks(Component, props) {
+      const hooks = [];
+      const prev = Internals.ReactCurrentDispatcher.current;
+      Internals.ReactCurrentDispatcher.current = {
+        useState(init) { hooks.push('useState'); return [typeof init === 'function' ? init() : init, () => {}]; },
+        useMemo(fn) { hooks.push('useMemo'); return fn(); },
+        useEffect() { hooks.push('useEffect'); },
+        useCallback(cb) { hooks.push('useCallback'); return cb; },
+        useRef(init) { hooks.push('useRef'); return { current: init }; },
+        useContext() { hooks.push('useContext'); return undefined; },
+        useReducer(r, i) { hooks.push('useReducer'); return [i, () => {}]; },
+        useLayoutEffect() { hooks.push('useLayoutEffect'); }
+      };
+      try {
+        Component(props);
+        return hooks;
+      } finally {
+        Internals.ReactCurrentDispatcher.current = prev;
+      }
+    }
+
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const loadedBoth = { ...loadedPl, 'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) } };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+
+    const plMatch = plDoc.matches[0];
+    const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
+    const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
+    const erMatch = erDoc.matches[0];
+    const erRow = joinSummary.rows.find(r => r.matchId === erMatch.match_id);
+    const erJoin = joinDetailedSs3gMatchWithCore(erMatch, coreByMatchId);
+
+    const baseEmpty = traceHooks(SiEvidenceMechanismsView, {
+      selectedLedgerRow: null, selectedDetailedJoin: null, loadedLeagues: {},
+      coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'convergence'
+    });
+    const transitions = [
+      // Loading / unavailable match
+      traceHooks(SiEvidenceMechanismsView, {
+        selectedLedgerRow: plRow, selectedDetailedJoin: null, loadedLeagues: {},
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'convergence'
+      }),
+      // All 8 perspectives on League A
+      ...EVIDENCE_PERSPECTIVES.map(p =>
+        traceHooks(SiEvidenceMechanismsView, {
+          selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, loadedLeagues: loadedPl,
+          coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: p.id
+        })
+      ),
+      // Switch to League B
+      traceHooks(SiEvidenceMechanismsView, {
+        selectedLedgerRow: erRow, selectedDetailedJoin: erJoin, loadedLeagues: loadedBoth,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'series_v9',
+        initialSeriesV9State: { matchId: erRow.matchId, status: 'SESSION_MISMATCH', available: false, matched: false, reason: 'Mismatch' }
+      }),
+      // Return to cached League A
+      traceHooks(SiEvidenceMechanismsView, {
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, loadedLeagues: loadedBoth,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'mechanisms'
+      }),
+      // Return to empty
+      traceHooks(SiEvidenceMechanismsView, {
+        selectedLedgerRow: null, selectedDetailedJoin: null, loadedLeagues: loadedBoth,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'signal_inspector'
+      })
+    ];
+
+    for (let i = 0; i < transitions.length; i++) {
+      assert.deepEqual(
+        transitions[i],
+        baseEmpty,
+        `SiEvidenceMechanismsView violation Rules of Hooks à la transition #${i} (${baseEmpty.length} -> ${transitions[i].length})`
+      );
+    }
+  });
+
+  await test('UX Harmonization Scanner & Rail : capture homogène vs mixte, libellés lisibles, panneau avancé & en-têtes indépendants', () => {
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const allRows = buildScannerRows(joinSummary.rows, loadedPl, {});
+
+    // 1. Homogeneous capture across all 146 rows -> NO repetitive per-row capture badge
+    const htmlHomog = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: allRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        filters: { ...INITIAL_SCANNER_FILTERS, nativeSignal: 'H_MINUS_25_ANNIHILATION', captureCategory: 'LATE_POST_KICKOFF_CAPTURE' }
+      })
+    );
+    assert.equal(htmlHomog.includes('data-testid="si-row-capture-badge"'), false, 'La capture homogène ne doit pas être répétée sur chaque ligne');
+    assert.ok(htmlHomog.includes('Annihilation (-2.5)'), 'Libellé lisible attendu pour H_MINUS_25_ANNIHILATION');
+    assert.ok(htmlHomog.includes('Plus forte asymétrie'), 'Libellé de tri lisible attendu');
+    assert.ok(htmlHomog.includes('Filtres avancés actifs :'), 'Un filtre avancé actif replié ne doit jamais être masqué silencieusement');
+    assert.ok(htmlHomog.includes('si-heatmap-grid'), 'Grille heatmap non tronquée attendue');
+
+    // 2. Heterogeneous capture categories -> per-row capture badge IS displayed
+    const mixedRows = allRows.map((r, idx) =>
+      idx === 0 ? { ...r, captureCategory: 'PROSPECTIVE_PRE_KICKOFF_ELIGIBLE' } : r
+    );
+    const htmlMixed = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: mixedRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        filters: INITIAL_SCANNER_FILTERS
+      })
+    );
+    assert.ok(htmlMixed.includes('data-testid="si-row-capture-badge"'), 'Les badges de capture doivent rester visibles si plusieurs catégories coexistent');
+
+    // 3. Independent Rail structure & clear active league header
+    const htmlRail = renderToStaticMarkup(
+      React.createElement(StatisticalIntelligenceView, {
+        index: REAL_INDEX,
+        coreSession: VALID_CORE_SESSION,
+        coreMatches: CORE_MATCHES,
+        initialTab: 'scanner',
+        initialBootstrap: REAL_BOOTSTRAP
+      })
+    );
+    assert.ok(htmlRail.includes('data-testid="si-rail-leagues-header"'));
+    assert.ok(htmlRail.includes('data-testid="si-rail-leagues-scroll"'));
+    assert.ok(htmlRail.includes('data-testid="si-rail-matches-header"'));
+    assert.ok(htmlRail.includes('Rencontres — Toutes (146)'));
+  });
+
+  await test('Adaptive Sticky Controls (PI Parity) : modes Épinglé/Auto/Libre, compactage, popover & stabilité Hooks', async () => {
+    const { SiAdaptiveToolbar } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/SiAdaptiveToolbar.jsx'
+    );
+    const { SiModelDiagnosticsView } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/SiModelDiagnosticsView.jsx'
+    );
+
+    // 1. All 3 dock modes + compact + popover
+    for (const mode of ['pinned', 'auto', 'free']) {
+      const htmlMode = renderToStaticMarkup(
+        React.createElement(SiAdaptiveToolbar, {
+          dockMode: mode,
+          compactControlled: mode === 'pinned',
+          activeFilterCount: 2,
+          popoverOpen: mode === 'auto',
+          popoverContent: React.createElement('div', null, 'POPOVER_OK'),
+          compactSummary: React.createElement('span', null, 'SUMMARY_COMPACT_OK'),
+          testId: 'si-test-tb'
+        }, React.createElement('div', null, 'EXPANDED_OK'))
+      );
+      assert.ok(htmlMode.includes(`data-dock-mode="${mode}"`));
+      assert.ok(htmlMode.includes('data-testid="si-test-tb-mode-pinned"'));
+      assert.ok(htmlMode.includes('data-testid="si-test-tb-mode-auto"'));
+      assert.ok(htmlMode.includes('data-testid="si-test-tb-mode-free"'));
+      if (mode === 'pinned') {
+        assert.ok(htmlMode.includes('data-compact="true"'));
+        assert.ok(htmlMode.includes('SUMMARY_COMPACT_OK'));
+      } else {
+        assert.ok(htmlMode.includes('EXPANDED_OK'));
+      }
+      if (mode === 'auto') {
+        assert.ok(htmlMode.includes('data-testid="si-test-tb-popover"'));
+        assert.ok(htmlMode.includes('POPOVER_OK'));
+      }
+      // 'free' must NOT apply sticky class
+      if (mode === 'free') {
+        assert.ok(!htmlMode.includes('class="sticky '));
+      } else {
+        assert.ok(htmlMode.includes('class="sticky '));
+      }
+    }
+
+    // 2. Sticky top nav & Scanner adaptive toolbar + table scroll
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
+    const plMatch = plDoc.matches[0];
+    const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
+    const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
+    const allRows = buildScannerRows(joinSummary.rows, loadedPl, {});
+
+    const htmlRoot = renderToStaticMarkup(
+      React.createElement(StatisticalIntelligenceView, {
+        index: REAL_INDEX,
+        coreSession: VALID_CORE_SESSION,
+        coreMatches: CORE_MATCHES,
+        initialTab: 'scanner',
+        initialBootstrap: REAL_BOOTSTRAP
+      })
+    );
+    assert.ok(htmlRoot.includes('data-testid="si-sticky-top-nav"'));
+    assert.ok(htmlRoot.includes('data-testid="si-nav-provenance-btn"'));
+    assert.ok(htmlRoot.includes('data-testid="si-nav-sources-btn"'));
+
+    const htmlScanner = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: allRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        dockMode: 'auto',
+        filters: INITIAL_SCANNER_FILTERS
+      })
+    );
+    assert.ok(htmlScanner.includes('data-testid="si-scanner-toolbar"'));
+    assert.ok(htmlScanner.includes('si-table-scroll'));
+    assert.ok(htmlScanner.includes('data-testid="si-toggle-advanced-filters"'));
+    assert.ok(htmlScanner.includes('data-testid="si-league-selector"'));
+    assert.ok(htmlScanner.includes('w-[18px] h-[18px]'), 'Logos équipes HOME/AWAY 18px attendus');
+    assert.ok(htmlScanner.includes('data-testid="si-row-league-meta"'));
+    assert.ok(htmlScanner.includes('w-3 h-3'), 'Logo compétition secondaire 12px attendu');
+
+    // Rich league selector preserves logo & name when a specific league is active
+    const htmlSelectedLeague = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: allRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        dockMode: 'auto',
+        filters: { ...INITIAL_SCANNER_FILTERS, leaguePath: 'leagues/premierleague.json' }
+      })
+    );
+    assert.ok(htmlSelectedLeague.includes('Premier League'));
+    assert.ok(htmlSelectedLeague.includes('data-active="true"'));
+
+    // 3. Strict Rules of Hooks stability on SiMatchInvestigationView & SiModelDiagnosticsView (empty <-> loaded)
+    const Internals = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+    const traceHooks = (Comp, props) => {
+      const log = [];
+      const prev = Internals.ReactCurrentDispatcher.current;
+      const mk = name => (...args) => {
+        log.push(name);
+        if (name === 'useState') return [typeof args[0] === 'function' ? args[0]() : args[0], () => {}];
+        if (name === 'useMemo') return args[0]();
+        if (name === 'useCallback') return args[0];
+        if (name === 'useRef') return { current: args[0] };
+        if (name === 'useEffect') return undefined;
+        return undefined;
+      };
+      Internals.ReactCurrentDispatcher.current = {
+        useState: mk('useState'),
+        useMemo: mk('useMemo'),
+        useCallback: mk('useCallback'),
+        useRef: mk('useRef'),
+        useEffect: mk('useEffect'),
+        useLayoutEffect: mk('useEffect'),
+        useContext: mk('useContext'),
+        useReducer: (r, i) => { log.push('useReducer'); return [i, () => {}]; }
+      };
+      try { Comp(props); } finally { Internals.ReactCurrentDispatcher.current = prev; }
+      return log;
+    };
+
+    const invEmpty = traceHooks(SiMatchInvestigationView, {
+      index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      selectedLedgerRow: null, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+      loadedLeagues: {}, filters: INITIAL_SCANNER_FILTERS
+    });
+    const invLoaded = traceHooks(SiMatchInvestigationView, {
+      index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, visibleLedgerRows: joinSummary.rows,
+      loadedLeagues: loadedPl, filters: INITIAL_SCANNER_FILTERS
+    });
+    assert.deepEqual(invLoaded, invEmpty, 'SiMatchInvestigationView violation Rules of Hooks (empty -> loaded)');
+
+    const diagEmpty = traceHooks(SiModelDiagnosticsView, {
+      index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      selectedLedgerRow: null, selectedDetailedJoin: null, visibleLedgerRows: joinSummary.rows,
+      loadedLeagues: {}, filters: INITIAL_SCANNER_FILTERS
+    });
+    const diagLoaded = traceHooks(SiModelDiagnosticsView, {
+      index: REAL_INDEX, analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+      selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, visibleLedgerRows: joinSummary.rows,
+      loadedLeagues: loadedPl, filters: INITIAL_SCANNER_FILTERS
+    });
+    assert.deepEqual(diagLoaded, diagEmpty, 'SiModelDiagnosticsView violation Rules of Hooks (empty -> loaded)');
+  });
+
+  await test('Local Kickoff Time Display : DD/MM · HH:mm, fuseaux America/Port-au-Prince / Europe/Paris / UTC, DST, rollover & fallback', async () => {
+    const {
+      formatLocalKickoffCompact,
+      formatKickoffTooltip,
+      formatUtcCompact
+    } = await vite.ssrLoadModule('/src/utils/statisticalIntelligencePresentation.js');
+
+    // Winter UTC (standard time)
+    const winterIso = '2026-12-19T15:00:00Z';
+    assert.equal(formatLocalKickoffCompact(winterIso, { timeZone: 'UTC' }), '19/12 · 15:00');
+    assert.equal(formatLocalKickoffCompact(winterIso, { timeZone: 'America/Port-au-Prince' }), '19/12 · 10:00');
+    assert.equal(formatLocalKickoffCompact(winterIso, { timeZone: 'Europe/Paris' }), '19/12 · 16:00');
+
+    // Summer DST (America/Port-au-Prince UTC-4, Europe/Paris UTC+2)
+    const summerIso = '2026-07-15T18:30:00Z';
+    assert.equal(formatLocalKickoffCompact(summerIso, { timeZone: 'UTC' }), '15/07 · 18:30');
+    assert.equal(formatLocalKickoffCompact(summerIso, { timeZone: 'America/Port-au-Prince' }), '15/07 · 14:30');
+    assert.equal(formatLocalKickoffCompact(summerIso, { timeZone: 'Europe/Paris' }), '15/07 · 20:30');
+
+    // Date rollover across midnight (backward & forward)
+    assert.equal(formatLocalKickoffCompact('2026-12-20T01:30:00Z', { timeZone: 'America/Port-au-Prince' }), '19/12 · 20:30');
+    assert.equal(formatLocalKickoffCompact('2026-12-19T23:30:00Z', { timeZone: 'Europe/Paris' }), '20/12 · 00:30');
+    // Midnight formatted strictly as 00:xx (h23, never 24:xx)
+    assert.equal(formatLocalKickoffCompact('2026-12-20T00:05:00Z', { timeZone: 'UTC' }), '20/12 · 00:05');
+
+    // Tooltip preserves original UTC timestamp & timezone label
+    const tip = formatKickoffTooltip(winterIso, { timeZone: 'America/Port-au-Prince' });
+    assert.ok(tip.includes('19/12 · 10:00'));
+    assert.ok(tip.includes('America/Port-au-Prince'));
+    assert.ok(tip.includes('2026-12-19 15:00 UTC'));
+
+    // Scientific UTC formatter remains untouched for Provenance & Audit
+    assert.equal(formatUtcCompact(winterIso), '2026-12-19 15:00 UTC');
+
+    // Missing / invalid fallbacks
+    assert.equal(formatLocalKickoffCompact(null), '');
+    assert.equal(formatLocalKickoffCompact(undefined), '');
+    assert.equal(formatLocalKickoffCompact(''), '');
+    assert.equal(formatLocalKickoffCompact('invalid-date'), '');
+    assert.equal(formatKickoffTooltip('invalid-date'), '');
+
+    // Scanner DOM rendering: local format without UTC suffix in visible text, Source UTC in tooltip
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
+    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
+    const allRows = buildScannerRows(joinSummary.rows, loadedPl, {});
+    const htmlScanner = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: allRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        filters: INITIAL_SCANNER_FILTERS
+      })
+    );
+    const kickoffMatch = htmlScanner.match(/data-testid="si-row-kickoff"[^>]*>([^<]+)</);
+    assert.ok(kickoffMatch, 'si-row-kickoff doit être rendu');
+    assert.match(kickoffMatch[1], /^\d{2}\/\d{2} · \d{2}:\d{2}$/, `Format DD/MM · HH:mm attendu, reçu: ${kickoffMatch[1]}`);
+    assert.ok(!kickoffMatch[1].includes('UTC'), 'Le suffixe UTC ne doit pas apparaître dans l’affichage principal');
+    assert.ok(htmlScanner.includes('Source UTC :'), 'L’horodatage UTC source doit être préservé en infobulle');
+  });
+
+  await test('Justice & Momentum Semantic Colors : 15 combinaisons canoniques, états exceptionnels & contraste Dark/Light', async () => {
+    const {
+      getJusticeColorClass,
+      getMomentumColorClass
+    } = await vite.ssrLoadModule('/src/utils/statisticalIntelligencePresentation.js');
+
+    const justices = {
+      UNDERVALUED: 'text-emerald-700 dark:text-emerald-400',
+      FAIR: 'text-slate-600 dark:text-slate-400',
+      LUCKY: 'text-amber-700 dark:text-amber-400'
+    };
+    const momentums = {
+      FIRE: 'text-rose-600 dark:text-rose-400',
+      HOT: 'text-orange-600 dark:text-orange-400',
+      NEUTRAL: 'text-slate-600 dark:text-slate-400',
+      COLD: 'text-blue-600 dark:text-blue-400',
+      ICE: 'text-cyan-700 dark:text-cyan-300'
+    };
+
+    // All 3 x 5 = 15 canonical combinations
+    let comboCount = 0;
+    for (const [j, jExpected] of Object.entries(justices)) {
+      for (const [m, mExpected] of Object.entries(momentums)) {
+        assert.ok(getJusticeColorClass(j).includes(jExpected), `Justice ${j} -> ${jExpected}`);
+        assert.ok(getMomentumColorClass(m).includes(mExpected), `Momentum ${m} -> ${mExpected}`);
+        comboCount += 1;
+      }
+    }
+    assert.equal(comboCount, 15);
+
+    // Exceptional states: NEVER favorable color
+    for (const bad of ['EARLY_SEASON', 'MISSING', null, undefined, '', 'UNKNOWN']) {
+      assert.ok(getJusticeColorClass(bad).includes('italic'), `Justice ${String(bad)} doit rester neutre`);
+      assert.ok(!getJusticeColorClass(bad).includes('emerald'), `Justice ${String(bad)} ne doit jamais être émeraude`);
+      assert.ok(getMomentumColorClass(bad).includes('italic'), `Momentum ${String(bad)} doit rester neutre`);
+      assert.ok(!getMomentumColorClass(bad).includes('emerald'), `Momentum ${String(bad)} ne doit jamais être émeraude`);
+    }
+    // Fallback zero overrides valid status label to neutral italic
+    assert.ok(getJusticeColorClass('UNDERVALUED', true).includes('italic'));
+    assert.ok(!getJusticeColorClass('UNDERVALUED', true).includes('emerald'));
+    assert.ok(getMomentumColorClass('FIRE', true).includes('italic'));
+    assert.ok(!getMomentumColorClass('FIRE', true).includes('rose'));
   });
 
   console.log(`=== ${passed} / ${passed} tests réussis ===`);

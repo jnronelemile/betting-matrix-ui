@@ -5,6 +5,8 @@
  * ========================================================================== */
 
 .pi-terminal.si-lab {
+  /* Scroll container padding alignment (matches App.jsx p-2 lg:p-3 wrapper) */
+  --si-scroll-pad-top: 8px;
   /* Dynamic Comparative Color System — Light Mode (WCAG-tuned contrast) */
   --si-team-home: #1D4ED8;
   --si-team-away: #7C3AED;
@@ -17,6 +19,19 @@
   --si-ref-anchor: #B45309;
   --si-ref-anchor-bg: #FEF3C7;
   --si-ref-anchor-border: #D97706;
+  /* J5 Mechanical Multiplier Semantics (Amplification vs Attenuation around 1.00 — NOT win probability) */
+  --si-mult-amp: #0284C7;
+  --si-mult-att: #C2410C;
+  /* J5 Evidence Convergence Semantics (7-state descriptive vocabulary) */
+  --si-ev-support: #047857;
+  --si-ev-support-bg: rgba(4, 120, 87, 0.11);
+  --si-ev-oppose: #BE123C;
+  --si-ev-oppose-bg: rgba(190, 18, 60, 0.10);
+  --si-ev-contra-bg: rgba(180, 83, 9, 0.14);
+  --si-ev-mixed: #475569;
+  --si-ev-mixed-bg: rgba(71, 85, 105, 0.10);
+  --si-ev-dep: #6D28D9;
+  --si-ev-dep-bg: rgba(109, 40, 217, 0.11);
 
   padding: 6px 8px;
   border-radius: 10px;
@@ -39,6 +54,19 @@
   --si-ref-anchor: #FBBF24;
   --si-ref-anchor-bg: rgba(245, 158, 11, 0.16);
   --si-ref-anchor-border: rgba(251, 191, 36, 0.55);
+  /* J5 Mechanical Multiplier Semantics (Amplification vs Attenuation around 1.00 — NOT win probability) */
+  --si-mult-amp: #38BDF8;
+  --si-mult-att: #FB923C;
+  /* J5 Evidence Convergence Semantics (7-state descriptive vocabulary) */
+  --si-ev-support: #34D399;
+  --si-ev-support-bg: rgba(16, 185, 129, 0.15);
+  --si-ev-oppose: #FB7185;
+  --si-ev-oppose-bg: rgba(244, 63, 94, 0.14);
+  --si-ev-contra-bg: rgba(245, 158, 11, 0.17);
+  --si-ev-mixed: #94A3B8;
+  --si-ev-mixed-bg: rgba(148, 163, 184, 0.14);
+  --si-ev-dep: #C084FC;
+  --si-ev-dep-bg: rgba(168, 85, 247, 0.16);
 }
 
 .si-lab .si-sticky-col {
@@ -49,8 +77,16 @@
   border-right: 1px solid var(--pi-border-subtle);
 }
 
+.si-lab .si-compact-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background-color: var(--pi-bg-table-head);
+}
+
 .si-lab .si-compact-table thead th.si-sticky-col {
-  z-index: 5;
+  z-index: 15;
+  left: 0;
   background-color: var(--pi-bg-table-head);
 }
 
@@ -67,18 +103,60 @@
 }
 
 .si-lab .si-filter-select {
-  background-color: var(--pi-bg-well);
+  height: 26px;
+  line-height: 1;
+  background-color: var(--pi-bg-control);
   border: 1px solid var(--pi-border-subtle);
   color: var(--pi-text-primary);
-  border-radius: 6px;
-  padding: 3px 6px;
+  border-radius: 5px;
+  padding: 0 7px;
   font-size: 11px;
+  font-weight: 500;
   min-width: 0;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.si-lab .si-filter-select:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-control-hover);
 }
 
 .si-lab .si-filter-select:focus {
   outline: none;
   border-color: var(--pi-tab-active);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-tab-active) 20%, transparent);
+}
+
+.si-lab .si-filter-select[data-active="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+  font-weight: 600;
+}
+
+.si-lab .si-control-h {
+  height: 26px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.si-lab .si-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.si-lab .si-filter-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .si-lab .si-epistemic-bar {
@@ -125,20 +203,63 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-height: 0;
 }
 
 @media (min-width: 1200px) {
   .si-lab .si-rail {
     position: sticky;
     top: 8px;
-    max-height: calc(100vh - 130px);
+    height: calc(100vh - 86px);
+    max-height: calc(100vh - 86px);
   }
 }
 
-.si-lab .si-rail-scroll {
+.si-lab .si-rail-section-header {
+  flex: 0 0 auto;
+  background-color: var(--pi-bg-panel);
+  z-index: 2;
+}
+
+.si-lab .si-rail-leagues-scroll {
+  flex: 0 0 210px;
+  min-height: 110px;
+  max-height: 36%;
   overflow-y: auto;
-  flex: 1;
+  overscroll-behavior: contain;
+}
+
+.si-lab .si-rail-scroll {
+  flex: 1 1 0%;
   min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Scanner Heatmap 4-family grid: guaranteed non-clipping widths for numeric pairs & M1/M2+winner badges */
+.si-lab .si-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(98px, 1fr));
+  gap: 4px;
+  min-width: 404px;
+}
+
+.si-lab .si-heatmap-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3.5px 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.si-lab .si-heatmap-cell:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pi-tab-active) 55%, transparent);
 }
 
 .si-lab .si-compact-table {
@@ -151,10 +272,11 @@
 .si-lab .si-compact-table thead th {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 13;
   background-color: var(--pi-bg-table-head);
   color: var(--pi-text-muted);
   border-bottom: 1px solid var(--pi-border-strong);
+  box-shadow: inset 0 -1px 0 var(--pi-border-strong);
   padding: 4px 6px;
   font-size: 9.5px;
   font-weight: 700;
@@ -327,4 +449,188 @@
   background-color: rgba(100, 116, 139, 0.14);
   color: var(--pi-text-secondary);
   border-color: rgba(100, 116, 139, 0.35);
+}
+
+.si-lab .si-badge-mult-amp {
+  background-color: color-mix(in srgb, var(--si-mult-amp) 15%, transparent);
+  color: var(--si-mult-amp);
+  border-color: color-mix(in srgb, var(--si-mult-amp) 40%, transparent);
+}
+
+.si-lab .si-badge-mult-att {
+  background-color: color-mix(in srgb, var(--si-mult-att) 15%, transparent);
+  color: var(--si-mult-att);
+  border-color: color-mix(in srgb, var(--si-mult-att) 40%, transparent);
+}
+
+/* J5 Evidence Convergence Heatmap & Sub-Navigation */
+.si-lab .si-evidence-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-evidence-cell-btn {
+  width: 100%;
+  min-width: 72px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 100ms ease;
+}
+
+.si-lab .si-evidence-cell-btn:hover {
+  border-color: var(--pi-tab-active);
+}
+
+.si-lab .si-evidence-cell-btn[data-active="true"] {
+  outline: 2px solid var(--pi-tab-active);
+  outline-offset: -1px;
+}
+
+.si-lab .si-coupled-domain-band {
+  border-left: 3px solid var(--si-ev-dep);
+}
+
+/* ==========================================================================
+ * WEB-019 — Adaptive Sticky Controls, Icon Actions & Sticky Table Headers
+ * Strictly aligned with Prediction Intelligence (.pi-dock-surface / .pi-sticky-nav)
+ * ========================================================================== */
+@media (min-width: 1024px) {
+  .pi-terminal.si-lab {
+    --si-scroll-pad-top: 12px;
+  }
+}
+
+.si-lab .si-sticky-top-nav {
+  position: sticky;
+  top: calc(-1 * var(--si-scroll-pad-top, 12px));
+  z-index: 30;
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.si-lab .si-adaptive-dock {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.14);
+}
+
+.dark .si-lab .si-adaptive-dock {
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.42);
+}
+
+.si-lab .si-adaptive-dock-compact {
+  padding: 4px 8px;
+}
+
+.si-lab .si-toolbar-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding: 10px;
+  border-radius: 8px;
+  max-height: min(62vh, 420px);
+  overflow-y: auto;
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-strong);
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.34);
+}
+
+.si-lab .si-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.si-lab .si-icon-action:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-control-hover);
+  color: var(--pi-text-primary);
+}
+
+.si-lab .si-icon-action:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.si-lab .si-icon-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.si-lab .si-icon-action[data-active="true"],
+.si-lab .si-icon-action[aria-pressed="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+}
+
+/* Bounded vertical + horizontal scroll container guaranteeing persistent opaque table headers */
+.si-lab .si-table-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: min(64vh, 580px);
+  min-height: 160px;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Apply sticky vertical scroll cap to EvidenceConvergenceHeatmap without editing that component */
+.si-lab .si-evidence-table-host .overflow-x-auto {
+  overflow-y: auto;
+  max-height: min(66vh, 600px);
+  position: relative;
+  isolation: isolate;
+}
+
+.si-lab .si-rail-top-sticky {
+  top: 0;
+  height: calc(100vh - 82px);
+  max-height: calc(100vh - 82px);
+}
+
+.si-lab .si-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3.5px;
+  border-radius: 9999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
 }
