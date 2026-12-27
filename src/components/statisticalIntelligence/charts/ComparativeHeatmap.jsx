@@ -17,7 +17,7 @@ const FAMILY_SHORT = {
  *   per cell, exposing raw values, delta, reference, and MD-1/MD-2 alerts in tooltips.
  * - Guaranteed non-clipping aligned numeric grid across all 4 families.
  */
-export function ComparativeHeatmap({
+export const ComparativeHeatmap = React.memo(function ComparativeHeatmap({
   row,
   colorMode,
   focusedFamily = 'ALL',
@@ -166,4 +166,4 @@ export function ComparativeHeatmap({
       })}
     </div>
   );
-}
+});

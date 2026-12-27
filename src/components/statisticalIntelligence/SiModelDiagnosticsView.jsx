@@ -8,6 +8,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
+import { SiDocInfoButton } from './SiDocumentationPanel';
 import { SS3G_FAMILIES } from '../../utils/statisticalIntelligenceLoader';
 import {
   buildMd1CompressionComparison,
@@ -221,6 +222,7 @@ export function SiModelDiagnosticsView({
   onSelectMatch,
   onLoadLeague,
   onOpenInvestigation,
+  onOpenGuide = null,
   stickyDockTop = '44px',
   dockMode = 'auto',
   onChangeDockMode
@@ -519,6 +521,7 @@ export function SiModelDiagnosticsView({
             <PiAnalyticalBadge tone="strong">
               goals_l3_auc_regulator_applicable=false
             </PiAnalyticalBadge>
+            <SiDocInfoButton docId="goals_vs_stats_isolation" onOpenGuide={onOpenGuide} align="left" />
             <PiAnalyticalBadge tone={capMeta.tone} title={capMeta.description}>
               {capMeta.shortLabel}
             </PiAnalyticalBadge>
@@ -728,9 +731,12 @@ export function SiModelDiagnosticsView({
               domain="audit"
               title="Signal Gate Audit & Continuité Slice 1 → Slice 2A"
               headerRight={
-                <PiSecondaryButton onClick={() => setPerspective('native_mechanisms')} className="px-2 py-0.5 text-[10px]">
-                  Détail complet
-                </PiSecondaryButton>
+                <div className="flex items-center gap-1.5">
+                  <SiDocInfoButton docId="signal_gate_audit" onOpenGuide={onOpenGuide} />
+                  <PiSecondaryButton onClick={() => setPerspective('native_mechanisms')} className="px-2 py-0.5 text-[10px]">
+                    Détail complet
+                  </PiSecondaryButton>
+                </div>
               }
             >
               <div className="p-2.5 flex flex-col gap-2 text-[11px]">
@@ -861,7 +867,11 @@ export function SiModelDiagnosticsView({
           </div>
 
           {/* Simultaneous HOME | Paramètre MD-1 | AWAY Audit Table with Highlight Strip + Collapsible Technical Details */}
-          <PiDomainCard domain="diag" title={`Audit paramétrique MD-1 — ${md1.label}`}>
+          <PiDomainCard
+            domain="diag"
+            title={`Audit paramétrique MD-1 — ${md1.label}`}
+            headerRight={<SiDocInfoButton docId="md1_compression" onOpenGuide={onOpenGuide} />}
+          >
             <div className="p-2.5 flex flex-col gap-2.5">
               {/* Highlight Strip: Active Transformations, Fallbacks, Saturations & Retention */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-2" data-testid="si-md1-highlights">
@@ -1510,7 +1520,11 @@ export function SiModelDiagnosticsView({
               </PiDomainCard>
 
               {/* Strictly Separated MD-2 Structural Cancellation */}
-              <PiDomainCard domain="diag" title="Annulation Structurelle MD-2 (distincte de la réconciliation numérique)">
+              <PiDomainCard
+                domain="diag"
+                title="Annulation Structurelle MD-2 (distincte de la réconciliation numérique)"
+                headerRight={<SiDocInfoButton docId="md2_cancellation" onOpenGuide={onOpenGuide} />}
+              >
                 <div className="p-2.5 flex flex-col gap-1.5 text-[10.5px]" data-testid="si-md2-cancellation-card">
                   {md2.md2Cancellation ? (
                     <>

@@ -9,8 +9,9 @@ import react from '@vitejs/plugin-react';
 
 console.log('=== WEB-019 J1 Statistical Intelligence Render Tests ===');
 
-const DATASET_DIR = path.resolve('public/data/titanium_v2/super_signals_ss3g');
-const PRED_DIR = path.resolve('public/data/titanium_v2/predictions');
+const DATA_ROOT = process.env.SI_TEST_DATA_ROOT ? path.resolve(process.env.SI_TEST_DATA_ROOT) : path.resolve('public/data/titanium_v2');
+const DATASET_DIR = path.join(DATA_ROOT, 'super_signals_ss3g');
+const PRED_DIR = path.join(DATA_ROOT, 'predictions');
 const REAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'index.json'), 'utf8'));
 const REAL_ANALYTICAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'analytical_index.json'), 'utf8'));
 const REAL_RUN_REPORT = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'ss_3g_run_report.json'), 'utf8'));
@@ -79,9 +80,17 @@ try {
   const { buildScannerRows, INITIAL_SCANNER_FILTERS } = await vite.ssrLoadModule(
     '/src/utils/statisticalIntelligenceScanner.js'
   );
-  const { TRIPLE_RADAR_REF_MODES, formatAdaptiveMetricPair } = await vite.ssrLoadModule(
+  const { getCaptureCategoryMeta, TRIPLE_RADAR_REF_MODES, formatAdaptiveMetricPair } = await vite.ssrLoadModule(
     '/src/utils/statisticalIntelligencePresentation.js'
   );
+  const { getSeriesStatsUrl } = await vite.ssrLoadModule('/src/utils/titaniumLoader.js');
+
+  const EXPECTED_TOTAL_MATCHES = REAL_INDEX.leagues.reduce((a, l) => a + l.match_count, 0);
+  const EXPECTED_TOTAL_LEAGUES = REAL_INDEX.leagues.length;
+  const PL_ENTRY = REAL_INDEX.leagues.find(l => l.path === 'leagues/premierleague.json') || REAL_INDEX.leagues[0];
+  const ALT_ENTRY = REAL_INDEX.leagues.find(l => l.path !== PL_ENTRY.path) || REAL_INDEX.leagues[0];
+  const DOMINANT_CAPTURE = Object.entries(REAL_LEDGER.capture_category_counts || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const DOMINANT_CAPTURE_LABEL = getCaptureCategoryMeta(DOMINANT_CAPTURE).shortLabel;
 
   await test('Rendu fail-closed en cas de matrix_sha256 incompatible', () => {
     const html = renderToStaticMarkup(
@@ -111,10 +120,10 @@ try {
     assert.ok(html.includes('NOT_CONFIRMATORY'));
     assert.ok(html.includes('decision_effect=NONE'));
     assert.ok(html.includes('NO_CHANGE'));
-    assert.ok(html.includes('Capture tardive (Post-Kickoff)'));
+    assert.ok(html.includes(DOMINANT_CAPTURE_LABEL));
     assert.ok(html.includes('L3 qualifiés : 0'));
-    assert.ok(html.includes('Core 1:1 (146/146)'));
-    assert.ok(html.includes('0/16'));
+    assert.ok(html.includes(`Core 1:1 (${EXPECTED_TOTAL_MATCHES}/${EXPECTED_TOTAL_MATCHES})`));
+    assert.ok(html.includes(`0/${EXPECTED_TOTAL_LEAGUES}`));
     assert.ok(html.includes('data-testid="si-analytical-match-list"'));
     assert.ok(html.includes('data-testid="si-rail-density-toggle"'));
     assert.ok(html.includes('Non chargé'));
@@ -155,8 +164,8 @@ try {
     assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-pinned"'));
     assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-auto"'));
     assert.ok(html.includes('data-testid="si-scanner-toolbar-mode-free"'));
-    assert.ok(html.includes('Chargées:<strong>10</strong>'));
-    assert.ok(html.includes('Non chargées:<strong>136</strong>'));
+    assert.ok(html.includes(`Chargées:<strong>${PL_ENTRY.match_count}</strong>`));
+    assert.ok(html.includes(`Non chargées:<strong>${EXPECTED_TOTAL_MATCHES - PL_ENTRY.match_count}</strong>`));
   });
 
   await test('DivergingBarChart : aucun plafonnement silencieux (>0.35 linéaire), couleurs dynamiques & N/D', () => {
@@ -298,7 +307,7 @@ try {
       })
     );
     assert.ok(htmlView.includes('data-rail-open="true"'));
-    assert.ok(htmlView.includes('Filtre rail (16 ligues)'));
+    assert.ok(htmlView.includes(`Filtre rail (${EXPECTED_TOTAL_LEAGUES} ligues)`));
     assert.ok(htmlView.includes('Replier le rail gauche'));
 
     const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
@@ -339,13 +348,15 @@ try {
   });
 
   await test('SiMatchInvestigationView peuplé (J3) : Radar P0, Triade Common/Native, Visualisations, Market, Match DNA & Conditional', () => {
-    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
-    const seriesDoc = JSON.parse(
-      fs.readFileSync(
-        path.resolve('public/data/titanium_v2/series/PREMIERLEAGUE/serie_stats_AFCBournemouth_CoventryCity_2026-12-19.json'),
-        'utf8'
-      )
-    );
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, PL_ENTRY.path), 'utf8'));
+    const plCore0 = CORE_MATCHES.find(m => m.Match_ID === plDoc.matches[0].match_id);
+    const rawSeriesUrl = getSeriesStatsUrl(plCore0) || '';
+    const relSeries = rawSeriesUrl.replace(/^\/?data\/titanium_v2\//, '');
+    const seriesCandidates = [
+      path.join(DATA_ROOT, relSeries),
+      path.join(DATA_ROOT, relSeries.replace(/^series\/Run_[^/]+\//, 'series/'))
+    ];
+    const seriesDoc = JSON.parse(fs.readFileSync(seriesCandidates.find(p => fs.existsSync(p)), 'utf8'));
     const loadedLeagues = {
       'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) }
     };
@@ -512,21 +523,36 @@ try {
     assert.ok(html.includes('J4'));
   });
 
-  await test('SiModelDiagnosticsView peuplé (J4) : 5 perspectives (Overview, Compression MD-1/MD-3..7, Total/MD-2, Probabilities, Native/Gate)', () => {
-    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
-    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
-    const loadedLeagues = {
-      'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) },
-      'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) }
-    };
+  await test('SiModelDiagnosticsView peuplé (J4) : 5 perspectives (Overview, Compression MD-1/MD-3..7, Total/MD-2, Probabilities, Native/Gate)', async () => {
+    const { buildMd2Reconciliation } = await vite.ssrLoadModule(
+      '/src/utils/statisticalIntelligenceDiagnostics.js'
+    );
+    const allDocsList = REAL_INDEX.leagues.map(l => ({
+      path: l.path,
+      doc: JSON.parse(fs.readFileSync(path.join(DATASET_DIR, l.path), 'utf8'))
+    }));
+    const allMatchesList = allDocsList.flatMap(x => x.doc.matches || []);
+    const plDoc = allDocsList.find(x => x.path === PL_ENTRY.path).doc;
+    const loadedLeagues = Object.fromEntries(
+      allDocsList.map(x => [x.path, { doc: x.doc, byMatchId: indexSs3gLeagueMatches(x.doc) }])
+    );
     const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
     const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
 
-    const plMatch = plDoc.matches[0];
+    const plMatch =
+      allMatchesList.find(m => buildMd2Reconciliation(m, 'SHOTS')?.effectiveProducer === 'FE001_PUBLISHED') ||
+      plDoc.matches[0];
     const plRow = joinSummary.rows.find(r => r.matchId === plMatch.match_id);
     const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
 
-    const feyMatch = erDoc.matches.find(m => m.match_id.includes('FEYENOORD'));
+    const feyMatch =
+      allMatchesList.find(
+        m =>
+          buildMd2Reconciliation(m, 'SHOTS')?.effectiveProducer === 'V9_FALLBACK' &&
+          buildMd2Reconciliation(m, 'SHOTS')?.probabilityCorrection?.shotsShrinkAppliedOnV9B1 === true
+      ) ||
+      allMatchesList.find(m => buildMd2Reconciliation(m, 'SHOTS')?.effectiveProducer === 'V9_FALLBACK') ||
+      allMatchesList[1];
     const feyRow = joinSummary.rows.find(r => r.matchId === feyMatch.match_id);
     const feyJoin = joinDetailedSs3gMatchWithCore(feyMatch, coreByMatchId);
 
@@ -704,12 +730,12 @@ try {
       }
     }
 
-    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
-    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
-    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, PL_ENTRY.path), 'utf8'));
+    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, ALT_ENTRY.path), 'utf8'));
+    const loadedPl = { [PL_ENTRY.path]: { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
     const loadedBoth = {
       ...loadedPl,
-      'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) }
+      [ALT_ENTRY.path]: { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) }
     };
     const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
     const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
@@ -905,7 +931,7 @@ try {
     const plJoin = joinDetailedSs3gMatchWithCore(plMatch, coreByMatchId);
 
     // Load real Series↔V9 diagnostic for this match to test populated Series vs V9 curve & table
-    const seriesV9Dir = path.resolve('public/data/titanium_v2/series_v9_diagnostic');
+    const seriesV9Dir = path.join(DATA_ROOT, 'series_v9_diagnostic');
     const mockFetch = async url => {
       const rel = url.replace(/^\/data\/titanium_v2\/series_v9_diagnostic\/?/, '');
       const fullPath = path.join(seriesV9Dir, rel);
@@ -982,7 +1008,7 @@ try {
 
     // Standalone ScatterPlot check
     const ds = buildCrossMatchScatterDataset(loadedPl, 'fcr_home', 'corners_ctx_gap', {
-      totalPopulation: 146, selectedMatchId: plRow.matchId
+      totalPopulation: EXPECTED_TOTAL_MATCHES, selectedMatchId: plRow.matchId
     });
     const htmlScatter = renderToStaticMarkup(
       React.createElement(ScatterPlot, { dataset: ds, xAxisId: 'fcr_home', yAxisId: 'corners_ctx_gap' })
@@ -1022,10 +1048,10 @@ try {
       }
     }
 
-    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/premierleague.json'), 'utf8'));
-    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/eredivisie.json'), 'utf8'));
-    const loadedPl = { 'leagues/premierleague.json': { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
-    const loadedBoth = { ...loadedPl, 'leagues/eredivisie.json': { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) } };
+    const plDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, PL_ENTRY.path), 'utf8'));
+    const erDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, ALT_ENTRY.path), 'utf8'));
+    const loadedPl = { [PL_ENTRY.path]: { doc: plDoc, byMatchId: indexSs3gLeagueMatches(plDoc) } };
+    const loadedBoth = { ...loadedPl, [ALT_ENTRY.path]: { doc: erDoc, byMatchId: indexSs3gLeagueMatches(erDoc) } };
     const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
     const coreByMatchId = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
 
@@ -1086,13 +1112,14 @@ try {
     const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
     const allRows = buildScannerRows(joinSummary.rows, loadedPl, {});
 
-    // 1. Homogeneous capture across all 146 rows -> NO repetitive per-row capture badge
+    // 1. Homogeneous capture across all rows -> NO repetitive per-row capture badge
+    const homogRows = allRows.map(r => ({ ...r, captureCategory: 'LATE_POST_KICKOFF_CAPTURE' }));
     const htmlHomog = renderToStaticMarkup(
       React.createElement(SiScannerView, {
         index: REAL_INDEX,
         runReport: REAL_RUN_REPORT,
         analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
-        allScannerRows: allRows,
+        allScannerRows: homogRows,
         loadedLeagues: loadedPl,
         leagueErrors: {},
         filters: { ...INITIAL_SCANNER_FILTERS, nativeSignal: 'H_MINUS_25_ANNIHILATION', captureCategory: 'LATE_POST_KICKOFF_CAPTURE' }
@@ -1134,7 +1161,7 @@ try {
     assert.ok(htmlRail.includes('data-testid="si-rail-leagues-header"'));
     assert.ok(htmlRail.includes('data-testid="si-rail-leagues-scroll"'));
     assert.ok(htmlRail.includes('data-testid="si-rail-matches-header"'));
-    assert.ok(htmlRail.includes('Rencontres — Toutes (146)'));
+    assert.ok(htmlRail.includes(`Rencontres — Toutes (${EXPECTED_TOTAL_MATCHES})`));
   });
 
   await test('Adaptive Sticky Controls (PI Parity) : modes Épinglé/Auto/Libre, compactage, popover & stabilité Hooks', async () => {

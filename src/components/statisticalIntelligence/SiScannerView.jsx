@@ -1,14 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
   ArrowUp,
   Check,
   ChevronDown,
+  Columns,
   Download,
   FileSearch,
   Filter,
+  GitCompare,
   Loader2,
+  Lock,
   RefreshCw,
   RotateCcw,
   Search,
@@ -20,6 +23,11 @@ import {
   COMPARATIVE_COLOR_MODES,
   SCANNER_METRIC_KINDS
 } from '../../utils/statisticalIntelligenceMetricRegistry';
+import {
+  DEFAULT_SCANNER_COLUMNS,
+  SI_SCANNER_LOCKED_COLUMNS,
+  SI_SCANNER_SECONDARY_COLUMNS
+} from '../../utils/statisticalIntelligencePreferences';
 import {
   countActiveScannerFilters,
   evaluateRowFamilyComparison,
@@ -59,6 +67,7 @@ import {
 import { ComparativeHeatmap } from './charts/ComparativeHeatmap';
 import { DivergingBarChart } from './charts/DivergingBarChart';
 import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
+import { SiDocInfoButton } from './SiDocumentationPanel';
 
 const ADVANCED_FILTER_KEYS = [
   'captureCategory',
@@ -101,15 +110,17 @@ function ScannerLeagueSelector({
     };
     const handleKey = e => {
       if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation?.();
         onOpenChange?.(false);
         setTimeout(() => btnRef.current?.focus(), 0);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKey);
+    document.addEventListener('keydown', handleKey, true);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKey);
+      document.removeEventListener('keydown', handleKey, true);
     };
   }, [open, onOpenChange]);
 
@@ -327,6 +338,305 @@ function ScannerLeagueSelector({
   );
 }
 
+/**
+ * Memoized Scanner Table Row (J6-D Performance + J6-A Column Personalization + J6-B Compare Action).
+ */
+const SiScannerTableRow = React.memo(function SiScannerTableRow({
+  row,
+  familyFilter,
+  colorMode,
+  isSelected,
+  isCompareTarget,
+  hasMixedCaptureCategories,
+  visibleCols,
+  onSelectFamily,
+  onOpenInvestigation,
+  onOpenDiagnostics,
+  onAddToComparison
+}) {
+  const barFamily = familyFilter !== 'ALL' ? familyFilter : row.dominantFamily || 'SHOTS';
+  const evaluated = evaluateRowFamilyComparison(row, barFamily, colorMode);
+  const homeCtxMeta = getContextSideBadgeMeta({
+    raw_justice_status: row.context.home.rawJustice,
+    raw_momentum_status: row.context.home.rawMomentum,
+    is_canonical_15_combo: row.context.home.isCanonical15,
+    is_fallback_zero_justice: row.context.home.isFallbackZeroJustice,
+    is_fallback_zero_momentum: row.context.home.isFallbackZeroMomentum
+  });
+  const awayCtxMeta = getContextSideBadgeMeta({
+    raw_justice_status: row.context.away.rawJustice,
+    raw_momentum_status: row.context.away.rawMomentum,
+    is_canonical_15_combo: row.context.away.isCanonical15,
+    is_fallback_zero_justice: row.context.away.isFallbackZeroJustice,
+    is_fallback_zero_momentum: row.context.away.isFallbackZeroMomentum
+  });
+  const capMeta = getCaptureCategoryMeta(row.captureCategory);
+  const { homeTeam, awayTeam } = parseMatchupTeams(row.fixture || '');
+  const displayHome = homeTeam ? getTeamDisplayName(homeTeam, row.league) || homeTeam : row.fixture;
+  const displayAway = awayTeam ? getTeamDisplayName(awayTeam, row.league) || awayTeam : '';
+  const kickoffLabel = formatLocalKickoffCompact(row.kickoffUtc);
+  const kickoffTooltip = formatKickoffTooltip(row.kickoffUtc);
+
+  return (
+    <tr
+      data-match-id={row.matchId}
+      data-selected={isSelected ? 'true' : 'false'}
+    >
+      {/* 1. Clean Sticky Left Identity Column */}
+      <td
+        className="si-sticky-col"
+        title={`${row.fixture} · ${getLeagueDisplayName(row.league)}${kickoffTooltip ? ` · ${kickoffTooltip}` : ''} · ${capMeta.label} (${capMeta.description})`}
+      >
+        <div className="flex flex-col gap-0.5 min-w-[216px] leading-tight">
+          <div className="flex items-center gap-2 min-w-0">
+            <TeamLogo teamName={homeTeam || row.fixture} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
+            <span className="font-semibold text-[11px] text-[var(--pi-text-primary)] whitespace-nowrap">
+              {displayHome}
+            </span>
+          </div>
+          {displayAway && (
+            <div className="flex items-center gap-2 min-w-0">
+              <TeamLogo teamName={awayTeam} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
+              <span className="font-semibold text-[11px] text-[var(--pi-text-primary)] whitespace-nowrap">
+                {displayAway}
+              </span>
+            </div>
+          )}
+          <div className="flex items-center gap-1.5 text-[9.5px] text-[var(--pi-text-muted)] mt-0.5 pt-0.5 border-t border-[var(--pi-border-subtle)]/50">
+            <span className="inline-flex items-center gap-1 min-w-0 opacity-85" data-testid="si-row-league-meta">
+              <LeagueLogo league={row.league} size="w-3 h-3" className="shrink-0" />
+              <span className="whitespace-nowrap">{getLeagueDisplayName(row.league)}</span>
+            </span>
+            {kickoffLabel && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span
+                  className="font-mono tabular-nums whitespace-nowrap"
+                  data-testid="si-row-kickoff"
+                  title={kickoffTooltip}
+                >
+                  {kickoffLabel}
+                </span>
+              </>
+            )}
+            {hasMixedCaptureCategories && (
+              <span
+                data-testid="si-row-capture-badge"
+                className="ml-auto px-1 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-mono text-[8px] whitespace-nowrap"
+                title={capMeta.description}
+              >
+                {capMeta.shortLabel}
+              </span>
+            )}
+          </div>
+        </div>
+      </td>
+
+      {/* 2. Comparative Heatmap (4 families, mandatory scientific column) */}
+      <td>
+        <ComparativeHeatmap
+          row={row}
+          colorMode={colorMode}
+          focusedFamily={familyFilter}
+          onSelectFamily={onSelectFamily}
+        />
+      </td>
+
+      {/* 3. Mini Diverging Bar (toggleable secondary column) */}
+      {visibleCols.asymmetry && (
+        <td
+          title={`${barFamily} — Formule d’asymétrie relative : |H − A| / (|H| + |A|) sur échelle linéaire [0, 1] sans plafonnement.`}
+        >
+          <div className="flex flex-col gap-0.5">
+            <DivergingBarChart
+              homeValue={evaluated?.pair?.homeValue}
+              awayValue={evaluated?.pair?.awayValue}
+              comparativeState={evaluated?.state}
+              unit={evaluated?.pair?.meta?.unit || ''}
+              label={barFamily}
+            />
+            <div className="flex items-center justify-between gap-2 text-[9px] font-mono text-[var(--pi-text-muted)] px-0.5 tabular-nums whitespace-nowrap">
+              <span>
+                {barFamily}{' '}
+                <strong className="text-[var(--pi-text-secondary)]">
+                  Δ{formatSignedDelta(evaluated?.state?.delta, 1)}
+                </strong>
+                {evaluated?.state?.relativeSpread !== null && evaluated?.state?.relativeSpread !== undefined
+                  ? ` · ${(evaluated.state.relativeSpread * 100).toFixed(1)}%`
+                  : ''}
+              </span>
+              <span title={`Total global ${barFamily} vs référence ${formatMetricNum(evaluated?.pair?.globalRef, 1)}`}>
+                G: <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(evaluated?.pair?.globalValue, 1)}</strong>
+                /{formatMetricNum(evaluated?.pair?.globalRef, 1)}
+              </span>
+            </div>
+          </div>
+        </td>
+      )}
+
+      {/* 4. Graduation & Native Super Signals (toggleable secondary column) */}
+      {visibleCols.signals && (
+        <td>
+          <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
+            {row.l2Count > 0 && (
+              <span className="px-1.5 py-px rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 font-bold whitespace-nowrap" title="Candidats L2 exploratoires (non validés scientifiquement)">
+                L2: {row.l2Count}
+              </span>
+            )}
+            {row.l1Count > 0 && (
+              <span className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] text-[var(--pi-text-secondary)] border border-[var(--pi-border-subtle)] whitespace-nowrap" title="Structures remarquables L1">
+                L1: {row.l1Count}
+              </span>
+            )}
+            {row.nearMissCount > 0 && (
+              <span className="px-1.5 py-px rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 whitespace-nowrap" title="Near Miss Witness">
+                Near Miss: {row.nearMissCount}
+              </span>
+            )}
+            {row.activeLegacyFlags.map(flag => (
+              <span
+                key={flag}
+                title={`Signal natif V9 : ${flag}`}
+                className="px-1.5 py-px rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold font-sans text-[9px] whitespace-nowrap"
+              >
+                {getNativeSignalLabel(flag, { short: true })}
+              </span>
+            ))}
+            {row.activeLegacyFlags.length === 0 && row.hasNonLegacyL2 && (
+              <span
+                title="Découverte L2 hors 6 Super Signals natifs V9"
+                className="px-1.5 py-px rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 font-sans text-[9px] whitespace-nowrap"
+              >
+                Hors flags (L2)
+              </span>
+            )}
+          </div>
+        </td>
+      )}
+
+      {/* 5. Diagnostics MD-1 / MD-2 / Mixed O/U / Kill-Switch (toggleable secondary column) */}
+      {visibleCols.diagnostics && (
+        <td>
+          <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
+            {row.md1Alerts.length > 0 && (
+              <span
+                title={`Alerte diagnostique MD-1 (saturation B1, non contradiction) : ${row.md1Alerts.join(', ')}`}
+                className="px-1.5 py-px rounded bg-slate-500/15 text-[var(--pi-text-secondary)] border border-slate-500/30 font-semibold whitespace-nowrap"
+              >
+                MD-1: {row.md1Alerts.length}
+              </span>
+            )}
+            {row.md2Alerts.length > 0 && (
+              <span
+                title={`Alerte / contradiction MD-2 (annulation asymétrique Total) : ${row.md2Alerts.join(', ')}`}
+                className="px-1.5 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-semibold whitespace-nowrap"
+              >
+                MD-2: {row.md2Alerts.length}
+              </span>
+            )}
+            {row.mixedOuFamilies.length > 0 && (
+              <span
+                title={`Lignes mixtes O/U (5B expérimental) : ${row.mixedOuFamilies.join(', ')}`}
+                className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)] border border-[var(--pi-border-subtle)] whitespace-nowrap"
+              >
+                Mixtes: {row.mixedOuFamilies.length}
+              </span>
+            )}
+            {row.killSwitchActive && (
+              <span
+                title="Kill-Switch V9 actif (Match Openness)"
+                className="px-1.5 py-px rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-bold whitespace-nowrap"
+              >
+                Kill-Switch
+              </span>
+            )}
+          </div>
+        </td>
+      )}
+
+      {/* 6. Contextual Regimes HOME / AWAY (toggleable secondary column) */}
+      {visibleCols.context && (
+        <td>
+          <div className="flex flex-col gap-0.5 text-[10px] leading-tight">
+            <div className="flex items-center gap-1 whitespace-nowrap">
+              <span className="font-mono font-bold text-[9px]" style={{ color: 'var(--si-team-home)' }}>H</span>
+              <span
+                className="inline-flex items-center gap-1"
+                title={`${row.context.home.macroRegime || ''} · Régime contextuel uniquement (aucune recommandation décisionnelle)`}
+              >
+                <span className={getJusticeColorClass(row.context.home.rawJustice, row.context.home.isFallbackZeroJustice)}>
+                  {homeCtxMeta.rawJustice || 'N/D'}
+                </span>
+                <span className="text-[var(--pi-text-dim)]" aria-hidden="true">·</span>
+                <span className={getMomentumColorClass(row.context.home.rawMomentum, row.context.home.isFallbackZeroMomentum)}>
+                  {homeCtxMeta.rawMomentum || 'N/D'}
+                </span>
+              </span>
+              {homeCtxMeta.isFallbackZero && (
+                <span className="px-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono text-[8px]" title="Zéro de repli FE">FB-0</span>
+              )}
+            </div>
+            <div className="flex items-center gap-1 whitespace-nowrap">
+              <span className="font-mono font-bold text-[9px]" style={{ color: 'var(--si-team-away)' }}>A</span>
+              <span
+                className="inline-flex items-center gap-1"
+                title={`${row.context.away.macroRegime || ''} · Régime contextuel uniquement (aucune recommandation décisionnelle)`}
+              >
+                <span className={getJusticeColorClass(row.context.away.rawJustice, row.context.away.isFallbackZeroJustice)}>
+                  {awayCtxMeta.rawJustice || 'N/D'}
+                </span>
+                <span className="text-[var(--pi-text-dim)]" aria-hidden="true">·</span>
+                <span className={getMomentumColorClass(row.context.away.rawMomentum, row.context.away.isFallbackZeroMomentum)}>
+                  {awayCtxMeta.rawMomentum || 'N/D'}
+                </span>
+              </span>
+              {awayCtxMeta.isFallbackZero && (
+                <span className="px-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono text-[8px]" title="Zéro de repli FE">FB-0</span>
+              )}
+            </div>
+          </div>
+        </td>
+      )}
+
+      {/* 7. Sticky Right Actions Column */}
+      <td className="si-sticky-col-right">
+        <div className="flex items-center gap-1">
+          <PiInspectButton
+            icon={false}
+            onClick={() => onOpenInvestigation?.(row)}
+            className="si-control-h px-2 text-[10px]"
+            title="Ouvrir dans Match Investigation (filtres conservés)"
+          >
+            <FileSearch size={11} />
+            <span>Inv.</span>
+          </PiInspectButton>
+          <PiSecondaryButton
+            onClick={() => onOpenDiagnostics?.(row)}
+            className="si-control-h px-2 text-[10px]"
+            title="Ouvrir dans Unified Model Diagnostics (filtres conservés)"
+          >
+            <SlidersHorizontal size={11} />
+            <span>Diag.</span>
+          </PiSecondaryButton>
+          {onAddToComparison && (
+            <button
+              type="button"
+              onClick={() => onAddToComparison(row)}
+              data-active={isCompareTarget ? 'true' : 'false'}
+              data-testid={`si-scanner-compare-${row.matchId}`}
+              className="si-icon-action px-1.5 text-[10px]"
+              title="Ajouter à la comparaison inter-rencontres (Rencontre B, sans modifier les filtres du Scanner)"
+              aria-label={`Comparer ${row.fixture}`}
+            >
+              <GitCompare size={11} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </td>
+    </tr>
+  );
+});
+
 export function SiScannerView({
   index,
   runReport,
@@ -340,23 +650,63 @@ export function SiScannerView({
   onChangeFilters,
   onResetFilters,
   selectedMatchId = '',
+  compareMatchId = '',
   railLeaguePath = '',
   stickyDockTop = '44px',
   dockMode = 'auto',
   onChangeDockMode,
+  scannerDensity = 'standard',
+  onChangeScannerDensity,
+  scannerColumns = DEFAULT_SCANNER_COLUMNS,
+  onChangeScannerColumns,
+  workspaceFocus = false,
+  searchInputRef = null,
   onLoadLeague,
   onLoadAllLeagues,
   onRetryFailedLeagues,
   onOpenInvestigation,
-  onOpenDiagnostics
+  onOpenDiagnostics,
+  onAddToComparison,
+  onOpenGuide
 }) {
   const [showContextFilters, setShowContextFilters] = useState(false);
+  const [showColumnsPopover, setShowColumnsPopover] = useState(false);
   const [leagueMenuOpen, setLeagueMenuOpen] = useState(false);
   const [toolbarCompact, setToolbarCompact] = useState(false);
 
+  // Strict Escape priority: close active Scanner popover BEFORE workspace Focus/dialog Escape listener
+  useEffect(() => {
+    if ((!showContextFilters && !showColumnsPopover) || typeof document === 'undefined') return undefined;
+    const onKeyCapture = e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation?.();
+        setShowContextFilters(false);
+        setShowColumnsPopover(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyCapture, true);
+    return () => document.removeEventListener('keydown', onKeyCapture, true);
+  }, [showContextFilters, showColumnsPopover]);
+
+  const visibleCols = useMemo(
+    () => ({ ...DEFAULT_SCANNER_COLUMNS, ...(scannerColumns || {}) }),
+    [scannerColumns]
+  );
+
+  const hiddenColsCount = useMemo(
+    () => SI_SCANNER_SECONDARY_COLUMNS.filter(c => !visibleCols[c.id]).length,
+    [visibleCols]
+  );
+
+  const totalVisibleColSpan = 3 + (SI_SCANNER_SECONDARY_COLUMNS.length - hiddenColsCount);
+
   const handleToggleLeagueMenu = nextOpen => {
     setLeagueMenuOpen(nextOpen);
-    if (nextOpen) setShowContextFilters(false);
+    if (nextOpen) {
+      setShowContextFilters(false);
+      setShowColumnsPopover(false);
+    }
   };
 
   const handleSelectLeagueFilter = val => {
@@ -417,9 +767,22 @@ export function SiScannerView({
   const discovery = runReport?.discovery_outside_legacy_super_signals || {};
   const continuity = runReport?.graduation_summary?.slice_1_baseline_continuity_totals || {};
 
-  const updateFilter = (key, value) => {
-    onChangeFilters?.(prev => ({ ...prev, [key]: value }));
-  };
+  const updateFilter = useCallback(
+    (key, value) => {
+      onChangeFilters?.(prev => ({ ...prev, [key]: value }));
+    },
+    [onChangeFilters]
+  );
+
+  const handleToggleHeatmapFamily = useCallback(
+    fam => {
+      onChangeFilters?.(prev => ({
+        ...prev,
+        family: prev.family === fam ? 'ALL' : fam
+      }));
+    },
+    [onChangeFilters]
+  );
 
   const activeColorMeta =
     COMPARATIVE_COLOR_MODE_META[filters.colorMode] ||
@@ -739,9 +1102,104 @@ export function SiScannerView({
     </>
   );
 
+  const columnsSelectorPopover = (
+    <div className="flex flex-col gap-2" data-testid="si-scanner-columns-popover">
+      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--pi-border-subtle)]">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--pi-text-primary)]">
+          <Columns size={12} className="text-[var(--pi-tab-active)]" aria-hidden="true" />
+          <span>Personnalisation des colonnes &amp; Densité du Scanner</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => {
+              onChangeScannerColumns?.({ ...DEFAULT_SCANNER_COLUMNS });
+              onChangeScannerDensity?.('standard');
+            }}
+            data-testid="si-reset-columns-btn"
+            className="si-icon-action px-2 text-[10px]"
+            title="Restaurer toutes les colonnes et la densité Standard par défaut"
+          >
+            <RotateCcw size={11} aria-hidden="true" />
+            <span>Par défaut</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowColumnsPopover(false)}
+            className="si-icon-action"
+            aria-label="Fermer le sélecteur de colonnes"
+          >
+            <X size={13} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+        <span className="font-semibold text-[var(--pi-text-secondary)]">Densité des lignes :</span>
+        <div className="flex items-center gap-1" role="group" aria-label="Densité du tableau Scanner">
+          <PiFilterChip
+            selected={scannerDensity === 'standard'}
+            onClick={() => onChangeScannerDensity?.('standard')}
+            data-testid="si-scanner-density-standard"
+          >
+            Standard
+          </PiFilterChip>
+          <PiFilterChip
+            selected={scannerDensity === 'compact'}
+            onClick={() => onChangeScannerDensity?.('compact')}
+            data-testid="si-scanner-density-compact"
+          >
+            Compact
+          </PiFilterChip>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10.5px]">
+        {SI_SCANNER_SECONDARY_COLUMNS.map(col => {
+          const checked = Boolean(visibleCols[col.id]);
+          return (
+            <label
+              key={col.id}
+              className="flex items-start gap-2 p-1.5 rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] cursor-pointer hover:border-[var(--pi-tab-active)]"
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                data-testid={`si-col-toggle-${col.id}`}
+                onChange={() =>
+                  onChangeScannerColumns?.(prev => ({
+                    ...DEFAULT_SCANNER_COLUMNS,
+                    ...(prev || {}),
+                    [col.id]: !checked
+                  }))
+                }
+                className="mt-0.5"
+              />
+              <span className="min-w-0">
+                <span className="font-semibold text-[var(--pi-text-primary)] block">{col.label}</span>
+                <span className="text-[9.5px] text-[var(--pi-text-muted)] block">{col.description}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--pi-border-subtle)] text-[9.5px] text-[var(--pi-text-muted)]">
+        <Lock size={10} className="shrink-0" aria-hidden="true" />
+        <span>Colonnes scientifiques obligatoires toujours affichées :</span>
+        {SI_SCANNER_LOCKED_COLUMNS.map(c => (
+          <span key={c.id} className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] font-mono">
+            {c.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-1.5" data-testid="si-space-scanner">
-      {/* 1. Compact Inline RUN Summary KPI Strip (scrolls away naturally) */}
+      {/* 1. Compact Inline RUN Summary KPI Strip (scrolls away naturally; hidden in Focus mode) */}
+      {!workspaceFocus && (
       <div className="si-kpi-grid" data-testid="si-compact-kpi-strip">
         {kpiItems.map(item => (
           <div key={item.label} className="si-kpi-compact">
@@ -759,6 +1217,7 @@ export function SiScannerView({
           </div>
         ))}
       </div>
+      )}
 
       {/* 2. Live Multi-League Progress Bar */}
       {isBatchLoading && batchScanState.total > 0 && (
@@ -770,7 +1229,7 @@ export function SiScannerView({
         </div>
       )}
 
-      {/* 3. Adaptive Sticky Control Toolbar (PI Parity: Épinglé / Auto / Libre + Compact Toggle + Anchored Advanced Popover) */}
+      {/* 3. Adaptive Sticky Control Toolbar (PI Parity: Épinglé / Auto / Libre + Compact Toggle + Anchored Advanced/Columns Popover) */}
       <SiAdaptiveToolbar
         stickyDockTop={stickyDockTop}
         dockMode={dockMode}
@@ -779,8 +1238,14 @@ export function SiScannerView({
         onChangeCompact={setToolbarCompact}
         compactSummary={compactSummaryContent}
         activeFilterCount={activeFilterCount}
-        popoverOpen={showContextFilters || leagueMenuOpen}
-        popoverContent={showContextFilters ? advancedFiltersPopover : null}
+        popoverOpen={showContextFilters || showColumnsPopover || leagueMenuOpen}
+        popoverContent={
+          showContextFilters
+            ? advancedFiltersPopover
+            : showColumnsPopover
+              ? columnsSelectorPopover
+              : null
+        }
         testId="si-scanner-toolbar"
         ariaLabel="Contrôles et filtres du Statistical Scanner"
       >
@@ -896,12 +1361,13 @@ export function SiScannerView({
             />
 
             <input
+              ref={searchInputRef}
               type="text"
               aria-label="Rechercher une équipe"
               data-active={filters.teamQuery ? 'true' : 'false'}
               value={filters.teamQuery}
               onChange={e => updateFilter('teamQuery', e.target.value)}
-              placeholder="Rechercher une équipe…"
+              placeholder="Rechercher une équipe… (/)"
               className="si-filter-select w-44"
             />
 
@@ -1008,12 +1474,41 @@ export function SiScannerView({
               <button
                 type="button"
                 onClick={() => {
-          setShowContextFilters(prev => {
-            const next = !prev;
-            if (next) setLeagueMenuOpen(false);
-            return next;
-          });
-        }}
+                  setShowColumnsPopover(prev => {
+                    const next = !prev;
+                    if (next) {
+                      setShowContextFilters(false);
+                      setLeagueMenuOpen(false);
+                    }
+                    return next;
+                  });
+                }}
+                aria-expanded={showColumnsPopover}
+                data-active={showColumnsPopover || hiddenColsCount > 0 || scannerDensity === 'compact' ? 'true' : 'false'}
+                data-testid="si-toggle-columns-btn"
+                className="si-icon-action px-2"
+                title="Personnaliser les colonnes secondaires et la densité Compact / Standard du Scanner"
+                aria-label="Personnaliser les colonnes"
+              >
+                <Columns size={12} aria-hidden="true" />
+                <span className="hidden xl:inline text-[10.5px]">Colonnes</span>
+                {hiddenColsCount > 0 && (
+                  <span className="si-badge-count">-{hiddenColsCount}</span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowContextFilters(prev => {
+                    const next = !prev;
+                    if (next) {
+                      setLeagueMenuOpen(false);
+                      setShowColumnsPopover(false);
+                    }
+                    return next;
+                  });
+                }}
                 aria-expanded={showContextFilters}
                 data-active={showContextFilters || activeAdvancedFilters.length > 0 ? 'true' : 'false'}
                 data-testid="si-toggle-advanced-filters"
@@ -1119,30 +1614,51 @@ export function SiScannerView({
         >
           <div
             className={`si-table-scroll min-h-[360px] custom-scrollbar ${
-              toolbarCompact ? 'max-h-[calc(100vh-145px)]' : 'max-h-[calc(100vh-205px)]'
+              workspaceFocus
+                ? 'max-h-[calc(100vh-115px)]'
+                : toolbarCompact
+                  ? 'max-h-[calc(100vh-145px)]'
+                  : 'max-h-[calc(100vh-205px)]'
             }`}
           >
-            <table className="si-compact-table" data-testid="si-scanner-table">
+            <table className="si-compact-table" data-testid="si-scanner-table" data-density={scannerDensity}>
               <thead>
                 <tr>
                   <th className="si-sticky-col min-w-[218px]">Rencontre</th>
-                  <th className="min-w-[412px]">Comparative Heatmap (4 familles)</th>
-                  <th
-                    className="min-w-[216px]"
-                    title="Échelle linéaire complète |H − A| / (|H| + |A|) ∈ [0, 1], sans plafonnement silencieux"
-                  >
-                    Asymétrie H/A ({filters.family === 'ALL' ? 'Dom.' : filters.family})
+                  <th className="min-w-[412px]">
+                    <span className="inline-flex items-center gap-1">
+                      <span>Comparative Heatmap (4 familles)</span>
+                      <SiDocInfoButton docId="scanner_heatmap" onOpenGuide={onOpenGuide} align="left" />
+                    </span>
                   </th>
-                  <th className="min-w-[144px]">Signaux &amp; Grad.</th>
-                  <th className="min-w-[132px]">Diagnostics</th>
-                  <th className="min-w-[168px]">Contexte (J × M)</th>
-                  <th className="min-w-[110px]">Actions</th>
+                  {visibleCols.asymmetry && (
+                    <th
+                      className="min-w-[216px]"
+                      title="Échelle linéaire complète |H − A| / (|H| + |A|) ∈ [0, 1], sans plafonnement silencieux"
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        <span>Asymétrie H/A ({filters.family === 'ALL' ? 'Dom.' : filters.family})</span>
+                        <SiDocInfoButton docId="asymmetry_relative" onOpenGuide={onOpenGuide} />
+                      </span>
+                    </th>
+                  )}
+                  {visibleCols.signals && <th className="min-w-[144px]">Signaux &amp; Grad.</th>}
+                  {visibleCols.diagnostics && <th className="min-w-[132px]">Diagnostics</th>}
+                  {visibleCols.context && (
+                    <th className="min-w-[168px]">
+                      <span className="inline-flex items-center gap-1">
+                        <span>Contexte (J × M)</span>
+                        <SiDocInfoButton docId="canonical_15_combos" onOpenGuide={onOpenGuide} />
+                      </span>
+                    </th>
+                  )}
+                  <th className="si-sticky-col-right min-w-[138px]">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {matchedRows.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="p-6 text-center text-xs text-[var(--pi-text-muted)]">
+                    <td colSpan={totalVisibleColSpan} className="p-6 text-center text-xs text-[var(--pi-text-muted)]">
                       Aucune rencontre parmi les {counts.loadedValid} chargées ne satisfait la combinaison de filtres active.
                       {counts.unloaded > 0 && (
                         <span className="block mt-1 text-amber-500">
@@ -1152,273 +1668,22 @@ export function SiScannerView({
                     </td>
                   </tr>
                 ) : (
-                  matchedRows.map(row => {
-                    const barFamily = filters.family !== 'ALL' ? filters.family : row.dominantFamily || 'SHOTS';
-                    const evaluated = evaluateRowFamilyComparison(row, barFamily, filters.colorMode);
-                    const homeCtxMeta = getContextSideBadgeMeta({
-                      raw_justice_status: row.context.home.rawJustice,
-                      raw_momentum_status: row.context.home.rawMomentum,
-                      is_canonical_15_combo: row.context.home.isCanonical15,
-                      is_fallback_zero_justice: row.context.home.isFallbackZeroJustice,
-                      is_fallback_zero_momentum: row.context.home.isFallbackZeroMomentum
-                    });
-                    const awayCtxMeta = getContextSideBadgeMeta({
-                      raw_justice_status: row.context.away.rawJustice,
-                      raw_momentum_status: row.context.away.rawMomentum,
-                      is_canonical_15_combo: row.context.away.isCanonical15,
-                      is_fallback_zero_justice: row.context.away.isFallbackZeroJustice,
-                      is_fallback_zero_momentum: row.context.away.isFallbackZeroMomentum
-                    });
-                    const capMeta = getCaptureCategoryMeta(row.captureCategory);
-                    const { homeTeam, awayTeam } = parseMatchupTeams(row.fixture || '');
-                    const displayHome = homeTeam ? getTeamDisplayName(homeTeam, row.league) || homeTeam : row.fixture;
-                    const displayAway = awayTeam ? getTeamDisplayName(awayTeam, row.league) || awayTeam : '';
-                    const kickoffLabel = formatLocalKickoffCompact(row.kickoffUtc);
-                    const kickoffTooltip = formatKickoffTooltip(row.kickoffUtc);
-
-                    return (
-                      <tr
-                        key={row.matchId}
-                        data-match-id={row.matchId}
-                        data-selected={selectedMatchId === row.matchId ? 'true' : 'false'}
-                      >
-                        {/* 1. Clean Sticky Identity Column (zero redundant capture text when homogeneous across bundle) */}
-                        <td
-                          className="si-sticky-col"
-                          title={`${row.fixture} · ${getLeagueDisplayName(row.league)}${kickoffTooltip ? ` · ${kickoffTooltip}` : ''} · ${capMeta.label} (${capMeta.description})`}
-                        >
-                          <div className="flex flex-col gap-0.5 min-w-[216px] leading-tight">
-                            {/* Primary identity: HOME/AWAY 18px crests & aligned team names */}
-                            <div className="flex items-center gap-2 min-w-0">
-                              <TeamLogo teamName={homeTeam || row.fixture} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
-                              <span className="font-semibold text-[11px] text-[var(--pi-text-primary)] whitespace-nowrap">
-                                {displayHome}
-                              </span>
-                            </div>
-                            {displayAway && (
-                              <div className="flex items-center gap-2 min-w-0">
-                                <TeamLogo teamName={awayTeam} league={row.league} size="w-[18px] h-[18px]" className="shrink-0" />
-                                <span className="font-semibold text-[11px] text-[var(--pi-text-primary)] whitespace-nowrap">
-                                  {displayAway}
-                                </span>
-                              </div>
-                            )}
-                            {/* Secondary metadata line: smaller 12px competition crest + league + local kickoff */}
-                            <div className="flex items-center gap-1.5 text-[9.5px] text-[var(--pi-text-muted)] mt-0.5 pt-0.5 border-t border-[var(--pi-border-subtle)]/50">
-                              <span className="inline-flex items-center gap-1 min-w-0 opacity-85" data-testid="si-row-league-meta">
-                                <LeagueLogo league={row.league} size="w-3 h-3" className="shrink-0" />
-                                <span className="whitespace-nowrap">{getLeagueDisplayName(row.league)}</span>
-                              </span>
-                              {kickoffLabel && (
-                                <>
-                                  <span aria-hidden="true">·</span>
-                                  <span
-                                    className="font-mono tabular-nums whitespace-nowrap"
-                                    data-testid="si-row-kickoff"
-                                    title={kickoffTooltip}
-                                  >
-                                    {kickoffLabel}
-                                  </span>
-                                </>
-                              )}
-                              {hasMixedCaptureCategories && (
-                                <span
-                                  data-testid="si-row-capture-badge"
-                                  className="ml-auto px-1 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-mono text-[8px] whitespace-nowrap"
-                                  title={capMeta.description}
-                                >
-                                  {capMeta.shortLabel}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
-
-                        {/* 2. Comparative Heatmap (4 families, non-clipping aligned grid) */}
-                        <td>
-                          <ComparativeHeatmap
-                            row={row}
-                            colorMode={filters.colorMode}
-                            focusedFamily={filters.family}
-                            onSelectFamily={fam =>
-                              updateFilter('family', filters.family === fam ? 'ALL' : fam)
-                            }
-                          />
-                        </td>
-
-                        {/* 3. Mini Diverging Bar + clean signed delta / relative asymmetry / Global vs Ref */}
-                        <td
-                          title={`${barFamily} — Formule d’asymétrie relative : |H − A| / (|H| + |A|) sur échelle linéaire [0, 1] sans plafonnement.`}
-                        >
-                          <div className="flex flex-col gap-0.5">
-                            <DivergingBarChart
-                              homeValue={evaluated?.pair?.homeValue}
-                              awayValue={evaluated?.pair?.awayValue}
-                              comparativeState={evaluated?.state}
-                              unit={evaluated?.pair?.meta?.unit || ''}
-                              label={barFamily}
-                            />
-                            <div className="flex items-center justify-between gap-2 text-[9px] font-mono text-[var(--pi-text-muted)] px-0.5 tabular-nums whitespace-nowrap">
-                              <span>
-                                {barFamily}{' '}
-                                <strong className="text-[var(--pi-text-secondary)]">
-                                  Δ{formatSignedDelta(evaluated?.state?.delta, 1)}
-                                </strong>
-                                {evaluated?.state?.relativeSpread !== null && evaluated?.state?.relativeSpread !== undefined
-                                  ? ` · ${(evaluated.state.relativeSpread * 100).toFixed(1)}%`
-                                  : ''}
-                              </span>
-                              <span title={`Total global ${barFamily} vs référence ${formatMetricNum(evaluated?.pair?.globalRef, 1)}`}>
-                                G: <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(evaluated?.pair?.globalValue, 1)}</strong>
-                                /{formatMetricNum(evaluated?.pair?.globalRef, 1)}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-
-                        {/* 4. Graduation & Native Super Signals (readable labels, raw code in tooltip) */}
-                        <td>
-                          <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
-                            {row.l2Count > 0 && (
-                              <span className="px-1.5 py-px rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 font-bold whitespace-nowrap" title="Candidats L2 exploratoires (non validés scientifiquement)">
-                                L2: {row.l2Count}
-                              </span>
-                            )}
-                            {row.l1Count > 0 && (
-                              <span className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] text-[var(--pi-text-secondary)] border border-[var(--pi-border-subtle)] whitespace-nowrap" title="Structures remarquables L1">
-                                L1: {row.l1Count}
-                              </span>
-                            )}
-                            {row.nearMissCount > 0 && (
-                              <span className="px-1.5 py-px rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 whitespace-nowrap" title="Near Miss Witness">
-                                Near Miss: {row.nearMissCount}
-                              </span>
-                            )}
-                            {row.activeLegacyFlags.map(flag => (
-                              <span
-                                key={flag}
-                                title={`Signal natif V9 : ${flag}`}
-                                className="px-1.5 py-px rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold font-sans text-[9px] whitespace-nowrap"
-                              >
-                                {getNativeSignalLabel(flag, { short: true })}
-                              </span>
-                            ))}
-                            {row.activeLegacyFlags.length === 0 && row.hasNonLegacyL2 && (
-                              <span
-                                title="Découverte L2 hors 6 Super Signals natifs V9"
-                                className="px-1.5 py-px rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 font-sans text-[9px] whitespace-nowrap"
-                              >
-                                Hors flags (L2)
-                              </span>
-                            )}
-                          </div>
-                        </td>
-
-                        {/* 5. Diagnostics MD-1 / MD-2 / Mixed O/U / Kill-Switch */}
-                        <td>
-                          <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
-                            {row.md1Alerts.length > 0 && (
-                              <span
-                                title={`Alerte diagnostique MD-1 (saturation B1, non contradiction) : ${row.md1Alerts.join(', ')}`}
-                                className="px-1.5 py-px rounded bg-slate-500/15 text-[var(--pi-text-secondary)] border border-slate-500/30 font-semibold whitespace-nowrap"
-                              >
-                                MD-1: {row.md1Alerts.length}
-                              </span>
-                            )}
-                            {row.md2Alerts.length > 0 && (
-                              <span
-                                title={`Alerte / contradiction MD-2 (annulation asymétrique Total) : ${row.md2Alerts.join(', ')}`}
-                                className="px-1.5 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-semibold whitespace-nowrap"
-                              >
-                                MD-2: {row.md2Alerts.length}
-                              </span>
-                            )}
-                            {row.mixedOuFamilies.length > 0 && (
-                              <span
-                                title={`Lignes mixtes O/U (5B expérimental) : ${row.mixedOuFamilies.join(', ')}`}
-                                className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] text-[var(--pi-text-muted)] border border-[var(--pi-border-subtle)] whitespace-nowrap"
-                              >
-                                Mixtes: {row.mixedOuFamilies.length}
-                              </span>
-                            )}
-                            {row.killSwitchActive && (
-                              <span
-                                title="Kill-Switch V9 actif (Match Openness)"
-                                className="px-1.5 py-px rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-bold whitespace-nowrap"
-                              >
-                                Kill-Switch
-                              </span>
-                            )}
-                          </div>
-                        </td>
-
-                        {/* 6. Contextual Regimes HOME / AWAY (readable labels) */}
-                        <td>
-                          <div className="flex flex-col gap-0.5 text-[10px] leading-tight">
-                            <div className="flex items-center gap-1 whitespace-nowrap">
-                              <span className="font-mono font-bold text-[9px]" style={{ color: 'var(--si-team-home)' }}>H</span>
-                              <span
-                                className="inline-flex items-center gap-1"
-                                title={`${row.context.home.macroRegime || ''} · Régime contextuel uniquement (aucune recommandation décisionnelle)`}
-                              >
-                                <span className={getJusticeColorClass(row.context.home.rawJustice, row.context.home.isFallbackZeroJustice)}>
-                                  {homeCtxMeta.rawJustice || 'N/D'}
-                                </span>
-                                <span className="text-[var(--pi-text-dim)]" aria-hidden="true">·</span>
-                                <span className={getMomentumColorClass(row.context.home.rawMomentum, row.context.home.isFallbackZeroMomentum)}>
-                                  {homeCtxMeta.rawMomentum || 'N/D'}
-                                </span>
-                              </span>
-                              {homeCtxMeta.isFallbackZero && (
-                                <span className="px-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono text-[8px]" title="Zéro de repli FE">FB-0</span>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-1 whitespace-nowrap">
-                              <span className="font-mono font-bold text-[9px]" style={{ color: 'var(--si-team-away)' }}>A</span>
-                              <span
-                                className="inline-flex items-center gap-1"
-                                title={`${row.context.away.macroRegime || ''} · Régime contextuel uniquement (aucune recommandation décisionnelle)`}
-                              >
-                                <span className={getJusticeColorClass(row.context.away.rawJustice, row.context.away.isFallbackZeroJustice)}>
-                                  {awayCtxMeta.rawJustice || 'N/D'}
-                                </span>
-                                <span className="text-[var(--pi-text-dim)]" aria-hidden="true">·</span>
-                                <span className={getMomentumColorClass(row.context.away.rawMomentum, row.context.away.isFallbackZeroMomentum)}>
-                                  {awayCtxMeta.rawMomentum || 'N/D'}
-                                </span>
-                              </span>
-                              {awayCtxMeta.isFallbackZero && (
-                                <span className="px-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono text-[8px]" title="Zéro de repli FE">FB-0</span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
-
-                        {/* 7. Standardized TITANIUM Actions */}
-                        <td>
-                          <div className="flex items-center gap-1">
-                            <PiInspectButton
-                              icon={false}
-                              onClick={() => onOpenInvestigation?.(row)}
-                              className="si-control-h px-2 text-[10px]"
-                              title="Ouvrir dans Match Investigation (filtres conservés)"
-                            >
-                              <FileSearch size={11} />
-                              <span>Inv.</span>
-                            </PiInspectButton>
-                            <PiSecondaryButton
-                              onClick={() => onOpenDiagnostics?.(row)}
-                              className="si-control-h px-2 text-[10px]"
-                              title="Ouvrir dans Unified Model Diagnostics (filtres conservés)"
-                            >
-                              <SlidersHorizontal size={11} />
-                              <span>Diag.</span>
-                            </PiSecondaryButton>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })
+                  matchedRows.map(row => (
+                    <SiScannerTableRow
+                      key={row.matchId}
+                      row={row}
+                      familyFilter={filters.family}
+                      colorMode={filters.colorMode}
+                      isSelected={selectedMatchId === row.matchId}
+                      isCompareTarget={compareMatchId === row.matchId}
+                      hasMixedCaptureCategories={hasMixedCaptureCategories}
+                      visibleCols={visibleCols}
+                      onSelectFamily={handleToggleHeatmapFamily}
+                      onOpenInvestigation={onOpenInvestigation}
+                      onOpenDiagnostics={onOpenDiagnostics}
+                      onAddToComparison={onAddToComparison}
+                    />
+                  ))
                 )}
               </tbody>
             </table>

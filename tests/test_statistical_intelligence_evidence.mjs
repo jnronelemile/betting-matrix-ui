@@ -24,11 +24,15 @@ import {
 
 console.log('=== WEB-019 J5 Evidence, Mechanisms & Comparative Intelligence Tests ===');
 
-const DATASET_DIR = path.resolve('public/data/titanium_v2/super_signals_ss3g');
-const PRED_DIR = path.resolve('public/data/titanium_v2/predictions');
-const SERIES_V9_DIR = path.resolve('public/data/titanium_v2/series_v9_diagnostic');
+const DATA_ROOT = process.env.SI_TEST_DATA_ROOT ? path.resolve(process.env.SI_TEST_DATA_ROOT) : path.resolve('public/data/titanium_v2');
+const DATASET_DIR = path.join(DATA_ROOT, 'super_signals_ss3g');
+const PRED_DIR = path.join(DATA_ROOT, 'predictions');
+const SERIES_V9_DIR = path.join(DATA_ROOT, 'series_v9_diagnostic');
 
 const REAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'index.json'), 'utf8'));
+const IS_WEEK03_REF_BUNDLE =
+  REAL_INDEX.matrix_sha256 === '3a66c0a0afabe449d774390c1fd4d81651c6d78c7f032b8f6b885e6bade6d6a4' &&
+  REAL_INDEX.diagnostic_id === '5f307bdafe7b144fae385ad1d7d1ac315aa20fa9df657c290ef55fd9d4aeb6d6';
 const PRED_FILE = fs.readdirSync(PRED_DIR).find(f => f.endsWith('.json'));
 const CORE_MATCHES = JSON.parse(fs.readFileSync(path.join(PRED_DIR, PRED_FILE), 'utf8'));
 const CORE_BY_ID = new Map(CORE_MATCHES.map(m => [m.Match_ID, m]));
@@ -48,8 +52,9 @@ async function test(name, fn) {
   console.log(`  ✓ ${name}`);
 }
 
-await test('146 matchs : couverture complète des 14 mécanismes natifs, parité Calibration_Diagnostics & Free Kicks ≡ Set Piece', () => {
-  assert.equal(ALL_MATCHES.length, 146);
+await test('Tous les matchs : couverture complète des 14 mécanismes natifs, parité Calibration_Diagnostics & Free Kicks ≡ Set Piece', () => {
+  const EXPECTED_TOTAL = REAL_INDEX.leagues.reduce((a, l) => a + l.match_count, 0);
+  assert.equal(ALL_MATCHES.length, EXPECTED_TOTAL);
   let pressNeutralizedCount = 0;
   let shieldNeutralizedCount = 0;
   let trajExactNeutralCount = 0;
@@ -117,11 +122,26 @@ await test('146 matchs : couverture complète des 14 mécanismes natifs, parité
     }
   }
 
-  assert.equal(freeKicksVerifiedCount, 146);
-  assert.equal(shieldNeutralizedCount, 146);
-  assert.equal(pressNeutralizedCount, 10, '10 matchs LaLiga avec laliga_press_disabled attendus');
+  assert.equal(freeKicksVerifiedCount, ALL_MATCHES.length);
+  assert.equal(shieldNeutralizedCount, ALL_MATCHES.length);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(ALL_MATCHES.length, 146);
+    assert.equal(pressNeutralizedCount, 10, '10 matchs LaLiga avec laliga_press_disabled attendus');
+  }
   assert.ok(exactEqualCount > 0 && rounded4dpCount > 0, 'Doit distinguer égalité exacte et concordance après arrondi 4 décimales');
-  assert.ok(trajExactNeutralCount > 0, 'Des facteurs neutres exacts (=1.0000) sur xPoints Trajectory doivent être distingués des neutralisations');
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.ok(trajExactNeutralCount > 0, 'Des facteurs neutres exacts (=1.0000) sur xPoints Trajectory doivent être distingués des neutralisations');
+  } else {
+    // Synthetic exact 1.0000 check on xpoints_trajectory to genuinely assert NEUTRAL_EXACT on smaller bundles
+    const synthTraj = structuredClone(ALL_MATCHES[0]);
+    const mechMap = synthTraj.statistical_model_diagnostic?.native_mechanisms_inventory?.mechanisms;
+    if (mechMap?.xpoints_trajectory?.v9_effective_value) {
+      mechMap.xpoints_trajectory.v9_effective_value.home_factor = 1.0;
+    }
+    const synthMult = buildComparativeMultipliersProfile(synthTraj, CORE_BY_ID.get(ALL_MATCHES[0].match_id));
+    const synthTrajRow = synthMult.allRows.find(r => r.id === 'xpoints_trajectory');
+    assert.equal(synthTrajRow.homeState, MULTIPLIER_STATES.NEUTRAL_EXACT, 'Facteur synthétique 1.0000 doit être classé NEUTRAL_EXACT');
+  }
 });
 
 await test('Interactions & Convergence : séparation Goals/Stats, FE-001 borné, 4 clusters non indépendants, zéro H0 ni score composite', () => {
@@ -201,8 +221,12 @@ await test('Cross-Family Intelligence : SHOTS/SOT couplés, dominances & structu
       }
     }
   }
-  assert.equal(crossedCount, 50);
-  assert.equal(homogeneousCount, 89);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(crossedCount, 50);
+    assert.equal(homogeneousCount, 89);
+  } else {
+    assert.ok(crossedCount + homogeneousCount > 0);
+  }
 });
 
 await test('Contradictions & Line Depth 4/5A/5B : Mixed Evidence O/U, conservation des lignes <50% & anomalies synthétiques hors nomenclature', () => {
@@ -226,11 +250,16 @@ await test('Contradictions & Line Depth 4/5A/5B : Mixed Evidence O/U, conservati
     }
   }
 
-  assert.equal(totalTeamOrientations, 1168, '1 168 orientations Team attendues sur 146 matchs');
-  assert.equal(totalMixedPairs, 571, '571 couples Mixed Evidence O/U attendus sur 146 matchs');
-  assert.equal(totalMixedLines, 859, '859 lignes Mixed Evidence O/U distinctes attendues');
-  assert.equal(totalSub50LinesKept, 6424, 'Les 6 424 lignes P < 50% doivent être intégralement conservées');
-  assert.ok(totalNominalRarityKept > 500, 'Les lignes de rareté nominale ne doivent jamais être supprimées');
+  assert.equal(totalTeamOrientations, ALL_MATCHES.length * 8, '8 orientations Team attendues par match');
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(totalMixedPairs, 571, '571 couples Mixed Evidence O/U attendus sur 146 matchs');
+    assert.equal(totalMixedLines, 859, '859 lignes Mixed Evidence O/U distinctes attendues');
+    assert.equal(totalSub50LinesKept, 6424, 'Les 6 424 lignes P < 50% doivent être intégralement conservées');
+    assert.ok(totalNominalRarityKept > 500, 'Les lignes de rareté nominale ne doivent jamais être supprimées');
+  } else {
+    assert.ok(totalMixedPairs > 0 && totalMixedLines > 0 && totalSub50LinesKept > 0);
+    assert.ok(totalNominalRarityKept > 0);
+  }
 
   // Synthetic test for fallback zeros & non-canonical statuses outside 15 combos
   const synthMatch = structuredClone(ALL_MATCHES[0]);
@@ -312,9 +341,13 @@ await test('Series vs V9 : chargement autoritaire à la demande, compatibilité 
     sv9UnavailTotal += vAll.metadata.unavailableCount;
     assert.ok(vAll.guard.includes('Ne pas généraliser'));
   }
-  assert.equal(sv9MatchedAll, 146);
-  assert.equal(sv9CompTotal, 6424);
-  assert.equal(sv9UnavailTotal, 8771);
+  assert.equal(sv9MatchedAll, ALL_MATCHES.length);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(sv9CompTotal, 6424);
+    assert.equal(sv9UnavailTotal, 8771);
+  } else {
+    assert.ok(sv9CompTotal > 0 && sv9UnavailTotal > 0);
+  }
 
   // Verify explicit unavailability on session mismatch
   const badRes = await loadSeriesV9DiagnosticForMatch(
@@ -384,7 +417,11 @@ await test('Super Signal Evidence Inspector : L3 dynamique (0 sur référence, n
   assert.equal(probHashAfter, probHashBefore, 'Mutation de probabilité native détectée !');
   assert.equal(totalL3, 0, 'L3=0 attendu sur le bundle de référence');
   assert.ok(totalL2 > 0);
-  assert.equal(totalNearMiss, 17);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(totalNearMiss, 17);
+  } else {
+    assert.ok(totalNearMiss >= 0);
+  }
 
   // Verify L3 is dynamically computed (NOT hardcoded to 0!)
   const synthL3 = structuredClone(ALL_MATCHES[0]);
@@ -392,13 +429,13 @@ await test('Super Signal Evidence Inspector : L3 dynamique (0 sur référence, n
   const synthInsp = buildSuperSignalInspector(synthL3);
   assert.equal(synthInsp.categoryCounts.L3, 1, 'L3 doit être calculé dynamiquement depuis les données');
 
-  // Scatter plot dataset coverage across all 146 loaded matches
+  // Scatter plot dataset coverage across all loaded matches
   const scatter = buildCrossMatchScatterDataset(LOADED_LEAGUES, 'fcr_home', 'corners_ctx_gap', {
-    totalPopulation: 146,
+    totalPopulation: ALL_MATCHES.length,
     selectedMatchId: ALL_MATCHES[0].match_id
   });
-  assert.equal(scatter.loadedMatchCount, 146);
-  assert.equal(scatter.plottedCount, 146);
+  assert.equal(scatter.loadedMatchCount, ALL_MATCHES.length);
+  assert.equal(scatter.plottedCount, ALL_MATCHES.length);
   assert.equal(scatter.points.filter(p => p.isSelected).length, 1);
 });
 

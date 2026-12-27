@@ -13,11 +13,15 @@ import {
   validateSs3gIndex
 } from '../src/utils/statisticalIntelligenceLoader.js';
 
-const DATASET_DIR = path.resolve('public/data/titanium_v2/super_signals_ss3g');
-const PRED_DIR = path.resolve('public/data/titanium_v2/predictions');
-const PI_LIGHT_INDEX_PATH = path.resolve('public/data/titanium_v2/prediction_intelligence_light/index.json');
+const DATA_ROOT = process.env.SI_TEST_DATA_ROOT ? path.resolve(process.env.SI_TEST_DATA_ROOT) : path.resolve('public/data/titanium_v2');
+const DATASET_DIR = path.join(DATA_ROOT, 'super_signals_ss3g');
+const PRED_DIR = path.join(DATA_ROOT, 'predictions');
+const PI_LIGHT_INDEX_PATH = path.join(DATA_ROOT, 'prediction_intelligence_light/index.json');
 
 const REAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'index.json'), 'utf8'));
+const IS_WEEK03_REF_BUNDLE =
+  REAL_INDEX.matrix_sha256 === '3a66c0a0afabe449d774390c1fd4d81651c6d78c7f032b8f6b885e6bade6d6a4' &&
+  REAL_INDEX.diagnostic_id === '5f307bdafe7b144fae385ad1d7d1ac315aa20fa9df657c290ef55fd9d4aeb6d6';
 const PRED_FILE = fs.readdirSync(PRED_DIR).find(f => f.endsWith('.json'));
 const PRED_BYTES = fs.readFileSync(path.join(PRED_DIR, PRED_FILE));
 const PRED_SHA256 = crypto.createHash('sha256').update(PRED_BYTES).digest('hex');
@@ -133,13 +137,19 @@ await test('loadBootstrap ne déclenche 0 requête ligue (< 150 KB bruts) et vé
     cryptoFn: crypto.webcrypto
   });
 
+  const expectedTotal = REAL_INDEX.leagues.reduce((a, l) => a + l.match_count, 0);
   const { analyticalIndex, runReport, captureLedger } = await client.loadBootstrap();
-  assert.equal(analyticalIndex.matches_total, 146);
-  assert.equal(runReport.matches_total, 146);
+  assert.equal(analyticalIndex.matches_total, expectedTotal);
+  assert.equal(runReport.matches_total, expectedTotal);
   assert.equal(runReport.graduation_summary.qualified_l3_signals_count, 0);
-  assert.equal(captureLedger.fixtures.length, 146);
+  assert.equal(captureLedger.fixtures.length, expectedTotal);
   assert.equal(captureLedger.prospective_cohort_admissible, false);
-  assert.equal(captureLedger.capture_category_counts.LATE_POST_KICKOFF_CAPTURE, 146);
+  const catSum = Object.values(captureLedger.capture_category_counts || {}).reduce((a, b) => a + b, 0);
+  assert.equal(catSum, expectedTotal);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(expectedTotal, 146);
+    assert.equal(captureLedger.capture_category_counts.LATE_POST_KICKOFF_CAPTURE, 146);
+  }
 
   const stats = client.getStats();
   assert.equal(stats.leagueRequests, 0, 'Aucune requête ligue ne doit être lancée au démarrage');
@@ -185,15 +195,14 @@ await test('Chargement sélectif par ligue : déduplication, cache hit, et concu
   assert.equal(client.getStats().cacheHits, 1);
   assert.equal(client.getStats().leagueRequests, 1);
 
-  // Concurrence bornée sur 4 ligues simultanées
-  const { loaded, errors } = await client.loadMany([
-    'leagues/swisssuperleague.json',
-    'leagues/scottishpremiership.json',
-    'leagues/superleaguegreece.json',
-    'leagues/bundesliga.json'
-  ]);
+  // Concurrence bornée sur 4 ligues simultanées (dynamiques depuis index.json)
+  const batchPaths = REAL_INDEX.leagues
+    .map(l => l.path)
+    .filter(p => p !== 'leagues/premierleague.json')
+    .slice(0, 4);
+  const { loaded, errors } = await client.loadMany(batchPaths);
   assert.equal(Object.keys(errors).length, 0);
-  assert.equal(Object.keys(loaded).length, 4);
+  assert.equal(Object.keys(loaded).length, batchPaths.length);
   assert.ok(peak <= 2, `Concurrence max dépassée : ${peak}`);
 });
 
@@ -222,10 +231,11 @@ await test('Jointure exacte 1:1 Match_ID sur les 146 matchs réels (zéro heuris
   const { captureLedger } = await client.loadBootstrap();
   const join = joinLedgerWithCoreMatches(captureLedger, CORE_MATCHES, REAL_INDEX);
 
+  const expectedTotal = REAL_INDEX.leagues.reduce((a, l) => a + l.match_count, 0);
   assert.equal(join.joinIntegrity, 'EXACT_1_TO_1');
-  assert.equal(join.totalLedgerFixtures, 146);
-  assert.equal(join.totalCoreMatches, 146);
-  assert.equal(join.matchedCount, 146);
+  assert.equal(join.totalLedgerFixtures, expectedTotal);
+  assert.equal(join.totalCoreMatches, expectedTotal);
+  assert.equal(join.matchedCount, expectedTotal);
   assert.equal(join.contradictoryCount, 0);
   assert.equal(join.unmatchedLedgerIds.length, 0);
   assert.equal(join.coreOnlyIds.length, 0);
@@ -271,7 +281,7 @@ await test('Matrice de disponibilité explicite (PI Light partiel, TPI absent, R
   assert.equal(byId.ss3g.status, 'AVAILABLE');
   assert.equal(byId.core_v9.status, 'AVAILABLE');
   assert.equal(byId.football_intel.status, 'AVAILABLE');
-  assert.equal(byId.pi_light.status, 'PARTIAL');
+  assert.equal(byId.pi_light.status, PI_LIGHT_INDEX ? 'PARTIAL' : 'UNAVAILABLE_SESSION');
   assert.equal(byId.tpi.status, 'UNAVAILABLE_SESSION');
   assert.equal(byId.replays.status, 'NOT_PUBLISHED_WEB');
 

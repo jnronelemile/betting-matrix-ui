@@ -861,13 +861,35 @@ export function formatUtcCompact(iso) {
   return new Date(ts).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 }
 
+let cachedDefaultTimeZone = null;
+const kickoffFormatterCache = new Map();
+
 export function resolveDisplayTimeZone(timeZone = undefined) {
   if (typeof timeZone === 'string' && timeZone.trim()) return timeZone.trim();
+  if (cachedDefaultTimeZone !== null) return cachedDefaultTimeZone;
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+    cachedDefaultTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
   } catch {
-    return 'Local';
+    cachedDefaultTimeZone = 'Local';
   }
+  return cachedDefaultTimeZone;
+}
+
+function getCachedKickoffFormatter(timeZone) {
+  const key = timeZone || '__LOCAL__';
+  if (kickoffFormatterCache.has(key)) return kickoffFormatterCache.get(key);
+  const opts = {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  };
+  if (timeZone) opts.timeZone = timeZone;
+  const fmt = new Intl.DateTimeFormat('en-GB', opts);
+  if (kickoffFormatterCache.size > 32) kickoffFormatterCache.clear();
+  kickoffFormatterCache.set(key, fmt);
+  return fmt;
 }
 
 /**
@@ -881,15 +903,7 @@ export function formatLocalKickoffCompact(iso, { timeZone = undefined } = {}) {
   if (!Number.isFinite(ts)) return '';
   const d = new Date(ts);
   try {
-    const opts = {
-      day: '2-digit',
-      month: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23'
-    };
-    if (timeZone) opts.timeZone = timeZone;
-    const parts = new Intl.DateTimeFormat('en-GB', opts).formatToParts(d);
+    const parts = getCachedKickoffFormatter(timeZone).formatToParts(d);
     const byType = {};
     for (const p of parts) byType[p.type] = p.value;
     if (!byType.day || !byType.month || !byType.hour || !byType.minute) return '';

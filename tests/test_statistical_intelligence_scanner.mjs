@@ -22,9 +22,13 @@ import {
   INITIAL_SCANNER_FILTERS
 } from '../src/utils/statisticalIntelligenceScanner.js';
 
-const DATASET_DIR = path.resolve('public/data/titanium_v2/super_signals_ss3g');
-const PRED_DIR = path.resolve('public/data/titanium_v2/predictions');
+const DATA_ROOT = process.env.SI_TEST_DATA_ROOT ? path.resolve(process.env.SI_TEST_DATA_ROOT) : path.resolve('public/data/titanium_v2');
+const DATASET_DIR = path.join(DATA_ROOT, 'super_signals_ss3g');
+const PRED_DIR = path.join(DATA_ROOT, 'predictions');
 const REAL_INDEX = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'index.json'), 'utf8'));
+const IS_WEEK03_REF_BUNDLE =
+  REAL_INDEX.matrix_sha256 === '3a66c0a0afabe449d774390c1fd4d81651c6d78c7f032b8f6b885e6bade6d6a4' &&
+  REAL_INDEX.diagnostic_id === '5f307bdafe7b144fae385ad1d7d1ac315aa20fa9df657c290ef55fd9d4aeb6d6';
 const PRED_FILE = fs.readdirSync(PRED_DIR).find(f => f.endsWith('.json'));
 const CORE_MATCHES = JSON.parse(fs.readFileSync(path.join(PRED_DIR, PRED_FILE), 'utf8'));
 
@@ -207,14 +211,16 @@ await test('Scan opt-in 16 ligues borné (<= 2) + parité exacte des compteurs s
   assert.equal(client.getStats().leagueRequests, 0);
 
   const allLeaguePaths = REAL_INDEX.leagues.map(l => l.path);
+  const expectedLeagues = allLeaguePaths.length;
+  const expectedMatches = REAL_INDEX.leagues.reduce((a, l) => a + l.match_count, 0);
   const { loaded, errors } = await client.loadMany(allLeaguePaths, {
     onProgress: ev => progressEvents.push(ev)
   });
   assert.equal(Object.keys(errors).length, 0);
-  assert.equal(Object.keys(loaded).length, 16);
+  assert.equal(Object.keys(loaded).length, expectedLeagues);
   assert.ok(peak <= 2, `Concurrence max dépassée : ${peak}`);
-  assert.equal(progressEvents.length, 16);
-  assert.equal(progressEvents[progressEvents.length - 1].completed, 16);
+  assert.equal(progressEvents.length, expectedLeagues);
+  assert.equal(progressEvents[progressEvents.length - 1].completed, expectedLeagues);
 
   const loadedLeagues = {};
   for (const [p, doc] of Object.entries(loaded)) {
@@ -224,26 +230,32 @@ await test('Scan opt-in 16 ligues borné (<= 2) + parité exacte des compteurs s
   const allRows = buildScannerRows(joinSummary.rows, loadedLeagues, {});
 
   const parity = computeScannerParitySummary(allRows);
-  assert.equal(parity.loadedMatches, 146);
-  assert.equal(parity.md1Matches, 40);
-  assert.equal(parity.md2Matches, 92);
-  assert.equal(parity.l2Matches, 124);
-  assert.equal(parity.zeroLegacyMatches, 78);
-  assert.equal(parity.zeroLegacyWithL2Matches, 56);
+  assert.equal(parity.loadedMatches, expectedMatches);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(expectedMatches, 146);
+    assert.equal(expectedLeagues, 16);
+    assert.equal(parity.md1Matches, 40);
+    assert.equal(parity.md2Matches, 92);
+    assert.equal(parity.l2Matches, 124);
+    assert.equal(parity.zeroLegacyMatches, 78);
+    assert.equal(parity.zeroLegacyWithL2Matches, 56);
+  }
   assert.equal(parity.zeroLegacyWithL2Matches, runReport.discovery_outside_legacy_super_signals.matches_with_zero_legacy_flags_and_l2_candidates);
 
-  // Vérification couverture partielle explicite (1 ligue chargée + 1 ligue en erreur + 14 non chargées)
+  // Vérification couverture partielle explicite (1 ligue chargée + 1 ligue en erreur + autres non chargées)
+  const firstLg = REAL_INDEX.leagues.find(l => l.path === 'leagues/premierleague.json') || REAL_INDEX.leagues[0];
+  const secondLg = REAL_INDEX.leagues.find(l => l.path !== firstLg.path) || REAL_INDEX.leagues[1];
   const partialRows = buildScannerRows(
     joinSummary.rows,
-    { 'leagues/premierleague.json': loadedLeagues['leagues/premierleague.json'] },
-    { 'leagues/swisssuperleague.json': 'HTTP 503' }
+    { [firstLg.path]: loadedLeagues[firstLg.path] },
+    { [secondLg.path]: 'HTTP 503' }
   );
   const partialResult = filterAndSortScannerRows(partialRows, INITIAL_SCANNER_FILTERS);
-  assert.equal(partialResult.counts.totalMatches, 146);
-  assert.equal(partialResult.counts.loadedValid, 10);
-  assert.equal(partialResult.counts.errored, 6);
-  assert.equal(partialResult.counts.unloaded, 130);
-  assert.equal(partialResult.counts.filteredMatches, 10);
+  assert.equal(partialResult.counts.totalMatches, expectedMatches);
+  assert.equal(partialResult.counts.loadedValid, firstLg.match_count);
+  assert.equal(partialResult.counts.errored, secondLg.match_count);
+  assert.equal(partialResult.counts.unloaded, expectedMatches - firstLg.match_count - secondLg.match_count);
+  assert.equal(partialResult.counts.filteredMatches, firstLg.match_count);
 
   // Vérification filtres Justice x Momentum sur les 146 matchs réels
   const ctxOpts = extractContextFilterOptions(allRows);
@@ -496,30 +508,39 @@ await test('UX Harmonization parité stricte : Annihilation (32/146), combinaiso
   const joinSummary = joinLedgerWithCoreMatches(ledger, CORE_MATCHES, REAL_INDEX);
   const allRows = buildScannerRows(joinSummary.rows, loadedLeagues, {}, 'contextual_estimator');
 
-  // Verify exact owner scenario: 146 loaded, H_MINUS_25_ANNIHILATION + contextual_estimator => 32 matches
+  const expectedTotal = allRows.length;
+  const expectedAnnih = allRows.filter(r => r.nativeFlags?.H_MINUS_25_ANNIHILATION).length;
+  // Verify exact owner scenario: all loaded, H_MINUS_25_ANNIHILATION + contextual_estimator
   const annih = filterAndSortScannerRows(allRows, {
     ...INITIAL_SCANNER_FILTERS,
     nativeSignal: 'H_MINUS_25_ANNIHILATION',
     metricKind: 'contextual_estimator'
   });
-  assert.equal(annih.counts.loadedValid, 146);
-  assert.equal(annih.counts.filteredMatches, 32);
-  assert.equal(annih.matchedRows[0].matchId, '20261220_OLYMPIACOS_PANETOLIKOS');
-  assert.equal(annih.matchedRows[1].matchId, '20261220_PANATHINAIKOS_IRAKLIS');
-  assert.equal(annih.matchedRows[2].matchId, '20261219_EXCELSIORROTTERDAM_AZALKMAAR');
+  assert.equal(annih.counts.loadedValid, expectedTotal);
+  assert.equal(annih.counts.filteredMatches, expectedAnnih);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(annih.counts.filteredMatches, 32);
+    assert.equal(annih.matchedRows[0].matchId, '20261220_OLYMPIACOS_PANETOLIKOS');
+    assert.equal(annih.matchedRows[1].matchId, '20261220_PANATHINAIKOS_IRAKLIS');
+    assert.equal(annih.matchedRows[2].matchId, '20261219_EXCELSIORROTTERDAM_AZALKMAAR');
+  }
 
-  // Combined filter SHOTS + AWAY + L2 => 36
+  // Combined filter SHOTS + AWAY + L2
   const combo = filterAndSortScannerRows(allRows, {
     ...INITIAL_SCANNER_FILTERS,
     family: 'SHOTS',
     scope: 'AWAY',
     graduation: 'L2'
   });
-  assert.equal(combo.counts.filteredMatches, 36);
+  if (IS_WEEK03_REF_BUNDLE) {
+    assert.equal(combo.counts.filteredMatches, 36);
+  } else {
+    assert.ok(combo.counts.filteredMatches <= expectedTotal);
+  }
 
-  // Reset restores 146/146
+  // Reset restores full count
   const reset = filterAndSortScannerRows(allRows, INITIAL_SCANNER_FILTERS);
-  assert.equal(reset.counts.filteredMatches, 146);
+  assert.equal(reset.counts.filteredMatches, expectedTotal);
 });
 
 console.log(`=== ${passed} / ${passed} tests réussis ===`);

@@ -177,7 +177,8 @@
 
 @media (min-width: 1200px) {
   .si-lab .si-workspace-grid {
-    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-columns: var(--si-rail-width, 276px) 8px minmax(0, 1fr);
+    gap: 0;
     align-items: start;
   }
 
@@ -188,7 +189,7 @@
 
 @media (min-width: 1600px) {
   .si-lab .si-workspace-grid {
-    grid-template-columns: 292px minmax(0, 1fr);
+    grid-template-columns: var(--si-rail-width, 296px) 8px minmax(0, 1fr);
   }
 
   .si-lab .si-workspace-grid[data-rail-open="false"] {
@@ -204,6 +205,7 @@
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
+  contain: layout style;
 }
 
 @media (min-width: 1200px) {
@@ -222,16 +224,16 @@
 }
 
 .si-lab .si-rail-leagues-scroll {
-  flex: 0 0 210px;
-  min-height: 110px;
-  max-height: 36%;
+  flex: 0 0 var(--si-rail-leagues-pct, 32%);
+  min-height: 96px;
+  max-height: 60%;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .si-lab .si-rail-scroll {
   flex: 1 1 0%;
-  min-height: 0;
+  min-height: 120px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -633,4 +635,287 @@
   line-height: 1;
   background-color: var(--pi-tab-active);
   color: #ffffff;
+}
+
+/* ==========================================================================
+ * WEB-019 J6 — Resizable Handles, Sticky Right Actions, Focus Workspace,
+ * Comparison Identity Badges (A vs B), Documentation Drawer & CSS Containment
+ * ========================================================================== */
+
+.si-lab .si-sticky-col-right {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background-color: var(--pi-bg-card);
+  border-left: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-compact-table thead th.si-sticky-col-right {
+  z-index: 15;
+  right: 0;
+  background-color: var(--pi-bg-table-head);
+}
+
+.si-lab .si-compact-table tbody tr:nth-child(even) td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.si-lab .si-compact-table tbody tr:hover td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-compact-table tbody tr[data-selected="true"] td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-selected);
+}
+
+/* Compact Scanner row density mode */
+.si-lab .si-compact-table[data-density="compact"] tbody td {
+  padding: 2px 5px;
+}
+
+.si-lab .si-compact-table[data-density="compact"] .si-heatmap-cell {
+  padding: 2px 4px;
+}
+
+/* J6-D CSS containment scoped cleanly to panel containers (avoiding table-row + sticky invalidation) */
+.si-lab .si-table-scroll {
+  contain: layout style;
+}
+
+/* Resizable Split Handles (discrete, accessible, live feedback) */
+.si-lab .si-resize-handle-v {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .si-lab .si-resize-handle-v {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 8px;
+    height: calc(100vh - 86px);
+    width: 8px;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+    z-index: 8;
+  }
+}
+
+.si-lab .si-resize-grip-v {
+  width: 2px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--pi-border-subtle);
+  transition: background-color 120ms ease, width 120ms ease, height 120ms ease;
+}
+
+.si-lab .si-resize-handle-v:hover .si-resize-grip-v,
+.si-lab .si-resize-handle-v:focus-visible .si-resize-grip-v,
+.si-lab .si-resize-handle-v[data-dragging="true"] .si-resize-grip-v {
+  width: 3px;
+  height: 100%;
+  background-color: var(--pi-tab-active);
+}
+
+.si-lab .si-resize-handle-h {
+  flex: 0 0 7px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: row-resize;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  background-color: var(--pi-bg-panel);
+  border-top: 1px solid var(--pi-border-subtle);
+  border-bottom: 1px solid var(--pi-border-subtle);
+  z-index: 4;
+}
+
+.si-lab .si-resize-grip-h {
+  width: 34px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--pi-border-strong);
+  transition: background-color 120ms ease, width 120ms ease;
+}
+
+.si-lab .si-resize-handle-h:hover .si-resize-grip-h,
+.si-lab .si-resize-handle-h:focus-visible .si-resize-grip-h,
+.si-lab .si-resize-handle-h[data-dragging="true"] .si-resize-grip-h {
+  width: 72px;
+  background-color: var(--pi-tab-active);
+}
+
+.si-lab .si-resize-feedback {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+  z-index: 50;
+}
+
+.si-lab .si-resize-feedback-inline {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Focus Workspace Mode */
+.pi-terminal.si-lab[data-focus-mode="true"] {
+  padding: 4px 6px;
+  gap: 4px;
+}
+
+.si-lab .si-focus-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-tab-active);
+}
+
+/* Comparison Match A / Match B visual identity (distinct from HOME cobalt / AWAY violet & superiority green/red) */
+.si-lab .si-match-tag-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #0369A1;
+  border: 1px solid rgba(14, 165, 233, 0.45);
+}
+
+.dark .si-lab .si-match-tag-a {
+  color: #38BDF8;
+}
+
+.si-lab .si-match-tag-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: rgba(217, 119, 6, 0.14);
+  color: #B45309;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+}
+
+.dark .si-lab .si-match-tag-b {
+  color: #FBBF24;
+}
+
+/* Documentation Drawer & Modals */
+.si-lab .si-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(2, 6, 23, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.si-lab .si-modal-card {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
+}
+
+.si-lab .si-doc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(2, 6, 23, 0.44);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.si-lab .si-doc-drawer {
+  width: min(92vw, 760px);
+  height: 100%;
+  background-color: var(--pi-bg-panel);
+  border-left: 1px solid var(--pi-border-strong);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 36px rgba(2, 6, 23, 0.42);
+}
+
+.si-lab .si-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  box-shadow: inset 0 -1px 0 var(--pi-border-strong);
+}
+
+/* Contextual Help Tooltip/Popover */
+.si-lab .si-doc-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-muted);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.si-lab .si-doc-info-btn:hover,
+.si-lab .si-doc-info-btn[aria-expanded="true"] {
+  border-color: var(--pi-tab-active);
+  color: var(--pi-tab-active);
+  background-color: var(--pi-filter-active-bg);
 }

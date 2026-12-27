@@ -69,8 +69,11 @@ import { DumbbellChart } from './charts/DumbbellChart';
 import { QuantilePlot } from './charts/QuantilePlot';
 import { TimeSeriesChart } from './charts/TimeSeriesChart';
 import { SiEvidenceMechanismsView } from './SiEvidenceMechanismsView';
+import { SiResearchComparisonView } from './SiResearchComparisonView';
+import { SiDocInfoButton } from './SiDocumentationPanel';
 import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
 import { EVIDENCE_PERSPECTIVES } from '../../utils/statisticalIntelligenceEvidence';
+import { loadSeriesV9DiagnosticForMatch } from '../../utils/seriesV9DiagnosticLoader';
 
 const isFiniteNum = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -84,8 +87,12 @@ export function SiMatchInvestigationView({
   analyticalDocs = {},
   selectedLedgerRow = null,
   selectedDetailedJoin = null,
+  compareLedgerRow = null,
+  compareDetailedJoin = null,
+  allLedgerRows = [],
   visibleLedgerRows = [],
   loadedLeagues = {},
+  leagueErrors = {},
   loadingLeaguePath = '',
   coreSession = null,
   filters,
@@ -94,9 +101,16 @@ export function SiMatchInvestigationView({
   onChangeRadarMode,
   tripleRefMode = TRIPLE_RADAR_REF_MODES.COMMON_REFERENCE,
   onChangeTripleRefMode,
+  investigationSectionControlled = undefined,
+  onChangeInvestigationSection = undefined,
+  onSelectCompareMatchB = null,
+  onSwapCompareMatches = null,
+  onRemoveCompareMatchB = null,
+  onExitComparison = null,
   onSelectMatch,
   onLoadLeague,
   onOpenDiagnostics,
+  onOpenGuide = null,
   stickyDockTop = '44px',
   dockMode = 'auto',
   onChangeDockMode,
@@ -106,7 +120,17 @@ export function SiMatchInvestigationView({
   initialSeriesV9State = null
 }) {
   const [toolbarCompact, setToolbarCompact] = useState(false);
-  const [investigationSection, setInvestigationSection] = useState(initialInvestigationSection);
+  const [internalInvestigationSection, setInternalInvestigationSection] = useState(initialInvestigationSection);
+  const investigationSection =
+    investigationSectionControlled !== undefined
+      ? investigationSectionControlled
+      : internalInvestigationSection;
+  const setInvestigationSection = nextVal => {
+    const resolved = typeof nextVal === 'function' ? nextVal(investigationSection) : nextVal;
+    if (onChangeInvestigationSection) onChangeInvestigationSection(resolved);
+    else setInternalInvestigationSection(resolved);
+  };
+
   const [evidencePerspective, setEvidencePerspective] = useState(initialEvidencePerspective);
   const [radarFocus, setRadarFocus] = useState(false);
   const [groupedVariant, setGroupedVariant] = useState('prod_vs_concessions');
@@ -116,9 +140,22 @@ export function SiMatchInvestigationView({
   const [seriesState, setSeriesState] = useState(
     initialSeriesState || { matchId: '', status: 'IDLE', doc: null, reason: null, url: null }
   );
+  // Strictly isolated on-demand Series↔V9 states for Comparison A and Comparison B (session-scoped!)
+  const activeSessionKey = index?.diagnostic_id || index?.run_id || '';
+  const [seriesV9CompareA, setSeriesV9CompareA] = useState({ sessionKey: '', matchId: '', status: 'IDLE' });
+  const [seriesV9CompareB, setSeriesV9CompareB] = useState({ sessionKey: '', matchId: '', status: 'IDLE' });
 
   const seriesCacheRef = useRef(new Map());
   const seriesEpochRef = useRef(0);
+  const seriesV9CompareEpochARef = useRef(0);
+  const seriesV9CompareEpochBRef = useRef(0);
+
+  useEffect(() => {
+    seriesV9CompareEpochARef.current += 1;
+    seriesV9CompareEpochBRef.current += 1;
+    setSeriesV9CompareA({ sessionKey: activeSessionKey, matchId: '', status: 'IDLE' });
+    setSeriesV9CompareB({ sessionKey: activeSessionKey, matchId: '', status: 'IDLE' });
+  }, [activeSessionKey]);
 
   const ss3gMatch = selectedDetailedJoin?.ss3gMatch || null;
   const coreMatch = selectedDetailedJoin?.coreMatch || selectedLedgerRow?.coreMatch || null;
@@ -248,14 +285,89 @@ export function SiMatchInvestigationView({
     onChangeFilters?.(prev => ({ ...prev, [key]: value }));
   };
 
+  const handleLoadSeriesV9ForCompareSlot = (slot, targetCoreMatch, targetMatchId) => {
+    if (!targetCoreMatch || !targetMatchId) return;
+    const isA = slot === 'A';
+    const epochRef = isA ? seriesV9CompareEpochARef : seriesV9CompareEpochBRef;
+    const setState = isA ? setSeriesV9CompareA : setSeriesV9CompareB;
+    const epoch = ++epochRef.current;
+    const snapSession = activeSessionKey;
+    setState({ sessionKey: snapSession, matchId: targetMatchId, status: 'LOADING' });
+    loadSeriesV9DiagnosticForMatch(targetCoreMatch, {
+      sessionId: coreSession?.sessionId || index?.run_id || '',
+      runId: coreSession?.runId || ''
+    })
+      .then(res => {
+        if (epoch !== epochRef.current) return;
+        setState({ sessionKey: snapSession, matchId: targetMatchId, ...(res || { status: 'UNAVAILABLE' }) });
+      })
+      .catch(e => {
+        if (epoch !== epochRef.current) return;
+        setState({ sessionKey: snapSession, matchId: targetMatchId, status: 'ERROR', error: e?.message || String(e) });
+      });
+  };
+
+  const effectiveSeriesV9CompareA =
+    seriesV9CompareA.sessionKey === activeSessionKey &&
+    seriesV9CompareA.matchId === (selectedLedgerRow?.matchId || '')
+      ? seriesV9CompareA
+      : { sessionKey: activeSessionKey, matchId: selectedLedgerRow?.matchId || '', status: 'IDLE' };
+
+  const effectiveSeriesV9CompareB =
+    seriesV9CompareB.sessionKey === activeSessionKey &&
+    seriesV9CompareB.matchId === (compareLedgerRow?.matchId || '')
+      ? seriesV9CompareB
+      : { sessionKey: activeSessionKey, matchId: compareLedgerRow?.matchId || '', status: 'IDLE' };
+
   const handleSelectMatchById = matchIdToSelect => {
     if (!matchIdToSelect || !onSelectMatch) return;
     const found = (visibleLedgerRows || []).find(r => r.matchId === matchIdToSelect);
     if (found) onSelectMatch(found);
   };
 
-  // Empty / Unselected match state (preserves 0-league startup budget)
+  // Empty / Unselected match state (preserves 0-league startup budget; STILL allows A/B Comparison if active with unloaded/errored A!)
   if (!selectedLedgerRow || !ss3gMatch) {
+    if (investigationSection === 'comparison' && (selectedLedgerRow || compareLedgerRow)) {
+      return (
+        <div className="flex flex-col gap-2" data-testid="si-space-investigation">
+          <SiResearchComparisonView
+            ledgerRowA={selectedLedgerRow}
+            detailedJoinA={selectedDetailedJoin}
+            ledgerRowB={compareLedgerRow}
+            detailedJoinB={compareDetailedJoin}
+            loadingLeaguePath={loadingLeaguePath}
+            leagueErrors={leagueErrors}
+            allLedgerRows={allLedgerRows.length > 0 ? allLedgerRows : visibleLedgerRows}
+            metricKind={activeMetricKind}
+            colorMode={activeColorMode}
+            radarMode={radarMode}
+            onChangeRadarMode={onChangeRadarMode}
+            focusedFamily={activeSingleFamily}
+            onChangeFocusedFamily={fam => updateFilter('family', fam)}
+            seriesV9StateA={effectiveSeriesV9CompareA}
+            seriesV9StateB={effectiveSeriesV9CompareB}
+            onLoadSeriesV9A={() =>
+              handleLoadSeriesV9ForCompareSlot('A', coreMatch, selectedLedgerRow?.matchId)
+            }
+            onLoadSeriesV9B={() =>
+              handleLoadSeriesV9ForCompareSlot(
+                'B',
+                compareDetailedJoin?.coreMatch || compareLedgerRow?.coreMatch,
+                compareLedgerRow?.matchId
+              )
+            }
+            onSelectCompareMatchB={onSelectCompareMatchB}
+            onSwapMatches={onSwapCompareMatches}
+            onRemoveMatchB={onRemoveCompareMatchB}
+            onExitComparison={() => {
+              if (onExitComparison) onExitComparison();
+              else setInvestigationSection('comparative');
+            }}
+            onOpenGuide={onOpenGuide}
+          />
+        </div>
+      );
+    }
     const isSelectedLoading = Boolean(
       selectedLedgerRow?.leaguePath && loadingLeaguePath === selectedLedgerRow.leaguePath
     );
@@ -537,7 +649,7 @@ export function SiMatchInvestigationView({
           </div>
         </div>
 
-        {/* Internal Match Investigation Layer Switcher: Comparative Profile (J3) <-> Evidence & Mechanisms (J5) */}
+        {/* Internal Match Investigation Layer Switcher: Comparative Profile (J3) <-> Evidence & Mechanisms (J5) <-> A/B Comparison (J6-B) */}
         <div
           className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--pi-border-subtle)]"
           data-testid="si-investigation-layer-bar"
@@ -556,6 +668,13 @@ export function SiMatchInvestigationView({
               data-testid="si-layer-evidence"
             >
               Evidence &amp; Mechanisms (8 perspectives)
+            </PiFilterChip>
+            <PiFilterChip
+              selected={investigationSection === 'comparison'}
+              onClick={() => setInvestigationSection('comparison')}
+              data-testid="si-layer-comparison"
+            >
+              Comparaison A vs B{compareLedgerRow ? ' (2)' : ''}
             </PiFilterChip>
           </div>
 
@@ -581,8 +700,44 @@ export function SiMatchInvestigationView({
         </div>
       </SiAdaptiveToolbar>
 
-      {/* J5 LAYER: EVIDENCE & MECHANISMS (integrated inside Match Investigation, zero 4th top-level tab) */}
-      {investigationSection === 'evidence' ? (
+      {/* J6-B LAYER: COMPARATIVE RESEARCH WORKSPACE (Match A vs Match B, inside Match Investigation) */}
+      {investigationSection === 'comparison' ? (
+        <SiResearchComparisonView
+          ledgerRowA={selectedLedgerRow}
+          detailedJoinA={selectedDetailedJoin}
+          ledgerRowB={compareLedgerRow}
+          detailedJoinB={compareDetailedJoin}
+          loadingLeaguePath={loadingLeaguePath}
+          leagueErrors={leagueErrors}
+          allLedgerRows={allLedgerRows.length > 0 ? allLedgerRows : visibleLedgerRows}
+          metricKind={activeMetricKind}
+          colorMode={activeColorMode}
+          radarMode={radarMode}
+          onChangeRadarMode={onChangeRadarMode}
+          focusedFamily={activeSingleFamily}
+          onChangeFocusedFamily={fam => updateFilter('family', fam)}
+          seriesV9StateA={effectiveSeriesV9CompareA}
+          seriesV9StateB={effectiveSeriesV9CompareB}
+          onLoadSeriesV9A={() =>
+            handleLoadSeriesV9ForCompareSlot('A', coreMatch, selectedLedgerRow?.matchId)
+          }
+          onLoadSeriesV9B={() =>
+            handleLoadSeriesV9ForCompareSlot(
+              'B',
+              compareDetailedJoin?.coreMatch || compareLedgerRow?.coreMatch,
+              compareLedgerRow?.matchId
+            )
+          }
+          onSelectCompareMatchB={onSelectCompareMatchB}
+          onSwapMatches={onSwapCompareMatches}
+          onRemoveMatchB={onRemoveCompareMatchB}
+          onExitComparison={() => {
+            if (onExitComparison) onExitComparison();
+            else setInvestigationSection('comparative');
+          }}
+          onOpenGuide={onOpenGuide}
+        />
+      ) : investigationSection === 'evidence' ? (
         <SiEvidenceMechanismsView
           selectedLedgerRow={selectedLedgerRow}
           selectedDetailedJoin={selectedDetailedJoin}
@@ -610,6 +765,7 @@ export function SiMatchInvestigationView({
           title={`Comparative Statistical Radar — ${radarProfile.title}`}
           headerRight={
             <div className="flex items-center gap-2">
+              <SiDocInfoButton docId="radar_8_modes" onOpenGuide={onOpenGuide} />
               <span className="text-[10px] font-mono text-[var(--pi-text-muted)]">
                 max {radarProfile.maxPlotValue.toFixed(1)}× · {activeColorMeta.shortLabel}
               </span>
@@ -1209,6 +1365,7 @@ export function SiMatchInvestigationView({
         title="Statistical Match DNA — 4 Couches"
         headerRight={
           <div className="flex items-center gap-1.5 text-[10px]">
+            <SiDocInfoButton docId="match_dna" onOpenGuide={onOpenGuide} />
             <span className="si-badge si-badge-historical">{dna.availability_status || '—'}</span>
             <span className="si-badge si-badge-contextual">{dnaL4.domination_pattern || '—'}</span>
           </div>
@@ -1596,6 +1753,7 @@ export function SiMatchInvestigationView({
         title={`Conditional Expressions (Matrice Axe F) — ${activeSingleFamily}`}
         headerRight={
           <div className="flex items-center gap-1">
+            <SiDocInfoButton docId="conditional_expressions" onOpenGuide={onOpenGuide} />
             {SS3G_FAMILIES.map(f => (
               <PiFilterChip
                 key={f}

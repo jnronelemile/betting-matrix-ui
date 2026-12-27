@@ -10,7 +10,7 @@ import { formatMetricNum, formatSignedDelta, getToneCssVar } from '../../../util
  *   values dynamically according to the active comparative state.
  * - Missing values render as explicit N/D.
  */
-export function DivergingBarChart({
+export const DivergingBarChart = React.memo(function DivergingBarChart({
   homeValue,
   awayValue,
   comparativeState,
@@ -150,4 +150,4 @@ export function DivergingBarChart({
       </span>
     </div>
   );
-}
+});

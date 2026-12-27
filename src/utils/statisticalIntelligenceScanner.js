@@ -116,10 +116,37 @@ function summarizeContextSide(sideCtx) {
   };
 }
 
+// Per-(ss3gMatch, ledgerRow, metricKind) nested WeakMap projection cache (J6-D).
+// Guarantees zero stale provenance/capture/join fields if ledgerRow is replaced,
+// bypasses cache when leagueError is present or ss3gMatch is unloaded, and
+// auto-GCs completely on session/run reset (zero cross-session sharing).
+const SCANNER_ROW_CACHE = new WeakMap();
+
 /**
  * Builds a shallow, lightweight Scanner row for one match without cloning deep SS-3G objects.
  */
 export function buildScannerRow(ledgerRow, ss3gMatch = null, { leagueError = null, metricKind = 'contextual_estimator' } = {}) {
+  if (ss3gMatch && ledgerRow && !leagueError) {
+    let byLedger = SCANNER_ROW_CACHE.get(ss3gMatch);
+    if (!byLedger) {
+      byLedger = new WeakMap();
+      SCANNER_ROW_CACHE.set(ss3gMatch, byLedger);
+    }
+    let byMetric = byLedger.get(ledgerRow);
+    if (!byMetric) {
+      byMetric = new Map();
+      byLedger.set(ledgerRow, byMetric);
+    }
+    const cached = byMetric.get(metricKind);
+    if (cached) return cached;
+    const built = buildScannerRowUncached(ledgerRow, ss3gMatch, { leagueError: null, metricKind });
+    byMetric.set(metricKind, built);
+    return built;
+  }
+  return buildScannerRowUncached(ledgerRow, ss3gMatch, { leagueError, metricKind });
+}
+
+function buildScannerRowUncached(ledgerRow, ss3gMatch = null, { leagueError = null, metricKind = 'contextual_estimator' } = {}) {
   const base = {
     matchId: ledgerRow.matchId,
     fixture: ledgerRow.fixture,
