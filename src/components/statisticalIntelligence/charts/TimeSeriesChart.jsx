@@ -218,9 +218,6 @@ export function TimeSeriesChart({
           <span>
             {homeLabel} ({homePts.length}m) vs {awayLabel} ({awayPts.length}m) · cutoff &lt; {seriesData.metadata.cutoffDateExclusive || '—'}
           </span>
-          <span>
-            {seriesData.metadata.classification} · {seriesData.metadata.pitStatus || 'PIT_UNVERIFIED'}
-          </span>
         </div>
       )}
     </div>

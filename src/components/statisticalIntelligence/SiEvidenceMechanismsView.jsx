@@ -1832,14 +1832,8 @@ export function SiEvidenceMechanismsView({
                 </div>
               ) : (
                 <>
-                  {/* Authoritative Provenance Metadata Strip */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono px-2 py-1.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)]">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="si-badge si-badge-historical">{seriesV9View.metadata.classification}</span>
-                      <span className="si-badge si-badge-derivation">decision_authority={seriesV9View.metadata.decisionAuthority}</span>
-                      <span className="si-badge si-badge-contradiction">{seriesV9View.metadata.pitStatus}</span>
-                      <span className="si-badge si-badge-native">{seriesV9View.metadata.v9OperationalStatus}</span>
-                    </div>
+                  {/* Availability Summary Strip */}
+                  <div className="flex flex-wrap items-center justify-end gap-2 text-[10px] font-mono px-2 py-1.5 rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)]">
                     <span className="text-[var(--pi-text-muted)]">
                       Comparaisons : {seriesV9View.metadata.comparisonCount} · Indisponibles : {seriesV9View.metadata.unavailableCount}
                     </span>
@@ -1929,7 +1923,7 @@ export function SiEvidenceMechanismsView({
                               {r.validCount ?? '—'}/{r.recentCount ?? '—'} (hist. {r.historyCount ?? '—'})
                             </td>
                             <td className="font-mono text-[9.5px] text-[var(--pi-text-muted)] whitespace-nowrap">
-                              {r.producer} · {r.pitStatus}
+                              {r.producer}
                             </td>
                           </tr>
                         ))}
@@ -2264,7 +2258,6 @@ export function SiEvidenceMechanismsView({
                           {sig.dependencyGuards.map(g => (
                             <span key={g} className="si-badge si-badge-derivation">{g}</span>
                           ))}
-                          <span className="si-badge si-badge-historical">decision_effect={sig.decisionEffect}</span>
                         </div>
 
                         {/* Constitutive Structural Mechanisms from source signal */}

@@ -522,9 +522,6 @@ export function SiModelDiagnosticsView({
               goals_l3_auc_regulator_applicable=false
             </PiAnalyticalBadge>
             <SiDocInfoButton docId="goals_vs_stats_isolation" onOpenGuide={onOpenGuide} align="left" />
-            <PiAnalyticalBadge tone={capMeta.tone} title={capMeta.description}>
-              {capMeta.shortLabel}
-            </PiAnalyticalBadge>
             {ss3gMatch.kill_switch_active && <PiWarningBadge>KILL-SWITCH ACTIF</PiWarningBadge>}
           </div>
 
@@ -621,7 +618,7 @@ export function SiModelDiagnosticsView({
               </span>
             </div>
             <span className="font-mono text-[10px] text-[var(--pi-text-muted)]">
-              {ss3gMatch.statistical_model_diagnostic?.schema_version} · {ss3gMatch.statistical_model_diagnostic?.classification} · decision_effect=NONE
+              {ss3gMatch.statistical_model_diagnostic?.schema_version}
             </span>
           </PiSurfacePanel>
 

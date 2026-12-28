@@ -116,12 +116,12 @@ try {
     );
     assert.ok(html.includes('pi-terminal si-lab'));
     assert.ok(html.includes('data-testid="si-compact-header"'));
-    assert.ok(html.includes('ANALYTICAL_SHADOW'));
-    assert.ok(html.includes('NOT_CONFIRMATORY'));
-    assert.ok(html.includes('decision_effect=NONE'));
-    assert.ok(html.includes('NO_CHANGE'));
-    assert.ok(html.includes(DOMINANT_CAPTURE_LABEL));
-    assert.ok(html.includes('L3 qualifiés : 0'));
+    // Governance & capture markers are intentionally removed from the main analytical surface
+    assert.ok(!html.includes('ANALYTICAL_SHADOW'));
+    assert.ok(!html.includes('NOT_CONFIRMATORY'));
+    assert.ok(!html.includes('decision_effect=NONE'));
+    assert.ok(!html.includes('NO_CHANGE'));
+    assert.ok(!html.includes(DOMINANT_CAPTURE_LABEL));
     assert.ok(html.includes(`Core 1:1 (${EXPECTED_TOTAL_MATCHES}/${EXPECTED_TOTAL_MATCHES})`));
     assert.ok(html.includes(`0/${EXPECTED_TOTAL_LEAGUES}`));
     assert.ok(html.includes('data-testid="si-analytical-match-list"'));
@@ -989,7 +989,7 @@ try {
     );
     assert.ok(htmlSeries.includes('data-testid="si-series-v9-curve"'));
     assert.ok(htmlSeries.includes('data-testid="si-series-v9-table"'));
-    assert.ok(htmlSeries.includes('PIT_UNVERIFIED'));
+    assert.ok(!htmlSeries.includes('PIT_UNVERIFIED'));
 
     // SiMatchInvestigationView integrated mode (zero 4th main tab!)
     const htmlIntegrated = renderToStaticMarkup(
@@ -1112,7 +1112,7 @@ try {
     const joinSummary = joinLedgerWithCoreMatches(REAL_LEDGER, CORE_MATCHES, REAL_INDEX);
     const allRows = buildScannerRows(joinSummary.rows, loadedPl, {});
 
-    // 1. Homogeneous capture across all rows -> NO repetitive per-row capture badge
+    // 1. Capture selector & per-row capture badge are removed; real analytical advanced filters remain surfaced
     const homogRows = allRows.map(r => ({ ...r, captureCategory: 'LATE_POST_KICKOFF_CAPTURE' }));
     const htmlHomog = renderToStaticMarkup(
       React.createElement(SiScannerView, {
@@ -1125,13 +1125,14 @@ try {
         filters: { ...INITIAL_SCANNER_FILTERS, nativeSignal: 'H_MINUS_25_ANNIHILATION', captureCategory: 'LATE_POST_KICKOFF_CAPTURE' }
       })
     );
-    assert.equal(htmlHomog.includes('data-testid="si-row-capture-badge"'), false, 'La capture homogène ne doit pas être répétée sur chaque ligne');
+    assert.equal(htmlHomog.includes('data-testid="si-row-capture-badge"'), false, 'Aucun badge de capture ne doit apparaître sur les lignes');
+    assert.equal(htmlHomog.includes('Capture temporelle'), false, 'Le sélecteur Capture temporelle doit être retiré');
+    assert.equal(htmlHomog.includes('si-f-cap'), false, 'Le select si-f-cap doit être retiré');
     assert.ok(htmlHomog.includes('Annihilation (-2.5)'), 'Libellé lisible attendu pour H_MINUS_25_ANNIHILATION');
     assert.ok(htmlHomog.includes('Plus forte asymétrie'), 'Libellé de tri lisible attendu');
-    assert.ok(htmlHomog.includes('Filtres avancés actifs :'), 'Un filtre avancé actif replié ne doit jamais être masqué silencieusement');
     assert.ok(htmlHomog.includes('si-heatmap-grid'), 'Grille heatmap non tronquée attendue');
 
-    // 2. Heterogeneous capture categories -> per-row capture badge IS displayed
+    // 2. Heterogeneous capture categories -> still NO per-row capture badge and NO hidden filter; real advanced filter IS surfaced
     const mixedRows = allRows.map((r, idx) =>
       idx === 0 ? { ...r, captureCategory: 'PROSPECTIVE_PRE_KICKOFF_ELIGIBLE' } : r
     );
@@ -1143,10 +1144,23 @@ try {
         allScannerRows: mixedRows,
         loadedLeagues: loadedPl,
         leagueErrors: {},
-        filters: INITIAL_SCANNER_FILTERS
+        filters: { ...INITIAL_SCANNER_FILTERS, captureCategory: 'PROSPECTIVE_PRE_KICKOFF_ELIGIBLE' }
       })
     );
-    assert.ok(htmlMixed.includes('data-testid="si-row-capture-badge"'), 'Les badges de capture doivent rester visibles si plusieurs catégories coexistent');
+    assert.equal(htmlMixed.includes('data-testid="si-row-capture-badge"'), false, 'Aucun badge de capture ne doit apparaître même en cas de catégories mixtes');
+    assert.equal(htmlMixed.includes('Filtres avancés actifs :'), false, 'captureCategory retiré ne doit jamais apparaître comme filtre avancé actif');
+    const htmlAdvActive = renderToStaticMarkup(
+      React.createElement(SiScannerView, {
+        index: REAL_INDEX,
+        runReport: REAL_RUN_REPORT,
+        analyticalDocs: REAL_ANALYTICAL_INDEX.documents,
+        allScannerRows: mixedRows,
+        loadedLeagues: loadedPl,
+        leagueErrors: {},
+        filters: { ...INITIAL_SCANNER_FILTERS, justiceHome: 'UNDERVALUED' }
+      })
+    );
+    assert.ok(htmlAdvActive.includes('Filtres avancés actifs :'), 'Un filtre analytique avancé actif replié ne doit jamais être masqué silencieusement');
 
     // 3. Independent Rail structure & clear active league header
     const htmlRail = renderToStaticMarkup(

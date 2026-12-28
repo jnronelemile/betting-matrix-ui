@@ -546,9 +546,6 @@ export function SiMatchInvestigationView({
             <PiAnalyticalBadge tone={selectedDetailedJoin?.status === 'MATCHED' ? 'strong' : 'conditional'}>
               Core 1:1 : {selectedDetailedJoin?.status || selectedLedgerRow.joinStatus}
             </PiAnalyticalBadge>
-            <PiAnalyticalBadge tone={capMeta.tone} title={capMeta.description}>
-              {capMeta.shortLabel}
-            </PiAnalyticalBadge>
             {ss3gMatch.kill_switch_active && (
               <PiWarningBadge>KILL-SWITCH ACTIF</PiWarningBadge>
             )}
@@ -1930,7 +1927,9 @@ export function SiMatchInvestigationView({
           <div className="flex flex-wrap items-center justify-between gap-2 text-[9.5px] font-mono text-[var(--pi-text-muted)]">
             <span>
               <ShieldCheck size={11} className="inline mr-1 text-emerald-500" />
-              {conditionalView.guard || 'Aucune probabilité calibrée recalculée dans React · decision_effect=NONE.'}
+              {conditionalView.guard
+                ? conditionalView.guard.replace(/\s*·?\s*decision_effect=NONE\.?/gi, '').trim()
+                : 'Aucune probabilité calibrée recalculée dans React.'}
             </span>
             <button
               type="button"

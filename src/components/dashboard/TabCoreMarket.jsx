@@ -181,7 +181,6 @@ export default function TabCoreMarket({ match, onNavigateTab, onOpenInSie = null
                 <p className="text-[9px] text-slate-400 italic leading-snug">
                   Signaux actifs uniquement (V9 natifs et candidats SIE L2/L3).
                   {' '}Les L1, témoins et anciens états inactifs sont exclus.
-                  {' '}<span className="font-mono not-italic">ANALYTICAL_SHADOW · decision_effect=NONE</span>
                 </p>
                 {onOpenInSie && sieAvailability === 'AVAILABLE' && (
                   <button

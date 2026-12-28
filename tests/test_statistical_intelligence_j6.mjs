@@ -588,7 +588,8 @@ try {
       })
     );
     assert.ok(htmlCmp.includes('data-testid="si-research-comparison-view"'));
-    assert.ok(htmlCmp.includes('0 SCORE COMPOSITE'));
+    assert.ok(!htmlCmp.includes('ANALYTICAL_SHADOW'));
+    assert.ok(htmlCmp.includes('aucun score composite'));
     assert.ok(htmlCmp.includes('Réf. distinctes (Inter-ligues)'));
     assert.ok(htmlCmp.includes('data-testid="si-compare-family-matrix"'));
     assert.ok(htmlCmp.includes('data-testid="si-compare-swap-btn"'));

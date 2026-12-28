@@ -70,7 +70,6 @@ import { SiAdaptiveToolbar } from './SiAdaptiveToolbar';
 import { SiDocInfoButton } from './SiDocumentationPanel';
 
 const ADVANCED_FILTER_KEYS = [
-  'captureCategory',
   'justiceHome',
   'justiceAway',
   'momentumHome',
@@ -385,7 +384,7 @@ const SiScannerTableRow = React.memo(function SiScannerTableRow({
       {/* 1. Clean Sticky Left Identity Column */}
       <td
         className="si-sticky-col"
-        title={`${row.fixture} · ${getLeagueDisplayName(row.league)}${kickoffTooltip ? ` · ${kickoffTooltip}` : ''} · ${capMeta.label} (${capMeta.description})`}
+        title={`${row.fixture} · ${getLeagueDisplayName(row.league)}${kickoffTooltip ? ` · ${kickoffTooltip}` : ''}`}
       >
         <div className="flex flex-col gap-0.5 min-w-[216px] leading-tight">
           <div className="flex items-center gap-2 min-w-0">
@@ -418,15 +417,6 @@ const SiScannerTableRow = React.memo(function SiScannerTableRow({
                   {kickoffLabel}
                 </span>
               </>
-            )}
-            {hasMixedCaptureCategories && (
-              <span
-                data-testid="si-row-capture-badge"
-                className="ml-auto px-1 py-px rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-mono text-[8px] whitespace-nowrap"
-                title={capMeta.description}
-              >
-                {capMeta.shortLabel}
-              </span>
             )}
           </div>
         </div>
@@ -717,7 +707,7 @@ export function SiScannerView({
   };
 
   const { matchedRows, counts } = useMemo(
-    () => filterAndSortScannerRows(allScannerRows, filters),
+    () => filterAndSortScannerRows(allScannerRows, { ...filters, captureCategory: 'ALL' }),
     [allScannerRows, filters]
   );
 
@@ -998,25 +988,6 @@ export function SiScannerView({
             {contextOptions.macroPairs.map(mp => (
               <option key={mp} value={mp}>{formatMacroRegimePairLabel(mp)}</option>
             ))}
-          </select>
-        </div>
-
-        <div className="si-filter-field">
-          <label className="si-filter-label" htmlFor="si-f-cap">Capture temporelle</label>
-          <select
-            id="si-f-cap"
-            aria-label="Filtrer par capture temporelle"
-            data-active={filters.captureCategory !== 'ALL' ? 'true' : 'false'}
-            value={filters.captureCategory}
-            onChange={e => updateFilter('captureCategory', e.target.value)}
-            className="si-filter-select w-full"
-          >
-            <option value="ALL">Toutes</option>
-            <option value="PROSPECTIVE_PRE_KICKOFF_ELIGIBLE">Prospective Pre-Kickoff</option>
-            <option value="PRE_KICKOFF_PIT_UNVERIFIED">Pre-Kickoff PIT non vérifié</option>
-            <option value="LATE_POST_KICKOFF_CAPTURE">Capture tardive (Post-Kickoff)</option>
-            <option value="HISTORICAL_REPLAY_CAPTURE">Replay historique</option>
-            <option value="SIMULATED_CLOCK_NON_PROSPECTIVE">Horloge simulée</option>
           </select>
         </div>
       </div>

@@ -704,9 +704,6 @@ export default function TabSeriesV9Diagnostic({
               Diagnostic Série ↔ V9
             </span>
           </div>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            Analyse expérimentale — disponibilité temporelle PIT non vérifiée — aucune autorité décisionnelle
-          </span>
         </div>
 
         <div
@@ -813,22 +810,6 @@ export default function TabSeriesV9Diagnostic({
             <span className="text-slate-300 dark:text-slate-700">•</span>
             <span className="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">
               {familyReadable.full} — {targetTeamName} ({selectedSide}) — Ligne {formatDiagQuantile(effectiveLine)}
-            </span>
-          </div>
-
-          {/* Mention principale discrète mais explicite */}
-          <div
-            data-testid="diag-governance-badges"
-            title={`${indexMeta?.classification || 'EXPERIMENTAL_DESCRIPTIVE_ONLY'} • decision_authority: ${indexMeta?.decision_authority || 'NONE'} • ${v9Block.Operational_Status || 'INTERNAL_RESEARCH_ONLY'} • ${join.pit_status || 'PIT_UNVERIFIED'}`}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[11px] font-medium shrink-0 self-start xl:self-auto"
-          >
-            <AlertTriangle size={12} className="text-amber-600 dark:text-amber-400 shrink-0" />
-            <span>
-              Analyse expérimentale — disponibilité temporelle PIT non vérifiée — aucune autorité décisionnelle
-            </span>
-            {/* Attributs techniques invisibles visuellement mais accessibles aux tests contractuels du DOM */}
-            <span className="sr-only" data-testid="diag-pit-status-badge">
-              {indexMeta?.classification || 'EXPERIMENTAL_DESCRIPTIVE_ONLY'} decision_authority: {indexMeta?.decision_authority || 'NONE'} {v9Block.Operational_Status || 'INTERNAL_RESEARCH_ONLY'} {join.pit_status || 'PIT_UNVERIFIED'}
             </span>
           </div>
         </div>
@@ -1218,9 +1199,6 @@ export default function TabSeriesV9Diagnostic({
                 <span className="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                   {join.cutoff_status || 'DATE_MATCHED'}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold">
-                  {join.pit_status || 'PIT_UNVERIFIED'}
-                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
@@ -1229,9 +1207,6 @@ export default function TabSeriesV9Diagnostic({
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
                   decision_authority: {indexMeta?.decision_authority || 'NONE'}
-                </span>
-                <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 font-bold">
-                  {v9Block.Operational_Status || 'INTERNAL_RESEARCH_ONLY'}
                 </span>
               </div>
             </div>

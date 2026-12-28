@@ -1112,14 +1112,6 @@ export function StatisticalIntelligenceView({
             <span className="font-bold text-[var(--pi-tab-active)] uppercase tracking-wider font-mono text-[10px]">
               {focusSpaceLabel}
             </span>
-            <PiWarningBadge
-              title={`ANALYTICAL_SHADOW · NOT_CONFIRMATORY · decision_effect=NONE · Production NO_CHANGE · L3 qualifiés : ${l3Count}`}
-            >
-              ANALYTICAL_SHADOW · NOT_CONFIRMATORY
-            </PiWarningBadge>
-            <PiAnalyticalBadge tone={captureMeta.tone} title={captureMeta.description}>
-              {captureMeta.shortLabel} ({prospectiveAdmissibleCount} prospectif)
-            </PiAnalyticalBadge>
             {selectedLedgerRow && (
               <span className="font-semibold text-[var(--pi-text-primary)] truncate max-w-[260px]">
                 {selectedLedgerRow.fixture}
@@ -1164,18 +1156,6 @@ export function StatisticalIntelligenceView({
           >
             Ligues <strong className="text-[var(--pi-text-primary)]">{loadedLeaguesCount}/{totalLeaguesCount}</strong>
           </span>
-          <PiWarningBadge
-            title={`ANALYTICAL_SHADOW · NOT_CONFIRMATORY · decision_effect=NONE · Production NO_CHANGE · L3 qualifiés : ${l3Count}`}
-          >
-            ANALYTICAL_SHADOW · NOT_CONFIRMATORY
-          </PiWarningBadge>
-          <PiAnalyticalBadge
-            tone={captureMeta.tone}
-            title={captureMeta.description}
-          >
-            {captureMeta.shortLabel} ({prospectiveAdmissibleCount} prospectif)
-          </PiAnalyticalBadge>
-          <SiDocInfoButton docId="epistemic_shadow_markers" onOpenGuide={handleOpenGuide} align="left" />
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -1511,12 +1491,6 @@ export function StatisticalIntelligenceView({
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <span
-                className="hidden 2xl:inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[9.5px] font-bold bg-amber-500/12 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                title={`ANALYTICAL_SHADOW · NOT_CONFIRMATORY · PIT_UNVERIFIED · decision_effect=NONE · Production NO_CHANGE · L3 qualifiés : ${l3Count}`}
-              >
-                SHADOW · NC
-              </span>
               <button
                 type="button"
                 onClick={() => {

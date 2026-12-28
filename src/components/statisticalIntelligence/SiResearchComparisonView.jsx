@@ -141,9 +141,6 @@ function MatchSlotHeaderCard({
             <PiAnalyticalBadge tone={slot.sources.coreV9 === 'AVAILABLE' ? 'strong' : 'insufficient'}>
               Core 1:1 : {slot.joinStatus}
             </PiAnalyticalBadge>
-            <PiAnalyticalBadge tone={capMeta.tone} title={capMeta.description}>
-              {capMeta.shortLabel}
-            </PiAnalyticalBadge>
             <span className="px-1.5 py-px rounded bg-[var(--pi-bg-well)] border border-[var(--pi-border-subtle)] text-[var(--pi-text-muted)]">
               Series↔V9 : {seriesV9Status}
             </span>
@@ -297,7 +294,6 @@ export function SiResearchComparisonView({
           <span>
             Confrontation strictement descriptive des configurations statistiques (<strong>aucun score composite</strong>, aucun classement automatique de pari). Identités HOME cobalt / AWAY violet préservées sur chaque rencontre.
           </span>
-          <PiWarningBadge>ANALYTICAL_SHADOW · 0 SCORE COMPOSITE</PiWarningBadge>
         </div>
 
         {comparison.warnings.length > 0 && (
@@ -897,7 +893,7 @@ export function SiResearchComparisonView({
                 </div>
               </PiDomainCard>
 
-              <PiDomainCard domain="audit" title="Series ↔ V9 (Chargement différé & isolé · PIT_UNVERIFIED)">
+              <PiDomainCard domain="audit" title="Series ↔ V9 (Chargement différé & isolé)">
                 <div className="p-2.5 grid grid-cols-1 xl:grid-cols-2 gap-2 text-[11px]">
                   {[
                     { tag: 'A', tagClass: 'si-match-tag-a', status: comparison.evidence.seriesV9.statusA, data: comparison.evidence.seriesV9.a, onLoad: onLoadSeriesV9A },
