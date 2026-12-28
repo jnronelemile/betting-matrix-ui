@@ -12,10 +12,17 @@ import {
   Grid,
   Crosshair,
   ArrowRight,
-  Zap
+  Zap,
+  LineChart
 } from 'lucide-react';
+import {
+  getUnifiedActiveSuperSignals,
+  groupUnifiedSuperSignals,
+  formatMechanismLabel,
+  getMatchSieAvailability,
+} from '../../utils/sieSignals';
 
-export default function TabCoreMarket({ match, onNavigateTab }) {
+export default function TabCoreMarket({ match, onNavigateTab, onOpenInSie = null }) {
   const [gridScope, setGridScope] = useState('5x5'); // '5x5' or '10x10'
 
   const probs = match.True_Probabilities || {};
@@ -29,8 +36,17 @@ export default function TabCoreMarket({ match, onNavigateTab }) {
   const blockedMarkets = risk.Operational_Restrictions?.blocked_markets || [];
   const preKillProbs = match.Pre_Kill_Probabilities || null;
   const preKillTeamGoals = match.Pre_Kill_Team_Goals || null;
-  const superSignals = match.Super_Signals || {};
   const investSignals = risk.Investment_Signals || {};
+  const unifiedSignals = getUnifiedActiveSuperSignals(match);
+  const groupedSignals = groupUnifiedSuperSignals(unifiedSignals);
+  const sieAvailability = getMatchSieAvailability(match);
+  const teamNames = (match.Matchup || '').split(' vs ');
+  const sideTeamName = (side) => {
+    if (side === 'HOME') return match.displayHome || match.shortHome || teamNames[0] || 'HOME';
+    if (side === 'AWAY') return match.displayAway || match.shortAway || teamNames[1] || 'AWAY';
+    if (side === 'BILATERAL') return 'HOME & AWAY';
+    return null;
+  };
 
   const isKillSwitchActive = investSignals.IS_KILL_SWITCH_ACTIVE ||
     ((probs.PROB_1 === 0 || probs.PROB_1 == null) && (probs.PROB_O25 === 0 || probs.PROB_O25 == null));
@@ -158,73 +174,137 @@ export default function TabCoreMarket({ match, onNavigateTab }) {
             </div>
           </Card>
 
-          {/* Native Super Signals (Strictly Engine Booleans) */}
-          <Card title="Super Signals (Moteur TITANIUM)" titleIcon={<Zap size={16} />}>
+          {/* Unified Super Signals (Native V9 + Active SIE / SS-3G 2.0) */}
+          <Card title="Super Signals (V9 & SIE)" titleIcon={<Zap size={16} />}>
             <div className="flex flex-col gap-3 mt-1">
-              <p className="text-[9px] text-slate-400 italic">
-                Signaux booléens natifs déclenchés par le moteur de règles. Distincts des probabilités brutes.
-              </p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-[9px] text-slate-400 italic leading-snug">
+                  Signaux actifs uniquement (V9 natifs et candidats SIE L2/L3).
+                  {' '}Les L1, témoins et anciens états inactifs sont exclus.
+                  {' '}<span className="font-mono not-italic">ANALYTICAL_SHADOW · decision_effect=NONE</span>
+                </p>
+                {onOpenInSie && sieAvailability === 'AVAILABLE' && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenInSie(match)}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-bold uppercase tracking-wider shrink-0 bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 transition-colors"
+                    title="Ouvrir cette rencontre dans Statistical Intelligence"
+                  >
+                    <LineChart size={11} />
+                    <span>SIE</span>
+                  </button>
+                )}
+              </div>
 
-              {superSignals.O_CORNERS_ELITE && (
-                <div className="bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <AlertCircle className="text-emerald-600 dark:text-emerald-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">Corners : Elite</span>
-                    <span className="text-[8px] text-slate-500">Volumétrie exceptionnelle de corners anticipée</span>
-                  </div>
-                </div>
-              )}
-              {superSignals.O_SHOTS_ELITE && (
-                <div className="bg-blue-500/10 border border-blue-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <Crosshair className="text-blue-600 dark:text-blue-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 tracking-widest uppercase">Shots : Elite</span>
-                    <span className="text-[8px] text-slate-500">Volumétrie exceptionnelle de tirs anticipée</span>
-                  </div>
-                </div>
-              )}
-              {superSignals.O15_ELITE && (
-                <div className="bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <AlertCircle className="text-emerald-600 dark:text-emerald-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">O1.5 : Elite</span>
-                    <span className="text-[8px] text-slate-500">Signal volumétrique buts haut niveau</span>
-                  </div>
-                </div>
-              )}
-              {superSignals.U25_STERILE_DOMINATION && (
-                <div className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <ShieldCheck className="text-amber-600 dark:text-amber-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 tracking-widest uppercase">Sterile Domination (U2.5)</span>
-                    <span className="text-[8px] text-slate-500">Possession stérile anticipée</span>
-                  </div>
-                </div>
-              )}
-              {superSignals.FAV_O25_STORM && (
-                <div className="bg-blue-500/10 border border-blue-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <TrendingUp className="text-blue-600 dark:text-blue-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 tracking-widest uppercase">Favorite Goals Storm</span>
-                    <span className="text-[8px] text-slate-500">Dynamique offensive asymétrique</span>
-                  </div>
-                </div>
-              )}
-              {superSignals.H_MINUS_25_ANNIHILATION && (
-                <div className="bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl flex gap-3 items-center shadow-sm">
-                  <Activity className="text-rose-600 dark:text-rose-400 shrink-0" size={16} />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 tracking-widest uppercase">Annihilation H-2.5</span>
-                    <span className="text-[8px] text-slate-500">Écart de niveau structural maximal</span>
-                  </div>
+              {sieAvailability !== 'AVAILABLE' && (
+                <div className="text-[9px] font-mono px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400">
+                  {sieAvailability === 'SESSION_MISMATCH' || sieAvailability === 'INVALID' || sieAvailability === 'PARITY_MISMATCH'
+                    ? `Source SIE ignorée (${sieAvailability}) — restitution limitée aux flags historiques V9.`
+                    : 'Source SIE indisponible sur ce RUN — restitution limitée aux flags historiques V9.'}
                 </div>
               )}
 
-              {Object.values(superSignals).every(v => v === false) && (
-                <div className="text-center py-6 px-4 text-slate-400 dark:text-slate-500/70 text-[10px] font-bold uppercase tracking-widest border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
-                  Aucun Super Signal Actif
-                </div>
-              )}
+              {(() => {
+                const familyTone = (sig) => {
+                  const fam = sig.families?.[0] || '';
+                  if (sig.category === 'LEGACY_V9') return 'border-emerald-500/30 bg-emerald-500/[0.07] text-emerald-700 dark:text-emerald-300';
+                  if (fam === 'SHOTS') return 'border-sky-500/30 bg-sky-500/[0.07] text-sky-700 dark:text-sky-300';
+                  if (fam === 'SOT') return 'border-indigo-500/30 bg-indigo-500/[0.07] text-indigo-700 dark:text-indigo-300';
+                  if (fam === 'CORNERS') return 'border-amber-500/30 bg-amber-500/[0.07] text-amber-700 dark:text-amber-300';
+                  if (fam === 'THROWS') return 'border-slate-400/40 bg-slate-500/[0.07] text-slate-700 dark:text-slate-300';
+                  return 'border-purple-500/30 bg-purple-500/[0.07] text-purple-700 dark:text-purple-300';
+                };
+
+                const renderSignalCard = (sig) => {
+                  const scope = sig.scope || 'GLOBAL';
+                  const trigger = sig.trigger_side || 'NONE';
+                  const affected = sig.affected_sides || 'NONE';
+                  const showDetailedOrientation =
+                    sig.enriched &&
+                    (affected === 'OPPONENT_ONLY' ||
+                      affected === 'ASYMMETRIC_BOTH' ||
+                      (trigger !== 'NONE' && trigger !== scope && trigger !== 'BILATERAL'));
+                  const targetLabel = sig.target_team || (affected === 'OPPONENT_ONLY' ? sideTeamName(scope) : null);
+                  const triggerLabel = sideTeamName(trigger);
+
+                  return (
+                    <div
+                      key={sig.key}
+                      className={`p-2.5 rounded-xl border shadow-2xs ${familyTone(sig)}`}
+                      title={`${sig.signal_id}${sig.legacy_flag_binding ? ` (lié à ${sig.legacy_flag_binding})` : ''}${sig.mechanism_tag ? ` · ${sig.mechanism_tag}` : ''}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[10px] font-black uppercase tracking-wider">
+                              {sig.displayLabel} · {scope} · {sig.graduationBadge}
+                            </span>
+                          </div>
+                          {sig.mechanism_tag && (
+                            <p className="text-[9px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+                              {formatMechanismLabel(sig.mechanism_tag)}
+                            </p>
+                          )}
+                          {showDetailedOrientation && (
+                            <p className="text-[8.5px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                              Déclencheur : {trigger}{triggerLabel && trigger !== 'BILATERAL' ? ` (${triggerLabel})` : ''}
+                              {targetLabel ? ` · Affecté : ${targetLabel}` : ''}
+                            </p>
+                          )}
+                          {sig.families.length > 0 && (
+                            <p className="text-[8px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
+                              {sig.families.join(' / ')}
+                              {sig.graduation_level === 'L2_CANDIDATE_SUPER_SIGNAL' ? ' · Candidat analytique' : ''}
+                              {sig.graduation_level === 'L3_QUALIFIED_SUPER_SIGNAL' ? ' · Qualifié L3' : ''}
+                            </p>
+                          )}
+                        </div>
+                        <span className="text-[8px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-950/60 border border-current/20 shrink-0">
+                          {sig.category === 'LEGACY_V9'
+                            ? (sig.enriched && sig.graduationBadge !== 'V9' ? `V9 · ${sig.graduationBadge}` : 'V9')
+                            : sig.graduationBadge}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                };
+
+                const sections = [
+                  { key: 'legacy', title: 'Historiques V9', items: groupedSignals.legacy },
+                  { key: 'single', title: 'Monofamilles SIE', items: groupedSignals.singleFamily },
+                  { key: 'cross', title: 'Interfamilles SIE', items: groupedSignals.crossFamily },
+                ].filter(s => s.items.length > 0);
+
+                if (sections.length === 0) {
+                  return (
+                    <div className="text-center py-6 px-4 text-slate-400 dark:text-slate-500/70 text-[10px] font-bold uppercase tracking-widest border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                      {sieAvailability === 'AVAILABLE'
+                        ? 'Aucun Super Signal actif (V9 ou SIE)'
+                        : 'Aucun Super Signal historique V9 actif'}
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="flex flex-col gap-3">
+                    {sections.map(section => (
+                      <div key={section.key} className="flex flex-col gap-1.5">
+                        <div className="flex items-center justify-between px-0.5">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            {section.title}
+                          </span>
+                          <span className="text-[9px] font-mono text-slate-400">
+                            {section.items.length}
+                          </span>
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          {section.items.map(renderSignalCard)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </Card>
 

@@ -25,6 +25,7 @@ import {
   indexSs3gLeagueMatches,
   joinDetailedSs3gMatchWithCore,
   joinLedgerWithCoreMatches,
+  resolveSs3gLeagueEntry,
   validateSs3gIndex
 } from '../../utils/statisticalIntelligenceLoader';
 import {
@@ -296,7 +297,9 @@ export function StatisticalIntelligenceView({
   piAdvancedIndex = null,
   tpiStatus = null,
   initialTab = 'scanner',
-  initialBootstrap = null
+  initialBootstrap = null,
+  initialNavigation = null,
+  onConsumeInitialNavigation = null
 }) {
   const [viewportWidth, setViewportWidth] = useState(
     typeof window !== 'undefined' ? window.innerWidth : 1440
@@ -606,6 +609,33 @@ export function StatisticalIntelligenceView({
     setSelectedLeaguePath('');
     setLoadingLeaguePath('');
   }, []);
+
+  const lastHandledNavigationRef = useRef(null);
+
+  // Consume one-shot external match navigation (WEB-020 CORE -> SI) after reset effect & handleLoadLeague init
+  useEffect(() => {
+    if (!initialNavigation?.matchId || !clientResult.value || !index) return;
+    if (lastHandledNavigationRef.current === initialNavigation) return;
+    const leagueTarget = initialNavigation.leaguePath || initialNavigation.league;
+    const entry = leagueTarget ? resolveSs3gLeagueEntry(index, leagueTarget) : null;
+    if (!entry?.path) return;
+    lastHandledNavigationRef.current = initialNavigation;
+
+    let cancelled = false;
+    const targetTab = initialNavigation.tab || 'investigation';
+    handleLoadLeague(entry.path, { targetMatchId: initialNavigation.matchId }).then(res => {
+      if (cancelled) return;
+      if (!res || !res.stale) {
+        setSelectedMatchId(initialNavigation.matchId);
+        setActiveTab(targetTab);
+      }
+      onConsumeInitialNavigation?.(initialNavigation);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialNavigation, clientResult.value, index, handleLoadLeague, onConsumeInitialNavigation]);
 
   // Opt-in multi-league bounded scan (maxConcurrency=2) with stale-session epoch protection
   const handleLoadManyLeagues = useCallback(

@@ -79,7 +79,8 @@ export function MatchDashboard({
   tpiNow = undefined,
   tpiRefresh = undefined,
   requestedTab = null,
-  onConsumeRequestedTab = null
+  onConsumeRequestedTab = null,
+  onOpenInSie = null
 }) {
   const { isMatchFavorite, toggleMatchFavorite, getMatchFavorite, getGroup } = useFavorites();
   const isFav = isMatchFavorite(match);
@@ -901,7 +902,7 @@ export function MatchDashboard({
       case 'tactical':
         return <TabTactical match={match} onNavigateTab={navigateToTab} isActiveTab={activeTab === 'tactical'} />;
       case 'core':
-        return <TabCoreMarket match={match} onNavigateTab={navigateToTab} />;
+        return <TabCoreMarket match={match} onNavigateTab={navigateToTab} onOpenInSie={onOpenInSie} />;
       case 'deepdive':
         return <TabDeepDive match={match} leagueReport={leagueReport} onNavigateTab={navigateToTab} />
       case 'late_game':

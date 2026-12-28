@@ -4,6 +4,15 @@
  */
 
 import { getTpiMatchKey } from './teamPlayerIntelligenceLoader.js';
+import {
+  NATIVE_V9_SUPER_SIGNAL_FLAGS,
+  NATIVE_V9_SUPER_SIGNAL_META,
+  SIE_CATEGORIES,
+  SIE_FILTER_FAMILIES,
+  SIE_FILTER_SCOPES,
+  matchHasSignalMatchingCriteria,
+  getSieSignalDisplayLabel,
+} from './sieSignals.js';
 
 export const INITIAL_FILTERS_STATE = {
   // Family 1: Selection & Pipeline
@@ -18,7 +27,10 @@ export const INITIAL_FILTERS_STATE = {
 
   // Family 3: Analytical Signals
   superSignalsAny: false,
-  superSignalsSpecific: [], // OR group of specific Super Signals
+  superSignalsSpecific: [], // OR group of specific Super Signals (V9 flags or SIE signal_ids)
+  sieCategories: [], // OR group: LEGACY_V9 | SIE_SINGLE_FAMILY | SIE_CROSS_FAMILY
+  sieFamilies: [], // OR group: SHOTS | SOT | CORNERS | THROWS
+  sieScopes: [], // OR group: HOME | AWAY | GLOBAL
   lateGameTypes: [],
   streakConfirmedOnly: false,
   streakWarningOnly: false,
@@ -47,12 +59,12 @@ export function getLateGameSignals(match) {
   return value.filter(v => LATE_GAME_TYPES.some(type => type.id === v));
 }
 
-export const SUPER_SIGNAL_KEYS = [
-  { id: 'U25_STERILE_DOMINATION', label: 'Sterile Domination (U2.5)', desc: 'Possession stérile anticipée' },
-  { id: 'H_MINUS_25_ANNIHILATION', label: 'Annihilation (H-2.5)', desc: 'Écart de niveau structural maximal' },
-  { id: 'O15_ELITE', label: 'Over 1.5 Elite', desc: 'Signal volumétrique buts haut niveau' },
-  { id: 'O_CORNERS_ELITE', label: 'Corners Elite', desc: 'Volumétrie exceptionnelle de corners' },
-];
+export const SUPER_SIGNAL_KEYS = NATIVE_V9_SUPER_SIGNAL_FLAGS.map(id => ({
+  id,
+  label: NATIVE_V9_SUPER_SIGNAL_META[id].label,
+  desc: NATIVE_V9_SUPER_SIGNAL_META[id].desc,
+  deferred: Boolean(NATIVE_V9_SUPER_SIGNAL_META[id].deferred),
+}));
 
 /**
  * Pure check for Kill-Switch status on a match
@@ -111,14 +123,15 @@ export function matchPassesAnalyticalFilters(match, filtersState, context = null
     const signals = getLateGameSignals(match);
     if (!signals || !filtersState.lateGameTypes.some(key => signals.includes(key))) return false;
   }
-  if (filtersState.superSignalsAny) {
-    const hasSuper = match.Super_Signals && Object.values(match.Super_Signals).some(v => v === true);
-    if (!hasSuper) return false;
-  }
-  if (filtersState.superSignalsSpecific && filtersState.superSignalsSpecific.length > 0) {
-    // OR inclusive intra-group
-    const hasAnySpecific = filtersState.superSignalsSpecific.some(key => match.Super_Signals?.[key] === true);
-    if (!hasAnySpecific) return false;
+  const hasSuperSignalFilter =
+    filtersState.superSignalsAny ||
+    (Array.isArray(filtersState.superSignalsSpecific) && filtersState.superSignalsSpecific.length > 0) ||
+    (Array.isArray(filtersState.sieCategories) && filtersState.sieCategories.length > 0) ||
+    (Array.isArray(filtersState.sieFamilies) && filtersState.sieFamilies.length > 0) ||
+    (Array.isArray(filtersState.sieScopes) && filtersState.sieScopes.length > 0);
+  if (hasSuperSignalFilter) {
+    // All combined Super Signal attributes are evaluated on THE SAME active signal
+    if (!matchHasSignalMatchingCriteria(match, filtersState)) return false;
   }
   if (filtersState.streakConfirmedOnly) {
     const sc = match.Serie_Intelligence?.STREAK_CONFIRMED;
@@ -185,12 +198,18 @@ export function getNextFiltersState(currentState, toggleKey, subKey = null) {
     return next;
   }
 
-  if (toggleKey === 'superSignalsSpecific' && subKey) {
-    const list = next.superSignalsSpecific || [];
+  if (
+    (toggleKey === 'superSignalsSpecific' ||
+      toggleKey === 'sieCategories' ||
+      toggleKey === 'sieFamilies' ||
+      toggleKey === 'sieScopes') &&
+    subKey
+  ) {
+    const list = Array.isArray(next[toggleKey]) ? next[toggleKey] : [];
     if (list.includes(subKey)) {
-      next.superSignalsSpecific = list.filter(k => k !== subKey);
+      next[toggleKey] = list.filter(k => k !== subKey);
     } else {
-      next.superSignalsSpecific = [...list, subKey];
+      next[toggleKey] = [...list, subKey];
     }
     return next;
   }
@@ -224,7 +243,13 @@ export function countActiveFilters(filtersState) {
   if (!filtersState) return 0;
   let count = 0;
   Object.entries(filtersState).forEach(([k, v]) => {
-    if (k === 'superSignalsSpecific' || k === 'lateGameTypes') {
+    if (
+      k === 'superSignalsSpecific' ||
+      k === 'sieCategories' ||
+      k === 'sieFamilies' ||
+      k === 'sieScopes' ||
+      k === 'lateGameTypes'
+    ) {
       count += (Array.isArray(v) ? v.length : 0);
     } else if (v === true) {
       count += 1;
@@ -266,12 +291,24 @@ export function getActiveFilterChips(filtersState) {
   if (filtersState.superSignalsAny) {
     chips.push({ key: 'superSignalsAny', label: 'Super Signals (Tous)' });
   }
+  (filtersState.sieCategories || []).forEach(subKey => {
+    const def = SIE_CATEGORIES.find(c => c.id === subKey);
+    chips.push({ key: 'sieCategories', subKey, label: `SS : ${def ? def.label : subKey}` });
+  });
+  (filtersState.sieFamilies || []).forEach(subKey => {
+    const def = SIE_FILTER_FAMILIES.find(f => f.id === subKey);
+    chips.push({ key: 'sieFamilies', subKey, label: `SS Famille : ${def ? def.label : subKey}` });
+  });
+  (filtersState.sieScopes || []).forEach(subKey => {
+    const def = SIE_FILTER_SCOPES.find(s => s.id === subKey);
+    chips.push({ key: 'sieScopes', subKey, label: `SS Scope : ${def ? def.label : subKey}` });
+  });
   (filtersState.superSignalsSpecific || []).forEach(subKey => {
     const def = SUPER_SIGNAL_KEYS.find(s => s.id === subKey);
     chips.push({
       key: 'superSignalsSpecific',
       subKey,
-      label: def ? def.label : subKey
+      label: def ? def.label : getSieSignalDisplayLabel(subKey)
     });
   });
   if (filtersState.streakConfirmedOnly) {

@@ -86,15 +86,34 @@ export default function App() {
   const [filtersState, setFiltersState] = useState(INITIAL_FILTERS_STATE);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   const [requestedTab, setRequestedTab] = useState(null);
+  const [siInitialNavigation, setSiInitialNavigation] = useState(null);
+  const siNavCounterRef = useRef(0);
   const tabRequestCounterRef = useRef(0);
   const handleConsumeRequestedTab = useCallback((consumedRequest) => {
     setRequestedTab(prev => (prev === consumedRequest ? null : prev));
   }, []);
+  const handleConsumeSiNavigation = useCallback((consumedNav) => {
+    setSiInitialNavigation(prev => (prev === consumedNav ? null : prev));
+  }, []);
+  const handleOpenMatchInSie = useCallback((match) => {
+    if (!match?.Match_ID || !ss3gDataset?.index) return;
+    setSiInitialNavigation({
+      matchId: match.Match_ID,
+      leaguePath: match.sie_signals?.leaguePath || null,
+      league: match.League || null,
+      tab: 'investigation',
+      nonce: ++siNavCounterRef.current,
+    });
+    setCurrentMainView('statistical_intelligence');
+  }, [ss3gDataset?.index]);
 
   const tpiSession = useTeamPlayerIntelligenceSession(sessionData, sessionMetadata);
   const filterContext = useMemo(
-    () => ({ squadAlertMatchKeys: tpiSession.snapshot.squadAlertMatchKeys }),
-    [tpiSession.snapshot.squadAlertMatchKeys]
+    () => ({
+      squadAlertMatchKeys: tpiSession.snapshot.squadAlertMatchKeys,
+      sieStatus: sessionMetadata?.sieSignals?.status || 'UNAVAILABLE',
+    }),
+    [tpiSession.snapshot.squadAlertMatchKeys, sessionMetadata?.sieSignals?.status]
   );
 
   const handleToggleFilter = (key, subKey = null) => {
@@ -556,7 +575,7 @@ export default function App() {
       id: 'super',
       key: 'superSignalsAny',
       label: 'SUPER SIGNALS',
-      longLabel: 'SUPER SIGNALS (V2)',
+      longLabel: sessionMetadata?.sieSignals?.status === 'AVAILABLE' ? 'SUPER SIGNALS (V9 + SIE)' : 'SUPER SIGNALS (V9)',
       count: filtersState.superSignalsAny ? filteredMatches.length : superWhatIf,
       icon: <Zap size={12} />,
       dropdownIcon: <Zap size={14} className="text-amber-500" />,
@@ -1704,6 +1723,7 @@ export default function App() {
                     tpiRefresh={tpiSession.refresh}
                     requestedTab={requestedTab}
                     onConsumeRequestedTab={handleConsumeRequestedTab}
+                    onOpenInSie={hasStatisticalIntelligence ? handleOpenMatchInSie : null}
                   />
                 </div>
               )}
@@ -1741,6 +1761,8 @@ export default function App() {
                   piLightIndex={piDatasets.light?.index || null}
                   piAdvancedIndex={piDatasets.advanced?.index || null}
                   tpiStatus={tpiSession?.status || null}
+                  initialNavigation={siInitialNavigation}
+                  onConsumeInitialNavigation={handleConsumeSiNavigation}
                 />
               ) : (
                 <div role="status" className="text-sm text-slate-500">Dataset Statistical Intelligence indisponible.</div>
@@ -1869,6 +1891,7 @@ export default function App() {
                       tpiRefresh={tpiSession.refresh}
                       requestedTab={requestedTab}
                       onConsumeRequestedTab={handleConsumeRequestedTab}
+                      onOpenInSie={hasStatisticalIntelligence ? handleOpenMatchInSie : null}
                     />
                   </div>
                 ) : (

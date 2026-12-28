@@ -23,6 +23,13 @@ import {
   computeWhatIfCount,
   getActiveFilterChips
 } from '../../utils/filterPredicates';
+import {
+  SIE_CATEGORIES,
+  SIE_FILTER_FAMILIES,
+  SIE_FILTER_SCOPES,
+  collectAvailableSieSpecificSignals,
+  countUniqueMatchIds,
+} from '../../utils/sieSignals';
 
 export function AdvancedFilterDrawer({
   isOpen,
@@ -40,8 +47,19 @@ export function AdvancedFilterDrawer({
   const [openComplementaires, setOpenComplementaires] = React.useState(false);
   const [openRisk, setOpenRisk] = React.useState(false);
   const [openDiagnostic, setOpenDiagnostic] = React.useState(false);
+  const [openSieFilters, setOpenSieFilters] = React.useState(false);
 
   const safeFilters = filtersState || {};
+  const sieStatus = filterContext?.sieStatus || 'UNAVAILABLE';
+  const sieAvailable = sieStatus === 'AVAILABLE';
+  const availableSieSpecific = React.useMemo(
+    () => (sieAvailable ? collectAvailableSieSpecificSignals(baseMatches) : []),
+    [sieAvailable, baseMatches]
+  );
+  const uniqueFilteredCount = React.useMemo(
+    () => countUniqueMatchIds(baseMatches),
+    [baseMatches]
+  );
 
   // Pastilles de filtres actifs pour suppression rapide
   const activeChips = React.useMemo(
@@ -56,6 +74,9 @@ export function AdvancedFilterDrawer({
     if (safeFilters.inTicketsOnly) count++;
     if (safeFilters.superSignalsAny) count++;
     if (Array.isArray(safeFilters.superSignalsSpecific)) count += safeFilters.superSignalsSpecific.length;
+    if (Array.isArray(safeFilters.sieCategories)) count += safeFilters.sieCategories.length;
+    if (Array.isArray(safeFilters.sieFamilies)) count += safeFilters.sieFamilies.length;
+    if (Array.isArray(safeFilters.sieScopes)) count += safeFilters.sieScopes.length;
     if (Array.isArray(safeFilters.lateGameTypes)) count += safeFilters.lateGameTypes.length;
     if (safeFilters.streakConfirmedOnly) count++;
     if (safeFilters.undervaluedTeamOnly) count++;
@@ -85,6 +106,17 @@ export function AdvancedFilterDrawer({
     return safeFilters.fullPropsOnly ? 1 : 0;
   }, [safeFilters]);
 
+  const sieSubFiltersActiveCount = React.useMemo(() => {
+    return (
+      (Array.isArray(safeFilters.sieCategories) ? safeFilters.sieCategories.length : 0) +
+      (Array.isArray(safeFilters.sieFamilies) ? safeFilters.sieFamilies.length : 0) +
+      (Array.isArray(safeFilters.sieScopes) ? safeFilters.sieScopes.length : 0) +
+      (Array.isArray(safeFilters.superSignalsSpecific)
+        ? safeFilters.superSignalsSpecific.filter(id => !SUPER_SIGNAL_KEYS.some(s => s.id === id)).length
+        : 0)
+    );
+  }, [safeFilters]);
+
   // Garde d'ouverture placée strictement après tous les hooks React
   if (!isOpen) return null;
 
@@ -92,6 +124,7 @@ export function AdvancedFilterDrawer({
   const isComplementairesExpanded = openComplementaires || complementairesActiveCount > 0;
   const isRiskExpanded = openRisk || riskActiveCount > 0;
   const isDiagnosticExpanded = openDiagnostic || diagnosticActiveCount > 0;
+  const isSieFiltersExpanded = openSieFilters || sieSubFiltersActiveCount > 0;
 
   const renderFilterRow = ({
     id,
@@ -291,8 +324,10 @@ export function AdvancedFilterDrawer({
 
               {renderFilterRow({
                 id: 'superSignalsAny',
-                label: 'Super Signals : Tous',
-                desc: 'Au moins un Super Signal natif V2 actif sur la rencontre',
+                label: 'Super Signals : Tous (V9 + SIE)',
+                desc: sieAvailable
+                  ? 'Union dédupliquée des flags V9 natifs et des signaux SIE actifs (L2/L3)'
+                  : 'Au moins un Super Signal natif V9 actif (source SIE indisponible sur ce RUN)',
                 icon: <Activity size={12} className="text-emerald-500" />,
                 isActive: safeFilters.superSignalsAny,
                 onToggle: () => onToggleFilter('superSignalsAny'),
@@ -337,17 +372,22 @@ export function AdvancedFilterDrawer({
                 </div>
               </div>
 
-              {/* Sous-groupe OR pour les 4 Super Signals Spécifiques */}
+              {/* Sous-groupe OR pour les 6 Super Signals historiques V9 + critères SIE */}
               <div className="ml-2 pl-2.5 border-l-2 border-emerald-500/25 space-y-1.5 py-0.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                    Super Signals spécifiques (Union OR)
+                    Super Signals historiques V9 (Union OR)
                   </span>
-                  {(safeFilters.superSignalsSpecific || []).length > 0 && (
-                    <span className="text-[9px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                      {(safeFilters.superSignalsSpecific || []).length}/4 sélectionné{(safeFilters.superSignalsSpecific || []).length > 1 ? 's' : ''}
-                    </span>
-                  )}
+                  {(() => {
+                    const selectedLegacy = (safeFilters.superSignalsSpecific || []).filter(id =>
+                      SUPER_SIGNAL_KEYS.some(s => s.id === id)
+                    ).length;
+                    return selectedLegacy > 0 ? (
+                      <span className="text-[9px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        {selectedLegacy}/{SUPER_SIGNAL_KEYS.length} sélectionné{selectedLegacy > 1 ? 's' : ''}
+                      </span>
+                    ) : null;
+                  })()}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {SUPER_SIGNAL_KEYS.map(ss => {
@@ -355,7 +395,7 @@ export function AdvancedFilterDrawer({
                     const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'superSignalsSpecific', ss.id, filterContext);
                     return renderFilterRow({
                       id: ss.id,
-                      label: ss.label,
+                      label: ss.deferred ? `${ss.label} (Différé)` : ss.label,
                       desc: ss.desc,
                       isActive: isSsActive,
                       onToggle: () => onToggleFilter('superSignalsSpecific', ss.id),
@@ -363,6 +403,158 @@ export function AdvancedFilterDrawer({
                       compact: true,
                     });
                   })}
+                </div>
+
+                {/* Critères SIE repliables (évalués sur le même signal) */}
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setOpenSieFilters(prev => !prev)}
+                    className="w-full flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                      Critères SIE (même signal)
+                      {!sieAvailable && (
+                        <span className="text-[9px] font-mono text-slate-400">(N/D)</span>
+                      )}
+                      {sieSubFiltersActiveCount > 0 && (
+                        <span className="text-[9px] font-mono font-bold px-1 py-0.2 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                          {sieSubFiltersActiveCount}
+                        </span>
+                      )}
+                    </span>
+                    {isSieFiltersExpanded ? <ChevronDown size={13} className="text-slate-400" /> : <ChevronRight size={13} className="text-slate-400" />}
+                  </button>
+
+                  {isSieFiltersExpanded && (
+                    <div className="mt-1.5 space-y-2 p-2 rounded-lg border border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-950/30">
+                      <p className="text-[9px] text-slate-500 dark:text-slate-400">
+                        {sieAvailable
+                          ? 'Tous les attributs combinés (origine, famille, orientation, signal) sont vérifiés sur le même signal actif. Compteurs en Match_ID uniques.'
+                          : `Source SIE ${sieStatus === 'SESSION_MISMATCH' || sieStatus === 'INVALID' ? 'incompatible ou invalide' : 'indisponible'} sur ce RUN : seuls les signaux V9 natifs sont actifs.`}
+                      </p>
+
+                      {/* Origine */}
+                      <div className="space-y-1">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Origine (OR)</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SIE_CATEGORIES.map(cat => {
+                            const isActive = (safeFilters.sieCategories || []).includes(cat.id);
+                            const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'sieCategories', cat.id, filterContext);
+                            const disabled = !isActive && (!sieAvailable && cat.id !== 'LEGACY_V9' || whatIf === 0);
+                            return (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                disabled={disabled}
+                                onClick={() => onToggleFilter('sieCategories', cat.id)}
+                                className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-colors ${
+                                  isActive
+                                    ? 'bg-emerald-600 text-white border-emerald-500 font-bold'
+                                    : disabled
+                                      ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
+                                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
+                                }`}
+                              >
+                                {cat.label} ({isActive ? filteredMatchesCount : (!sieAvailable && cat.id !== 'LEGACY_V9' ? 'N/D' : whatIf)})
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Famille */}
+                      <div className="space-y-1">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Famille (OR)</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SIE_FILTER_FAMILIES.map(fam => {
+                            const isActive = (safeFilters.sieFamilies || []).includes(fam.id);
+                            const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'sieFamilies', fam.id, filterContext);
+                            const disabled = !isActive && whatIf === 0;
+                            return (
+                              <button
+                                key={fam.id}
+                                type="button"
+                                disabled={disabled}
+                                onClick={() => onToggleFilter('sieFamilies', fam.id)}
+                                className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-colors ${
+                                  isActive
+                                    ? 'bg-sky-600 text-white border-sky-500 font-bold'
+                                    : disabled
+                                      ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
+                                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-400'
+                                }`}
+                              >
+                                {fam.label} ({isActive ? filteredMatchesCount : whatIf})
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Orientation */}
+                      <div className="space-y-1">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Orientation / Scope (OR)</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SIE_FILTER_SCOPES.map(scope => {
+                            const isActive = (safeFilters.sieScopes || []).includes(scope.id);
+                            const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'sieScopes', scope.id, filterContext);
+                            const disabled = !isActive && whatIf === 0;
+                            return (
+                              <button
+                                key={scope.id}
+                                type="button"
+                                disabled={disabled}
+                                onClick={() => onToggleFilter('sieScopes', scope.id)}
+                                className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-colors ${
+                                  isActive
+                                    ? 'bg-indigo-600 text-white border-indigo-500 font-bold'
+                                    : disabled
+                                      ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
+                                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                                }`}
+                              >
+                                {scope.label} ({isActive ? filteredMatchesCount : whatIf})
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Signaux SIE spécifiques présents */}
+                      {availableSieSpecific.length > 0 && (
+                        <div className="space-y-1">
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                            Signaux SIE spécifiques ({availableSieSpecific.length})
+                          </span>
+                          <select
+                            aria-label="Ajouter un filtre de signal SIE spécifique"
+                            value=""
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (val) onToggleFilter('superSignalsSpecific', val);
+                            }}
+                            className="w-full px-2 py-1.5 rounded-md text-[10px] font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          >
+                            <option value="">Sélectionner un signal SIE...</option>
+                            {availableSieSpecific.map(item => {
+                              const already = (safeFilters.superSignalsSpecific || []).includes(item.id);
+                              const whatIf = computeWhatIfCount(baseMatches, safeFilters, 'superSignalsSpecific', item.id, filterContext);
+                              return (
+                                <option key={item.id} value={item.id}>
+                                  {already ? '✓ ' : ''}{item.label} · {item.id} ({whatIf})
+                                </option>
+                              );
+                            })}
+                          </select>
+                        </div>
+                      )}
+
+                      <p className="text-[9px] font-mono text-slate-400 pt-0.5">
+                        Base courante : {uniqueFilteredCount} rencontre{uniqueFilteredCount > 1 ? 's' : ''} unique{uniqueFilteredCount > 1 ? 's' : ''}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
 
