@@ -21,6 +21,14 @@
 import { SS3G_FAMILIES } from './statisticalIntelligenceLoader.js';
 import { buildNativeDiagnosticsBridge } from './statisticalIntelligenceDiagnostics.js';
 import { DIAGNOSTIC_FAMILY_META } from './seriesV9DiagnosticLoader.js';
+import { getSieSignalDisplayLabel } from './sieSignals.js';
+import {
+  formatContextStatusLabel,
+  formatPctFromUnit,
+  formatPpFromUnit,
+  formatZScore,
+  getEpistemicContributionMeta
+} from './statisticalIntelligencePresentation.js';
 
 const isFiniteNum = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -690,7 +698,17 @@ export function buildComparativeMultipliersProfile(ss3gMatch, coreMatch = null) 
  */
 export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
   if (!ss3gMatch) {
-    return { available: false, rows: [], dependencyClusters: DEPENDENCY_CLUSTERS };
+    return {
+      available: false,
+      rows: [],
+      supplementaryRows: [],
+      allRows: [],
+      thematicBlocks: [],
+      dependencyClusters: DEPENDENCY_CLUSTERS,
+      dependencyClustersGuard: DEPENDENCY_CLUSTERS_GUARD,
+      epistemicGuard:
+        'Confrontations exploratoires uniquement — ne constituent ni une preuve causale, ni une règle prédictive validée, ni des preuves indépendantes lorsque des primitives sont partagées.'
+    };
   }
 
   const mechComp = buildNativeMechanismsComparison(ss3gMatch, coreMatch);
@@ -701,7 +719,46 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
 
   const getCtx = (fam, side) => fp[fam]?.orientations?.[side]?.unified?.contextual_estimator ?? null;
   const getConc = (fam, side) => fp[fam]?.orientations?.[side]?.unified?.opponent_concessions ?? null;
+  const getUnit = (val, d = 2, suffix = '') => (isFiniteNum(val) ? `${val.toFixed(d)}${suffix}` : '—');
+  const getPctDirect = (val, d = 1) => (isFiniteNum(val) ? `${val.toFixed(d)}%` : '—');
   const fmt = (v, d = 2) => (isFiniteNum(v) ? v.toFixed(d) : 'N/D');
+  const fmtMult = v => (isFiniteNum(v) ? `${v.toFixed(4)}×` : '—');
+
+  const formatSotRegimeShort = side => {
+    const r = fp.SOT?.orientations?.[side]?.arms?.volume_carried_sot_md3?.sot_regime;
+    if (!r) return '—';
+    const map = {
+      ADVERSE_SOT_SUPPRESSION: 'Supp. SOT adv.',
+      JOINT_VOLUME_AND_PRECISION_EXPANSION: 'Exp. vol. & préc.',
+      OWN_LOW_ABSOLUTE_SOT: 'Faible vol. SOT',
+      PRECISION_DEFICIT_OVERRIDES_VOLUME: 'Déficit préc. dom.',
+      PRECISION_DRIVEN_SOT_EXPANSION: 'Exp. par précision',
+      VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT: 'Exp. vol. / préc. basse'
+    };
+    return map[r] || String(r).replace(/_/g, ' ').toLowerCase();
+  };
+
+  const makeRoleSummary = m => {
+    const contribMeta = getEpistemicContributionMeta(m.epistemic.numericContributionStatus);
+    let perFeatureRoles = null;
+    if (m.id === 'additional_tactical_and_l5_mechanisms' && m.v9EffectiveValue && typeof m.v9EffectiveValue === 'object') {
+      perFeatureRoles = {
+        h2hActive: Array.isArray(m.v9EffectiveValue.h2h_active_features) ? m.v9EffectiveValue.h2h_active_features : [],
+        teamGoalsAlphaActive: Array.isArray(m.v9EffectiveValue.team_goals_alpha_active) ? m.v9EffectiveValue.team_goals_alpha_active : [],
+        unusedLatent: Array.isArray(m.v9EffectiveValue.unused_in_v9_calculations) ? m.v9EffectiveValue.unused_in_v9_calculations : []
+      };
+    }
+    return {
+      presenceLabel: m.epistemic.featurePresent ? 'Présente' : 'Absente',
+      applicabilityLabel: m.epistemic.statsApplicable ? 'Applicable stats' : 'Non applicable stats',
+      usageLabel: m.epistemic.statsEffectivelyUsed ? 'Utilisée stats' : 'Non utilisée stats',
+      contributionLabel: contribMeta.label,
+      contributionShort: contribMeta.shortLabel,
+      contributionDetail: contribMeta.detail,
+      badgeClass: contribMeta.badgeClass,
+      perFeatureRoles
+    };
+  };
 
   const specs = [
     {
@@ -710,7 +767,25 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `FCR H=${fmt(m.transformedScore?.field_control_ratio_home, 3)} · Field Tilt L5 H=${fmt(m.rawOperands?.home_field_tilt_l5, 1)}% / A=${fmt(m.rawOperands?.away_field_tilt_l5, 1)}% · Touches Box L5 H=${fmt(m.rawOperands?.home_touches_opp_box_l5_wma_league, 1)} / A=${fmt(m.rawOperands?.away_touches_opp_box_l5_wma_league, 1)}`,
       buildStatContext: () =>
-        `Ctx SHOTS H=${fmt(getCtx('SHOTS', 'HOME'), 1)}/A=${fmt(getCtx('SHOTS', 'AWAY'), 1)} · CORNERS H=${fmt(getCtx('CORNERS', 'HOME'), 1)}/A=${fmt(getCtx('CORNERS', 'AWAY'), 1)} · Part terr. H=${fmt(fp.CORNERS?.orientations?.HOME?.arms?.territorial_share, 2)}`
+        `Ctx SHOTS H=${fmt(getCtx('SHOTS', 'HOME'), 1)}/A=${fmt(getCtx('SHOTS', 'AWAY'), 1)} · CORNERS H=${fmt(getCtx('CORNERS', 'HOME'), 1)}/A=${fmt(getCtx('CORNERS', 'AWAY'), 1)} · Part terr. H=${fmt(fp.CORNERS?.orientations?.HOME?.arms?.territorial_share, 2)}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Field Tilt L5', homeText: getPctDirect(m.rawOperands?.home_field_tilt_l5, 1), awayText: getPctDirect(m.rawOperands?.away_field_tilt_l5, 1), globalText: null, unit: '%' },
+          { label: 'Touches surface adv. L5', homeText: getUnit(m.rawOperands?.home_touches_opp_box_l5_wma_league, 1), awayText: getUnit(m.rawOperands?.away_touches_opp_box_l5_wma_league, 1), globalText: null, unit: 'touches/m' },
+          { label: 'Field Control Ratio (FCR)', homeText: getUnit(m.transformedScore?.field_control_ratio_home, 3), awayText: '—', globalText: null, unit: 'ratio [0–1]', note: 'Orienté HOME' }
+        ],
+        statContextIndicators: [
+          { label: 'Shots contextuels', homeText: getUnit(getCtx('SHOTS', 'HOME'), 1), awayText: getUnit(getCtx('SHOTS', 'AWAY'), 1), globalText: null, unit: 'tirs/m' },
+          { label: 'Corners contextuels', homeText: getUnit(getCtx('CORNERS', 'HOME'), 1), awayText: getUnit(getCtx('CORNERS', 'AWAY'), 1), globalText: null, unit: 'corners/m' },
+          {
+            label: 'Part territoriale Corners',
+            homeText: formatPctFromUnit(fp.CORNERS?.orientations?.HOME?.arms?.territorial_share, 1),
+            awayText: formatPctFromUnit(fp.CORNERS?.orientations?.AWAY?.arms?.territorial_share, 1),
+            globalText: null,
+            unit: '%'
+          }
+        ]
+      })
     },
     {
       mechanismId: 'pressing',
@@ -720,6 +795,21 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildStatContext: () => {
         const addRaw = byId.additional_tactical_and_l5_mechanisms?.rawOperands || {};
         return `Ctx THROWS H=${fmt(getCtx('THROWS', 'HOME'), 1)}/A=${fmt(getCtx('THROWS', 'AWAY'), 1)} · Dégagements H=${fmt(addRaw.home_clearances, 1)}/A=${fmt(addRaw.away_clearances, 1)}`;
+      },
+      buildStructured: m => {
+        const addRaw = byId.additional_tactical_and_l5_mechanisms?.rawOperands || {};
+        return {
+          mechanismIndicators: [
+            { label: 'PPDA L5', homeText: getUnit(m.rawOperands?.home_ppda_l5_wma_league, 2), awayText: getUnit(m.rawOperands?.away_ppda_l5_wma_league, 2), globalText: null, unit: 'passes/action', note: 'Plus bas = pressing plus haut' },
+            { label: 'Préc. passes concédée', homeText: getPctDirect(m.rawOperands?.home_opp_pass_accuracy_pct, 1), awayText: getPctDirect(m.rawOperands?.away_opp_pass_accuracy_pct, 1), globalText: null, unit: '%' },
+            { label: 'Multiplicateur Goals L4', homeText: fmtMult(m.effectiveHome), awayText: fmtMult(m.effectiveAway), globalText: null, unit: 'réf. 1.00', note: m.isNeutralized ? `Neutralisé (${m.neutralizations.join(', ')})` : 'Routage géo L4' }
+          ],
+          statContextIndicators: [
+            { label: 'Throws contextuels', homeText: getUnit(getCtx('THROWS', 'HOME'), 1), awayText: getUnit(getCtx('THROWS', 'AWAY'), 1), globalText: null, unit: 'touches/m' },
+            { label: 'Shots contextuels', homeText: getUnit(getCtx('SHOTS', 'HOME'), 1), awayText: getUnit(getCtx('SHOTS', 'AWAY'), 1), globalText: null, unit: 'tirs/m' },
+            { label: 'Dégagements', homeText: getUnit(addRaw.home_clearances, 1), awayText: getUnit(addRaw.away_clearances, 1), globalText: null, unit: 'dég./m' }
+          ]
+        };
       }
     },
     {
@@ -728,7 +818,25 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Wastefulness H=${fmt(m.transformedScore?.home_wastefulness_published, 3)} / A=${fmt(m.transformedScore?.away_wastefulness_published, 3)} · SOT drop H=${fmt(m.transformedScore?.home_4_factor_decomposition?.sot_drop_factor, 2)} / A=${fmt(m.transformedScore?.away_4_factor_decomposition?.sot_drop_factor, 2)}`,
       buildStatContext: () =>
-        `SOT régime H=${fp.SOT?.orientations?.HOME?.arms?.volume_carried_sot_md3?.sot_regime || 'N/D'} · A=${fp.SOT?.orientations?.AWAY?.arms?.volume_carried_sot_md3?.sot_regime || 'N/D'}`
+        `SOT régime H=${fp.SOT?.orientations?.HOME?.arms?.volume_carried_sot_md3?.sot_regime || 'N/D'} · A=${fp.SOT?.orientations?.AWAY?.arms?.volume_carried_sot_md3?.sot_regime || 'N/D'}`,
+      buildStructured: m => {
+        const hDec = m.transformedScore?.home_4_factor_decomposition || {};
+        const aDec = m.transformedScore?.away_4_factor_decomposition || {};
+        return {
+          mechanismIndicators: [
+            { label: 'Score gaspillage publié', homeText: getUnit(m.transformedScore?.home_wastefulness_published, 3), awayText: getUnit(m.transformedScore?.away_wastefulness_published, 3), globalText: null, unit: '[0–1]' },
+            { label: 'Facteur contrôle', homeText: getUnit(hDec.control_factor, 2), awayText: getUnit(aDec.control_factor, 2), globalText: null, unit: '[0–1]' },
+            { label: 'Facteur volume', homeText: getUnit(hDec.volume_factor, 2), awayText: getUnit(aDec.volume_factor, 2), globalText: null, unit: '[0–1]' },
+            { label: 'Facteur perte SOT', homeText: getUnit(hDec.sot_drop_factor, 2), awayText: getUnit(aDec.sot_drop_factor, 2), globalText: null, unit: '[0–1]' },
+            { label: 'Facteur déficit conv.', homeText: getUnit(hDec.conversion_deficit_factor, 2), awayText: getUnit(aDec.conversion_deficit_factor, 2), globalText: null, unit: '[0–1]' }
+          ],
+          statContextIndicators: [
+            { label: 'Précision SOT (C1)', homeText: formatPctFromUnit(fp.SOT?.orientations?.HOME?.arms?.C1_precision, 1), awayText: formatPctFromUnit(fp.SOT?.orientations?.AWAY?.arms?.C1_precision, 1), globalText: null, unit: '%' },
+            { label: 'Écart précision (C2−C0)', homeText: formatPpFromUnit(fp.SOT?.orientations?.HOME?.arms?.contextual_precision_gap, 1), awayText: formatPpFromUnit(fp.SOT?.orientations?.AWAY?.arms?.contextual_precision_gap, 1), globalText: null, unit: 'pp' },
+            { label: 'Régime SOT MD-3', homeText: formatSotRegimeShort('HOME'), awayText: formatSotRegimeShort('AWAY'), globalText: null, unit: '' }
+          ]
+        };
+      }
     },
     {
       mechanismId: 'defensive_shield',
@@ -736,7 +844,20 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Gap H−A=${fmt(m.transformedScore?.true_defensive_shield_gap_home_minus_away, 3)} · xGA H=${fmt(m.rawOperands?.home_xga, 2)} / A=${fmt(m.rawOperands?.away_xga, 2)} · L4 neutralisé (${m.neutralizations.join(', ') || 'non'})`,
       buildStatContext: () =>
-        `Concessions SHOTS subies H→A=${fmt(getConc('SHOTS', 'AWAY'), 1)} / A→H=${fmt(getConc('SHOTS', 'HOME'), 1)} · CORNERS H→A=${fmt(getConc('CORNERS', 'AWAY'), 1)} / A→H=${fmt(getConc('CORNERS', 'HOME'), 1)}`
+        `Concessions SHOTS subies H→A=${fmt(getConc('SHOTS', 'AWAY'), 1)} / A→H=${fmt(getConc('SHOTS', 'HOME'), 1)} · CORNERS H→A=${fmt(getConc('CORNERS', 'AWAY'), 1)} / A→H=${fmt(getConc('CORNERS', 'HOME'), 1)}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'xGA concédés / match', homeText: getUnit(m.rawOperands?.home_xga, 2), awayText: getUnit(m.rawOperands?.away_xga, 2), globalText: null, unit: 'xGA/m' },
+          { label: 'Buts concédés / match', homeText: getUnit(m.rawOperands?.home_goals_conceded, 2), awayText: getUnit(m.rawOperands?.away_goals_conceded, 2), globalText: null, unit: 'buts/m' },
+          { label: 'Arrêts / Clean sheets', homeText: `${getUnit(m.rawOperands?.home_saves, 1)} / ${m.rawOperands?.home_clean_sheets ?? '—'}`, awayText: `${getUnit(m.rawOperands?.away_saves, 1)} / ${m.rawOperands?.away_clean_sheets ?? '—'}`, globalText: null, unit: 'arr./m · CS' },
+          { label: 'Écart bouclier (H − A)', homeText: null, awayText: null, globalText: getUnit(m.transformedScore?.true_defensive_shield_gap_home_minus_away, 3), unit: 'gap H−A' }
+        ],
+        // STRICT MIRROR ATTRIBUTION: HOME's own conceded volume is orientations.AWAY.unified.opponent_concessions!
+        statContextIndicators: [
+          { label: 'Shots concédés par l’équipe', homeText: getUnit(getConc('SHOTS', 'AWAY'), 1), awayText: getUnit(getConc('SHOTS', 'HOME'), 1), globalText: null, unit: 'tirs/m', note: 'Attribution miroir (subis)' },
+          { label: 'Corners concédés par l’équipe', homeText: getUnit(getConc('CORNERS', 'AWAY'), 1), awayText: getUnit(getConc('CORNERS', 'HOME'), 1), globalText: null, unit: 'corners/m', note: 'Attribution miroir (subis)' }
+        ]
+      })
     },
     {
       mechanismId: 'passing_proficiency',
@@ -746,6 +867,19 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildStatContext: m => {
         const addTs = byId.additional_tactical_and_l5_mechanisms?.transformedScore || {};
         return `Possession H=${fmt(m.rawOperands?.home_possession_avg, 1)}% / A=${fmt(m.rawOperands?.away_possession_avg, 1)}% · Directness gap=${fmt(addTs.style_directness_gap, 3)}`;
+      },
+      buildStructured: m => {
+        const addTs = byId.additional_tactical_and_l5_mechanisms?.transformedScore || {};
+        return {
+          mechanismIndicators: [
+            { label: 'Précision passes', homeText: getPctDirect(m.rawOperands?.home_pass_accuracy_pct, 1), awayText: getPctDirect(m.rawOperands?.away_pass_accuracy_pct, 1), globalText: null, unit: '%' },
+            { label: 'Possession moyenne', homeText: getPctDirect(m.rawOperands?.home_possession_avg, 1), awayText: getPctDirect(m.rawOperands?.away_possession_avg, 1), globalText: null, unit: '%' },
+            { label: 'Écart maîtrise passes (H − A)', homeText: null, awayText: null, globalText: getUnit(m.transformedScore?.passing_proficiency_gap_home_minus_away, 3), unit: 'gap H−A' }
+          ],
+          statContextIndicators: [
+            { label: 'Écart verticalité (directness)', homeText: null, awayText: null, globalText: getUnit(addTs.style_directness_gap, 3), unit: 'gap H−A' }
+          ]
+        };
       }
     },
     {
@@ -754,7 +888,27 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Mult L4 H=${fmt(m.effectiveHome, 4)} / A=${fmt(m.effectiveAway, 4)} · Δz=${fmt(m.transformedScore?.delta_z_calculated, 2)}`,
       buildStatContext: () =>
-        `Justice z H=${fmt(cc.home?.justice_z_score, 2)} (${cc.home?.raw_justice_status || 'N/D'}) / A=${fmt(cc.away?.justice_z_score, 2)} (${cc.away?.raw_justice_status || 'N/D'})`
+        `Justice z H=${fmt(cc.home?.justice_z_score, 2)} (${cc.home?.raw_justice_status || 'N/D'}) / A=${fmt(cc.away?.justice_z_score, 2)} (${cc.away?.raw_justice_status || 'N/D'})`,
+      buildStructured: m => {
+        const hTrg = m.rawOperands?.home_trg || {};
+        const aTrg = m.rawOperands?.away_trg || {};
+        return {
+          mechanismIndicators: [
+            { label: 'Multiplicateur TRG (L4)', homeText: fmtMult(m.effectiveHome), awayText: fmtMult(m.effectiveAway), globalText: null, unit: 'réf. 1.00' },
+            { label: 'xG pour / contre (WMA L5)', homeText: `${getUnit(hTrg.wma_for, 2)} / ${getUnit(hTrg.wma_against, 2)}`, awayText: `${getUnit(aTrg.wma_for, 2)} / ${getUnit(aTrg.wma_against, 2)}`, globalText: null, unit: 'xG/m' },
+            { label: 'Écart Δz calculé', homeText: null, awayText: null, globalText: formatZScore(m.transformedScore?.delta_z_calculated, 2), unit: 'z' }
+          ],
+          statContextIndicators: [
+            {
+              label: 'Justice z-score (statut)',
+              homeText: isFiniteNum(cc.home?.justice_z_score) ? `${formatZScore(cc.home.justice_z_score, 2)} · ${formatContextStatusLabel(cc.home.raw_justice_status)}` : '—',
+              awayText: isFiniteNum(cc.away?.justice_z_score) ? `${formatZScore(cc.away.justice_z_score, 2)} · ${formatContextStatusLabel(cc.away.raw_justice_status)}` : '—',
+              globalText: null,
+              unit: 'z'
+            }
+          ]
+        };
+      }
     },
     {
       mechanismId: 'conversion_mismatch',
@@ -762,7 +916,17 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Mult L4 H=${fmt(m.effectiveHome, 4)} / A=${fmt(m.effectiveAway, 4)} · Eff. H=${fmt((m.transformedScore?.finishing_efficiency_home ?? NaN) * 100, 1)}% / A=${fmt((m.transformedScore?.finishing_efficiency_away ?? NaN) * 100, 1)}%`,
       buildStatContext: m =>
-        `Tirs bruts H=${fmt(m.rawOperands?.home_shots_total, 1)} (buts ${fmt(m.rawOperands?.home_goals_scored, 2)}) / A=${fmt(m.rawOperands?.away_shots_total, 1)} (buts ${fmt(m.rawOperands?.away_goals_scored, 2)})`
+        `Tirs bruts H=${fmt(m.rawOperands?.home_shots_total, 1)} (buts ${fmt(m.rawOperands?.home_goals_scored, 2)}) / A=${fmt(m.rawOperands?.away_shots_total, 1)} (buts ${fmt(m.rawOperands?.away_goals_scored, 2)})`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Efficacité finition (buts/tir)', homeText: formatPctFromUnit(m.transformedScore?.finishing_efficiency_home, 1), awayText: formatPctFromUnit(m.transformedScore?.finishing_efficiency_away, 1), globalText: null, unit: '%' },
+          { label: 'Multiplicateur Goals L4', homeText: fmtMult(m.effectiveHome), awayText: fmtMult(m.effectiveAway), globalText: null, unit: 'réf. 1.00' }
+        ],
+        statContextIndicators: [
+          { label: 'Tirs bruts / Buts marqués', homeText: `${getUnit(m.rawOperands?.home_shots_total, 1)} / ${getUnit(m.rawOperands?.home_goals_scored, 2)}`, awayText: `${getUnit(m.rawOperands?.away_shots_total, 1)} / ${getUnit(m.rawOperands?.away_goals_scored, 2)}`, globalText: null, unit: 'tirs · buts/m' },
+          { label: 'Shots contextuels', homeText: getUnit(getCtx('SHOTS', 'HOME'), 1), awayText: getUnit(getCtx('SHOTS', 'AWAY'), 1), globalText: null, unit: 'tirs/m' }
+        ]
+      })
     },
     {
       mechanismId: 'set_piece_mismatch',
@@ -770,7 +934,17 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Mult L4 H=${fmt(m.effectiveHome, 4)} / A=${fmt(m.effectiveAway, 4)} · xG SP H=${fmt(m.rawOperands?.home_xg_set_play, 2)} / A=${fmt(m.rawOperands?.away_xg_set_play, 2)}`,
       buildStatContext: () =>
-        `CORNERS Ctx H=${fmt(getCtx('CORNERS', 'HOME'), 1)} / A=${fmt(getCtx('CORNERS', 'AWAY'), 1)} · Total publié=${fmt(ss3gMatch.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.published_lambda, 2)}`
+        `CORNERS Ctx H=${fmt(getCtx('CORNERS', 'HOME'), 1)} / A=${fmt(getCtx('CORNERS', 'AWAY'), 1)} · Total publié=${fmt(ss3gMatch.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.published_lambda, 2)}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'xG coups de pied arrêtés', homeText: getUnit(m.rawOperands?.home_xg_set_play, 2), awayText: getUnit(m.rawOperands?.away_xg_set_play, 2), globalText: null, unit: 'xG/m' },
+          { label: 'Multiplicateur Goals L4', homeText: fmtMult(m.effectiveHome), awayText: fmtMult(m.effectiveAway), globalText: null, unit: 'réf. 1.00', note: '≡ Free Kicks (Calibration)' }
+        ],
+        statContextIndicators: [
+          { label: 'Corners contextuels', homeText: getUnit(getCtx('CORNERS', 'HOME'), 1), awayText: getUnit(getCtx('CORNERS', 'AWAY'), 1), globalText: null, unit: 'corners/m' },
+          { label: 'Total Corners publié (λ)', homeText: null, awayText: null, globalText: getUnit(ss3gMatch.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.published_lambda, 2), unit: 'corners/m' }
+        ]
+      })
     },
     {
       mechanismId: 'home_fortress',
@@ -778,7 +952,18 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Prior L4 HOME=${fmt(m.effectiveHome, 4)} (AWAY: N/A exclusivement HOME) · PPG H=${fmt(m.rawOperands?.home_ppg_home, 2)} vs Ext=${fmt(m.rawOperands?.home_ppg_away, 2)}`,
       buildStatContext: () =>
-        `Dominance contextuelle SHOTS=${fp.SHOTS?.GLOBAL?.dominant_contextual_side || 'N/D'} · CORNERS=${fp.CORNERS?.GLOBAL?.dominant_contextual_side || 'N/D'} · Pattern=${dna.resultant_match_structure?.domination_pattern || 'N/D'}`
+        `Dominance contextuelle SHOTS=${fp.SHOTS?.GLOBAL?.dominant_contextual_side || 'N/D'} · CORNERS=${fp.CORNERS?.GLOBAL?.dominant_contextual_side || 'N/D'} · Pattern=${dna.resultant_match_structure?.domination_pattern || 'N/D'}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Prior domicile (L4)', homeText: fmtMult(m.effectiveHome), awayText: 'N/A (HOME seul.)', globalText: null, unit: 'réf. 1.00' },
+          { label: 'PPG équipe HOME (Dom / Ext)', homeText: `${getUnit(m.rawOperands?.home_ppg_home, 2)} / ${getUnit(m.rawOperands?.home_ppg_away, 2)}`, awayText: 'N/A (HOME seul.)', globalText: null, unit: 'pts/m' },
+          { label: 'Avantage domicile ligue', homeText: null, awayText: null, globalText: getUnit(m.rawOperands?.league_home_advantage, 3), unit: 'ratio' }
+        ],
+        statContextIndicators: [
+          { label: 'Dominance contextuelle', homeText: null, awayText: null, globalText: `SHOTS: ${fp.SHOTS?.GLOBAL?.dominant_contextual_side || '—'} · CORNERS: ${fp.CORNERS?.GLOBAL?.dominant_contextual_side || '—'}`, unit: '' },
+          { label: 'Pattern global', homeText: null, awayText: null, globalText: dna.resultant_match_structure?.domination_pattern || '—', unit: '' }
+        ]
+      })
     },
     {
       mechanismId: 'match_openness',
@@ -786,7 +971,24 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Index=${fmt(m.transformedScore?.match_openness_index, 2)} · z=${fmt(m.transformedScore?.match_openness_z_score, 2)} · Kill-Switch=${m.v9EffectiveValue?.kill_switch_active ? 'ACTIF' : 'INACTIF'}`,
       buildStatContext: () =>
-        `Bilatéral >réf : [${(ss3gMatch.cross_market_signature?.global_bilateral_above_reference_families || []).join(', ') || 'aucun'}] · <réf : [${(ss3gMatch.cross_market_signature?.global_bilateral_below_reference_families || []).join(', ') || 'aucun'}]`
+        `Bilatéral >réf : [${(ss3gMatch.cross_market_signature?.global_bilateral_above_reference_families || []).join(', ') || 'aucun'}] · <réf : [${(ss3gMatch.cross_market_signature?.global_bilateral_below_reference_families || []).join(', ') || 'aucun'}]`,
+      buildStructured: m => {
+        const cornersProducer = ss3gMatch.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.effective_producer || '—';
+        const above = (ss3gMatch.cross_market_signature?.global_bilateral_above_reference_families || []).join(', ') || 'aucun';
+        const below = (ss3gMatch.cross_market_signature?.global_bilateral_below_reference_families || []).join(', ') || 'aucun';
+        return {
+          mechanismIndicators: [
+            { label: 'xG pour (composante)', homeText: getUnit(m.rawOperands?.home_xg_for, 2), awayText: getUnit(m.rawOperands?.away_xg_for, 2), globalText: null, unit: 'xG/m' },
+            { label: 'Indice d’ouverture / z-score', homeText: null, awayText: null, globalText: `${getUnit(m.transformedScore?.match_openness_index, 2)} · ${formatZScore(m.transformedScore?.match_openness_z_score, 2)}`, unit: 'indice · z' },
+            { label: 'Kill-Switch', homeText: null, awayText: null, globalText: m.v9EffectiveValue?.kill_switch_active ? 'ACTIF' : 'Inactif', unit: '' }
+          ],
+          statContextIndicators: [
+            { label: 'Bilatéral > réf.', homeText: null, awayText: null, globalText: above, unit: '' },
+            { label: 'Bilatéral < réf.', homeText: null, awayText: null, globalText: below, unit: '' },
+            { label: 'Producteur Corners Total', homeText: null, awayText: null, globalText: cornersProducer === 'FE001_PUBLISHED' ? 'FE-001 publié (ouverture active)' : cornersProducer, unit: '' }
+          ]
+        };
+      }
     },
     {
       mechanismId: 'xpoints_trajectory',
@@ -794,7 +996,16 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Mult L4 H=${fmt(m.effectiveHome, 4)} / A=${fmt(m.effectiveAway, 4)} · Slope H=${fmt(m.rawOperands?.home_xpts_slope_l1, 3)} / A=${fmt(m.rawOperands?.away_xpts_slope_l1, 3)}`,
       buildStatContext: () =>
-        `Forme L5 pts H=${cc.home?.form_last_5_pts ?? 'N/D'} (${cc.home?.raw_momentum_status || 'N/D'}) / A=${cc.away?.form_last_5_pts ?? 'N/D'} (${cc.away?.raw_momentum_status || 'N/D'})`
+        `Forme L5 pts H=${cc.home?.form_last_5_pts ?? 'N/D'} (${cc.home?.raw_momentum_status || 'N/D'}) / A=${cc.away?.form_last_5_pts ?? 'N/D'} (${cc.away?.raw_momentum_status || 'N/D'})`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Multiplicateur Goals L4', homeText: fmtMult(m.effectiveHome), awayText: fmtMult(m.effectiveAway), globalText: null, unit: 'réf. 1.00' },
+          { label: 'Pente xPoints (L1)', homeText: getUnit(m.rawOperands?.home_xpts_slope_l1, 3), awayText: getUnit(m.rawOperands?.away_xpts_slope_l1, 3), globalText: null, unit: 'xPts/m' }
+        ],
+        statContextIndicators: [
+          { label: 'Points L5 (Momentum)', homeText: cc.home?.form_last_5_pts != null ? `${cc.home.form_last_5_pts} pts · ${formatContextStatusLabel(cc.home.raw_momentum_status)}` : '—', awayText: cc.away?.form_last_5_pts != null ? `${cc.away.form_last_5_pts} pts · ${formatContextStatusLabel(cc.away.raw_momentum_status)}` : '—', globalText: null, unit: 'pts/5m' }
+        ]
+      })
     },
     {
       mechanismId: 'elo_and_opponent_quality',
@@ -802,33 +1013,132 @@ export function buildMechanismInteractions(ss3gMatch, coreMatch = null) {
       buildObservation: m =>
         `Elo H=${fmt(m.rawOperands?.home_elo, 0)} / A=${fmt(m.rawOperands?.away_elo, 0)} (Δ=${fmt(m.transformedScore?.elo_diff_home_minus_away, 1)}) · Opp Elo L5 H=${fmt(m.rawOperands?.home_opp_elo_l5, 0)} / A=${fmt(m.rawOperands?.away_opp_elo_l5, 0)}`,
       buildStatContext: () =>
-        `MD-7 no_arbitrary_elo_correction_applied=${String(dna.team_contextual_regime?.HOME?.statistical_acceleration_and_schedule_md7?.no_arbitrary_elo_correction_applied ?? true)}`
+        `MD-7 no_arbitrary_elo_correction_applied=${String(dna.team_contextual_regime?.HOME?.statistical_acceleration_and_schedule_md7?.no_arbitrary_elo_correction_applied ?? true)}`,
+      buildStructured: m => {
+        const noCorr = dna.team_contextual_regime?.HOME?.statistical_acceleration_and_schedule_md7?.no_arbitrary_elo_correction_applied ?? true;
+        return {
+          mechanismIndicators: [
+            { label: 'Elo pré-match', homeText: getUnit(m.rawOperands?.home_elo, 0), awayText: getUnit(m.rawOperands?.away_elo, 0), globalText: null, unit: 'pts Elo' },
+            { label: 'Elo moyen adversaires L5', homeText: getUnit(m.rawOperands?.home_opp_elo_l5, 0), awayText: getUnit(m.rawOperands?.away_opp_elo_l5, 0), globalText: null, unit: 'pts Elo' },
+            { label: 'Écart Elo (H − A)', homeText: null, awayText: null, globalText: getUnit(m.transformedScore?.elo_diff_home_minus_away, 1), unit: 'pts Elo' }
+          ],
+          statContextIndicators: [
+            { label: 'Correction Elo sur stats (MD-7)', homeText: null, awayText: null, globalText: noCorr ? 'Aucune correction Elo arbitraire appliquée' : 'Correction signalée', unit: '' }
+          ]
+        };
+      }
     }
   ];
 
-  const rows = specs
-    .map(sp => {
-      const m = byId[sp.mechanismId];
-      if (!m) return null;
-      const sharedClusters = DEPENDENCY_CLUSTERS.filter(c => c.mechanisms.includes(sp.mechanismId));
-      return {
-        mechanismId: sp.mechanismId,
-        targets: sp.targets,
-        observation: sp.buildObservation(m),
-        statContext: sp.buildStatContext(m),
-        mechanicalRole: m.mechanicalRole,
-        statsRoleState: m.statsRoleState,
-        epistemic: m.epistemic,
-        dependencies: m.dependencies,
-        sharedClusterIds: sharedClusters.map(c => c.id),
-        statisticalUtilityHypothesis: m.statisticalUtilityHypothesis
-      };
-    })
-    .filter(Boolean);
+  const supplementarySpecs = [
+    {
+      mechanismId: 'justice_and_momentum',
+      targets: ['xPoints Justice', 'Momentum L5', 'Tension 1X2'],
+      buildObservation: m =>
+        `Justice z H=${fmt(cc.home?.justice_z_score, 2)} / A=${fmt(cc.away?.justice_z_score, 2)} · Momentum H=${fmt(cc.home?.momentum_score, 2)} / A=${fmt(cc.away?.momentum_score, 2)}`,
+      buildStatContext: () =>
+        `Combo H=${cc.home?.canonical_15_combo || 'N/D'} / A=${cc.away?.canonical_15_combo || 'N/D'}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Statut Justice × Momentum', homeText: cc.home?.canonical_15_combo || '—', awayText: cc.away?.canonical_15_combo || '—', globalText: null, unit: '' },
+          { label: 'Justice z-score', homeText: formatZScore(cc.home?.justice_z_score, 2), awayText: formatZScore(cc.away?.justice_z_score, 2), globalText: null, unit: 'z' },
+          { label: 'Écart points (Justice gap)', homeText: isFiniteNum(cc.home?.justice_gap) ? `${cc.home.justice_gap > 0 ? '+' : ''}${cc.home.justice_gap.toFixed(2)}` : '—', awayText: isFiniteNum(cc.away?.justice_gap) ? `${cc.away.justice_gap > 0 ? '+' : ''}${cc.away.justice_gap.toFixed(2)}` : '—', globalText: null, unit: 'pts' },
+          { label: 'Score Momentum / Points L5', homeText: `${getUnit(cc.home?.momentum_score, 2)} (${cc.home?.form_last_5_pts ?? '—'} pts)`, awayText: `${getUnit(cc.away?.momentum_score, 2)} (${cc.away?.form_last_5_pts ?? '—'} pts)`, globalText: null, unit: 'score · pts' }
+        ],
+        statContextIndicators: [
+          { label: 'Tension nette brute / amortie', homeText: null, awayText: null, globalText: `${getUnit(m.transformedScore?.net_justice_tension_raw, 2)} / ${getUnit(m.transformedScore?.net_justice_tension_v9_damped, 3)}`, unit: '' },
+          { label: 'Impact tension 1X2 (clippé)', homeText: null, awayText: null, globalText: getUnit(m.transformedScore?.net_justice_tension_v9_clipped, 5), unit: '' }
+        ]
+      })
+    },
+    {
+      mechanismId: 'additional_tactical_and_l5_mechanisms',
+      targets: ['Couplage SHOTS/SOT', 'Duels H2H', 'Activité défensive'],
+      buildObservation: m =>
+        `Shot log-gap=${fmt(m.transformedScore?.shot_volume_dominance_log_gap, 3)} · SOT log-gap=${fmt(m.transformedScore?.shots_on_target_log_gap, 3)} · Corner ratio=${fmt(m.transformedScore?.corner_control_ratio, 3)}`,
+      buildStatContext: () =>
+        `SOT couplé H=${fmt(fp.SOT?.orientations?.HOME?.unified?.coupled_expected_sot, 2)} / A=${fmt(fp.SOT?.orientations?.AWAY?.unified?.coupled_expected_sot, 2)}`,
+      buildStructured: m => ({
+        mechanismIndicators: [
+          { label: 'Dégagements', homeText: getUnit(m.rawOperands?.home_clearances, 1), awayText: getUnit(m.rawOperands?.away_clearances, 1), globalText: null, unit: 'dég./m' },
+          { label: 'Tacles / Interceptions', homeText: `${getUnit(m.rawOperands?.home_tackles, 1)} / ${getUnit(m.rawOperands?.home_interceptions, 1)}`, awayText: `${getUnit(m.rawOperands?.away_tackles, 1)} / ${getUnit(m.rawOperands?.away_interceptions, 1)}`, globalText: null, unit: 'act./m' },
+          { label: 'Précision centres', homeText: getPctDirect(m.rawOperands?.home_cross_accuracy_pct, 1), awayText: getPctDirect(m.rawOperands?.away_cross_accuracy_pct, 1), globalText: null, unit: '%' },
+          { label: 'Log-gap Shots / SOT (H2H)', homeText: null, awayText: null, globalText: `${getUnit(m.transformedScore?.shot_volume_dominance_log_gap, 3)} / ${getUnit(m.transformedScore?.shots_on_target_log_gap, 3)}`, unit: 'log-gap' },
+          { label: 'Corner control ratio (H2H)', homeText: null, awayText: null, globalText: getUnit(m.transformedScore?.corner_control_ratio, 3), unit: 'ratio [0–1]' }
+        ],
+        statContextIndicators: [
+          { label: 'SOT couplés attendus (MD-3)', homeText: getUnit(fp.SOT?.orientations?.HOME?.unified?.coupled_expected_sot, 2), awayText: getUnit(fp.SOT?.orientations?.AWAY?.unified?.coupled_expected_sot, 2), globalText: null, unit: 'sot/m' },
+          { label: 'Régime SOT MD-3', homeText: formatSotRegimeShort('HOME'), awayText: formatSotRegimeShort('AWAY'), globalText: null, unit: '' }
+        ]
+      })
+    }
+  ];
+
+  const materializeRow = sp => {
+    const m = byId[sp.mechanismId];
+    if (!m) return null;
+    const sharedClusters = DEPENDENCY_CLUSTERS.filter(c => c.mechanisms.includes(sp.mechanismId));
+    const structuredBody = sp.buildStructured(m);
+    return {
+      mechanismId: sp.mechanismId,
+      targets: sp.targets,
+      observation: sp.buildObservation(m),
+      statContext: sp.buildStatContext(m),
+      mechanicalRole: m.mechanicalRole,
+      statsRoleState: m.statsRoleState,
+      epistemic: m.epistemic,
+      dependencies: m.dependencies,
+      neutralizations: m.neutralizations || [],
+      sharedClusterIds: sharedClusters.map(c => c.id),
+      statisticalUtilityHypothesis: m.statisticalUtilityHypothesis,
+      structured: {
+        ...structuredBody,
+        roleSummary: makeRoleSummary(m)
+      }
+    };
+  };
+
+  const rows = specs.map(materializeRow).filter(Boolean);
+  const supplementaryRows = supplementarySpecs.map(materializeRow).filter(Boolean);
+  const allRows = [...rows, ...supplementaryRows];
+  const byRowId = new Map(allRows.map(r => [r.mechanismId, r]));
+
+  const thematicBlocks = [
+    {
+      id: 'control_pressing',
+      code: 'A',
+      title: 'Contrôle territorial, Pressing & Circulation',
+      mechanismIds: ['territorial_control', 'pressing', 'passing_proficiency']
+    },
+    {
+      id: 'efficiency_coupling',
+      code: 'B',
+      title: 'Efficacité offensive & Couplage SHOTS / SOT',
+      mechanismIds: ['wastefulness', 'conversion_mismatch', 'additional_tactical_and_l5_mechanisms']
+    },
+    {
+      id: 'defense_openness',
+      code: 'C',
+      title: 'Structure défensive, Domicile & Ouverture',
+      mechanismIds: ['defensive_shield', 'home_fortress', 'set_piece_mismatch', 'match_openness']
+    },
+    {
+      id: 'context_schedule',
+      code: 'D',
+      title: 'Dynamique contextuelle & Calendrier',
+      mechanismIds: ['justice_and_momentum', 'trg_quality', 'xpoints_trajectory', 'elo_and_opponent_quality']
+    }
+  ].map(blk => ({
+    ...blk,
+    rows: blk.mechanismIds.map(id => byRowId.get(id)).filter(Boolean)
+  }));
 
   return {
     available: true,
     rows,
+    supplementaryRows,
+    allRows,
+    thematicBlocks,
     dependencyClusters: DEPENDENCY_CLUSTERS,
     dependencyClustersGuard: DEPENDENCY_CLUSTERS_GUARD,
     epistemicGuard:
@@ -2088,17 +2398,93 @@ export function buildSeriesVsV9Comparison(seriesV9State, ss3gMatch = null, optio
  * Restitutes native & enriched signals with constitutive elements, operands, dependencies, contradictions,
  * limits, and Slice 1 -> Slice 2A continuity. Never presents L2 as validated; computes L3 count dynamically.
  */
+function classifySignalArchetype(signalId, origin) {
+  const id = String(signalId || '');
+  if (origin === 'LEGACY_ENRICHED' || id.startsWith('SS3G_HIST_')) return 'M7_LEGACY_ENRICHED';
+  if (/^SS3G_STAT_(SHOTS|CORNERS|THROWS)_(HOME|AWAY)$/.test(id)) return 'M1_TEAM_VOLUME';
+  if (/^SS3G_STAT_SOT_(HOME|AWAY)$/.test(id)) return 'M2_SOT_COUPLED';
+  if (/^SS3G_STAT_(SHOTS|SOT|CORNERS|THROWS)_GLOBAL$/.test(id)) return 'M3_GLOBAL_STAT';
+  if (/^SS3G_CROSS_(MULTIFAMILY_EXPANSION|CONCENTRATED_EXPANSION|OPPONENT_SUPPRESSION)_(HOME|AWAY)$/.test(id)) {
+    return 'M4_CROSS_TEAM_EXP_SUPP';
+  }
+  if (id.startsWith('SS3G_CROSS_DIVERGENCE_')) return 'M5_CROSS_DIVERGENCE';
+  if (
+    /^SS3G_CROSS_(HOMOGENEOUS_DOMINANCE|CROSSED_DOMINANCE|BILATERAL_EXPANSION|LOW_GENERAL_ACTIVITY|CLOSED_GAME_EXPANSION)$/.test(id)
+  ) {
+    return 'M6_CROSS_GLOBAL';
+  }
+  return 'M_FALLBACK_UNKNOWN';
+}
+
+function inferSignalFamilies(signalId, legacyFlagBinding, sm, exprs) {
+  const fams = new Set();
+  const id = String(signalId || '');
+  const leg = String(legacyFlagBinding || '');
+
+  const statMatch = id.match(/^SS3G_STAT_(SHOTS|SOT|CORNERS|THROWS)_/);
+  if (statMatch) fams.add(statMatch[1]);
+
+  if (leg === 'O15_ELITE' || id === 'SS3G_HIST_O15_ELITE_CARD') fams.add('GOALS');
+  if (leg === 'O_SHOTS_ELITE' || id === 'SS3G_HIST_SHOTS_ELITE') fams.add('SHOTS');
+  if (leg === 'O_CORNERS_ELITE' || id === 'SS3G_HIST_CORNERS_ELITE') fams.add('CORNERS');
+  if (leg === 'U25_STERILE_DOMINATION' || id === 'SS3G_HIST_STERILE_DOMINATION') {
+    fams.add('GOALS');
+  }
+
+  for (const key of ['expanding_families', 'suppressed_families', 'deep_tail_families_p85', 'families']) {
+    if (Array.isArray(sm?.[key])) {
+      for (const f of sm[key]) {
+        if (SS3G_FAMILIES.includes(f)) fams.add(f);
+      }
+    }
+  }
+  if (Array.isArray(sm?.expanding_side_families)) {
+    for (const pair of sm.expanding_side_families) {
+      const fam = String(pair).split(':')[1];
+      if (SS3G_FAMILIES.includes(fam)) fams.add(fam);
+    }
+  }
+  for (const k of ['shots', 'sot', 'corners', 'throws']) {
+    if (sm?.[k] && typeof sm[k] === 'object') fams.add(k.toUpperCase());
+  }
+  if (Array.isArray(exprs)) {
+    for (const ex of exprs) {
+      if (ex?.family && (SS3G_FAMILIES.includes(ex.family) || ex.family === 'GOALS')) {
+        fams.add(ex.family);
+      }
+    }
+  }
+  const ordered = ['GOALS', 'SHOTS', 'SOT', 'CORNERS', 'THROWS'].filter(f => fams.has(f));
+  return ordered;
+}
+
 export function buildSuperSignalInspector(ss3gMatch) {
+  const cleanGuard =
+    'Les candidats L2 restent des structures exploratoires non validées prospectivement. Les compteurs L0–L3 et états d’activation sont calculés dynamiquement depuis les artefacts du match.';
   if (!ss3gMatch) {
     return {
       available: false,
       signals: [],
       gateL0OrInsufficient: [],
+      scopeCoverageMatrix: [],
       categoryCounts: {},
+      summaryBreakdown: {
+        activeTotal: 0,
+        activeLegacy: 0,
+        activeSingleL2: 0,
+        activeCrossL2: 0,
+        activeL3: 0,
+        nonActiveL1: 0,
+        nearMiss: 0,
+        nonActiveOther: 0,
+        evaluatedScopesTotal: 0,
+        l0Scopes: 0,
+        insufficientScopes: 0,
+        unavailableScopes: 0
+      },
       nativeParity: {},
       continuity: null,
-      guard:
-        'L2 est un candidat exploratoire non validé scientifiquement. L3 est calculé dynamiquement depuis le bundle (jamais codé en dur).'
+      guard: cleanGuard
     };
   }
 
@@ -2107,11 +2493,14 @@ export function buildSuperSignalInspector(ss3gMatch) {
   const fda = ss3gMatch.family_depth_arbitration || {};
   const nativeParity = ss3gMatch.native_super_signals_parity || {};
   const nativeBeforeCensor = ss3gMatch.native_super_signals_before_censor || {};
+  const cmsOri = ss3gMatch.cross_market_signature?.orientations || {};
+  const fpAll = ss3gMatch.family_primitives || {};
 
   const signals = enriched.map((sig, idx) => {
     const idObj = sig.identity || {};
     const ori = sig.orientation || {};
     const inten = sig.intensity || {};
+    const sm = sig.structural_mechanisms || {};
     const exprs = Array.isArray(sig.statistical_expressions) ? sig.statistical_expressions : [];
     const domains = Array.isArray(sig.distinct_family_domains) ? sig.distinct_family_domains : [];
     const guards = Array.isArray(sig.dependency_guards) ? sig.dependency_guards : [];
@@ -2121,6 +2510,7 @@ export function buildSuperSignalInspector(ss3gMatch) {
     const linkedContradictions = [];
     const favorableFactors = [];
     const unfavorableFactors = [];
+    const materialLimits = [];
 
     for (const expr of exprs) {
       if (expr.rationale) favorableFactors.push(`${expr.family} ${expr.side || ori.scope} (${expr.direction}) : ${expr.rationale}`);
@@ -2135,23 +2525,85 @@ export function buildSuperSignalInspector(ss3gMatch) {
             linkedContradictions.push(`Contradiction mécanique 5B (${expr.family} ${expr.side} ${dirKey}) : lignes ${dSide[dirKey].comparator_5b_experimental.material_contradiction_lines.join(', ')}`);
           }
           if (dirKey && dSide[dirKey]?.comparator_5a_fragilized?.length > 0) {
-            unfavorableFactors.push(`5A fragilisé (${expr.family} ${expr.side} ${dirKey}) sur ${dSide[dirKey].comparator_5a_fragilized.length} ligne(s)`);
+            const msg = `5A fragilisé (${expr.family} ${expr.side} ${dirKey}) sur ${dSide[dirKey].comparator_5a_fragilized.length} ligne(s)`;
+            unfavorableFactors.push(msg);
+            materialLimits.push(msg);
           }
         }
       }
     }
 
     if (guards.includes('SHOTS_AND_SOT_COUPLED_NOT_INDEPENDENT')) {
-      unfavorableFactors.push('Dépendance SHOTS/SOT : ne pas compter comme deux preuves indépendantes.');
+      const msg = 'Dépendance SHOTS/SOT : ne pas compter comme deux preuves indépendantes.';
+      unfavorableFactors.push(msg);
+      materialLimits.push(msg);
+    }
+    if (guards.includes('DISTINCT_DOMAINS_NOT_PROVEN_STATISTICALLY_INDEPENDENT')) {
+      materialLimits.push('Les domaines distincts ne sont pas prouvés statistiquement indépendants.');
+    }
+    if (sm.non_automatic_under_guard) {
+      materialLimits.push('Sterile Domination n’est pas un signal Under 2.5 Goals automatique (solidité défensive et ouverture sont orthogonales).');
+    }
+    if (sm.non_automatic_handicap_guard) {
+      materialLimits.push('Annihilation est une porte d’entrée structurelle, pas une admission automatique H -2.5.');
+    }
+    if (sm.sot_caution) {
+      materialLimits.push('Déficit de précision SOT ≠ Under automatique ; un SOT couplé élevé n’est pas un veto universel contre une suppression.');
+    }
+    if (sm.slice_2_note) {
+      materialLimits.push('Spécialisation Goals approfondie (O2.5 / O3.5 / Team Goals Alpha) différée.');
     }
     if (sig.graduation_level === 'L2_CANDIDATE_SUPER_SIGNAL') {
       unfavorableFactors.push('Candidat L2 non validé scientifiquement (prospective EVAL-001 requise).');
     }
 
+    const signalId = idObj.signal_id || 'UNKNOWN';
+    const origin = idObj.signal_origin || 'UNKNOWN';
+    const archetype = classifySignalArchetype(signalId, origin);
+    const families = inferSignalFamilies(signalId, idObj.legacy_flag_binding, sm, exprs);
+    const primaryFamily = families.length === 1 ? families[0] : (signalId.match(/^SS3G_STAT_(SHOTS|SOT|CORNERS|THROWS)_/)?.[1] || (families.length > 0 ? 'MULTI' : 'UNKNOWN'));
+
+    // Read-only contextual enrichment for M4 (cross-team family metrics) and M6 (bilateral global metrics) — zero recalculation
+    const enrichedContext = {};
+    if (archetype === 'M4_CROSS_TEAM_EXP_SUPP' && (ori.scope === 'HOME' || ori.scope === 'AWAY')) {
+      const sideMap = cmsOri[ori.scope] || {};
+      const allFams = new Set([
+        ...(Array.isArray(sm.expanding_families) ? sm.expanding_families : []),
+        ...(Array.isArray(sm.suppressed_families) ? sm.suppressed_families : []),
+        ...(Array.isArray(sm.simultaneous_suppressed_families) ? sm.simultaneous_suppressed_families : []),
+        ...(Array.isArray(sm.deep_tail_families_p85) ? sm.deep_tail_families_p85 : [])
+      ]);
+      const familyMetrics = {};
+      for (const fam of allFams) {
+        if (sideMap[fam]) {
+          familyMetrics[fam] = sideMap[fam];
+        }
+      }
+      enrichedContext.familyMetrics = familyMetrics;
+    } else if (archetype === 'M6_CROSS_GLOBAL' && Array.isArray(sm.families)) {
+      const globalMetrics = {};
+      for (const fam of sm.families) {
+        const g = fpAll[fam]?.GLOBAL;
+        if (g) {
+          globalMetrics[fam] = {
+            totalContextual: g.total_contextual_count ?? g.total_contextual_index ?? null,
+            totalOverReference: g.total_over_reference ?? null,
+            pairedReferenceRank: g.paired_reference_rank ?? null,
+            dominantSide: g.dominant_contextual_side ?? null
+          };
+        }
+      }
+      enrichedContext.globalMetrics = globalMetrics;
+    }
+
     return {
-      key: `${idObj.signal_id || 'SIG'}_${ori.scope || idx}_${idx}`,
-      signalId: idObj.signal_id || 'UNKNOWN',
-      origin: idObj.signal_origin || 'UNKNOWN',
+      key: `${signalId}_${ori.scope || idx}_${idx}`,
+      signalId,
+      displayLabel: getSieSignalDisplayLabel(signalId, idObj.legacy_flag_binding),
+      archetype,
+      families,
+      primaryFamily,
+      origin,
       activationState: idObj.activation_state || 'UNKNOWN',
       active: Boolean(idObj.active),
       isNearMiss: idObj.activation_state === 'NEAR_MISS_WITNESS',
@@ -2177,61 +2629,104 @@ export function buildSuperSignalInspector(ss3gMatch) {
         rarityThresholdStatus: inten.rarity_threshold_status || '',
         estimatorDisagreementNote: inten.estimator_disagreement_note || ''
       },
-      structuralMechanisms: sig.structural_mechanisms || {},
+      structuralMechanisms: sm,
+      enrichedContext,
       statisticalExpressions: exprs,
       distinctFamilyDomains: domains,
       dependencyGuards: guards,
       contextualInteractionHypotheses: hyps,
       slice1BaselineActive: Boolean(sig.slice_1_baseline_active),
-      linkedContradictions,
+      linkedContradictions: [...new Set(linkedContradictions)],
       favorableFactors,
-      unfavorableFactors
+      unfavorableFactors,
+      materialLimits: [...new Set(materialLimits)]
     };
   });
 
-  // Also expose L0 and INSUFFICIENT_EVIDENCE scopes from signal_gate_audit so every graduation category is observable
+  // Full 4 families × 3 scopes matrix — NEVER assigns L0_ORDINARY to an absent scope!
   const gateL0OrInsufficient = [];
-  for (const fam of SS3G_FAMILIES) {
+  const scopeCoverageMatrix = SS3G_FAMILIES.map(fam => {
+    const scopes = {};
     for (const scope of ['HOME', 'AWAY', 'GLOBAL']) {
       const entry = sga.families?.[fam]?.[scope];
-      if (!entry) continue;
-      if (entry.graduation_level === 'L0_ORDINARY' || entry.graduation_level === 'INSUFFICIENT_EVIDENCE') {
-        gateL0OrInsufficient.push({
-          id: `${fam}_${scope}`,
+      if (!entry) {
+        scopes[scope] = {
           family: fam,
           scope,
-          graduationLevel: entry.graduation_level,
-          mechanismTag: entry.mechanism_tag || '—',
-          rank: entry.empirical_rank ?? entry.coupled_empirical_rank ?? entry.paired_reference_rank ?? null,
-          rationale: entry.rationale || entry.reason || '—'
-        });
+          available: false,
+          graduationLevel: 'UNAVAILABLE',
+          mechanismTag: null,
+          rank: null,
+          rationale: 'Non évalué dans signal_gate_audit'
+        };
+      } else {
+        const rank = entry.empirical_rank ?? entry.coupled_empirical_rank ?? entry.paired_reference_rank ?? null;
+        const cell = {
+          family: fam,
+          scope,
+          available: true,
+          graduationLevel: entry.graduation_level || 'UNAVAILABLE',
+          mechanismTag: entry.mechanism_tag || null,
+          rank: isFiniteNum(rank) ? rank : null,
+          rationale: entry.rationale || entry.reason || null
+        };
+        scopes[scope] = cell;
+        if (cell.graduationLevel === 'L0_ORDINARY' || cell.graduationLevel === 'INSUFFICIENT_EVIDENCE') {
+          gateL0OrInsufficient.push({
+            id: `${fam}_${scope}`,
+            family: fam,
+            scope,
+            graduationLevel: cell.graduationLevel,
+            mechanismTag: cell.mechanismTag || '—',
+            rank: cell.rank,
+            rationale: cell.rationale || '—'
+          });
+        }
       }
     }
-  }
+    return { family: fam, scopes };
+  });
 
-  // Compute all real categories dynamically from actual data (NEVER hardcoding L3=0!)
+  const allScopeCells = scopeCoverageMatrix.flatMap(row => Object.values(row.scopes));
+  const summaryBreakdown = {
+    activeTotal: signals.filter(s => s.active).length,
+    activeLegacy: signals.filter(s => s.active && s.origin === 'LEGACY_ENRICHED').length,
+    activeSingleL2: signals.filter(s => s.active && s.origin === 'STATISTICAL_CANDIDATE' && s.graduationLevel === 'L2_CANDIDATE_SUPER_SIGNAL').length,
+    activeCrossL2: signals.filter(s => s.active && s.origin === 'CROSS_FAMILY_CANDIDATE' && s.graduationLevel === 'L2_CANDIDATE_SUPER_SIGNAL').length,
+    activeL3: signals.filter(s => s.graduationLevel === 'L3_QUALIFIED_SUPER_SIGNAL').length,
+    nonActiveL1: signals.filter(s => !s.active && !s.isNearMiss && s.graduationLevel === 'L1_REMARKABLE_STRUCTURE').length,
+    nearMiss: signals.filter(s => s.isNearMiss).length,
+    nonActiveOther: signals.filter(s => !s.active && !s.isNearMiss && s.graduationLevel !== 'L1_REMARKABLE_STRUCTURE').length,
+    evaluatedScopesTotal: allScopeCells.filter(c => c.available).length,
+    l0Scopes: allScopeCells.filter(c => c.available && c.graduationLevel === 'L0_ORDINARY').length,
+    insufficientScopes: allScopeCells.filter(c => c.available && c.graduationLevel === 'INSUFFICIENT_EVIDENCE').length,
+    unavailableScopes: allScopeCells.filter(c => !c.available || c.graduationLevel === 'UNAVAILABLE').length
+  };
+
+  // Keep categoryCounts compatible with existing tests & consumers (L3 always computed dynamically!)
   const categoryCounts = {
     LEGACY_ENRICHED: signals.filter(s => s.origin === 'LEGACY_ENRICHED').length,
     STATISTICAL_CANDIDATE: signals.filter(s => s.origin === 'STATISTICAL_CANDIDATE').length,
     CROSS_FAMILY_CANDIDATE: signals.filter(s => s.origin === 'CROSS_FAMILY_CANDIDATE').length,
     NEAR_MISS: signals.filter(s => s.isNearMiss).length,
-    L0: gateL0OrInsufficient.filter(g => g.graduationLevel === 'L0_ORDINARY').length,
+    L0: summaryBreakdown.l0Scopes,
     L1: signals.filter(s => s.graduationLevel === 'L1_REMARKABLE_STRUCTURE').length,
     L2: signals.filter(s => s.graduationLevel === 'L2_CANDIDATE_SUPER_SIGNAL').length,
-    L3: signals.filter(s => s.graduationLevel === 'L3_QUALIFIED_SUPER_SIGNAL').length,
-    INSUFFICIENT_EVIDENCE: gateL0OrInsufficient.filter(g => g.graduationLevel === 'INSUFFICIENT_EVIDENCE').length
+    L3: summaryBreakdown.activeL3,
+    INSUFFICIENT_EVIDENCE: summaryBreakdown.insufficientScopes
   };
 
   return {
     available: true,
     signals,
     gateL0OrInsufficient,
+    scopeCoverageMatrix,
     categoryCounts,
+    summaryBreakdown,
     nativeParity,
     nativeBeforeCensor,
     continuity: sga.slice_1_baseline_continuity || null,
-    guard:
-      'L2 est un candidat exploratoire non validé scientifiquement (decision_effect=NONE). Les compteurs L0–L3 sont calculés dynamiquement depuis les artefacts du match.'
+    guard: cleanGuard
   };
 }
 

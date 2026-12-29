@@ -217,12 +217,345 @@ export const SIGNAL_GATE_MECHANISM_LABELS = Object.freeze({
   PRECISION_DRIVEN_SOT_EXPANSION: 'Expansion SOT tirée par la précision',
   SUPPRESSION: 'Suppression bilatérale / adverse',
   TEAM_TOTAL_CANCELLATION: 'Annulation Team vs Total (MD-2)',
-  VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT: 'Expansion volume malgré déficit de précision'
+  VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT: 'Expansion volume malgré déficit de précision',
+  // WEB-022 — Cross-family & Legacy canonical mechanism tags
+  HOMOGENEOUS: 'Dominance homogène multi-axes',
+  CROSSED: 'Dominance croisée selon les marchés',
+  PASSING_ONLY: 'Asymétrie par maîtrise des passes',
+  SHIELD_ONLY: 'Asymétrie par bouclier défensif',
+  PASSING_AND_SHOTS: 'Asymétrie passes & volume de tirs',
+  KS_BLOCKED_ANNIHILATION: 'Annihilation bloquée par Kill-Switch',
+  LEGACY_O15_ELITE_MINIMAL_CARD: 'Ancrage historique Over 1.5 Élite',
+  BILATERAL_CORNERS_ELITE: 'Corners Élite bilatéral (deux équipes > réf.)',
+  BILATERAL_SHOTS_ELITE: 'Shots Élite bilatéral (deux équipes > réf.)',
+  UNILATERAL_OR_DIVERGENT_CORNERS_ELITE: 'Corners Élite unilatéral ou divergent',
+  UNILATERAL_OR_DIVERGENT_SHOTS_ELITE: 'Shots Élite unilatéral ou divergent',
+  CLOSED_OPENNESS_WITH_STATISTICAL_EXPANSION: 'Expansion statistique en match fermé',
+  CONVERGENT_3_FAMILIES_2_DISTINCT_DOMAINS: 'Convergence 3 familles (≥2 domaines distincts)',
+  SHOTS_EXPANSION_VS_SOT_PRECISION_LOSS: 'Expansion Shots vs perte de précision SOT',
+  CORNERS_UP_THROWS_DOWN: 'Corners en hausse vs Touches en baisse',
+  SHOTS_UP_CORNERS_DOWN: 'Shots en hausse vs Corners en baisse'
 });
+
+const STERILE_SOLIDITY_LABELS = Object.freeze({
+  BOTH_SOLID_DEFENSES: 'Deux défenses solides',
+  ONE_POROUS_DEFENSE: 'Une défense poreuse',
+  BOTH_POROUS_DEFENSES: 'Deux défenses poreuses',
+  NEUTRAL_DEFENSES: 'Défenses neutres'
+});
+
+const STERILE_OPENNESS_LABELS = Object.freeze({
+  OPEN_ENVIRONMENT: 'Environnement ouvert',
+  CLOSED_ENVIRONMENT: 'Environnement fermé',
+  NEUTRAL_ENVIRONMENT: 'Environnement neutre'
+});
+
+const FAMILY_DISPLAY_SHORT = Object.freeze({
+  SHOTS: 'SHOTS',
+  SOT: 'SOT',
+  CORNERS: 'CORNERS',
+  THROWS: 'THROWS',
+  GOALS: 'GOALS'
+});
+
+function formatFamilyTokenList(raw) {
+  return String(raw || '')
+    .split('_')
+    .filter(Boolean)
+    .map(tok => FAMILY_DISPLAY_SHORT[tok] || tok)
+    .join(' · ');
+}
 
 export function formatSignalGateMechanismLabel(code) {
   if (!code || code === '—') return '—';
-  return SIGNAL_GATE_MECHANISM_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+  const raw = String(code);
+  if (SIGNAL_GATE_MECHANISM_LABELS[raw]) return SIGNAL_GATE_MECHANISM_LABELS[raw];
+  if (raw.includes('__')) {
+    const [left, right] = raw.split('__');
+    const lTxt = STERILE_SOLIDITY_LABELS[left] || left.replace(/_/g, ' ').toLowerCase();
+    const rTxt = STERILE_OPENNESS_LABELS[right] || right.replace(/_/g, ' ').toLowerCase();
+    return `${lTxt} × ${rTxt}`;
+  }
+  if (raw.startsWith('CONCENTRATED_')) {
+    return `Expansion concentrée (${formatFamilyTokenList(raw.slice('CONCENTRATED_'.length))})`;
+  }
+  if (raw.startsWith('SUPPRESSED_')) {
+    return `Suppression multi-familles (${formatFamilyTokenList(raw.slice('SUPPRESSED_'.length))})`;
+  }
+  if (raw.startsWith('BILATERAL_UP_')) {
+    return `Expansion bilatérale (${formatFamilyTokenList(raw.slice('BILATERAL_UP_'.length))})`;
+  }
+  if (raw.startsWith('BILATERAL_DOWN_')) {
+    return `Compression bilatérale (${formatFamilyTokenList(raw.slice('BILATERAL_DOWN_'.length))})`;
+  }
+  return raw.replace(/_/g, ' ').toLowerCase();
+}
+
+export const STERILE_REGIME_LABELS = Object.freeze({
+  ...STERILE_SOLIDITY_LABELS,
+  ...STERILE_OPENNESS_LABELS
+});
+
+export function formatSterileRegimeLabel(code) {
+  if (!code) return 'N/D';
+  return STERILE_REGIME_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export const SUPPRESSION_DRIVER_LABELS = Object.freeze({
+  ADVERSE_INDUCED_OR_JOINT_SUPPRESSION: 'Pression adverse ou conjointe',
+  OWN_PRODUCTION_WEAKNESS_ONLY: 'Faiblesse de production propre uniquement'
+});
+
+export function formatSuppressionDriverLabel(code) {
+  if (!code) return null;
+  return SUPPRESSION_DRIVER_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export const CONTEXTUAL_HYPOTHESIS_LABELS = Object.freeze({
+  CONTESTED_DOMINATION: 'Dominance contestée',
+  OPPONENT_RESISTANCE: 'Résistance adverse',
+  OPPONENT_STATISTICAL_RESPONSE: 'Réponse statistique adverse',
+  SPORTING_VS_STATISTICAL_DIVERGENCE: 'Divergence sportive vs statistique',
+  STABLE_DOMINATION: 'Dominance stable'
+});
+
+export function formatContextualHypothesisLabel(code) {
+  if (!code) return '—';
+  return CONTEXTUAL_HYPOTHESIS_LABELS[code] || String(code).replace(/_/g, ' ').toLowerCase();
+}
+
+export const SIGNAL_ACTIVATION_STATE_META = Object.freeze({
+  ACTIVE_LEGACY: { label: 'Actif · V9', shortLabel: 'Actif · V9', badgeClass: 'si-badge-published', isActive: true },
+  CANDIDATE_WATCH_UNCALIBRATED: { label: 'Actif · Candidat L2', shortLabel: 'Actif · L2', badgeClass: 'si-badge-native', isActive: true },
+  ACTIVE_STRUCTURAL_CANDIDATE: { label: 'Actif · Structurel L2', shortLabel: 'Actif · L2', badgeClass: 'si-badge-contextual', isActive: true },
+  L3_QUALIFIED_SUPER_SIGNAL: { label: 'Actif · Qualifié L3', shortLabel: 'Actif · L3', badgeClass: 'si-badge-published', isActive: true },
+  REMARKABLE_STRUCTURE_L1: { label: 'Non déclenché · L1', shortLabel: 'Structure L1', badgeClass: 'si-badge-historical', isActive: false },
+  NEAR_MISS_WITNESS: { label: 'Near Miss · L1', shortLabel: 'Near Miss', badgeClass: 'si-badge-contradiction', isActive: false },
+  INACTIVE: { label: 'Inactif', shortLabel: 'Inactif', badgeClass: 'si-badge-derivation', isActive: false },
+  INSUFFICIENT_EVIDENCE: { label: 'Preuves insuffisantes', shortLabel: 'Insuffisant', badgeClass: 'si-badge-derivation', isActive: false }
+});
+
+export function getSignalActivationStateMeta(activationState, graduationLevel = null, active = false) {
+  if (graduationLevel === 'L3_QUALIFIED_SUPER_SIGNAL') {
+    return SIGNAL_ACTIVATION_STATE_META.L3_QUALIFIED_SUPER_SIGNAL;
+  }
+  if (activationState && SIGNAL_ACTIVATION_STATE_META[activationState]) {
+    return SIGNAL_ACTIVATION_STATE_META[activationState];
+  }
+  return active
+    ? { label: 'Actif', shortLabel: 'Actif', badgeClass: 'si-badge-native', isActive: true }
+    : { label: 'Non déclenché', shortLabel: 'Non déclenché', badgeClass: 'si-badge-historical', isActive: false };
+}
+
+export const SIGNAL_ORIGIN_DISPLAY_META = Object.freeze({
+  LEGACY_ENRICHED: { label: 'Historique V9', shortLabel: 'Historique V9', badgeClass: 'si-badge-published' },
+  STATISTICAL_CANDIDATE: { label: 'Monofamille SIE', shortLabel: 'Monofamille SIE', badgeClass: 'si-badge-native' },
+  CROSS_FAMILY_CANDIDATE: { label: 'Interfamilles SIE', shortLabel: 'Interfamilles SIE', badgeClass: 'si-badge-contextual' }
+});
+
+export const EXPRESSION_TYPE_LABELS = Object.freeze({
+  TEAM_EXPANSION: 'Expansion équipe',
+  TEAM_SUPPRESSION: 'Suppression équipe',
+  TOTAL_BILATERAL: 'Total bilatéral',
+  H2H_STRICT_AND_CONDITIONAL: 'Duel H2H',
+  TEAM_VS_TOTAL_CANCELLATION_WARNING: 'Alerte annulation Team/Total',
+  CLASSIC_ANCHOR_DESCRIPTIVE: 'Repère historique descriptif'
+});
+
+export const FAMILY_UNIT_LABELS = Object.freeze({
+  SHOTS: 'tirs/m',
+  SOT: 'sot/m',
+  CORNERS: 'corners/m',
+  THROWS: 'touches/m',
+  GOALS: 'buts/m'
+});
+
+export function getFamilyUnitLabel(family) {
+  return FAMILY_UNIT_LABELS[String(family || '').toUpperCase()] || '';
+}
+
+export const EPISTEMIC_CONTRIBUTION_META = Object.freeze({
+  DEMONSTRATED_FE001_CORNERS_AND_GOALS_L4: {
+    label: 'Actif Goals L4 & Corners FE-001',
+    shortLabel: 'Goals L4 + FE-001',
+    detail: 'Contribution tracée sur Goals L4 et sur le Total Corners FE-001 pour cette rencontre.',
+    badgeClass: 'si-badge-contextual'
+  },
+  GOALS_L4_AND_KILL_SWITCH_ONLY_FE001_INACTIVE: {
+    label: 'Goals L4 & Kill-Switch (FE-001 inactif)',
+    shortLabel: 'Goals L4 / KS',
+    detail: 'Utilisé sur Goals L4 et le Kill-Switch ; aucune contribution FE-001 sur les Corners pour cette rencontre.',
+    badgeClass: 'si-badge-native'
+  },
+  GOALS_ONLY_NOT_STATS: {
+    label: 'Goals L4 uniquement (non appliqué stats)',
+    shortLabel: 'Goals L4 seul',
+    detail: 'Utilisé sur Goals L4 uniquement ; aucune contribution aux lambdas Shots/SOT/Corners/Throws.',
+    badgeClass: 'si-badge-historical'
+  },
+  MIXED_H2H_ACTIVE_ALPHA_AND_LATENT_UNUSED: {
+    label: 'Mixte : H2H / Alpha actifs + latentes',
+    shortLabel: 'Mixte H2H / Alpha',
+    detail: 'Chaque feature possède un rôle propre : voir le détail par groupe (aucune autorité globale).',
+    badgeClass: 'si-badge-native'
+  },
+  NONE_DESCRIPTIVE_ONLY: {
+    label: 'Descriptif uniquement (inactif V9)',
+    shortLabel: 'Descriptif seul',
+    detail: 'Confrontation contextuelle descriptive uniquement ; aucune contribution directe aux modèles V9.',
+    badgeClass: 'si-badge-derivation'
+  },
+  NEUTRALIZED_IN_L4_LEGACY_ONLY: {
+    label: 'Neutralisé L4 (Legacy uniquement)',
+    shortLabel: 'Neutralisé L4',
+    detail: 'Neutralisé dans L4 ; conservé uniquement pour la lecture historique Legacy (Annihilation).',
+    badgeClass: 'si-badge-contradiction'
+  },
+  LEGACY_SIGNALS_AND_FALSE_FAV_ONLY: {
+    label: 'Signaux Legacy & False Fav uniquement',
+    shortLabel: 'Legacy / False Fav',
+    detail: 'Utilisé pour les signaux historiques (Sterile, O-Shots) et False Fav ; non appliqué aux lambdas B1.',
+    badgeClass: 'si-badge-derivation'
+  }
+});
+
+export function getEpistemicContributionMeta(code) {
+  return (
+    EPISTEMIC_CONTRIBUTION_META[code] || {
+      label: String(code || 'Rôle non spécifié').replace(/_/g, ' ').toLowerCase(),
+      shortLabel: 'Descriptif',
+      detail: 'Confrontation analytique descriptive.',
+      badgeClass: 'si-badge-derivation'
+    }
+  );
+}
+
+/**
+ * WEB-022 Pure numeric formatters — strict unit fidelity:
+ * - formatEmpiricalRank: preserves mid-rank CDF in [0, 1] (NEVER converted to Pxx percentile!).
+ * - formatRatioX: strictly for real ratios (contextual/reference, total/reference).
+ * - formatZScore: strictly for z-scores (openness_z_score, justice_z_score).
+ * - formatPctFromUnit: [0, 1] -> %.
+ * - formatPpFromUnit: delta in [0, 1] -> pp.
+ */
+export function formatEmpiricalRank(val, digits = 3) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  return val.toFixed(digits);
+}
+
+export function formatRatioX(val, digits = 2) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  return `${val.toFixed(digits)}×`;
+}
+
+export function formatZScore(val, digits = 2) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  const sign = val > 0 ? '+' : '';
+  return `${sign}${val.toFixed(digits)} z`;
+}
+
+export function formatPctFromUnit(val, digits = 1) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  return `${(val * 100).toFixed(digits)}%`;
+}
+
+export function formatPpFromUnit(val, digits = 1) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+  const pp = val * 100;
+  const sign = pp > 0 ? '+' : '';
+  return `${sign}${pp.toFixed(digits)} pp`;
+}
+
+function roundEmbeddedFloat(token) {
+  const n = Number(token);
+  if (!Number.isFinite(n)) return token;
+  return n.toFixed(2);
+}
+
+/**
+ * Deterministic reformatter for producer `statistical_expressions[].rationale`.
+ * Only reformats recognized structural patterns and rounds excessively long floats;
+ * preserves exact meaning and falls back verbatim on unknown strings.
+ */
+export function formatExpressionRationale(expr) {
+  const raw = String(expr?.rationale || '').trim();
+  if (!raw) return '—';
+
+  // Pattern 1: Single-family Volume classified as ... (own=..., opp_conceded=..., ref=..., ctx=...)
+  let m = raw.match(
+    /^(SHOTS|CORNERS|THROWS)\s+(HOME|AWAY)\s+classified\s+as\s+([A-Z_]+)\s*\(own=([^,]+),\s*opp_conceded=([^,]+),\s*ref=([^,]+),\s*ctx=([^)]+)\)\.?$/
+  );
+  if (m) {
+    const [, fam, side, mech, own, opp, ref, ctx] = m;
+    const unit = getFamilyUnitLabel(fam);
+    return `${fam} ${side} · ${formatSignalGateMechanismLabel(mech)} (propre ${roundEmbeddedFloat(own)}, conc. adv. ${roundEmbeddedFloat(opp)}, réf. ${roundEmbeddedFloat(ref)}, ctx ${roundEmbeddedFloat(ctx)} ${unit}).`;
+  }
+
+  // Pattern 2: SOT classified as ... (C2|B1=..., coupled_md3=..., prec_gap=...)
+  m = raw.match(
+    /^SOT\s+(HOME|AWAY)\s+classified\s+as\s+([A-Z_]+)\s*\(C2\|B1=([^,]+),\s*coupled_md3=([^,]+),\s*prec_gap=([^)]+)\)\.?$/
+  );
+  if (m) {
+    const [, side, mech, c2b1, coupled, pgap] = m;
+    const pgNum = Number(pgap);
+    const pgTxt = Number.isFinite(pgNum) ? formatPpFromUnit(pgNum, 1) : pgap;
+    return `SOT ${side} · ${formatSignalGateMechanismLabel(mech)} (C2|B1 ${roundEmbeddedFloat(c2b1)}, SOT couplés ${roundEmbeddedFloat(coupled)} sot/m, écart précision ${pgTxt}).`;
+  }
+
+  // Pattern 3: Both sides above/below reference
+  m = raw.match(/^Both sides (above|below) (?:venue )?reference (?:on ([A-Z]+)|with paired_reference_rank=([0-9.]+))\.?$/);
+  if (m) {
+    const dir = m[1] === 'above' ? 'au-dessus' : 'en dessous';
+    if (m[2]) return `Les deux équipes ${dir} de la référence domicile/extérieur (${m[2]}).`;
+    return `Les deux équipes ${dir} de la référence (rang apparié = ${roundEmbeddedFloat(m[3])}).`;
+  }
+
+  // Pattern 4: Sterile Domination non-automatic Under Goals
+  m = raw.match(/^Non-automatic Under Goals:\s*solidity=([A-Z_]+)\s*x\s*openness=([A-Z_]+)\.?$/);
+  if (m) {
+    return `Under Goals non automatique : ${formatSterileRegimeLabel(m[1])} × ${formatSterileRegimeLabel(m[2])}.`;
+  }
+
+  // Pattern 5: Known fixed producer rationales
+  const knownFixed = {
+    'Dominant expansion and opponent suppression offset inside Match Total Shots.':
+      'L’expansion du camp dominant et la suppression adverse peuvent s’annuler dans le Total Shots du match.',
+    'Solid bilateral defenses align with statistical compression.':
+      'Deux défenses solides vont dans le sens d’une compression statistique.',
+    'Open or porous defensive regime carries opponent statistical/SOT response risk.':
+      'Un environnement ouvert ou poreux expose à un risque de réponse statistique/SOT adverse.',
+    'Preserved legacy O15_ELITE anchor; deep Goal specialization deferred.':
+      'Repère historique O15 Élite conservé (spécialisation Goals approfondie différée).',
+    'Confronted native O_CORNERS_ELITE with SS-3C bilateral/territorial support.':
+      'Signal historique O_CORNERS_ELITE confronté au soutien bilatéral et territorial SS-3C.',
+    'Confronted native O_SHOTS_ELITE with SS-3B contextual volume and SS-3A SOT conversion.':
+      'Signal historique O_SHOTS_ELITE confronté au volume contextuel SS-3B et à la précision SOT SS-3A.',
+    'Top-quartile Shots volume expands while SOT conditional precision degrades.':
+      'Volume Shots élevé (quartile supérieur) alors que la précision conditionnelle SOT se dégrade.',
+    'Negative LOO-consistent conditional precision gap (distinguish attrition vs absolute SOT volume).':
+      'Écart négatif de précision conditionnelle cohérent en LOO (distinguer l’attrition du volume SOT absolu).',
+    'Lateral touchline activity diverges sharply from box/corner pressure.':
+      'L’activité latérale (touches) diverge nettement de la pression surface/corners.',
+    'Box/corner pressure opposes Throws direction.':
+      'La pression surface/corners s’oppose à l’orientation des touches.',
+    'Homogeneous leadership supports oriented H2H; crossed dominance warns against uniform extrapolation.':
+      'Une dominance homogène soutient la lecture H2H orientée ; une dominance croisée invite à éviter toute extrapolation uniforme.',
+    'Convergent multi-family top-quartile expansion including SOT.':
+      'Expansion convergente multi-familles en quartile supérieur incluant SOT.',
+    'Convergent multi-family top-quartile expansion including SHOTS.':
+      'Expansion convergente multi-familles en quartile supérieur incluant SHOTS.',
+    'Convergent multi-family top-quartile expansion including THROWS.':
+      'Expansion convergente multi-familles en quartile supérieur incluant THROWS.',
+    'Convergent multi-family top-quartile expansion including CORNERS.':
+      'Expansion convergente multi-familles en quartile supérieur incluant CORNERS.'
+  };
+  if (knownFixed[raw]) return knownFixed[raw];
+
+  // Pattern 6: Compact rounding for any remaining known `=0.123456789` floats while preserving original wording
+  if (/\d+\.\d{5,}/.test(raw)) {
+    return raw.replace(/\b\d+\.\d{5,}\b/g, num => Number(num).toFixed(3));
+  }
+  return raw;
 }
 
 export const SIGNAL_GATE_REASON_LABELS = Object.freeze({
@@ -264,6 +597,29 @@ export function formatSignalGateReason(raw) {
     const pct = (parseFloat(m[1]) * 100).toFixed(1);
     return `Écarts opposés substantiels s’annulant dans le Total du match (taux = ${pct}%).`;
   }
+  // WEB-022 — Additional canonical graduation rationales from super_signals_enriched
+  const extraExact = {
+    'Dominance pattern paired with P85/P15 tail family.': 'Pattern de dominance associé à une queue profonde (P85/P15).',
+    'Dominance pattern at Q1/Q4 level (L1).': 'Pattern de dominance de niveau Q1/Q4 (structure L1).',
+    'Deep P85 tail present.': 'Queue supérieure profonde (≥ P85) présente.',
+    'Bilateral above reference without Q4 paired total (L1).': 'Deux côtés au-dessus de la référence sans total apparié Q4 (L1).',
+    'Bilateral below reference without Q1 paired total (L1).': 'Deux côtés sous la référence sans total apparié Q1 (L1).',
+    'Multi-domain bilateral expansion with >=1 Q4 paired total.': 'Expansion bilatérale multi-domaines avec au moins un total apparié Q4.',
+    'Multi-domain bilateral compression with >=1 Q1 paired total.': 'Compression bilatérale multi-domaines avec au moins un total apparié Q1.',
+    'Convergent multi-family top-quartile expansion across >=2 distinct domains.': 'Expansion convergente multi-familles (quartile supérieur) sur ≥2 domaines distincts.',
+    'Adverse-driven multi-domain or P15 suppression.': 'Suppression induite par l’adversaire multi-domaines ou queue P15.',
+    'Single-domain Q1 suppression without P15 tail.': 'Suppression Q1 mono-domaine sans queue profonde P15.',
+    'Closed game with Q4 Throws/Corners expansion (L1).': 'Match fermé avec expansion Q4 Touches/Corners (L1).',
+    'Shots P85 expansion paired with precision attrition.': 'Expansion Shots P85 associée à une attrition de précision.',
+    'Q4 Shots with precision divergence (L1).': 'Shots Q4 avec divergence de précision (L1).',
+    'Q4 vs Q1 Corners/Throws divergence (L1).': 'Divergence Q4 vs Q1 entre Corners et Touches (L1).',
+    'Legacy V9 flag preserved independently of graduation; near-miss witnesses stay at L1.': 'Flag historique V9 conservé indépendamment de la graduation ; témoins Near Miss maintenus en L1.',
+    'Legacy V9 U25_STERILE_DOMINATION preserved independently of Slice 2A graduation.': 'Signal historique U25_STERILE_DOMINATION conservé indépendamment de la graduation Slice 2A.',
+    'Legacy V9 O_SHOTS_ELITE preserved independently of Slice 2A graduation.': 'Signal historique O_SHOTS_ELITE conservé indépendamment de la graduation Slice 2A.',
+    'Legacy V9 O_CORNERS_ELITE preserved independently of Slice 2A graduation.': 'Signal historique O_CORNERS_ELITE conservé indépendamment de la graduation Slice 2A.',
+    'Legacy V9 O15_ELITE card preserved (Goal specialization deprioritized).': 'Repère historique O15_ELITE conservé (spécialisation Goals différée).'
+  };
+  if (extraExact[s]) return extraExact[s];
   return s;
 }
 

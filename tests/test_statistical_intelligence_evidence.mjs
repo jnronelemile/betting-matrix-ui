@@ -439,4 +439,77 @@ await test('Super Signal Evidence Inspector : L3 dynamique (0 sur référence, n
   assert.equal(scatter.points.filter(p => p.isSelected).length, 1);
 });
 
+await test('WEB-022 : 14 confrontations structurées, archétypes M1–M7, zéro double comptage & garde-fous unitaires', () => {
+  const m0 = ALL_MATCHES[0];
+  const core0 = CORE_BY_ID.get(m0.match_id);
+  const inter = buildMechanismInteractions(m0, core0);
+  assert.equal(inter.rows.length, 12, 'Compatibilité descendante : rows conserve 12 entrées');
+  assert.equal(inter.supplementaryRows.length, 2, '2 confrontations complémentaires attendues');
+  assert.equal(inter.allRows.length, 14, 'allRows doit couvrir les 14 mécanismes');
+  assert.equal(inter.thematicBlocks.length, 4, '4 blocs thématiques A–D attendus');
+  assert.equal(inter.thematicBlocks.reduce((acc, b) => acc + b.rows.length, 0), 14);
+
+  // Mirror attribution check on defensive_shield: HOME conceded = orientations.AWAY.opponent_concessions
+  const dsRow = inter.allRows.find(r => r.mechanismId === 'defensive_shield');
+  const expectedHomeShotsConc = m0.family_primitives?.SHOTS?.orientations?.AWAY?.unified?.opponent_concessions;
+  const dsConcInd = dsRow.structured.statContextIndicators.find(i => i.label.includes('Shots concédés'));
+  assert.ok(dsConcInd, 'Indicateur Shots concédés manquant');
+  if (typeof expectedHomeShotsConc === 'number') {
+    assert.equal(dsConcInd.homeText, expectedHomeShotsConc.toFixed(1));
+  }
+
+  // HOME-only check on home_fortress
+  const hfRow = inter.allRows.find(r => r.mechanismId === 'home_fortress');
+  assert.equal(hfRow.structured.mechanismIndicators[0].awayText, 'N/A (HOME seul.)');
+
+  // Mixed mechanism perFeatureRoles on additional_tactical_and_l5_mechanisms
+  const addRow = inter.allRows.find(r => r.mechanismId === 'additional_tactical_and_l5_mechanisms');
+  assert.ok(addRow.structured.roleSummary.perFeatureRoles, 'Ventilation perFeatureRoles attendue');
+  assert.ok(Array.isArray(addRow.structured.roleSummary.perFeatureRoles.h2hActive));
+
+  // FE-001 Corners conditional role on match_openness
+  const feCornersMatch = ALL_MATCHES.find(
+    m => m.statistical_model_diagnostic?.families?.CORNERS?.GLOBAL_AND_H2H?.effective_producer === 'FE001_PUBLISHED'
+  );
+  if (feCornersMatch) {
+    const feInter = buildMechanismInteractions(feCornersMatch, CORE_BY_ID.get(feCornersMatch.match_id));
+    const moFe = feInter.allRows.find(r => r.mechanismId === 'match_openness');
+    assert.ok(moFe.structured.roleSummary.contributionLabel.includes('FE-001'));
+  }
+
+  // Super Signal Inspector: clean guard, zero double counting, dynamic L3, absent scope != L0, unknown signal fallback
+  const insp0 = buildSuperSignalInspector(m0);
+  assert.equal(insp0.guard.includes('decision_effect=NONE'), false, 'Résidu decision_effect=NONE interdit');
+  assert.equal(insp0.scopeCoverageMatrix.length, 4, 'Matrice 4 familles attendue');
+  const sb = insp0.summaryBreakdown;
+  const activeCountCheck = insp0.signals.filter(s => s.active).length;
+  const nonActiveL1Check = insp0.signals.filter(s => !s.active && !s.isNearMiss && s.graduationLevel === 'L1_REMARKABLE_STRUCTURE').length;
+  const nearMissCheck = insp0.signals.filter(s => s.isNearMiss).length;
+  assert.equal(sb.activeTotal, activeCountCheck);
+  assert.equal(sb.nonActiveL1, nonActiveL1Check, 'Aucun double comptage entre L1 et Near Miss');
+  assert.equal(sb.nearMiss, nearMissCheck);
+
+  // Synthetic absent scope -> UNAVAILABLE (never L0_ORDINARY) + INSUFFICIENT_EVIDENCE + unknown signal fallback + L3
+  const synth = structuredClone(m0);
+  delete synth.statistical_model_diagnostic.signal_gate_audit.families.THROWS.AWAY;
+  synth.statistical_model_diagnostic.signal_gate_audit.families.THROWS.HOME.graduation_level = 'INSUFFICIENT_EVIDENCE';
+  synth.super_signals_enriched.push({
+    identity: { signal_id: 'SS3G_FUTURE_UNKNOWN_TEST', signal_origin: 'STATISTICAL_CANDIDATE', active: true, activation_state: 'CANDIDATE_WATCH_UNCALIBRATED' },
+    orientation: { scope: 'GLOBAL', trigger_side: 'BILATERAL' },
+    graduation_level: 'L3_QUALIFIED_SUPER_SIGNAL',
+    mechanism_tag: 'CUSTOM_FUTURE_TAG',
+    structural_mechanisms: { sample_val: 1.234 },
+    statistical_expressions: []
+  });
+  const sInsp = buildSuperSignalInspector(synth);
+  const throwsRow = sInsp.scopeCoverageMatrix.find(r => r.family === 'THROWS');
+  assert.equal(throwsRow.scopes.AWAY.graduationLevel, 'UNAVAILABLE', 'Un scope absent ne doit jamais devenir L0');
+  assert.equal(throwsRow.scopes.HOME.graduationLevel, 'INSUFFICIENT_EVIDENCE');
+  assert.equal(sInsp.summaryBreakdown.unavailableScopes, 1);
+  assert.equal(sInsp.summaryBreakdown.insufficientScopes, 1);
+  assert.equal(sInsp.summaryBreakdown.activeL3, 1);
+  const unkSig = sInsp.signals.find(s => s.signalId === 'SS3G_FUTURE_UNKNOWN_TEST');
+  assert.equal(unkSig.archetype, 'M_FALLBACK_UNKNOWN');
+});
+
 console.log(`=== ${passed} / ${passed} tests réussis ===`);

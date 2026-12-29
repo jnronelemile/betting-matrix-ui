@@ -51,6 +51,8 @@ import {
 } from '../predictionIntelligence/piPrimitives';
 import { EvidenceConvergenceHeatmap } from './charts/EvidenceConvergenceHeatmap';
 import { ScatterPlot } from './charts/ScatterPlot';
+import { SiInteractionsPanel } from './SiInteractionsPanel';
+import { SiSuperSignalsPanel } from './SiSuperSignalsPanel';
 
 const isFiniteNum = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -1268,103 +1270,14 @@ export function SiEvidenceMechanismsView({
       )}
 
       {/* ===================================================================== */}
-      {/* PERSPECTIVE 3: MECHANISM INTERACTION INTELLIGENCE                     */}
+      {/* PERSPECTIVE 3: MECHANISM INTERACTION INTELLIGENCE (WEB-022)           */}
       {/* ===================================================================== */}
       {activePerspective === 'interactions' && (
-        <div className="flex flex-col gap-2" data-testid="si-ev-panel-interactions">
-          {/* Shared Informational Dependencies Matrix (prevents double-counting) */}
-          <PiDomainCard
-            domain="audit"
-            title="Dépendances Informationnelles & Primitives Partagées (Anti Double-Comptage)"
-          >
-            <div className="p-2.5 flex flex-col gap-2">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-                {interactions.dependencyClusters.map(cluster => (
-                  <div
-                    key={cluster.id}
-                    className="rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] p-2 flex flex-col gap-1 si-coupled-domain-band"
-                  >
-                    <div className="font-bold text-[11px] text-[var(--pi-text-primary)]">{cluster.label}</div>
-                    <div className="flex flex-wrap gap-1">
-                      {cluster.sharedPrimitives.map(sp => (
-                        <span key={sp} className="si-badge si-badge-native">{sp}</span>
-                      ))}
-                    </div>
-                    <p className="text-[10px] text-[var(--pi-text-secondary)] leading-snug">{cluster.epistemicRule}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="text-[10px] font-mono text-[var(--pi-text-muted)]">
-                {interactions.dependencyClustersGuard}
-              </div>
-            </div>
-          </PiDomainCard>
-
-          {/* 12 Mechanism-to-Stat-Structure Confrontation Matrix */}
-          <PiDomainCard
-            domain="pi"
-            title="Confrontations Analytiques Mécanismes × Structures Statistiques (Hypothèses Non Causales)"
-            headerRight={
-              <span className="font-mono text-[9.5px] text-[var(--pi-text-muted)]">
-                5 couches épistémiques séparées
-              </span>
-            }
-          >
-            <div className="p-2 si-table-scroll">
-              <table className="si-compact-table" data-testid="si-interactions-table">
-                <thead>
-                  <tr>
-                    <th>Mécanisme</th>
-                    <th>Structures confrontées</th>
-                    <th>Valeurs mécanisme</th>
-                    <th>Contexte statistique</th>
-                    <th>Présence / Applic. / Usage / Contrib.</th>
-                    <th>Statut scientifique</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {interactions.rows.map(row => {
-                    const meta = getNativeMechanismMeta(row.mechanismId, row.mechanicalRole);
-                    return (
-                      <tr key={row.mechanismId}>
-                        <td className="font-bold text-[var(--pi-text-primary)] whitespace-nowrap" title={row.mechanismId}>
-                          {meta.label}
-                        </td>
-                        <td>
-                          <div className="flex flex-wrap gap-1">
-                            {row.targets.map(t => (
-                              <span key={t} className="si-badge si-badge-historical">{t}</span>
-                            ))}
-                          </div>
-                        </td>
-                        <td className="font-mono text-[10px] text-[var(--pi-text-primary)]">{row.observation}</td>
-                        <td className="font-mono text-[10px] text-[var(--pi-text-secondary)]">{row.statContext}</td>
-                        <td className="font-mono text-[9.5px]">
-                          <div className="flex flex-col gap-0.5">
-                            <span>
-                              Feature: <strong>{row.epistemic.featurePresent ? 'Présente' : 'Absente'}</strong> · Stats applic.:{' '}
-                              <strong>{row.epistemic.statsApplicable ? 'Oui' : 'Non'}</strong> · Utilisée:{' '}
-                              <strong>{row.epistemic.statsEffectivelyUsed ? 'Oui' : 'Non'}</strong>
-                            </span>
-                            <span className="text-[var(--pi-text-muted)]">{row.epistemic.numericContributionStatus}</span>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="si-badge si-badge-derivation" title={row.statisticalUtilityHypothesis}>
-                            Hypothèse non validée
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-              <div className="mt-2 text-[10px] font-mono text-[var(--pi-text-muted)]">
-                {interactions.epistemicGuard}
-              </div>
-            </div>
-          </PiDomainCard>
-        </div>
+        <SiInteractionsPanel
+          interactions={interactions}
+          homeTeamName={homeTeamName}
+          awayTeamName={awayTeamName}
+        />
       )}
 
       {/* ===================================================================== */}
@@ -2144,208 +2057,14 @@ export function SiEvidenceMechanismsView({
       )}
 
       {/* ===================================================================== */}
-      {/* PERSPECTIVE 8: SUPER SIGNAL EVIDENCE INSPECTOR                        */}
+      {/* PERSPECTIVE 8: SUPER SIGNAL EVIDENCE INSPECTOR (WEB-022)              */}
       {/* ===================================================================== */}
       {activePerspective === 'signal_inspector' && (
-        <div className="flex flex-col gap-2" data-testid="si-ev-panel-signal-inspector">
-          {/* Dynamic Category Counters Strip (L3 computed dynamically, L2 never presented as validated!) */}
-          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-            <span className="si-badge si-badge-published">LEGACY_ENRICHED: {signalInspector.categoryCounts.LEGACY_ENRICHED}</span>
-            <span className="si-badge si-badge-native">STATISTICAL_CANDIDATE: {signalInspector.categoryCounts.STATISTICAL_CANDIDATE}</span>
-            <span className="si-badge si-badge-contextual">CROSS_FAMILY_CANDIDATE: {signalInspector.categoryCounts.CROSS_FAMILY_CANDIDATE}</span>
-            <span className="si-badge si-badge-contradiction">Near Miss: {signalInspector.categoryCounts.NEAR_MISS}</span>
-            <span className="si-badge si-badge-historical">L0: {signalInspector.categoryCounts.L0}</span>
-            <span className="si-badge si-badge-contextual">L1: {signalInspector.categoryCounts.L1}</span>
-            <span className="si-badge si-badge-native" title="L2 est un candidat exploratoire non validé scientifiquement">
-              L2 (Non validé): {signalInspector.categoryCounts.L2}
-            </span>
-            <span className="si-badge si-badge-published" data-testid="si-dynamic-l3-count">
-              L3 qualifiés: {signalInspector.categoryCounts.L3}
-            </span>
-            <span className="si-badge si-badge-derivation">
-              Insufficient Evidence: {signalInspector.categoryCounts.INSUFFICIENT_EVIDENCE}
-            </span>
-          </div>
-
-          <PiDomainCard
-            domain="pi"
-            title={`Super Signal Evidence Inspector (${filteredSignals.length} ${filteredSignals.length > 1 ? 'signaux enrichis' : 'signal enrichi'})`}
-            headerRight={
-              <div className="flex flex-wrap items-center gap-1">
-                {['ALL', 'LEGACY_ENRICHED', 'STATISTICAL_CANDIDATE', 'CROSS_FAMILY_CANDIDATE'].map(orig => (
-                  <PiFilterChip key={orig} selected={signalOriginFilter === orig} onClick={() => setSignalOriginFilter(orig)}>
-                    {orig === 'ALL' ? 'Toutes origines' : orig.replace('_CANDIDATE', '').replace('_ENRICHED', '')}
-                  </PiFilterChip>
-                ))}
-                <span className="text-[var(--pi-border-strong)]">|</span>
-                {[
-                  { id: 'ALL', label: 'Tous niveaux' },
-                  { id: 'L2_CANDIDATE_SUPER_SIGNAL', label: 'L2' },
-                  { id: 'L1_REMARKABLE_STRUCTURE', label: 'L1' },
-                  { id: 'NEAR_MISS', label: 'Near Miss' }
-                ].map(g => (
-                  <PiFilterChip key={g.id} selected={signalGradFilter === g.id} onClick={() => setSignalGradFilter(g.id)}>
-                    {g.label}
-                  </PiFilterChip>
-                ))}
-              </div>
-            }
-          >
-            <div className="p-2.5 flex flex-col gap-2">
-              {filteredSignals.length === 0 ? (
-                <div className="p-2 text-[10.5px] font-mono text-[var(--pi-text-muted)]">
-                  Aucun signal enrichi ne correspond à ce filtre pour cette rencontre.
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-2">
-                  {filteredSignals.map(sig => {
-                    const gradMeta = getSignalGateGraduationMeta(sig.graduationLevel);
-                    const origMeta = SIGNAL_ORIGIN_META[sig.origin] || { shortLabel: sig.origin, badgeClass: 'si-badge-historical' };
-                    return (
-                      <div
-                        key={sig.key}
-                        data-signal-card={sig.signalId}
-                        className="rounded-md border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] p-2.5 flex flex-col gap-1.5 text-[10.5px]"
-                      >
-                        <div className="flex flex-wrap items-start justify-between gap-1.5 border-b border-[var(--pi-border-subtle)] pb-1.5">
-                          <div className="min-w-0">
-                            <div className="font-mono font-bold text-[11px] text-[var(--pi-text-primary)] flex items-center gap-1.5">
-                              <Sparkles size={12} className="text-[var(--pi-tab-active)] shrink-0" />
-                              <span>{sig.signalId}</span>
-                            </div>
-                            <div className="text-[9.5px] text-[var(--pi-text-muted)]">
-                              {formatSignalGateMechanismLabel(sig.mechanismTag)} · Scope <strong>{sig.orientation.scope}</strong>
-                              {sig.orientation.dominantTeam ? ` · Dominant: ${sig.orientation.dominantTeam}` : ''}
-                            </div>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1">
-                            <span className={`si-badge ${origMeta.badgeClass}`}>{origMeta.shortLabel}</span>
-                            <span className={`si-badge ${gradMeta.badgeClass}`} title={gradMeta.description}>
-                              {gradMeta.shortLabel}
-                            </span>
-                            {sig.isNearMiss && <span className="si-badge si-badge-contradiction">NEAR_MISS</span>}
-                            <span className="si-badge si-badge-derivation">
-                              Slice1: {sig.slice1BaselineActive ? 'Actif' : 'Inactif'}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Operands Strip */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 font-mono text-[9.5px] bg-[var(--pi-bg-card)] p-1.5 rounded border border-[var(--pi-border-subtle)]">
-                          <div>
-                            <div className="text-[8.5px] text-[var(--pi-text-muted)]">Niveau abs.</div>
-                            <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(sig.operands.absoluteLevel, 3)}</strong>
-                          </div>
-                          <div>
-                            <div className="text-[8.5px] text-[var(--pi-text-muted)]">Relatif / Réf.</div>
-                            <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(sig.operands.relativeLevelVsReference, 2)}×</strong>
-                          </div>
-                          <div>
-                            <div className="text-[8.5px] text-[var(--pi-text-muted)]">Rang empirique</div>
-                            <strong className="text-[var(--pi-text-primary)]">{formatMetricNum(sig.operands.empiricalRarityRank, 3)}</strong>
-                          </div>
-                          <div>
-                            <div className="text-[8.5px] text-[var(--pi-text-muted)]">Désaccord vs B1</div>
-                            <strong className="text-[var(--pi-text-primary)]">{formatSignedDelta(sig.operands.estimatorDisagreementVsB1, 2)}</strong>
-                          </div>
-                        </div>
-
-                        {/* Distinct Family Domains & Dependency Guards */}
-                        <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
-                          {sig.distinctFamilyDomains.map(d => (
-                            <span key={d} className="si-badge si-badge-native">{d}</span>
-                          ))}
-                          {sig.dependencyGuards.map(g => (
-                            <span key={g} className="si-badge si-badge-derivation">{g}</span>
-                          ))}
-                        </div>
-
-                        {/* Constitutive Structural Mechanisms from source signal */}
-                        {sig.structuralMechanisms && Object.keys(sig.structuralMechanisms).length > 0 && (
-                          <div className="flex flex-wrap gap-1 font-mono text-[9px] bg-[var(--pi-bg-card)] px-1.5 py-1 rounded border border-[var(--pi-border-subtle)]" data-testid="si-signal-structural-mechanisms">
-                            <span className="text-[var(--pi-text-muted)] font-bold">Mécanismes :</span>
-                            {Object.entries(sig.structuralMechanisms)
-                              .filter(([, v]) => v !== null && v !== undefined && typeof v !== 'object')
-                              .slice(0, 8)
-                              .map(([k, v]) => (
-                                <span key={k} className="text-[var(--pi-text-secondary)]">
-                                  {k}=<strong>{typeof v === 'number' ? v.toFixed(3) : String(v)}</strong>
-                                </span>
-                              ))}
-                          </div>
-                        )}
-
-                        {/* Rationale & Favorable / Unfavorable / Contradictions */}
-                        <div className="text-[10px] text-[var(--pi-text-secondary)]">
-                          <strong>Graduation :</strong> {sig.graduationRationale}
-                        </div>
-
-                        {sig.favorableFactors.length > 0 && (
-                          <div className="text-[9.5px] text-emerald-700 dark:text-emerald-400">
-                            <strong>Soutiens :</strong> {sig.favorableFactors.join(' · ')}
-                          </div>
-                        )}
-                        {sig.linkedContradictions.length > 0 && (
-                          <div className="text-[9.5px] text-amber-700 dark:text-amber-300 font-mono">
-                            <strong>Contradictions liées :</strong> {sig.linkedContradictions.join(' · ')}
-                          </div>
-                        )}
-                        {sig.unfavorableFactors.length > 0 && (
-                          <div className="text-[9.5px] text-[var(--pi-text-muted)]">
-                            <strong>Limites / Réserves :</strong> {sig.unfavorableFactors.join(' · ')}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Slice 1 -> Slice 2A Continuity + L0/Insufficient Gate Summary */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-2 border-t border-[var(--pi-border-subtle)]">
-                <div className="rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] p-2 text-[10px] font-mono">
-                  <div className="font-bold text-[var(--pi-text-primary)] mb-1">
-                    Continuité Slice 1 → Slice 2A &amp; Parité 6 Flags Natifs V9
-                  </div>
-                  <div className="flex flex-wrap gap-1 mb-1.5">
-                    {Object.entries(signalInspector.nativeParity).map(([flag, active]) => (
-                      <span key={flag} className={`si-badge ${active ? 'si-badge-published' : 'si-badge-historical'}`}>
-                        {flag}: {active ? 'ON' : 'off'}
-                      </span>
-                    ))}
-                  </div>
-                  {signalInspector.continuity && (
-                    <div className="text-[9.5px] text-[var(--pi-text-secondary)] space-y-0.5">
-                      <div>Statut continuité : <strong>{signalInspector.continuity.continuity_status}</strong> (réf. {signalInspector.continuity.baseline_checkpoint_reference})</div>
-                      <div>Retenus L2 : {(signalInspector.continuity.retained_in_slice_2a_l2 || []).length} · Nouveaux L2 : {(signalInspector.continuity.new_in_slice_2a_l2 || []).length} · Retirés S1 : {(signalInspector.continuity.retired_from_slice_1 || []).length}</div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="rounded border border-[var(--pi-border-subtle)] bg-[var(--pi-bg-well)] p-2 text-[10px]">
-                  <div className="font-bold text-[var(--pi-text-primary)] mb-1 font-mono">
-                    Scopes L0 &amp; Insufficient Evidence ({signalInspector.gateL0OrInsufficient.length})
-                  </div>
-                  <div className="max-h-28 overflow-y-auto space-y-0.5 font-mono text-[9.5px]">
-                    {signalInspector.gateL0OrInsufficient.map(g => (
-                      <div key={g.id} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[var(--pi-text-secondary)]">
-                        <span className="shrink-0"><strong>{g.family} · {g.scope}</strong> ({g.graduationLevel})</span>
-                        <span className="text-[var(--pi-text-muted)] text-right">
-                          {formatSignalGateReason(g.rationale)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-[10px] font-mono text-[var(--pi-text-muted)]">
-                <ShieldCheck size={11} className="inline mr-1 text-emerald-500" />
-                {signalInspector.guard}
-              </div>
-            </div>
-          </PiDomainCard>
-        </div>
+        <SiSuperSignalsPanel
+          signalInspector={signalInspector}
+          homeTeamName={homeTeamName}
+          awayTeamName={awayTeamName}
+        />
       )}
     </div>
   );

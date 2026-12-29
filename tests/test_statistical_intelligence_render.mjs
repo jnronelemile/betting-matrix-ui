@@ -991,6 +991,104 @@ try {
     assert.ok(htmlSeries.includes('data-testid="si-series-v9-table"'));
     assert.ok(!htmlSeries.includes('PIT_UNVERIFIED'));
 
+    // WEB-022 assertions — 3. Interactions (14 confrontations, 4 blocks, collapsed dependencies, clean governance)
+    const htmlInter = renderToStaticMarkup(
+      React.createElement(SiEvidenceMechanismsView, {
+        selectedLedgerRow: plRow, selectedDetailedJoin: plJoin, loadedLeagues: loadedPl,
+        coreSession: VALID_CORE_SESSION, index: REAL_INDEX, activePerspective: 'interactions'
+      })
+    );
+    assert.ok(htmlInter.includes('data-testid="si-inter-block-control_pressing"'));
+    assert.ok(htmlInter.includes('data-testid="si-inter-block-efficiency_coupling"'));
+    assert.ok(htmlInter.includes('data-testid="si-inter-block-defense_openness"'));
+    assert.ok(htmlInter.includes('data-testid="si-inter-block-context_schedule"'));
+    assert.ok(htmlInter.includes('data-interaction-card="justice_and_momentum"'));
+    assert.ok(htmlInter.includes('data-interaction-card="additional_tactical_and_l5_mechanisms"'));
+    assert.ok(htmlInter.includes('data-testid="si-inter-per-feature"'));
+    assert.ok(htmlInter.includes('data-testid="si-inter-dependencies-disclosure"'));
+    assert.ok(!htmlInter.includes('decision_effect=NONE'));
+    assert.ok(!htmlInter.includes('ANALYTICAL_SHADOW'));
+
+    // WEB-022 assertions — 8. Super Signals across real league matches covering M1–M7 archetypes
+    const { SiSuperSignalsPanel } = await vite.ssrLoadModule(
+      '/src/components/statisticalIntelligence/SiSuperSignalsPanel.jsx'
+    );
+    const { buildSuperSignalInspector } = await vite.ssrLoadModule(
+      '/src/utils/statisticalIntelligenceEvidence.js'
+    );
+    const allLeagueEntries = (REAL_INDEX.leagues || []).filter(l => fs.existsSync(path.join(DATASET_DIR, l.path)));
+    let sawM1 = false, sawM2 = false, sawM3 = false, sawM4 = false, sawM5 = false, sawM6 = false, sawM7Sterile = false, sawM7O15 = false;
+    for (const lEntry of allLeagueEntries) {
+      const lDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, lEntry.path), 'utf8'));
+      for (const m of (lDoc.matches || [])) {
+        const insp = buildSuperSignalInspector(m);
+        const htmlSig = renderToStaticMarkup(
+          React.createElement(SiSuperSignalsPanel, { signalInspector: insp, homeTeamName: 'HOME', awayTeamName: 'AWAY' })
+        );
+        assert.ok(!htmlSig.includes('decision_effect=NONE'), 'decision_effect=NONE interdit dans Super Signals');
+        assert.ok(htmlSig.includes('data-testid="si-signals-summary"'));
+        assert.ok(htmlSig.includes('data-testid="si-signals-scope-matrix"'));
+        assert.ok(htmlSig.includes('data-testid="si-signals-parity-disclosure"'));
+        if (htmlSig.includes('data-testid="si-sig-body-m1"')) sawM1 = true;
+        if (htmlSig.includes('data-testid="si-sig-body-m2"')) {
+          sawM2 = true;
+          assert.ok(htmlSig.includes('si-sig-md3-decomposition'), 'MD-3 decomposition doit être restituée sur M2');
+        }
+        if (htmlSig.includes('data-testid="si-sig-body-m3"')) sawM3 = true;
+        if (htmlSig.includes('data-testid="si-sig-body-m4"')) sawM4 = true;
+        if (htmlSig.includes('data-testid="si-sig-body-m5"')) sawM5 = true;
+        if (htmlSig.includes('data-testid="si-sig-body-m6-dominance"') || htmlSig.includes('data-testid="si-sig-body-m6-closed"') || htmlSig.includes('data-testid="si-sig-body-m6-bilateral"')) {
+          sawM6 = true;
+          assert.ok(!htmlSig.includes('-1.82×'), 'openness_z_score ne doit jamais être affiché avec ×');
+        }
+        if (htmlSig.includes('data-testid="si-sig-body-m7-sterile"')) {
+          sawM7Sterile = true;
+          assert.ok(!htmlSig.includes('1.55×'), 'openness_z_score de Sterile ne doit jamais être affiché avec ×');
+          assert.ok(htmlSig.includes(' z)'), 'openness_z_score doit être affiché en z');
+        }
+        if (htmlSig.includes('data-testid="si-sig-body-m7-o15"')) {
+          sawM7O15 = true;
+          assert.ok(htmlSig.includes('%'), 'Probabilité native O1.5 doit être affichée en %');
+        }
+      }
+    }
+    assert.ok(sawM1 && sawM2 && sawM3 && sawM4 && sawM5 && sawM6 && sawM7Sterile && sawM7O15, `Tous les archétypes M1–M7 doivent être couverts (M1=${sawM1}, M2=${sawM2}, M3=${sawM3}, M4=${sawM4}, M5=${sawM5}, M6=${sawM6}, Sterile=${sawM7Sterile}, O15=${sawM7O15})`);
+
+    // Synthetic SSR edge-case test: L3 active, INSUFFICIENT_EVIDENCE, absent scope (!= L0), missing operands & unknown signal fallback
+    const synthMatch = structuredClone(plMatch);
+    delete synthMatch.statistical_model_diagnostic.signal_gate_audit.families.THROWS.AWAY;
+    synthMatch.statistical_model_diagnostic.signal_gate_audit.families.THROWS.HOME.graduation_level = 'INSUFFICIENT_EVIDENCE';
+    synthMatch.super_signals_enriched.push({
+      identity: { signal_id: 'SS3G_FUTURE_UNKNOWN_TEST', signal_origin: 'STATISTICAL_CANDIDATE', active: true, activation_state: 'CANDIDATE_WATCH_UNCALIBRATED' },
+      orientation: { scope: 'GLOBAL', trigger_side: 'BILATERAL' },
+      graduation_level: 'L3_QUALIFIED_SUPER_SIGNAL',
+      mechanism_tag: 'CUSTOM_FUTURE_TAG',
+      intensity: { absolute_level: null, relative_level_vs_reference: null, empirical_rarity_rank: null, estimator_disagreement_vs_b1: null },
+      structural_mechanisms: { sample_val: 1.234 },
+      statistical_expressions: []
+    });
+    const synthInsp = buildSuperSignalInspector(synthMatch);
+    const htmlSynth = renderToStaticMarkup(
+      React.createElement(SiSuperSignalsPanel, { signalInspector: synthInsp, homeTeamName: 'HOME', awayTeamName: 'AWAY' })
+    );
+    assert.ok(htmlSynth.includes('data-testid="si-sig-body-fallback"'), 'Repli M_FALLBACK_UNKNOWN attendu pour signal inconnu');
+    assert.ok(htmlSynth.includes('data-testid="si-dynamic-l3-count">1<') || htmlSynth.includes('data-testid="si-dynamic-l3-count"><span class="si-sig-stat-val">1</span>'), 'Compteur L3 dynamique doit afficher 1');
+    assert.ok(htmlSynth.includes('data-graduation="INSUFFICIENT_EVIDENCE"'), 'INSUFFICIENT_EVIDENCE attendu dans la matrice 12 scopes');
+    assert.ok(htmlSynth.includes('si-sig-scope-cell is-unavailable'), 'Scope absent doit être rendu Indisponible (jamais L0)');
+
+    // Attribution regression guard: when scope === trigger_side with dominant_team !== target_team,
+    // card MUST show dominant_team under scope and target_team as Cible (never swap them!).
+    const scotDoc = JSON.parse(fs.readFileSync(path.join(DATASET_DIR, 'leagues/scottishpremiership.json'), 'utf8'));
+    const celticMatch = (scotDoc.matches || []).find(m => /Celtic/i.test(m.fixture || ''));
+    if (celticMatch) {
+      const cInsp = buildSuperSignalInspector(celticMatch);
+      const cHtml = renderToStaticMarkup(
+        React.createElement(SiSuperSignalsPanel, { signalInspector: cInsp, homeTeamName: 'Celtic FC', awayTeamName: 'Motherwell FC' })
+      );
+      assert.ok(!cHtml.includes('Portée : HOME (Motherwell FC)'), 'Régression attribution : Motherwell FC ne doit jamais apparaître comme équipe HOME');
+      assert.ok(cHtml.includes('Portée : HOME (Celtic FC) → Cible : Motherwell FC'), 'Attribution attendue : Dominant HOME (Celtic FC) → Cible Motherwell FC');
+    }
+
     // SiMatchInvestigationView integrated mode (zero 4th main tab!)
     const htmlIntegrated = renderToStaticMarkup(
       React.createElement(SiMatchInvestigationView, {
