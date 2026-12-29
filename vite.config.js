@@ -365,6 +365,32 @@ export function buildSieSignalsSummaryFromDisk(baseDir) {
         }
 
         const ledgerEntry = ledgerByMatchId.get(m.match_id) || null;
+        const cms = m.cross_market_signature && typeof m.cross_market_signature === 'object' ? m.cross_market_signature : {};
+        const cmsDom = cms.dominant_sides && typeof cms.dominant_sides === 'object' ? cms.dominant_sides : {};
+        const mirror = m.analyst_quick_view?.mirror_by_family && typeof m.analyst_quick_view.mirror_by_family === 'object'
+          ? m.analyst_quick_view.mirror_by_family
+          : {};
+        const coex = Array.isArray(m.analyst_quick_view?.coexisting_global_regimes)
+          ? m.analyst_quick_view.coexisting_global_regimes
+          : [];
+        const normSide = (v) => (v === 'HOME' || v === 'AWAY' || v === 'TIE' ? v : null);
+        const hasOpen = coex.includes('OPEN_OPENNESS_ENVIRONMENT');
+        const hasClosed = coex.includes('CLOSED_OPENNESS_ENVIRONMENT');
+        const opennessEnvironment = hasOpen && !hasClosed ? 'OPEN' : hasClosed && !hasOpen ? 'CLOSED' : null;
+        const contextSummary = {
+          domination_pattern:
+            cms.domination_pattern === 'HOMOGENEOUS' || cms.domination_pattern === 'CROSSED'
+              ? cms.domination_pattern
+              : null,
+          dominant_sides: {
+            SHOTS: normSide(cmsDom.SHOTS ?? mirror.SHOTS?.dominant_contextual_side),
+            SOT: normSide(mirror.SOT?.dominant_contextual_side),
+            CORNERS: normSide(cmsDom.CORNERS ?? mirror.CORNERS?.dominant_contextual_side),
+            THROWS: normSide(cmsDom.THROWS ?? mirror.THROWS?.dominant_contextual_side),
+          },
+          openness_environment: opennessEnvironment,
+        };
+
         matchesOut[m.match_id] = {
           league: m.league || entry.league,
           league_path: entry.path,
@@ -372,6 +398,7 @@ export function buildSieSignalsSummaryFromDisk(baseDir) {
           upstream_pit_status: m.capture_timing?.upstream_pit_status || null,
           native_super_signals_parity: nativeParity,
           active_signals: activeSignals,
+          context_summary: contextSummary,
         };
       }
     }

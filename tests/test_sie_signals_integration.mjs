@@ -426,6 +426,8 @@ await test('7. Active RUN parity: Vite summary matches SS-3G leagues and Core V9
       assert.ok(got, `Missing match ${m.match_id} in summary`);
       assert.equal(got.active_signals.length, expectedActive.length, `Active count mismatch on ${m.match_id}`);
       assert.deepEqual(got.native_super_signals_parity, m.native_super_signals_parity);
+      assert.ok(got.context_summary && typeof got.context_summary === 'object', `Missing context_summary on ${m.match_id}`);
+      assert.equal(got.context_summary.domination_pattern, m.cross_market_signature?.domination_pattern ?? null);
       for (const s of got.active_signals) {
         assert.equal(s.active, true);
         assert.notEqual(s.graduation_level, 'L1_REMARKABLE_STRUCTURE');

@@ -10,6 +10,7 @@ import { PredictionIntelligenceView } from './components/predictionIntelligence/
 import { StatisticalIntelligenceView } from './components/statisticalIntelligence/StatisticalIntelligenceView';
 import { probeStatisticalIntelligenceIndex } from './utils/statisticalIntelligenceLoader';
 import { AdvancedFilterDrawer } from './components/filters/AdvancedFilterDrawer';
+import { SuperSignalsQuickPopover, SuperSignalsMobileQuickRow } from './components/filters/SuperSignalsQuickPopover';
 import { BatchDateBar } from './components/filters/BatchDateBar';
 import { loadTitaniumV2Session, getLeagueReportUrl, cleanStr } from './utils/titaniumLoader';
 import { LEAGUE_GROUPS, getLeagueGroupId } from './utils/ticketFilters';
@@ -20,8 +21,11 @@ import {
   getNextFiltersState,
   computeWhatIfCount,
   countActiveFilters,
-  getActiveFilterChips
+  getActiveFilterChips,
+  applySuperSignalQuickPreset,
+  resetFilterSection,
 } from './utils/filterPredicates';
+import { countUniqueMatchIds } from './utils/sieSignals';
 import { useFavorites } from './context/FavoritesContext.jsx';
 import { findExactMatch } from './utils/favoritesStorage.js';
 import { useTeamPlayerIntelligenceSession } from './hooks/useTeamPlayerIntelligenceSession.js';
@@ -85,6 +89,7 @@ export default function App() {
   const [matchListOpen, setMatchListOpen] = useState(true);
   const [filtersState, setFiltersState] = useState(INITIAL_FILTERS_STATE);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [isMobileSsQuickOpen, setIsMobileSsQuickOpen] = useState(false);
   const [requestedTab, setRequestedTab] = useState(null);
   const [siInitialNavigation, setSiInitialNavigation] = useState(null);
   const siNavCounterRef = useRef(0);
@@ -118,6 +123,14 @@ export default function App() {
 
   const handleToggleFilter = (key, subKey = null) => {
     setFiltersState(prev => getNextFiltersState(prev, key, subKey));
+  };
+
+  const handleApplySuperSignalPreset = (presetId) => {
+    setFiltersState(prev => applySuperSignalQuickPreset(prev, presetId));
+  };
+
+  const handleResetFilterSection = (sectionId) => {
+    setFiltersState(prev => resetFilterSection(prev, sectionId));
   };
 
   const handleResetFilters = () => {
@@ -517,12 +530,11 @@ export default function App() {
     return filterMatches(baseMatches, filtersState, filterContext);
   }, [baseMatches, filtersState, filterContext]);
 
-  const masterWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'masterPicksOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
-  const ticketsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'inTicketsOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
-  const superWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'superSignalsAny', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const filteredUniqueCount = useMemo(() => countUniqueMatchIds(filteredMatches), [filteredMatches]);
   const lateWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'lateGameTypes', null, filterContext), [baseMatches, filtersState, filterContext]);
   const lateActive = filtersState.lateGameTypes?.length > 0;
   const squadAlertsWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'squadAlertsOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
+  const falseFavWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'falseFavoriteAlertOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
   const killSwitchWhatIf = useMemo(() => computeWhatIfCount(baseMatches, filtersState, 'killSwitchActiveOnly', null, filterContext), [baseMatches, filtersState, filterContext]);
   const activeFiltersCount = useMemo(() => countActiveFilters(filtersState), [filtersState]);
   const activeFilterChips = useMemo(() => getActiveFilterChips(filtersState), [filtersState]);
@@ -536,58 +548,16 @@ export default function App() {
 
   const squadAvailability = tpiSession.filterAvailability;
   const squadCountLabel = filtersState.squadAlertsOnly
-    ? filteredMatches.length
+    ? filteredUniqueCount
     : squadAvailability.ready
       ? squadAlertsWhatIf
       : squadAvailability.countToken;
 
-  // Définition partagée des filtres rapides analytiques (classes statiques)
+  // Signaux rapides analytiques (Master Picks & In Tickets déplacés dans Filtres secondaires)
   const quickSignalFilters = useMemo(() => [
     {
-      id: 'master',
-      key: 'masterPicksOnly',
-      label: 'MASTER',
-      longLabel: 'MASTER CHOIX FINAUX',
-      count: filtersState.masterPicksOnly ? filteredMatches.length : masterWhatIf,
-      icon: <Trophy size={12} />,
-      dropdownIcon: <Trophy size={14} className="text-emerald-500" />,
-      active: filtersState.masterPicksOnly,
-      disabled: !filtersState.masterPicksOnly && masterWhatIf === 0,
-      toggle: () => handleToggleFilter('masterPicksOnly'),
-      activeDirectClass: 'bg-emerald-600 border-emerald-500 text-white shadow-xs',
-      activeDropdownClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30'
-    },
-    {
-      id: 'tickets',
-      key: 'inTicketsOnly',
-      label: 'IN TICKETS',
-      longLabel: 'IN TICKETS ASSEMBLÉS',
-      count: filtersState.inTicketsOnly ? filteredMatches.length : ticketsWhatIf,
-      icon: <Ticket size={12} />,
-      dropdownIcon: <Ticket size={14} className="text-blue-500" />,
-      active: filtersState.inTicketsOnly,
-      disabled: !filtersState.inTicketsOnly && ticketsWhatIf === 0,
-      toggle: () => handleToggleFilter('inTicketsOnly'),
-      activeDirectClass: 'bg-blue-600 border-blue-500 text-white shadow-xs',
-      activeDropdownClass: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold border border-blue-500/30'
-    },
-    {
-      id: 'super',
-      key: 'superSignalsAny',
-      label: 'SUPER SIGNALS',
-      longLabel: sessionMetadata?.sieSignals?.status === 'AVAILABLE' ? 'SUPER SIGNALS (V9 + SIE)' : 'SUPER SIGNALS (V9)',
-      count: filtersState.superSignalsAny ? filteredMatches.length : superWhatIf,
-      icon: <Zap size={12} />,
-      dropdownIcon: <Zap size={14} className="text-amber-500" />,
-      active: filtersState.superSignalsAny,
-      disabled: !filtersState.superSignalsAny && superWhatIf === 0,
-      toggle: () => handleToggleFilter('superSignalsAny'),
-      activeDirectClass: 'bg-amber-600 border-amber-500 text-white shadow-xs',
-      activeDropdownClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30'
-    },
-    {
       id: 'late', key: 'lateGameTypes', label: 'Buts tardifs', longLabel: 'Buts tardifs • pré-match',
-      count: lateActive ? filteredMatches.length : lateWhatIf,
+      count: lateActive ? filteredUniqueCount : lateWhatIf,
       icon: <Clock size={12} />, dropdownIcon: <Clock size={14} className="text-indigo-500" />,
       active: lateActive, disabled: !lateActive && lateWhatIf === 0,
       toggle: () => handleToggleFilter('lateGameTypes'),
@@ -610,11 +580,25 @@ export default function App() {
       activeDropdownClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30'
     },
     {
+      id: 'falseFav',
+      key: 'falseFavoriteAlertOnly',
+      label: 'Faux favori',
+      longLabel: 'Alerte Faux Favori',
+      count: filtersState.falseFavoriteAlertOnly ? filteredUniqueCount : falseFavWhatIf,
+      icon: <Target size={12} />,
+      dropdownIcon: <Target size={14} className="text-rose-500" />,
+      active: filtersState.falseFavoriteAlertOnly,
+      disabled: !filtersState.falseFavoriteAlertOnly && falseFavWhatIf === 0,
+      toggle: () => handleToggleFilter('falseFavoriteAlertOnly'),
+      activeDirectClass: 'bg-rose-600 border-rose-500 text-white shadow-xs',
+      activeDropdownClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/30'
+    },
+    {
       id: 'kill',
       key: 'killSwitchActiveOnly',
-      label: 'KILL-SWITCH',
-      longLabel: 'KILL-SWITCH ACTIF',
-      count: filtersState.killSwitchActiveOnly ? filteredMatches.length : killSwitchWhatIf,
+      label: 'Kill-Switch',
+      longLabel: 'Kill-Switch Actif',
+      count: filtersState.killSwitchActiveOnly ? filteredUniqueCount : killSwitchWhatIf,
       icon: <AlertTriangle size={12} />,
       dropdownIcon: <AlertTriangle size={14} className="text-rose-500" />,
       active: filtersState.killSwitchActiveOnly,
@@ -623,7 +607,7 @@ export default function App() {
       activeDirectClass: 'bg-rose-600 border-rose-500 text-white shadow-xs',
       activeDropdownClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/30'
     }
-  ], [filtersState, filteredMatches.length, masterWhatIf, ticketsWhatIf, superWhatIf, killSwitchWhatIf, lateActive, lateWhatIf, squadAvailability, squadCountLabel, squadAlertsWhatIf]);
+  ], [filtersState, filteredUniqueCount, killSwitchWhatIf, falseFavWhatIf, lateActive, lateWhatIf, squadAvailability, squadCountLabel, squadAlertsWhatIf]);
 
   const activeSignalsCount = useMemo(() => quickSignalFilters.filter(f => f.active).length, [quickSignalFilters]);
 
@@ -1073,7 +1057,7 @@ export default function App() {
                       </button>
                     )}
                     <div
-                      className="hidden xl:inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-slate-200/70 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/50 text-[10px] font-mono uppercase tracking-wider shrink-0"
+                      className="hidden 2xl:inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-slate-200/70 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/50 text-[10px] font-mono uppercase tracking-wider shrink-0"
                       title={error ? `Erreur moteur : ${error}` : loading ? 'Chargement de la session TITANIUM' : 'Moteur TITANIUM actif'}
                     >
                       <span
@@ -1140,24 +1124,37 @@ export default function App() {
 
                       <div className="h-4 w-px bg-slate-200/80 dark:bg-slate-800 shrink-0" />
 
-                      {/* Filtres Rapides : Mode direct ou Mode compact (« Signaux ») */}
+                      {/* Accès rapide Super Signals (toujours visible en vue Matrix, même MatchList ouvert) */}
+                      <SuperSignalsQuickPopover
+                        filtersState={filtersState}
+                        onApplyPreset={handleApplySuperSignalPreset}
+                        onOpenRefine={() => setIsFilterDrawerOpen(true)}
+                        baseMatches={baseMatches}
+                        filteredUniqueCount={filteredUniqueCount}
+                        filterContext={filterContext}
+                        variant="desktop"
+                        forceClose={isFilterDrawerOpen}
+                      />
+
+                      {/* Filtres Rapides secondaires : Mode direct ou Mode compact (« Signaux ») */}
                       {shouldUseCompactSignals ? (
                         <div className="relative" ref={signalsDropdownRef}>
                           <button
                             ref={signalsTriggerBtnRef}
                             type="button"
                             onClick={() => setIsSignalsDropdownOpen(prev => !prev)}
-                            className={`h-8 flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors ${
+                            className={`h-8 flex items-center gap-1 px-2 rounded-lg text-[11px] font-semibold border transition-colors shrink-0 ${
                               activeSignalsCount > 0
                                 ? 'bg-purple-600 border-purple-500 text-white'
                                 : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                             }`}
                             aria-expanded={isSignalsDropdownOpen}
                             aria-haspopup="true"
+                            aria-label="Signaux rapides"
                             title="Filtres rapides sur les signaux analytiques TITANIUM"
                           >
                             <Zap size={14} className={activeSignalsCount > 0 ? 'text-white' : 'text-purple-500'} />
-                            <span>Signaux</span>
+                            <span className="hidden 2xl:inline">Signaux</span>
                             {activeSignalsCount > 0 && (
                               <span className="px-1 rounded-full text-[9px] font-mono bg-white/25 text-white font-bold leading-tight">
                                 {activeSignalsCount}
@@ -1584,36 +1581,20 @@ export default function App() {
           <div className="flex items-center gap-1.5 px-2.5 sm:px-4">
             {/* Scrollable Quick Filter Pills */}
             <div className="flex-1 min-w-0 flex gap-1.5 overflow-x-auto no-scrollbar snap-x pb-0.5">
+              <SuperSignalsQuickPopover
+                filtersState={filtersState}
+                onApplyPreset={handleApplySuperSignalPreset}
+                onOpenRefine={() => setIsFilterDrawerOpen(true)}
+                baseMatches={baseMatches}
+                filteredUniqueCount={filteredUniqueCount}
+                filterContext={filterContext}
+                variant="mobile"
+                isMobileExpanded={isMobileSsQuickOpen}
+                onToggleMobileExpanded={() => setIsMobileSsQuickOpen(prev => !prev)}
+              />
               {[
                 {
-                  id: 'master',
-                  label: filtersState.masterPicksOnly ? `MASTER (${filteredMatches.length})` : `MASTER (${masterWhatIf})`,
-                  icon: <Trophy size={12} />,
-                  active: filtersState.masterPicksOnly,
-                  disabled: !filtersState.masterPicksOnly && masterWhatIf === 0,
-                  toggle: () => handleToggleFilter('masterPicksOnly'),
-                  activeClass: 'bg-emerald-600 border-emerald-500 text-white shadow-sm'
-                },
-                {
-                  id: 'tickets',
-                  label: filtersState.inTicketsOnly ? `IN TICKETS (${filteredMatches.length})` : `IN TICKETS (${ticketsWhatIf})`,
-                  icon: <Ticket size={12} />,
-                  active: filtersState.inTicketsOnly,
-                  disabled: !filtersState.inTicketsOnly && ticketsWhatIf === 0,
-                  toggle: () => handleToggleFilter('inTicketsOnly'),
-                  activeClass: 'bg-blue-600 border-blue-500 text-white shadow-sm'
-                },
-                {
-                  id: 'super',
-                  label: filtersState.superSignalsAny ? `SUPER SIGNALS (${filteredMatches.length})` : `SUPER SIGNALS (${superWhatIf})`,
-                  icon: <Zap size={12} />,
-                  active: filtersState.superSignalsAny,
-                  disabled: !filtersState.superSignalsAny && superWhatIf === 0,
-                  toggle: () => handleToggleFilter('superSignalsAny'),
-                  activeClass: 'bg-amber-600 border-amber-500 text-white shadow-sm'
-                },
-                {
-                  id: 'late', label: `Buts tardifs (${lateActive ? filteredMatches.length : lateWhatIf})`,
+                  id: 'late', label: `Buts tardifs (${lateActive ? filteredUniqueCount : lateWhatIf})`,
                   icon: <Clock size={12} />, active: lateActive,
                   disabled: !lateActive && lateWhatIf === 0,
                   toggle: () => handleToggleFilter('lateGameTypes'),
@@ -1630,8 +1611,17 @@ export default function App() {
                   activeClass: 'bg-amber-600 border-amber-500 text-white shadow-sm'
                 },
                 {
+                  id: 'falseFav',
+                  label: `Faux favori (${filtersState.falseFavoriteAlertOnly ? filteredUniqueCount : falseFavWhatIf})`,
+                  icon: <Target size={12} />,
+                  active: filtersState.falseFavoriteAlertOnly,
+                  disabled: !filtersState.falseFavoriteAlertOnly && falseFavWhatIf === 0,
+                  toggle: () => handleToggleFilter('falseFavoriteAlertOnly'),
+                  activeClass: 'bg-rose-600 border-rose-500 text-white shadow-sm'
+                },
+                {
                   id: 'kill',
-                  label: filtersState.killSwitchActiveOnly ? `KILL-SWITCH (${filteredMatches.length})` : `KILL-SWITCH (${killSwitchWhatIf})`,
+                  label: filtersState.killSwitchActiveOnly ? `Kill-Switch (${filteredUniqueCount})` : `Kill-Switch (${killSwitchWhatIf})`,
                   icon: <AlertTriangle size={12} />,
                   active: filtersState.killSwitchActiveOnly,
                   disabled: !filtersState.killSwitchActiveOnly && killSwitchWhatIf === 0,
@@ -1679,6 +1669,17 @@ export default function App() {
               )}
             </button>
           </div>
+
+          {/* Temporary Mobile Super Signals Quick Row (only visible when expanded) */}
+          <SuperSignalsMobileQuickRow
+            isOpen={isMobileSsQuickOpen}
+            filtersState={filtersState}
+            onApplyPreset={handleApplySuperSignalPreset}
+            onOpenRefine={() => setIsFilterDrawerOpen(true)}
+            onClose={() => setIsMobileSsQuickOpen(false)}
+            baseMatches={baseMatches}
+            filterContext={filterContext}
+          />
 
           {/* Mobile Active Chips */}
           {activeFiltersCount > 0 && (
@@ -1918,9 +1919,10 @@ export default function App() {
         onClose={() => setIsFilterDrawerOpen(false)}
         filtersState={filtersState}
         onToggleFilter={handleToggleFilter}
+        onResetSection={handleResetFilterSection}
         onResetFilters={handleResetFilters}
         baseMatches={baseMatches}
-        filteredMatchesCount={filteredMatches.length}
+        filteredMatchesCount={filteredUniqueCount}
         activeFiltersCount={activeFiltersCount}
         filterContext={filterContext}
         tpiFilterAvailability={tpiSession.filterAvailability}

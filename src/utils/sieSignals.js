@@ -88,16 +88,189 @@ export const SIE_CATEGORIES = Object.freeze([
 ]);
 
 export const SIE_FILTER_FAMILIES = Object.freeze([
-  { id: 'SHOTS', label: 'SHOTS' },
+  { id: 'GOALS', label: 'Goals', legacyOnly: true },
+  { id: 'SHOTS', label: 'Shots' },
   { id: 'SOT', label: 'SOT' },
-  { id: 'CORNERS', label: 'CORNERS' },
-  { id: 'THROWS', label: 'THROWS' },
+  { id: 'CORNERS', label: 'Corners' },
+  { id: 'THROWS', label: 'Throws' },
 ]);
 
 export const SIE_FILTER_SCOPES = Object.freeze([
   { id: 'HOME', label: 'HOME' },
   { id: 'AWAY', label: 'AWAY' },
   { id: 'GLOBAL', label: 'GLOBAL' },
+]);
+
+/**
+ * Ergonomic search/presentation groupings mapped strictly to canonical SS-3G
+ * mechanism_tag / signal_id values. Not a new scientific taxonomy.
+ */
+export const SIE_MECHANISM_GROUPS = Object.freeze([
+  { id: 'EXPANSION', label: 'Expansion', desc: 'Signaux d’expansion volumétrique, conjointe ou de précision' },
+  { id: 'SUPPRESSION', label: 'Suppression', desc: 'Signaux de suppression statistique ou de déficit de précision dominant' },
+  { id: 'COMPRESSION', label: 'Compression', desc: 'Compression bilatérale sous référence' },
+  { id: 'DOMINANCE', label: 'Dominance', desc: 'Dominance homogène, croisée ou asymétrique structurelle' },
+  { id: 'CONVERGENCE', label: 'Convergence', desc: 'Convergence multi-familles ou bilatérale élite' },
+  { id: 'DIVERGENCE', label: 'Divergence', desc: 'Divergence entre volume, précision ou familles' },
+  { id: 'CONCENTRATION', label: 'Concentration', desc: 'Concentration unilatérale ou sur 1–2 familles' },
+  { id: 'LOW_ACTIVITY', label: 'Faible activité', desc: 'Faible activité bilatérale ou compression globale' },
+  { id: 'TEAM_TOTAL_CANCELLATION', label: 'Annulation Team/Total', desc: 'Effets opposés équipe / total (MD2)' },
+  { id: 'ADVERSE_EFFECT', label: 'Effet adverse', desc: 'Mécanismes nommés d’effet/suppression adverse (non causal)' },
+]);
+
+const MECHANISM_GROUP_EXACT_TAGS = Object.freeze({
+  EXPANSION: new Set([
+    'JOINT_EXPANSION',
+    'JOINT_VOLUME_AND_PRECISION_EXPANSION',
+    'PRECISION_DRIVEN_SOT_EXPANSION',
+    'VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT',
+    'ADVERSE_INDUCED_EXPANSION',
+    'BILATERAL_EXPANSION',
+    'OWN_PRODUCTION_REMARKABLE',
+    'CLOSED_OPENNESS_WITH_STATISTICAL_EXPANSION',
+    'CONDITIONAL_ACCURACY_SURGE',
+  ]),
+  SUPPRESSION: new Set([
+    'SUPPRESSION',
+    'ADVERSE_SOT_SUPPRESSION',
+    'PRECISION_DEFICIT_OVERRIDES_VOLUME',
+  ]),
+  COMPRESSION: new Set([
+    'BILATERAL_COMPRESSION',
+  ]),
+  DOMINANCE: new Set([
+    'HOMOGENEOUS',
+    'CROSSED',
+    'PASSING_ONLY',
+    'PASSING_AND_SHOTS',
+    'SHIELD_ONLY',
+  ]),
+  CONVERGENCE: new Set([
+    'CONVERGENT_3_FAMILIES_2_DISTINCT_DOMAINS',
+    'BILATERAL_CORNERS_ELITE',
+    'BILATERAL_SHOTS_ELITE',
+    'PASSING_AND_SHOTS',
+  ]),
+  DIVERGENCE: new Set([
+    'SHOTS_EXPANSION_VS_SOT_PRECISION_LOSS',
+    'CORNERS_UP_THROWS_DOWN',
+    'SHOTS_UP_CORNERS_DOWN',
+    'CONTEXTUAL_DIVERGENCE',
+    'UNILATERAL_OR_DIVERGENT_SHOTS_ELITE',
+    'PRECISION_DEFICIT_OVERRIDES_VOLUME',
+    'VOLUME_DRIVEN_EXPANSION_DESPITE_PRECISION_DEFICIT',
+  ]),
+  CONCENTRATION: new Set([
+    'ASYMMETRIC_UNILATERAL_CONCENTRATION',
+    'CONCENTRATED_SHOTS',
+    'CONCENTRATED_SOT_SHOTS',
+  ]),
+  LOW_ACTIVITY: new Set([
+    'BILATERAL_COMPRESSION',
+  ]),
+  TEAM_TOTAL_CANCELLATION: new Set([
+    'TEAM_TOTAL_CANCELLATION',
+  ]),
+  ADVERSE_EFFECT: new Set([
+    'ADVERSE_INDUCED_EXPANSION',
+    'ADVERSE_SOT_SUPPRESSION',
+  ]),
+});
+
+const DOMINANCE_SIGNAL_IDS = new Set([
+  'H_MINUS_25_ANNIHILATION',
+  'SS3G_HIST_ANNIHILATION',
+  'U25_STERILE_DOMINATION',
+  'SS3G_HIST_STERILE_DOMINATION',
+  'SS3G_CROSS_HOMOGENEOUS_DOMINANCE',
+  'SS3G_CROSS_CROSSED_DOMINANCE',
+]);
+
+/**
+ * Checks whether a unified signal matches an ergonomic mechanism group id
+ * (or falls back to exact raw mechanism_tag match).
+ */
+export function signalMatchesMechanismGroup(signal, groupId) {
+  if (!signal || !groupId) return false;
+  const tag = String(signal.mechanism_tag || '');
+  const id = String(signal.signal_id || '');
+  const exactSet = MECHANISM_GROUP_EXACT_TAGS[groupId];
+
+  if (!exactSet) {
+    return tag === groupId;
+  }
+
+  if (tag && exactSet.has(tag)) return true;
+
+  switch (groupId) {
+    case 'EXPANSION':
+      return tag.startsWith('BILATERAL_UP_') || tag.startsWith('CONCENTRATED_') || tag.startsWith('CONVERGENT_');
+    case 'SUPPRESSION':
+      return tag.startsWith('SUPPRESSED_');
+    case 'DOMINANCE':
+      return DOMINANCE_SIGNAL_IDS.has(id) || (signal.legacy_flag_binding && DOMINANCE_SIGNAL_IDS.has(signal.legacy_flag_binding));
+    case 'CONVERGENCE':
+      return tag.startsWith('BILATERAL_UP_');
+    case 'DIVERGENCE':
+      return id.startsWith('SS3G_CROSS_DIVERGENCE_');
+    case 'CONCENTRATION':
+      return tag.startsWith('CONCENTRATED_');
+    case 'LOW_ACTIVITY':
+      return tag.startsWith('BILATERAL_DOWN_') || id === 'SS3G_CROSS_LOW_GENERAL_ACTIVITY';
+    case 'ADVERSE_EFFECT':
+      return tag.startsWith('SUPPRESSED_') || id.startsWith('SS3G_CROSS_OPPONENT_SUPPRESSION_');
+    default:
+      return false;
+  }
+}
+
+/**
+ * Verified canonical Super Signals catalog independent of the active RUN:
+ * - 6 native V9 historical flags (bound 1-to-1 to SS3G_HIST_* via legacy_flag_binding)
+ * - 12 single-family SIE signals (4 families x 3 scopes)
+ * - 17 cross-family SIE signals verified in the SS-3G producer
+ */
+export const CANONICAL_SUPER_SIGNALS_CATALOG = Object.freeze([
+  // 6 Legacy V9 flags
+  ...NATIVE_V9_SUPER_SIGNAL_FLAGS.map(flag => ({
+    id: flag,
+    label: NATIVE_V9_SUPER_SIGNAL_META[flag].label,
+    shortLabel: NATIVE_V9_SUPER_SIGNAL_META[flag].shortLabel,
+    category: 'LEGACY_V9',
+    families: [...NATIVE_V9_SUPER_SIGNAL_META[flag].families],
+    scopes: flag === 'H_MINUS_25_ANNIHILATION' ? ['HOME', 'AWAY'] : ['GLOBAL'],
+    deferred: Boolean(NATIVE_V9_SUPER_SIGNAL_META[flag].deferred),
+  })),
+  // 12 Single-family SIE
+  ...['SHOTS', 'SOT', 'CORNERS', 'THROWS'].flatMap(fam =>
+    ['HOME', 'AWAY', 'GLOBAL'].map(scope => ({
+      id: `SS3G_STAT_${fam}_${scope}`,
+      label: `Super ${fam === 'SOT' ? 'SOT' : fam.charAt(0) + fam.slice(1).toLowerCase()} (${scope})`,
+      shortLabel: `SUPER ${fam} ${scope}`,
+      category: 'SIE_SINGLE_FAMILY',
+      families: [fam],
+      scopes: [scope],
+      deferred: false,
+    }))
+  ),
+  // 17 Cross-family SIE
+  { id: 'SS3G_CROSS_MULTIFAMILY_EXPANSION_HOME', label: 'Multifamily Expansion (HOME)', shortLabel: 'MULTIFAMILY EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_MULTIFAMILY_EXPANSION_AWAY', label: 'Multifamily Expansion (AWAY)', shortLabel: 'MULTIFAMILY EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_CONCENTRATED_EXPANSION_HOME', label: 'Concentrated Expansion (HOME)', shortLabel: 'CONCENTRATED EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_CONCENTRATED_EXPANSION_AWAY', label: 'Concentrated Expansion (AWAY)', shortLabel: 'CONCENTRATED EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_OPPONENT_SUPPRESSION_HOME', label: 'Statistical Suppression (HOME)', shortLabel: 'STATISTICAL SUPPRESSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_OPPONENT_SUPPRESSION_AWAY', label: 'Statistical Suppression (AWAY)', shortLabel: 'STATISTICAL SUPPRESSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'SOT', 'THROWS'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_SHOTS_SOT_HOME', label: 'Divergence Shots/SOT (HOME)', shortLabel: 'SHOTS/SOT DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['SHOTS', 'SOT'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_SHOTS_SOT_AWAY', label: 'Divergence Shots/SOT (AWAY)', shortLabel: 'SHOTS/SOT DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['SHOTS', 'SOT'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_SHOTS_CORNERS_HOME', label: 'Divergence Shots/Corners (HOME)', shortLabel: 'SHOTS/CORNERS DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_SHOTS_CORNERS_AWAY', label: 'Divergence Shots/Corners (AWAY)', shortLabel: 'SHOTS/CORNERS DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_CORNERS_THROWS_HOME', label: 'Divergence Corners/Throws (HOME)', shortLabel: 'CORNERS/THROWS DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'THROWS'], scopes: ['HOME'], deferred: false },
+  { id: 'SS3G_CROSS_DIVERGENCE_CORNERS_THROWS_AWAY', label: 'Divergence Corners/Throws (AWAY)', shortLabel: 'CORNERS/THROWS DIVERGENCE', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'THROWS'], scopes: ['AWAY'], deferred: false },
+  { id: 'SS3G_CROSS_BILATERAL_EXPANSION', label: 'Bilateral Expansion', shortLabel: 'BILATERAL EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'THROWS'], scopes: ['GLOBAL'], deferred: false },
+  { id: 'SS3G_CROSS_LOW_GENERAL_ACTIVITY', label: 'Bilateral Low', shortLabel: 'BILATERAL LOW', category: 'SIE_CROSS_FAMILY', families: ['CORNERS', 'SHOTS', 'THROWS'], scopes: ['GLOBAL'], deferred: false },
+  { id: 'SS3G_CROSS_HOMOGENEOUS_DOMINANCE', label: 'Homogeneous Dominance', shortLabel: 'HOMOGENEOUS DOMINANCE', category: 'SIE_CROSS_FAMILY', families: ['SHOTS'], scopes: ['GLOBAL'], deferred: false },
+  { id: 'SS3G_CROSS_CROSSED_DOMINANCE', label: 'Crossed Dominance', shortLabel: 'CROSSED DOMINANCE', category: 'SIE_CROSS_FAMILY', families: ['SHOTS'], scopes: ['GLOBAL'], deferred: false },
+  { id: 'SS3G_CROSS_CLOSED_GAME_EXPANSION', label: 'Closed Game Expansion', shortLabel: 'CLOSED GAME EXPANSION', category: 'SIE_CROSS_FAMILY', families: ['THROWS'], scopes: ['GLOBAL'], deferred: false },
 ]);
 
 const SHA256_RE = /^[a-f0-9]{64}$/;
@@ -284,6 +457,7 @@ export function buildMatchSieSignalsAttachment(match, sieEntry, globalStatus = '
       upstreamPitStatus: null,
       parityVerified: false,
       activeSignals: [],
+      contextSummary: null,
     };
   }
   if (!isPlainObject(sieEntry)) {
@@ -294,6 +468,7 @@ export function buildMatchSieSignalsAttachment(match, sieEntry, globalStatus = '
       upstreamPitStatus: null,
       parityVerified: false,
       activeSignals: [],
+      contextSummary: null,
     };
   }
 
@@ -309,6 +484,7 @@ export function buildMatchSieSignalsAttachment(match, sieEntry, globalStatus = '
       upstreamPitStatus: sieEntry.upstream_pit_status || null,
       parityVerified: false,
       activeSignals: [],
+      contextSummary: null,
     };
   }
 
@@ -322,6 +498,8 @@ export function buildMatchSieSignalsAttachment(match, sieEntry, globalStatus = '
     activeSignals.push(raw);
   }
 
+  const contextSummary = isPlainObject(sieEntry.context_summary) ? sieEntry.context_summary : null;
+
   return {
     status: 'AVAILABLE',
     leaguePath: sieEntry.league_path || null,
@@ -329,6 +507,7 @@ export function buildMatchSieSignalsAttachment(match, sieEntry, globalStatus = '
     upstreamPitStatus: sieEntry.upstream_pit_status || null,
     parityVerified: true,
     activeSignals,
+    contextSummary,
   };
 }
 
@@ -504,10 +683,15 @@ export function matchHasSignalMatchingCriteria(match, filtersState) {
   const categories = Array.isArray(filtersState?.sieCategories) ? filtersState.sieCategories : [];
   const families = Array.isArray(filtersState?.sieFamilies) ? filtersState.sieFamilies : [];
   const scopes = Array.isArray(filtersState?.sieScopes) ? filtersState.sieScopes : [];
+  const mechanisms = Array.isArray(filtersState?.sieMechanisms) ? filtersState.sieMechanisms : [];
   const specificIds = Array.isArray(filtersState?.superSignalsSpecific) ? filtersState.superSignalsSpecific : [];
 
   const hasAnyCriteria =
-    categories.length > 0 || families.length > 0 || scopes.length > 0 || specificIds.length > 0;
+    categories.length > 0 ||
+    families.length > 0 ||
+    scopes.length > 0 ||
+    mechanisms.length > 0 ||
+    specificIds.length > 0;
   if (!hasAnyCriteria && !filtersState?.superSignalsAny) return true;
 
   const signals = getUnifiedActiveSuperSignals(match);
@@ -518,6 +702,7 @@ export function matchHasSignalMatchingCriteria(match, filtersState) {
     if (categories.length > 0 && !categories.includes(sig.category)) return false;
     if (families.length > 0 && !sig.families.some(f => families.includes(f))) return false;
     if (scopes.length > 0 && !scopes.includes(sig.scope)) return false;
+    if (mechanisms.length > 0 && !mechanisms.some(mech => signalMatchesMechanismGroup(sig, mech))) return false;
     if (specificIds.length > 0) {
       const matchesId = specificIds.includes(sig.signal_id);
       const matchesLegacy = sig.legacy_flag_binding && specificIds.includes(sig.legacy_flag_binding);
@@ -525,6 +710,46 @@ export function matchHasSignalMatchingCriteria(match, filtersState) {
     }
     return true;
   });
+}
+
+/**
+ * Returns the full canonical catalog (legacy V9 + single-family SIE + cross-family SIE)
+ * merged with any future/unknown signal_ids present in the active matches, without
+ * duplicating bound legacy flags.
+ */
+export function collectCatalogSuperSignals(matches = []) {
+  const byId = new Map();
+  for (const item of CANONICAL_SUPER_SIGNALS_CATALOG) {
+    byId.set(item.id, {
+      ...item,
+      presentInRun: false,
+    });
+  }
+
+  for (const m of Array.isArray(matches) ? matches : []) {
+    for (const sig of getUnifiedActiveSuperSignals(m)) {
+      if (sig.legacy_flag_binding && byId.has(sig.legacy_flag_binding)) {
+        byId.get(sig.legacy_flag_binding).presentInRun = true;
+        continue;
+      }
+      if (byId.has(sig.signal_id)) {
+        byId.get(sig.signal_id).presentInRun = true;
+      } else {
+        byId.set(sig.signal_id, {
+          id: sig.signal_id,
+          label: sig.displayLabel,
+          shortLabel: sig.displayLabel,
+          category: sig.category,
+          families: [...(sig.families || [])],
+          scopes: sig.scope ? [sig.scope] : [],
+          deferred: false,
+          presentInRun: true,
+        });
+      }
+    }
+  }
+
+  return Array.from(byId.values());
 }
 
 /**
@@ -555,8 +780,10 @@ export function collectAvailableSieSpecificSignals(matches) {
 export function countUniqueMatchIds(matches) {
   const ids = new Set();
   for (const m of Array.isArray(matches) ? matches : []) {
-    if (m?.Match_ID) ids.add(m.Match_ID);
-    else if (m?.Matchup) ids.add(`${m.League || ''}::${m.Matchup}::${m.Match_Date || m.date || ''}`);
+    if (!m) continue;
+    if (m.Match_ID) ids.add(m.Match_ID);
+    else if (m.Matchup) ids.add(`${m.League || ''}::${m.Matchup}::${m.Match_Date || m.date || ''}`);
+    else ids.add(m);
   }
   return ids.size;
 }
