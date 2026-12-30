@@ -747,13 +747,13 @@ export function buildSourceAvailabilityMatrix({
   let tpiCoverageText = '0 fichier / indisponible dans ce RUN';
   if (tpiStatus === 'ready' && !hasTpiIntegrityErrors) {
     tpiEntryStatus = 'AVAILABLE';
-    tpiCoverageText = 'Actif (attesté SHA-256)';
+    tpiCoverageText = 'Actif (validé au chargement)';
   } else if (tpiStatus === 'ready' && hasTpiIntegrityErrors) {
     tpiEntryStatus = 'PARTIAL';
     tpiCoverageText = 'Actif partiel (ligues en erreur d’intégrité exclues)';
   } else if (tpiStatus === 'integrity_error') {
     tpiEntryStatus = 'INTEGRITY_ERROR';
-    tpiCoverageText = 'Erreur d’intégrité SHA-256 (exclu fail-closed)';
+    tpiCoverageText = 'Erreur d’intégrité des données (exclu fail-closed)';
   } else if (tpiStatus === 'loading') {
     tpiEntryStatus = 'LOADING';
     tpiCoverageText = 'Chargement de la session TPI…';

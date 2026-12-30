@@ -287,7 +287,7 @@ await test('Matrice de disponibilité explicite (PI Light partiel, TPI absent, R
 
   // Contrôle strict des états TPI (idle, loading, unavailable, empty, integrity_error, ready)
   const tpiCases = [
-    [{ tpiStatus: 'ready', tpiIntegrityErrorCount: 0 }, 'AVAILABLE', /attesté SHA-256/i],
+    [{ tpiStatus: 'ready', tpiIntegrityErrorCount: 0 }, 'AVAILABLE', /validé au chargement/i],
     [{ tpiStatus: 'ready', tpiIntegrityErrorCount: 2 }, 'PARTIAL', /erreur d’intégrité/i],
     [{ tpiStatus: 'integrity_error' }, 'INTEGRITY_ERROR', /fail-closed/i],
     [{ tpiStatus: 'loading' }, 'LOADING', /Chargement/i],
@@ -302,7 +302,7 @@ await test('Matrice de disponibilité explicite (PI Light partiel, TPI absent, R
     assert.equal(tpi.status, expectedStatus, `tpiStatus=${opts.tpiStatus} attendu ${expectedStatus}`);
     assert.match(tpi.coverageText, textRe);
     if (opts.tpiStatus === 'integrity_error') {
-      assert.doesNotMatch(tpi.coverageText, /attesté/i, 'integrity_error ne doit jamais afficher attesté');
+      assert.doesNotMatch(tpi.coverageText, /attesté|validé/i, 'integrity_error ne doit jamais afficher validé ou attesté');
     }
   }
 

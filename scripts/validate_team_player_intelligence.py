@@ -1,4 +1,4 @@
-"""Canonical Python contract validator and SHA-256 attestation builder for Web TPI datasets."""
+"""Canonical Python contract validator (read-only by default) for Web TPI datasets."""
 
 from __future__ import annotations
 
@@ -277,8 +277,13 @@ def main() -> None:
     """CLI entry point for writing, checking, or reporting active TPI alerts."""
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--write", action="store_true", help="Validate datasets and write attestation JSON")
-    mode.add_argument("--check", action="store_true", help="Validate datasets and verify existing attestation JSON")
+    mode.add_argument(
+        "--validate",
+        action="store_true",
+        help="Validate datasets directly against canonical Python contracts (read-only, no attestation required)",
+    )
+    mode.add_argument("--write", action="store_true", help="Legacy: validate datasets and write attestation JSON")
+    mode.add_argument("--check", action="store_true", help="Legacy: validate datasets and verify existing attestation JSON")
     mode.add_argument(
         "--report-active-alerts",
         metavar="ISO_UTC",
@@ -294,7 +299,13 @@ def main() -> None:
 
     try:
         attestation, active_alerts = validate_datasets(args.data_dir, producer_root, now_iso=now_iso)
-        if args.write:
+        if args.validate:
+            print(
+                f"OK: validated {len(attestation['files'])} leagues; "
+                f"batch={attestation['batch_sha256'][:12]}...; "
+                f"active_alerts={len(active_alerts)}"
+            )
+        elif args.write:
             write_attestation_atomic(args.attestation, attestation)
             print(
                 f"OK: validated {len(attestation['files'])} leagues; "
