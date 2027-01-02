@@ -66,7 +66,6 @@ function CtsoSingleTicketCard({
   const isRetained = row.stance === 'retained';
   const isAlternative = row.stance === 'alternative';
   const isAbstention = row.stance === 'abstention';
-  const isUnspecified = !isRetained && !isAlternative && !isAbstention;
   const prov = row.dispositionProvenance || null;
   const conditionQuotes = Array.isArray(row.conditionQuotes) ? row.conditionQuotes : [];
   const relatedAlternatives = Array.isArray(row.relatedAlternatives) ? row.relatedAlternatives : [];
@@ -85,9 +84,6 @@ function CtsoSingleTicketCard({
       : 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600';
 
   const provenanceSummary = (() => {
-    if (isUnspecified) {
-      return 'Archive sans disposition explicite · jugement conservé sans classement décisionnel';
-    }
     if (prov?.changed_in_l4) {
       return 'Disposition scellée · révisée après confrontation Series';
     }
@@ -97,14 +93,14 @@ function CtsoSingleTicketCard({
     if (prov?.authoritative_unit === 'l3') {
       return 'Disposition scellée · jugement initial';
     }
-    return 'Disposition scellée CTSO';
+    return null;
   })();
 
   return (
     <article
       className={`bg-white dark:bg-slate-900 rounded-2xl border ${cardAccentClass} shadow-sm hover:shadow-md transition-all p-4 flex flex-col gap-3`}
     >
-      {/* 1. En-tête : distinction stricte entre Single retenu, Alternative conditionnelle, Abstention et Archive neutre */}
+      {/* 1. En-tête : distinction stricte entre Single retenu, Alternative conditionnelle et Abstention */}
       <div className="flex items-start justify-between gap-2 min-h-[30px]">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {isRetained ? (
@@ -125,14 +121,7 @@ function CtsoSingleTicketCard({
             <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 shrink-0 whitespace-nowrap">
               Abstention CTSO
             </span>
-          ) : (
-            <span
-              className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700 shrink-0 whitespace-nowrap"
-              title="Archive historique sans disposition explicite scellée : aucun classement décisionnel inventé."
-            >
-              Archive · Sans disposition
-            </span>
-          )}
+          ) : null}
           <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${marketMeta.badgeClass}`}>
             {marketBadgeShort(row.market, row.family)}
           </span>
@@ -274,12 +263,6 @@ function CtsoSingleTicketCard({
           </p>
         )}
 
-        {isUnspecified && (
-          <p className="text-[10.5px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 leading-snug">
-            {provenanceSummary}
-          </p>
-        )}
-
         {(seriesMeta || row.depthLabel || (row.hasContradictions && !isAlternative) || isAbstention) && (
           <div className="flex flex-wrap items-center gap-1.5">
             {row.depthLabel && (
@@ -336,9 +319,11 @@ function CtsoSingleTicketCard({
               <strong className="text-slate-700 dark:text-slate-300">Series :</strong> {row.series.reason}
             </p>
           )}
-          <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
-            Provenance : {provenanceSummary}
-          </p>
+          {provenanceSummary && (
+            <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
+              Provenance : {provenanceSummary}
+            </p>
+          )}
         </div>
       )}
 
@@ -392,45 +377,15 @@ export function CtsoSelectionsView({
   onOpenMatch,
   onNavigateToCoreMatch,
 }) {
-  const allLoadedRows = Object.values(loadedLeagues || {}).flatMap(l => l?.selectionRows || []);
-  const loadedUnspecifiedCount = allLoadedRows.filter(r => r.stance === 'unspecified').length;
-  const loadedAbstentionCount = allLoadedRows.filter(r => r.stance === 'abstention').length;
-  const rawUnspecified = totalCounts?.unspecified;
-  const displayUnspecified =
-    typeof rawUnspecified === 'number'
-      ? rawUnspecified
-      : loadedUnspecifiedCount === 0
-        ? 0
-        : loadedAbstentionCount === 0
-          ? (totalCounts?.abstention ?? loadedUnspecifiedCount)
-          : totalCounts?.all === allLoadedRows.length
-            ? loadedUnspecifiedCount
-            : Math.min(loadedUnspecifiedCount, totalCounts?.abstention ?? loadedUnspecifiedCount);
-  const displayAbstention =
-    typeof rawUnspecified === 'number'
-      ? (totalCounts?.abstention ?? 0)
-      : loadedUnspecifiedCount === 0
-        ? (totalCounts?.abstention ?? 0)
-        : loadedAbstentionCount === 0
-          ? 0
-          : Math.max(0, (totalCounts?.abstention ?? 0) - displayUnspecified);
-
   const tabs = [
     { id: 'retained', label: 'Retenues', count: totalCounts?.retained ?? 0 },
     { id: 'alternative', label: 'Alternatives', count: totalCounts?.alternative ?? 0 },
-    { id: 'abstention', label: 'Abstentions', count: displayAbstention },
+    { id: 'abstention', label: 'Abstentions', count: totalCounts?.abstention ?? 0 },
   ];
-  if (displayUnspecified > 0 || stanceScope === 'unspecified') {
-    tabs.push({
-      id: 'unspecified',
-      label: 'Archives sans disposition',
-      count: displayUnspecified,
-    });
-  }
 
   return (
     <div className="space-y-3">
-      {/* Barre compacte : Retenues / Alternatives / Abstentions (+ Archives neutres) + chargement sélectif par ligue */}
+      {/* Barre compacte : Retenues / Alternatives / Abstentions + chargement sélectif par ligue */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 space-y-2 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div
@@ -501,7 +456,7 @@ export function CtsoSelectionsView({
         </div>
 
         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          Classement fondé exclusivement sur la disposition scellée CTSO (aucune promotion textuelle). Une disposition retenue est analytique et ne vaut ni autorisation de pari ni instruction de mise. Les archives sans disposition explicite restent neutres. Series reste informatif et non bloquant.
+          Classement fondé exclusivement sur la disposition scellée CTSO (aucune promotion textuelle). Une disposition retenue est analytique et ne vaut ni autorisation de pari ni instruction de mise. Series reste informatif et non bloquant.
         </p>
       </div>
 
@@ -509,26 +464,15 @@ export function CtsoSelectionsView({
       {rows.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/50 px-6 py-10 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
           <div>Aucun élément dans cette catégorie pour les filtres actifs.</div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {stanceScope === 'retained' && (totalCounts?.alternative ?? 0) > 0 && (
-              <button
-                type="button"
-                onClick={() => onChangeStanceScope('alternative')}
-                className="text-sky-700 dark:text-sky-400 font-semibold hover:underline"
-              >
-                Voir les alternatives ({totalCounts.alternative})
-              </button>
-            )}
-            {stanceScope !== 'unspecified' && displayUnspecified > 0 && (
-              <button
-                type="button"
-                onClick={() => onChangeStanceScope('unspecified')}
-                className="text-slate-700 dark:text-slate-300 font-semibold hover:underline"
-              >
-                Consulter les archives sans disposition ({displayUnspecified})
-              </button>
-            )}
-          </div>
+          {stanceScope === 'retained' && (totalCounts?.alternative ?? 0) > 0 && (
+            <button
+              type="button"
+              onClick={() => onChangeStanceScope('alternative')}
+              className="text-sky-700 dark:text-sky-400 font-semibold hover:underline"
+            >
+              Voir les alternatives ({totalCounts.alternative})
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">

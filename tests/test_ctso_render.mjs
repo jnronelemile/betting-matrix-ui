@@ -220,23 +220,23 @@ try {
     assert.match(html, /Jugement LLM/);
     assert.match(html, /Conclusion finale · LLM/);
     assert.match(html, /Non annoté/);
-    assert.match(html, /Archive sans disposition/);
+    assert.doesNotMatch(html, /Archives? sans disposition/);
     assert.match(html, /Dominance contredite/);
     assert.match(html, /Compression/);
     assert.match(html, /Par rencontre/);
   });
 
-  await test('Vue CtsoSelectionsView (Lot B) : disposition scellée, alternatives conditionnelles distinctes, H2H binaire et archives neutres', () => {
-    // 1. Archive historique Week-05 sans disposition : aucun Single retenu inventé, onglet neutre dédié
+  await test('Vue CtsoSelectionsView (Lot B) : 3 catégories principales uniquement, alternatives conditionnelles distinctes, H2H binaire et rétrocompatibilité', () => {
+    // 1. Anciens reçus sans disposition : aucun onglet/compteur/badge « Archives sans disposition »,
+    // aucun Single retenu inventé, 3 onglets principaux uniquement
     const archiveRows = plIdx.selectionRows;
     assert.equal(archiveRows.filter(r => r.stance === 'retained').length, 0);
-    assert.equal(archiveRows.filter(r => r.stance === 'unspecified').length, archiveRows.length);
+    assert.equal(archiveRows.filter(r => r.stance === null).length, archiveRows.length);
     const archiveHtml = renderToStaticMarkup(
       React.createElement(CtsoSelectionsView, {
-        rows: archiveRows,
-        // Simule le totalCounts de CtsoIntelligenceView (sans clé unspecified)
-        totalCounts: { retained: 0, alternative: 0, abstention: archiveRows.length, all: archiveRows.length },
-        stanceScope: 'unspecified',
+        rows: [],
+        totalCounts: { retained: 0, alternative: 0, abstention: 0, all: archiveRows.length },
+        stanceScope: 'retained',
         onChangeStanceScope: () => {},
         leagueEntries: [{ path: 'leagues/premierleague.json', slug: 'premierleague', bytes: 3671930 }],
         loadedLeagues: { 'leagues/premierleague.json': plIdx },
@@ -246,10 +246,11 @@ try {
         onOpenMatch: () => {},
       })
     );
-    assert.match(archiveHtml, /Archives sans disposition[\s\S]*?\(38\)/);
+    assert.match(archiveHtml, /Retenues[\s\S]*?\(0\)/);
+    assert.match(archiveHtml, /Alternatives[\s\S]*?\(0\)/);
     assert.match(archiveHtml, /Abstentions[\s\S]*?\(0\)/);
-    assert.match(archiveHtml, /Archive · Sans disposition/);
-    assert.match(archiveHtml, /Archive sans disposition explicite/);
+    assert.doesNotMatch(archiveHtml, /Archives? sans disposition/i);
+    assert.doesNotMatch(archiveHtml, /Archive · Sans disposition/i);
     assert.doesNotMatch(archiveHtml, /Single CTSO/);
     assert.doesNotMatch(archiveHtml, /\bL0\b|\bL1\b|\bL2\b|\bL3\b|\bL4\b|L3\/L4/);
     assert.doesNotMatch(archiveHtml, /predicate_id|result_id|NATIVE_PUBLISHED|V9_TEAM_B1|HOME_MINUS_AWAY/);
@@ -388,8 +389,8 @@ try {
     assert.match(absHtml, /Révision disposition :/);
     assert.match(absHtml, /Extension écartée après confrontation historique/);
 
-    // 3. Cohérence des panneaux CtsoForceBalancePanel & CtsoFamilyIntelligencePanel sur générations
-    // historique, nouvelle et mixte (aucune archive reclassée en Alternative, compteur `1 ret.` exact)
+    // 3. Cohérence des panneaux CtsoForceBalancePanel & CtsoFamilyIntelligencePanel :
+    // anciens reçus consultables sans groupe spécifique ni disposition inventée, et 3 catégories sur Lot B
     const muHist = plIdx.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
     const muHistFb = renderToStaticMarkup(
       React.createElement(CtsoForceBalancePanel, { matchEntry: muHist })
@@ -406,7 +407,8 @@ try {
         references: plIdx.references,
       })
     );
-    assert.match(muHistFam, /Archives sans disposition \(\d+\)/);
+    assert.match(muHistFam, /V1 — Man United \(Shots\)/);
+    assert.doesNotMatch(muHistFam, /Archives? sans disposition/i);
     assert.doesNotMatch(muHistFam, />Retenues \(\d+\)</);
 
     const muLotB = plLotBIdx.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
@@ -425,18 +427,16 @@ try {
         references: plLotBIdx.references,
       })
     );
-    // Mixte sur SHOTS : 1 retenue (`h2h_home`), 1 abstention (`team_home_over_19`), et les autres en archives neutres
     assert.match(muLotBFam, /Retenues \(1\)/);
     assert.match(muLotBFam, /Abstentions \(1\)/);
-    assert.match(muLotBFam, /Archives sans disposition \(\d+\)/);
+    assert.doesNotMatch(muLotBFam, /Archives? sans disposition/i);
 
-    // 4. CtsoSelectionsView sur bundle mixte avec totalCounts complet de CtsoIntelligenceView
+    // 4. CtsoSelectionsView ne montre que les 3 onglets principaux
     const mixedRows = [...plLotBIdx.selectionRows, ...lpLotBIdx.selectionRows];
     const mixedCounts = {
       retained: mixedRows.filter(r => r.stance === 'retained').length,
       alternative: mixedRows.filter(r => r.stance === 'alternative').length,
       abstention: mixedRows.filter(r => r.stance === 'abstention').length,
-      unspecified: mixedRows.filter(r => r.stance === 'unspecified').length,
       all: mixedRows.length,
     };
     const mixedHtml = renderToStaticMarkup(
@@ -459,7 +459,7 @@ try {
     assert.match(mixedHtml, new RegExp(`Retenues[\\s\\S]*?\\(${mixedCounts.retained}\\)`));
     assert.match(mixedHtml, new RegExp(`Alternatives[\\s\\S]*?\\(${mixedCounts.alternative}\\)`));
     assert.match(mixedHtml, new RegExp(`Abstentions[\\s\\S]*?\\(${mixedCounts.abstention}\\)`));
-    assert.match(mixedHtml, new RegExp(`Archives sans disposition[\\s\\S]*?\\(${mixedCounts.unspecified}\\)`));
+    assert.doesNotMatch(mixedHtml, /Archives? sans disposition/i);
   });
 
   await test('Watford vs Wolves : Elo FI natif, référence active, tactique, ancres Core et classement PI Total', () => {

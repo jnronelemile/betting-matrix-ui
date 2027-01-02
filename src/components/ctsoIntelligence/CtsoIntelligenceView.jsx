@@ -606,7 +606,7 @@ export function CtsoIntelligenceView({
   const loadedLeaguesCount = loadedLeagueValues.length;
   const headerCounterText =
     lens === 'selections'
-      ? `${visibleSelectionRows.length} affichée${visibleSelectionRows.length > 1 ? 's' : ''} · ${selectionCounts.retained} retenue${selectionCounts.retained > 1 ? 's' : ''}${selectionCounts.unspecified > 0 ? ` · ${selectionCounts.unspecified} archive${selectionCounts.unspecified > 1 ? 's' : ''} sans disposition` : ''} sur ${loadedMatchesCount} matchs chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`
+      ? `${visibleSelectionRows.length} affichée${visibleSelectionRows.length > 1 ? 's' : ''} · ${selectionCounts.retained} retenue${selectionCounts.retained > 1 ? 's' : ''} sur ${loadedMatchesCount} matchs chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`
       : lens === 'matches'
         ? `${filteredMatches.length}/${activeLeague?.matchesList.length || 0} rencontres (${activeLeague ? getLeagueDisplayName(activeLeague.league) : '—'}) · ${loadedLeaguesCount}/${leagueEntries.length} ligues chargées`
         : `${knowledgeRows.length}/${allLoadedKnowledgeRows.length} constats chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`;

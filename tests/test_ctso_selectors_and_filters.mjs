@@ -5,7 +5,7 @@ import {
   annotationsMatchFilters,
   classifyConclusionStance,
   CTSO_INITIAL_FILTERS,
-  CTSO_UNSPECIFIED_DISPOSITION,
+  CTSO_STANCE_FILTER_OPTIONS,
   describeActiveFilterEntries,
   describeActiveFilters,
   extractCoreJusticePerformance,
@@ -73,12 +73,16 @@ test('Valeurs natives préservées à l’identique (zéro recalcul)', () => {
   assert.equal(mu.familiesByCode.THROWS.scopes.H2H.native_status, 'NOT_PRODUCED');
 });
 
-test('Filtres par défaut préservent les 4 non-annotés, les 3 RESERVE et les archives neutres', () => {
+test('Filtres par défaut préservent les 4 non-annotés, les 3 RESERVE et les anciens reçus sans disposition', () => {
   assert.equal(filterCtsoMatches(allMatches, CTSO_INITIAL_FILTERS).length, 34);
   const rows = filterCtsoKnowledgeRows(allKnowledge, CTSO_INITIAL_FILTERS);
   assert.equal(rows.length, 449);
   assert.equal(rows.filter(r => !r.isAnnotated).length, 4);
-  assert.ok(rows.some(r => r.stance === CTSO_UNSPECIFIED_DISPOSITION));
+  assert.ok(rows.some(r => r.expressionId && r.stance === null));
+  assert.deepEqual(
+    CTSO_STANCE_FILTER_OPTIONS.map(o => o.id),
+    ['ALL', 'retained', 'alternative', 'abstention']
+  );
 });
 
 test('Filtres combinables (famille, scope, phénomène, qualification, relation, profondeur, Series)', () => {
@@ -140,29 +144,28 @@ test('Doctrine Series : aucun tri ou déclassement automatique par statut histor
   assert.ok(over19.series.proof.windows.some(w => w.status === 'NO_QUALIFYING_TREND'));
 });
 
-test('Lot B — Archives historiques neutres, zéro promotion lexicale et libellés hybrides 1xBet', () => {
+test('Lot B — Rétrocompatibilité anciens reçus, zéro promotion lexicale et libellés hybrides 1xBet', () => {
   const allSelections = indexedLeagues.flatMap(l => l.selectionRows);
   assert.equal(allSelections.length, 171);
 
   // Sur l'archive Week-05 antérieure au lot B (sans disposition scellée), aucun classement
-  // décisionnel n'est inventé : 0 retenue, 0 alternative, 0 abstention, 171 archives neutres.
+  // décisionnel n'est inventé : 0 retenue, 0 alternative, 0 abstention, mais les 171 restent consultables.
   const counts = summarizeCtsoSelectionCounts(allSelections);
   assert.deepEqual(counts, {
     retained: 0,
     alternative: 0,
     abstention: 0,
-    unspecified: 171,
     all: 171,
   });
   assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'retained').length, 0);
   assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'alternative').length, 0);
   assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'abstention').length, 0);
-  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'unspecified').length, 171);
+  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, null).length, 171);
 
-  // Vérification de la provenance neutre sur chaque expression archivée
+  // Vérification de la provenance technique sans attribution artificielle de disposition
   for (const r of allSelections) {
     assert.equal(r.disposition, null);
-    assert.equal(r.stance, CTSO_UNSPECIFIED_DISPOSITION);
+    assert.equal(r.stance, null);
     assert.equal(r.isExplicitDisposition, false);
     assert.equal(r.dispositionProvenance.status, 'ABSENT_IN_RECEIPT');
     assert.equal(r.dispositionProvenance.authoritative_unit, null);
@@ -198,11 +201,11 @@ test('Lot B — Archives historiques neutres, zéro promotion lexicale et libell
 
   // Zéro promotion lexicale : « garder », « envisageable », « route conditionnelle », « retenir »
   // ne produisent JAMAIS retained/alternative/abstention sans disposition scellée.
-  assert.equal(classifyConclusionStance('Garder Manchester United devant aux corners en simple orientation.'), 'unspecified');
-  assert.equal(classifyConclusionStance('Over 3,5 envisageable si le volume se maintient.'), 'unspecified');
-  assert.equal(classifyConclusionStance('Sunderland Over 3,5 tirs cadrés est une route conditionnelle.'), 'unspecified');
-  assert.equal(classifyConclusionStance('Retenir Birmingham Over 14,5 comme production propre.'), 'unspecified');
-  assert.equal(classifyConclusionStance('Abstention sur Millwall devant aux corners.'), 'unspecified');
+  assert.equal(classifyConclusionStance('Garder Manchester United devant aux corners en simple orientation.'), null);
+  assert.equal(classifyConclusionStance('Over 3,5 envisageable si le volume se maintient.'), null);
+  assert.equal(classifyConclusionStance('Sunderland Over 3,5 tirs cadrés est une route conditionnelle.'), null);
+  assert.equal(classifyConclusionStance('Retenir Birmingham Over 14,5 comme production propre.'), null);
+  assert.equal(classifyConclusionStance('Abstention sur Millwall devant aux corners.'), null);
   // La disposition scellée fait autorité quelle que soit la formulation textuelle
   assert.equal(classifyConclusionStance('Garder en simple orientation.', 'alternative'), 'alternative');
   assert.equal(classifyConclusionStance('Celtic domine les tirs.', 'retained'), 'retained');
@@ -311,11 +314,11 @@ test('Lot B — Disposition scellée autoritaire sur les 5 cas du lot A et trans
   assert.equal(estRow.probability, null);
   assert.equal(estRow.nativeBinaryHomeProb, 0.6353);
 
-  // Vérifie le filtrage strict par disposition
+  // Vérifie le filtrage strict par disposition (3 catégories principales uniquement)
   assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'retained').length, 1);
   assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'alternative').length, 2);
   assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'abstention').length, 1);
-  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'unspecified').length, 34);
+  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, null).length, 38);
 
   // Vérifie la séparation L3 vs L4 dans knowledgeRows lors d'une transition
   const l3Know = plIndexed.knowledgeRows.find(r => r.findingId === `${muCorExpr.l3_result_id}:0`);
@@ -328,14 +331,13 @@ test('Lot B — Disposition scellée autoritaire sur les 5 cas du lot A et trans
   assert.equal(resolved.disposition, 'alternative');
   assert.equal(resolved.provenance.changed_in_l4, true);
 
-  // Vérifie la cohérence des compteurs sur générations mixtes (nouvelles + archives) avec et sans filtres actifs
+  // Vérifie la cohérence des compteurs sur 3 catégories avec et sans filtres actifs
   const mixedRows = [...plIndexed.selectionRows, ...lpIndexed.selectionRows];
   const mixedAllCounts = summarizeCtsoSelectionCounts(mixedRows);
   assert.deepEqual(mixedAllCounts, {
     retained: 1,
     alternative: 3,
     abstention: 1,
-    unspecified: 52,
     all: 57,
   });
   const mixedShots = filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, null);
@@ -343,16 +345,8 @@ test('Lot B — Disposition scellée autoritaire sur les 5 cas du lot A et trans
   assert.equal(mixedShotsCounts.retained, 1);
   assert.equal(mixedShotsCounts.abstention, 1);
   assert.equal(
-    mixedShotsCounts.retained + mixedShotsCounts.alternative + mixedShotsCounts.abstention + mixedShotsCounts.unspecified,
-    mixedShotsCounts.all
-  );
-  assert.equal(
     filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, 'abstention').length,
     mixedShotsCounts.abstention
-  );
-  assert.equal(
-    filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, 'unspecified').length,
-    mixedShotsCounts.unspecified
   );
   // Cohérence matchEntry.retainedCount et expertisedByFamily[*].stance
   const muMatch = plIndexed.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
@@ -428,7 +422,7 @@ test('Élimination des faux positifs croisés (jointure stricte sur constat/expr
 test('Nouveaux filtres (ligue, marché, orientation V1/V2/Over/Under, proba native hors H2H, niveau, décision)', () => {
   const allSelections = indexedLeagues.flatMap(l => l.selectionRows);
 
-  const byLeague = filterCtsoSelectionRows(allSelections, { league: 'PremierLeague' }, 'unspecified');
+  const byLeague = filterCtsoSelectionRows(allSelections, { league: 'PremierLeague' }, null);
   assert.ok(byLeague.length > 0 && byLeague.every(r => r.league === 'PremierLeague'));
 
   const v1 = filterCtsoSelectionRows(allSelections, { direction: 'V1' }, null);
@@ -448,11 +442,12 @@ test('Nouveaux filtres (ligue, marché, orientation V1/V2/Over/Under, proba nati
   // family=MATCH ne retourne aucune sélection (corrigé)
   assert.equal(filterCtsoSelectionRows(allSelections, { family: 'MATCH' }, 'retained').length, 0);
 
-  // Connaissances : niveau L2 & archives L4 sans disposition explicite
+  // Connaissances : niveau L2 & constats L4 consultables sans attribution artificielle de disposition
   const l2Only = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l2' });
   assert.equal(l2Only.length, 76);
-  const unspecL4 = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l4', stance: 'unspecified' });
-  assert.equal(unspecL4.length, 171);
+  const allL4 = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l4' });
+  assert.equal(allL4.length, 171);
+  assert.ok(allL4.every(r => r.stance === null));
 });
 
 test('Extracteurs de connaissances : Watford–Wolves (FI natif, Core, PI) & couverture 5 ligues (34/34)', () => {

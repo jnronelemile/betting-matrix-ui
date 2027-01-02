@@ -511,9 +511,11 @@ function ExpressionCard({
             <span className={`px-2 py-0.5 rounded-lg text-xs font-black border ${marketMeta.containerClass} ${marketMeta.labelClass}`}>
               {hybridTitle}
             </span>
-            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${stanceBadgeClass(stance)}`}>
-              {CTSO_STANCE_LABELS[stance] || stance}
-            </span>
+            {stance && (
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${stanceBadgeClass(stance)}`}>
+                {CTSO_STANCE_LABELS[stance] || stance}
+              </span>
+            )}
             {depthLabel && (
               <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 {depthLabel}
@@ -789,19 +791,19 @@ export function CtsoFamilyIntelligencePanel({
     const retained = [];
     const alternative = [];
     const abstention = [];
-    const unspecified = [];
+    const withoutDisposition = [];
     for (const e of expertised) {
       const { stance } = resolveExpressionDisposition(e, receipts);
       if (stance === 'retained') retained.push(e);
       else if (stance === 'alternative') alternative.push(e);
       else if (stance === 'abstention') abstention.push(e);
-      else unspecified.push(e);
+      else withoutDisposition.push(e);
     }
     return [
       { id: 'retained', label: 'Retenues', items: retained },
       { id: 'alternative', label: 'Alternatives', items: alternative },
       { id: 'abstention', label: 'Abstentions', items: abstention },
-      { id: 'unspecified', label: 'Archives sans disposition', items: unspecified },
+      { id: 'without_disposition', label: null, items: withoutDisposition },
     ].filter(g => g.items.length > 0);
   }, [expertised, receipts]);
 
@@ -1155,11 +1157,13 @@ export function CtsoFamilyIntelligencePanel({
           <div className="space-y-3">
             {groupedByStance.map(group => (
               <div key={group.id} className="space-y-2">
-                <div className="flex items-center gap-2 px-0.5">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${stanceBadgeClass(group.id)}`}>
-                    {group.label} ({group.items.length})
-                  </span>
-                </div>
+                {group.label && (
+                  <div className="flex items-center gap-2 px-0.5">
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${stanceBadgeClass(group.id)}`}>
+                      {group.label} ({group.items.length})
+                    </span>
+                  </div>
+                )}
                 {group.items.map(expr => (
                   <ExpressionCard
                     key={expr.expressionId}
