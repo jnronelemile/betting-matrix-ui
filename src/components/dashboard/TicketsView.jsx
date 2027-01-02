@@ -2352,7 +2352,7 @@ export default function TicketsView({ assembled, finals, loading, onNavigateToMa
                             <LeagueLogo league={sel.League} size="xs" />
                             <span>{getLeagueDisplayName(sel.League)} • {kickoffMeta.display}</span>
                             {!canExecutePrematch && <span>Non exécutable en pré-match</span>}
-                            {isRetrospective && <span>Analyse rétrospective · PIT non vérifié</span>}
+                            {isRetrospective && <span>Analyse rétrospective</span>}
                           </span>
                         </div>
 

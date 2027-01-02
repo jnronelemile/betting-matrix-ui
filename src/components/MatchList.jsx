@@ -29,6 +29,7 @@ import { GroupManagerModal } from './favorites/GroupManagerModal.jsx';
 import { getLateGameSignals } from '../utils/filterPredicates';
 import { SquadAlertBadge } from './SquadAlertBadge';
 import { getTpiMatchKey } from '../utils/teamPlayerIntelligenceLoader';
+import { getActiveSuperSignalCount, formatSuperSignalsTooltip } from '../utils/sieSignals';
 
 // Libellés compacts et conviviaux pour la navigation progressive par sous-créneaux (WEB-FILTERS-001)
 const MACRO_ALL_LABELS = {
@@ -122,10 +123,12 @@ function MatchCard({
   const schedule = getMatchScheduleDetails(match, currentTime);
   const country = getLeagueCountryLabel(match.League || match.league);
   const lateSignals = getLateGameSignals(match) || [];
+  const activeSuperSignalsCount = getActiveSuperSignalCount(match);
+  const superSignalsTooltip = activeSuperSignalsCount > 0 ? formatSuperSignalsTooltip(match) : '';
 
   // Signaux décisionnels critiques (Standard est exclu conformément aux arbitrages validés)
   const hasSignals = match.isFinalPick || isKillSwitch || investSignals.IS_ULTRA_SAFE ||
-    investSignals.IS_SAFE_GOALS || isFalseFav || tension > 5 || lateSignals.length > 0;
+    investSignals.IS_SAFE_GOALS || isFalseFav || tension > 5 || lateSignals.length > 0 || activeSuperSignalsCount > 0;
 
   return (
     <div
@@ -247,6 +250,15 @@ function MatchCard({
       {(hasSignals || isFav) && (
         <div className="flex items-center justify-between gap-1.5 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/60">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            {activeSuperSignalsCount > 0 && (
+              <span
+                title={superSignalsTooltip}
+                className="inline-flex items-center gap-0.5 rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-bold text-amber-700 dark:text-amber-300 shrink-0"
+              >
+                <span aria-hidden="true">⚡</span>
+                <span>SS · {activeSuperSignalsCount}</span>
+              </span>
+            )}
             {lateSignals.map(signal => (
               <span key={signal} className="text-[9px] font-mono break-all rounded border border-indigo-500/30 bg-indigo-500/10 px-1.5 py-0.5 text-indigo-700 dark:text-indigo-300">
                 Pré-match · {signal}

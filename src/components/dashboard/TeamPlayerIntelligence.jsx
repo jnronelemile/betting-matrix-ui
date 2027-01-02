@@ -65,7 +65,7 @@ const assessmentReasonLabels = {
   DISRUPTION_NOT_EVALUABLE: 'Temporalité (nouvelle vs persistante) non évaluable',
   NO_ANALYSIS: 'Analyse non disponible',
   MISSING_ASSESSMENT: 'Évaluation structurée absente',
-  INTEGRITY_UNVERIFIED: 'Attestation d’intégrité non vérifiée',
+  INTEGRITY_UNVERIFIED: 'Intégrité des données non vérifiée',
   KICKOFF_REACHED: 'Rencontre déjà commencée : analyse pré-match expirée',
   VALID_UNTIL_EXPIRED: 'Échéance de validité dépassée',
   ANALYSIS_STALE: 'Analyse marquée périmée suite à une évolution factuelle',
@@ -411,7 +411,7 @@ function AnalyticalStateBlock({ team, analysis, fixture, evalState, now }) {
     Icon = ShieldAlert;
     frameCls = 'border-rose-300 bg-rose-50/80 dark:border-rose-600/50 dark:bg-rose-950/35';
     titleText = 'Erreur d’intégrité des données : aucune alerte active affichée';
-    detailText = `Contrôle fail-closed actif (${reason || 'INTEGRITY_ERROR'}). Les alertes ne peuvent pas être exposées tant que l’attestation SHA-256 n’est pas vérifiée.`;
+    detailText = `Contrôle fail-closed actif (${reason || 'INTEGRITY_ERROR'}). Les alertes ne peuvent pas être exposées sur des données en erreur d’intégrité.`;
   } else if (state === 'failed') {
     Icon = XCircle;
     frameCls = 'border-rose-200 bg-rose-50/60 dark:border-rose-700/50 dark:bg-rose-950/25';

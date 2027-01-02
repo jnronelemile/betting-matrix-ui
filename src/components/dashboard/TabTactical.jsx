@@ -1543,14 +1543,6 @@ export default function TabTactical({ match, onNavigateTab, isActiveTab = true }
               </p>
             </div>
           </div>
-
-          {/* Badge de gouvernance scientifique INTERNAL_RESEARCH_ONLY */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              INTERNAL_RESEARCH_ONLY
-            </span>
-          </div>
         </div>
 
         {/* Sélecteur Pills Option A — Discipline Détaillée avec data-sub-swipe-ignore */}

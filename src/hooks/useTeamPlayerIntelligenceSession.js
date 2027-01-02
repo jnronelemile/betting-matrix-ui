@@ -139,6 +139,7 @@ export function buildMatchAlertsSnapshot(matches, tpiMatchesMap, now) {
 export function deriveFilterAvailability({
   status,
   matchedCount = 0,
+  invalidCount = 0,
   integrityErrorCount = 0,
   activeMatchesCount = 0
 } = {}) {
@@ -151,7 +152,10 @@ export function deriveFilterAvailability({
       title: 'Chargement des alertes effectif en cours…'
     };
   }
-  if (status === 'integrity_error' || (matchedCount === 0 && integrityErrorCount > 0)) {
+  if (
+    status === 'integrity_error' ||
+    (matchedCount === 0 && (integrityErrorCount > 0 || invalidCount > 0))
+  ) {
     return {
       state: 'integrity_error',
       ready: false,
@@ -169,7 +173,7 @@ export function deriveFilterAvailability({
       title: 'Alertes effectif indisponibles pour cette session'
     };
   }
-  if (status === 'ready' && integrityErrorCount > 0) {
+  if (status === 'ready' && (integrityErrorCount > 0 || invalidCount > 0)) {
     return {
       state: 'partial_integrity_error',
       ready: true,
@@ -231,11 +235,21 @@ export function useTeamPlayerIntelligenceSession(sessionData, sessionMetadata, o
       const result = await loadTeamPlayerIntelligenceBatch(targetMatches, optionsRef.current);
       if (!isActive()) return;
 
+      const matchEntries = Array.from(result.matches.values());
+      const matchedEntries = matchEntries.filter(entry => entry?.status === 'matched');
+      const invalidEntries = matchEntries.filter(entry => entry?.status === 'invalid');
       const loadedLeagues = Array.from(result.leagueStates.values()).filter(l => l.status === 'loaded');
+      const hasApplicableAttestationFailure =
+        loadedLeagues.length > 0 &&
+        loadedLeagues.every(l => l.attestation?.status === 'integrity_error');
+
       let nextStatus = 'ready';
       if (loadedLeagues.length === 0) {
         nextStatus = 'unavailable';
-      } else if (loadedLeagues.every(l => !l.attestation?.verified)) {
+      } else if (
+        hasApplicableAttestationFailure ||
+        (matchedEntries.length === 0 && invalidEntries.length > 0)
+      ) {
         nextStatus = 'integrity_error';
       }
 
@@ -318,10 +332,11 @@ export function useTeamPlayerIntelligenceSession(sessionData, sessionMetadata, o
       deriveFilterAvailability({
         status: effectiveStatus,
         matchedCount: snapshot.matchedCount,
+        invalidCount: snapshot.invalidCount,
         integrityErrorCount: snapshot.integrityErrorCount,
         activeMatchesCount: snapshot.activeMatchesCount
       }),
-    [effectiveStatus, snapshot.matchedCount, snapshot.integrityErrorCount, snapshot.activeMatchesCount]
+    [effectiveStatus, snapshot.matchedCount, snapshot.invalidCount, snapshot.integrityErrorCount, snapshot.activeMatchesCount]
   );
 
   return {

@@ -1,0 +1,1624 @@
+/* ==========================================================================
+ * WEB-019 J1 — Statistical Intelligence (Desktop-First Quantitative Workspace)
+ * Extends .pi-terminal (Obsidian & Cobalt Quant V2) strictly scoped under .si-lab.
+ * Zero impact outside Statistical Intelligence.
+ * ========================================================================== */
+
+.pi-terminal.si-lab {
+  /* Scroll container padding alignment (matches App.jsx p-2 lg:p-3 wrapper) */
+  --si-scroll-pad-top: 8px;
+  /* Dynamic Comparative Color System — Light Mode (WCAG-tuned contrast) */
+  --si-team-home: #1D4ED8;
+  --si-team-away: #7C3AED;
+  --si-sup-better: #047857;
+  --si-sup-worse: #DC2626;
+  --si-sup-equal: #475569;
+  --si-sup-warning: #B45309;
+  --si-sup-muted: #64748B;
+  /* Dedicated Statistical Reference Anchor tokens (distinct from alerts) */
+  --si-ref-anchor: #B45309;
+  --si-ref-anchor-bg: #FEF3C7;
+  --si-ref-anchor-border: #D97706;
+  /* J5 Mechanical Multiplier Semantics (Amplification vs Attenuation around 1.00 — NOT win probability) */
+  --si-mult-amp: #0284C7;
+  --si-mult-att: #C2410C;
+  /* J5 Evidence Convergence Semantics (7-state descriptive vocabulary) */
+  --si-ev-support: #047857;
+  --si-ev-support-bg: rgba(4, 120, 87, 0.11);
+  --si-ev-oppose: #BE123C;
+  --si-ev-oppose-bg: rgba(190, 18, 60, 0.10);
+  --si-ev-contra-bg: rgba(180, 83, 9, 0.14);
+  --si-ev-mixed: #475569;
+  --si-ev-mixed-bg: rgba(71, 85, 105, 0.10);
+  --si-ev-dep: #6D28D9;
+  --si-ev-dep-bg: rgba(109, 40, 217, 0.11);
+
+  padding: 6px 8px;
+  border-radius: 10px;
+  min-height: calc(100vh - 66px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dark .pi-terminal.si-lab {
+  /* Dynamic Comparative Color System — Dark Mode (Obsidian & Cobalt Quant V2) */
+  --si-team-home: #3B82F6;
+  --si-team-away: #A855F7;
+  --si-sup-better: #10B981;
+  --si-sup-worse: #F43F5E;
+  --si-sup-equal: #94A3B8;
+  --si-sup-warning: #F59E0B;
+  --si-sup-muted: #64748B;
+  /* Dedicated Statistical Reference Anchor tokens (distinct from alerts) */
+  --si-ref-anchor: #FBBF24;
+  --si-ref-anchor-bg: rgba(245, 158, 11, 0.16);
+  --si-ref-anchor-border: rgba(251, 191, 36, 0.55);
+  /* J5 Mechanical Multiplier Semantics (Amplification vs Attenuation around 1.00 — NOT win probability) */
+  --si-mult-amp: #38BDF8;
+  --si-mult-att: #FB923C;
+  /* J5 Evidence Convergence Semantics (7-state descriptive vocabulary) */
+  --si-ev-support: #34D399;
+  --si-ev-support-bg: rgba(16, 185, 129, 0.15);
+  --si-ev-oppose: #FB7185;
+  --si-ev-oppose-bg: rgba(244, 63, 94, 0.14);
+  --si-ev-contra-bg: rgba(245, 158, 11, 0.17);
+  --si-ev-mixed: #94A3B8;
+  --si-ev-mixed-bg: rgba(148, 163, 184, 0.14);
+  --si-ev-dep: #C084FC;
+  --si-ev-dep-bg: rgba(168, 85, 247, 0.16);
+}
+
+.si-lab .si-sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: var(--pi-bg-card);
+  border-right: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-compact-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background-color: var(--pi-bg-table-head);
+}
+
+.si-lab .si-compact-table thead th.si-sticky-col {
+  z-index: 15;
+  left: 0;
+  background-color: var(--pi-bg-table-head);
+}
+
+.si-lab .si-compact-table tbody tr:nth-child(even) td.si-sticky-col {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.si-lab .si-compact-table tbody tr:hover td.si-sticky-col {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-compact-table tbody tr[data-selected="true"] td.si-sticky-col {
+  background-color: var(--pi-bg-row-selected);
+}
+
+.si-lab .si-filter-select {
+  height: 26px;
+  line-height: 1;
+  background-color: var(--pi-bg-control);
+  border: 1px solid var(--pi-border-subtle);
+  color: var(--pi-text-primary);
+  border-radius: 5px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 0;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.si-lab .si-filter-select:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-control-hover);
+}
+
+.si-lab .si-filter-select:focus {
+  outline: none;
+  border-color: var(--pi-tab-active);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-tab-active) 20%, transparent);
+}
+
+.si-lab .si-filter-select[data-active="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+  font-weight: 600;
+}
+
+.si-lab .si-control-h {
+  height: 26px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.si-lab .si-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.si-lab .si-filter-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.si-lab .si-epistemic-bar {
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 40px;
+}
+
+.si-lab .si-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (min-width: 1200px) {
+  .si-lab .si-workspace-grid {
+    grid-template-columns: var(--si-rail-width, 276px) 8px minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+  }
+
+  .si-lab .si-workspace-grid[data-rail-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1600px) {
+  .si-lab .si-workspace-grid {
+    grid-template-columns: var(--si-rail-width, 296px) 8px minmax(0, 1fr);
+  }
+
+  .si-lab .si-workspace-grid[data-rail-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.si-lab .si-rail {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  contain: layout style;
+}
+
+@media (min-width: 1200px) {
+  .si-lab .si-rail {
+    position: sticky;
+    top: 8px;
+    height: calc(100vh - 86px);
+    max-height: calc(100vh - 86px);
+  }
+}
+
+.si-lab .si-rail-section-header {
+  flex: 0 0 auto;
+  background-color: var(--pi-bg-panel);
+  z-index: 2;
+}
+
+.si-lab .si-rail-leagues-scroll {
+  flex: 0 0 var(--si-rail-leagues-pct, 32%);
+  min-height: 96px;
+  max-height: 60%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.si-lab .si-rail-scroll {
+  flex: 1 1 0%;
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Scanner Heatmap 4-family grid: guaranteed non-clipping widths for numeric pairs & M1/M2+winner badges */
+.si-lab .si-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(98px, 1fr));
+  gap: 4px;
+  min-width: 404px;
+}
+
+.si-lab .si-heatmap-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3.5px 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.si-lab .si-heatmap-cell:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pi-tab-active) 55%, transparent);
+}
+
+.si-lab .si-compact-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11.5px;
+}
+
+.si-lab .si-compact-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 13;
+  background-color: var(--pi-bg-table-head);
+  color: var(--pi-text-muted);
+  border-bottom: 1px solid var(--pi-border-strong);
+  box-shadow: inset 0 -1px 0 var(--pi-border-strong);
+  padding: 4px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.si-lab .si-compact-table tbody td {
+  padding: 3.5px 6px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+  color: var(--pi-text-secondary);
+  vertical-align: middle;
+}
+
+.si-lab .si-compact-table tbody tr:nth-child(even) {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.si-lab .si-compact-table tbody tr:hover {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-compact-table tbody tr[data-selected="true"] {
+  background-color: var(--pi-bg-row-selected);
+}
+
+.si-lab .si-milestone-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--pi-bg-well);
+  color: var(--pi-tab-active);
+  border: 1px solid var(--pi-border-strong);
+}
+
+.si-lab .si-main-col {
+  container-type: inline-size;
+  container-name: si-main;
+}
+
+.si-lab .si-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@container si-main (min-width: 640px) {
+  .si-lab .si-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container si-main (min-width: 1020px) {
+  .si-lab .si-kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.si-lab .si-kpi-compact {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 6px;
+  padding: 3px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* J3 Match Investigation Desktop-Only Hero Grid (Radar + Dominance Differential side-by-side) */
+.si-lab .si-inv-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@container si-main (min-width: 1020px) {
+  .si-lab .si-inv-hero-grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(370px, 0.92fr);
+    align-items: start;
+  }
+
+  .si-lab .si-inv-hero-grid[data-radar-focus="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Adaptive Radar + Table stage inside Radar Card (zero overlap at any container width) */
+.si-lab .si-radar-card-body {
+  container-type: inline-size;
+  container-name: si-radar-card;
+}
+
+.si-lab .si-radar-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+@container si-radar-card (min-width: 680px) {
+  .si-lab .si-radar-stage {
+    grid-template-columns: minmax(340px, 1.15fr) minmax(240px, 0.85fr);
+  }
+}
+
+/* Harmonized Provenance & Epistemic Badges (Dark & Light Quant V2) */
+.si-lab .si-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.si-lab .si-badge-native {
+  background-color: color-mix(in srgb, var(--si-team-home) 14%, transparent);
+  color: var(--si-team-home);
+  border-color: color-mix(in srgb, var(--si-team-home) 35%, transparent);
+}
+
+.si-lab .si-badge-published {
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #0369A1;
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+.dark .si-lab .si-badge-published {
+  color: #38BDF8;
+}
+
+.si-lab .si-badge-contextual {
+  background-color: color-mix(in srgb, var(--si-sup-better) 14%, transparent);
+  color: var(--si-sup-better);
+  border-color: color-mix(in srgb, var(--si-sup-better) 35%, transparent);
+}
+
+.si-lab .si-badge-historical {
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-secondary);
+  border-color: var(--pi-border-subtle);
+}
+
+.si-lab .si-badge-derivation {
+  background-color: transparent;
+  color: var(--pi-text-muted);
+  border-color: var(--pi-border-strong);
+  border-style: dashed;
+}
+
+.si-lab .si-badge-contradiction {
+  background-color: color-mix(in srgb, var(--si-sup-warning) 16%, transparent);
+  color: var(--si-sup-warning);
+  border-color: color-mix(in srgb, var(--si-sup-warning) 40%, transparent);
+}
+
+.si-lab .si-badge-diagnostic {
+  background-color: rgba(100, 116, 139, 0.14);
+  color: var(--pi-text-secondary);
+  border-color: rgba(100, 116, 139, 0.35);
+}
+
+.si-lab .si-badge-mult-amp {
+  background-color: color-mix(in srgb, var(--si-mult-amp) 15%, transparent);
+  color: var(--si-mult-amp);
+  border-color: color-mix(in srgb, var(--si-mult-amp) 40%, transparent);
+}
+
+.si-lab .si-badge-mult-att {
+  background-color: color-mix(in srgb, var(--si-mult-att) 15%, transparent);
+  color: var(--si-mult-att);
+  border-color: color-mix(in srgb, var(--si-mult-att) 40%, transparent);
+}
+
+/* J5 Evidence Convergence Heatmap & Sub-Navigation */
+.si-lab .si-evidence-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-evidence-cell-btn {
+  width: 100%;
+  min-width: 72px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 100ms ease;
+}
+
+.si-lab .si-evidence-cell-btn:hover {
+  border-color: var(--pi-tab-active);
+}
+
+.si-lab .si-evidence-cell-btn[data-active="true"] {
+  outline: 2px solid var(--pi-tab-active);
+  outline-offset: -1px;
+}
+
+.si-lab .si-coupled-domain-band {
+  border-left: 3px solid var(--si-ev-dep);
+}
+
+/* ==========================================================================
+ * WEB-019 — Adaptive Sticky Controls, Icon Actions & Sticky Table Headers
+ * Strictly aligned with Prediction Intelligence (.pi-dock-surface / .pi-sticky-nav)
+ * ========================================================================== */
+@media (min-width: 1024px) {
+  .pi-terminal.si-lab {
+    --si-scroll-pad-top: 12px;
+  }
+}
+
+.si-lab .si-sticky-top-nav {
+  position: sticky;
+  top: calc(-1 * var(--si-scroll-pad-top, 12px));
+  z-index: 30;
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 8px;
+}
+
+.si-lab .si-adaptive-dock {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-subtle);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.14);
+}
+
+.dark .si-lab .si-adaptive-dock {
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.42);
+}
+
+.si-lab .si-adaptive-dock-compact {
+  padding: 4px 8px;
+}
+
+.si-lab .si-toolbar-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding: 10px;
+  border-radius: 8px;
+  max-height: min(62vh, 420px);
+  overflow-y: auto;
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-strong);
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.34);
+}
+
+.si-lab .si-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-control);
+  color: var(--pi-text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.si-lab .si-icon-action:hover:not(:disabled) {
+  border-color: var(--pi-border-strong);
+  background-color: var(--pi-bg-control-hover);
+  color: var(--pi-text-primary);
+}
+
+.si-lab .si-icon-action:focus-visible {
+  outline: 2px solid var(--pi-focus-ring);
+  outline-offset: 1px;
+}
+
+.si-lab .si-icon-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.si-lab .si-icon-action[data-active="true"],
+.si-lab .si-icon-action[aria-pressed="true"] {
+  background-color: var(--pi-filter-active-bg);
+  color: var(--pi-filter-active-text);
+  border-color: var(--pi-filter-active-bd);
+}
+
+/* Bounded vertical + horizontal scroll container guaranteeing persistent opaque table headers */
+.si-lab .si-table-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: min(64vh, 580px);
+  min-height: 160px;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Apply sticky vertical scroll cap to EvidenceConvergenceHeatmap without editing that component */
+.si-lab .si-evidence-table-host .overflow-x-auto {
+  overflow-y: auto;
+  max-height: min(66vh, 600px);
+  position: relative;
+  isolation: isolate;
+}
+
+.si-lab .si-rail-top-sticky {
+  top: 0;
+  height: calc(100vh - 82px);
+  max-height: calc(100vh - 82px);
+}
+
+.si-lab .si-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3.5px;
+  border-radius: 9999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+ * WEB-019 J6 — Resizable Handles, Sticky Right Actions, Focus Workspace,
+ * Comparison Identity Badges (A vs B), Documentation Drawer & CSS Containment
+ * ========================================================================== */
+
+.si-lab .si-sticky-col-right {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background-color: var(--pi-bg-card);
+  border-left: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-compact-table thead th.si-sticky-col-right {
+  z-index: 15;
+  right: 0;
+  background-color: var(--pi-bg-table-head);
+}
+
+.si-lab .si-compact-table tbody tr:nth-child(even) td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-alt);
+}
+
+.si-lab .si-compact-table tbody tr:hover td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-compact-table tbody tr[data-selected="true"] td.si-sticky-col-right {
+  background-color: var(--pi-bg-row-selected);
+}
+
+/* Compact Scanner row density mode */
+.si-lab .si-compact-table[data-density="compact"] tbody td {
+  padding: 2px 5px;
+}
+
+.si-lab .si-compact-table[data-density="compact"] .si-heatmap-cell {
+  padding: 2px 4px;
+}
+
+/* J6-D CSS containment scoped cleanly to panel containers (avoiding table-row + sticky invalidation) */
+.si-lab .si-table-scroll {
+  contain: layout style;
+}
+
+/* Resizable Split Handles (discrete, accessible, live feedback) */
+.si-lab .si-resize-handle-v {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .si-lab .si-resize-handle-v {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 8px;
+    height: calc(100vh - 86px);
+    width: 8px;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+    z-index: 8;
+  }
+}
+
+.si-lab .si-resize-grip-v {
+  width: 2px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--pi-border-subtle);
+  transition: background-color 120ms ease, width 120ms ease, height 120ms ease;
+}
+
+.si-lab .si-resize-handle-v:hover .si-resize-grip-v,
+.si-lab .si-resize-handle-v:focus-visible .si-resize-grip-v,
+.si-lab .si-resize-handle-v[data-dragging="true"] .si-resize-grip-v {
+  width: 3px;
+  height: 100%;
+  background-color: var(--pi-tab-active);
+}
+
+.si-lab .si-resize-handle-h {
+  flex: 0 0 7px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: row-resize;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  background-color: var(--pi-bg-panel);
+  border-top: 1px solid var(--pi-border-subtle);
+  border-bottom: 1px solid var(--pi-border-subtle);
+  z-index: 4;
+}
+
+.si-lab .si-resize-grip-h {
+  width: 34px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--pi-border-strong);
+  transition: background-color 120ms ease, width 120ms ease;
+}
+
+.si-lab .si-resize-handle-h:hover .si-resize-grip-h,
+.si-lab .si-resize-handle-h:focus-visible .si-resize-grip-h,
+.si-lab .si-resize-handle-h[data-dragging="true"] .si-resize-grip-h {
+  width: 72px;
+  background-color: var(--pi-tab-active);
+}
+
+.si-lab .si-resize-feedback {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+  z-index: 50;
+}
+
+.si-lab .si-resize-feedback-inline {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--pi-tab-active);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Focus Workspace Mode */
+.pi-terminal.si-lab[data-focus-mode="true"] {
+  padding: 4px 6px;
+  gap: 4px;
+}
+
+.si-lab .si-focus-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background-color: var(--pi-bg-shell);
+  border: 1px solid var(--pi-tab-active);
+}
+
+/* Comparison Match A / Match B visual identity (distinct from HOME cobalt / AWAY violet & superiority green/red) */
+.si-lab .si-match-tag-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #0369A1;
+  border: 1px solid rgba(14, 165, 233, 0.45);
+}
+
+.dark .si-lab .si-match-tag-a {
+  color: #38BDF8;
+}
+
+.si-lab .si-match-tag-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: rgba(217, 119, 6, 0.14);
+  color: #B45309;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+}
+
+.dark .si-lab .si-match-tag-b {
+  color: #FBBF24;
+}
+
+/* Documentation Drawer & Modals */
+.si-lab .si-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(2, 6, 23, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.si-lab .si-modal-card {
+  background-color: var(--pi-bg-panel);
+  border: 1px solid var(--pi-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
+}
+
+.si-lab .si-doc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(2, 6, 23, 0.44);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.si-lab .si-doc-drawer {
+  width: min(92vw, 760px);
+  height: 100%;
+  background-color: var(--pi-bg-panel);
+  border-left: 1px solid var(--pi-border-strong);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 36px rgba(2, 6, 23, 0.42);
+}
+
+.si-lab .si-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-primary);
+  border: 1px solid var(--pi-border-strong);
+  box-shadow: inset 0 -1px 0 var(--pi-border-strong);
+}
+
+/* Contextual Help Tooltip/Popover */
+.si-lab .si-doc-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-well);
+  color: var(--pi-text-muted);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.si-lab .si-doc-info-btn:hover,
+.si-lab .si-doc-info-btn[aria-expanded="true"] {
+  border-color: var(--pi-tab-active);
+  color: var(--pi-tab-active);
+  background-color: var(--pi-filter-active-bg);
+}
+
+
+/* ==========================================================================
+ * WEB-022 — Analytical Restitution & Readability
+ * Strictly scoped to .si-interactions-root (3. Interactions) and
+ * .si-signals-root (8. Super Signals) inside .si-lab.
+ * Zero impact on any other Statistical Intelligence perspective or tab.
+ * ========================================================================== */
+
+/* Shared collapsible disclosures (Level 3 & lower audit panels) */
+.si-lab .si-interactions-root .si-details-disclosure,
+.si-lab .si-signals-root .si-details-disclosure {
+  border-top: 1px solid var(--pi-border-subtle);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+.si-lab .si-interactions-root .si-details-summary,
+.si-lab .si-signals-root .si-details-summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--pi-text-muted);
+  padding: 2px 0;
+}
+
+.si-lab .si-interactions-root .si-details-summary::-webkit-details-marker,
+.si-lab .si-signals-root .si-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.si-lab .si-interactions-root .si-details-summary:hover,
+.si-lab .si-signals-root .si-details-summary:hover {
+  color: var(--pi-tab-active);
+}
+
+.si-lab .si-interactions-root .si-details-chevron,
+.si-lab .si-signals-root .si-details-chevron {
+  transition: transform 140ms ease;
+  flex-shrink: 0;
+}
+
+.si-lab .si-interactions-root details[open] > summary > .si-details-chevron,
+.si-lab .si-signals-root details[open] > summary > .si-details-chevron {
+  transform: rotate(90deg);
+}
+
+.si-lab .si-interactions-root .si-details-content,
+.si-lab .si-signals-root .si-details-content {
+  margin-top: 5px;
+  padding: 7px 8px;
+  border-radius: 5px;
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  color: var(--pi-text-secondary);
+}
+
+.si-lab .si-interactions-root .si-section-disclosure,
+.si-lab .si-signals-root .si-section-disclosure {
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 7px;
+  background-color: var(--pi-bg-panel);
+  overflow: hidden;
+}
+
+.si-lab .si-interactions-root .si-section-disclosure-summary,
+.si-lab .si-signals-root .si-section-disclosure-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  background-color: var(--pi-bg-well);
+}
+
+.si-lab .si-interactions-root .si-section-disclosure-summary::-webkit-details-marker,
+.si-lab .si-signals-root .si-section-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.si-lab .si-interactions-root .si-section-disclosure-summary:hover,
+.si-lab .si-signals-root .si-section-disclosure-summary:hover {
+  background-color: var(--pi-bg-row-hover);
+}
+
+.si-lab .si-interactions-root .si-section-disclosure-body,
+.si-lab .si-signals-root .si-section-disclosure-body {
+  padding: 9px 10px;
+  border-top: 1px solid var(--pi-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Super Signals (.si-signals-root)
+ * -------------------------------------------------------------------------- */
+.si-lab .si-signals-root .si-sig-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@container si-main (min-width: 900px) {
+  .si-lab .si-signals-root .si-sig-summary-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+}
+
+.si-lab .si-signals-root .si-sig-summary-group {
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 6px;
+  background-color: var(--pi-bg-card);
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.si-lab .si-signals-root .si-sig-summary-group.is-active {
+  border-left: 3px solid var(--pi-tab-active);
+}
+
+.si-lab .si-signals-root .si-sig-summary-group.is-non-active {
+  border-left: 3px solid var(--si-sup-muted);
+}
+
+.si-lab .si-signals-root .si-sig-summary-group.is-scopes {
+  border-left: 3px solid var(--si-ref-anchor);
+}
+
+.si-lab .si-signals-root .si-sig-summary-heading {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+}
+
+.si-lab .si-signals-root .si-sig-summary-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: baseline;
+}
+
+.si-lab .si-signals-root .si-sig-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.si-lab .si-signals-root .si-sig-stat-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--pi-text-primary);
+}
+
+.si-lab .si-signals-root .si-sig-stat-lbl {
+  font-size: 10px;
+  color: var(--pi-text-muted);
+}
+
+.si-lab .si-signals-root .si-sig-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--pi-border-subtle);
+  background-color: var(--pi-bg-well);
+}
+
+.si-lab .si-signals-root .si-sig-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.si-lab .si-signals-root .si-sig-filter-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+}
+
+.si-lab .si-signals-root .si-sig-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--pi-border-strong);
+  background-color: var(--pi-bg-card);
+  color: var(--pi-text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.si-lab .si-signals-root .si-sig-reset-btn:hover {
+  border-color: var(--pi-tab-active);
+  color: var(--pi-tab-active);
+}
+
+.si-lab .si-signals-root .si-sig-card {
+  border: 1px solid var(--pi-border-subtle);
+  border-left: 3px solid var(--pi-border-strong);
+  border-radius: 6px;
+  background-color: var(--pi-bg-well);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 10.5px;
+  min-width: 0;
+}
+
+.si-lab .si-signals-root .si-sig-card.is-home {
+  border-left-color: var(--si-team-home);
+}
+
+.si-lab .si-signals-root .si-sig-card.is-away {
+  border-left-color: var(--si-team-away);
+}
+
+.si-lab .si-signals-root .si-sig-card.is-global {
+  border-left-color: var(--si-ref-anchor);
+}
+
+.si-lab .si-signals-root .si-sig-card.is-non-active {
+  background-color: color-mix(in srgb, var(--pi-bg-well) 72%, var(--pi-bg-card));
+  border-style: dashed;
+}
+
+.si-lab .si-signals-root .si-sig-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+}
+
+.si-lab .si-signals-root .si-sig-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pi-text-primary);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.si-lab .si-signals-root .si-sig-scope-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.si-lab .si-signals-root .si-sig-mechanism {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--pi-text-secondary);
+  margin-top: 1px;
+}
+
+.si-lab .si-signals-root .si-sig-attribution {
+  font-size: 9.5px;
+  color: var(--pi-text-primary);
+  margin-top: 1px;
+}
+
+.si-lab .si-signals-root .si-sig-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.si-lab .si-signals-root .si-sig-kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.si-lab .si-signals-root .si-sig-kv-table th {
+  text-align: left;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  background-color: var(--pi-bg-table-head);
+  padding: 3.5px 7px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+  white-space: nowrap;
+}
+
+.si-lab .si-signals-root .si-sig-kv-table td {
+  padding: 3.5px 7px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+  color: var(--pi-text-secondary);
+  vertical-align: middle;
+}
+
+.si-lab .si-signals-root .si-sig-kv-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.si-lab .si-signals-root .si-sig-ratio-track {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-subtle);
+  flex-shrink: 0;
+}
+
+.si-lab .si-signals-root .si-sig-ratio-ref {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 50%;
+  width: 1.5px;
+  background-color: var(--si-ref-anchor);
+}
+
+.si-lab .si-signals-root .si-sig-ratio-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.si-lab .si-signals-root .si-sig-ratio-fill.is-above {
+  background-color: var(--si-mult-amp);
+}
+
+.si-lab .si-signals-root .si-sig-ratio-fill.is-below {
+  background-color: var(--si-mult-att);
+}
+
+.si-lab .si-signals-root .si-sig-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 9.5px;
+  color: var(--pi-text-secondary);
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 4px;
+  padding: 4px 7px;
+}
+
+.si-lab .si-signals-root .si-sig-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .si-lab .si-signals-root .si-sig-dual-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.si-lab .si-signals-root .si-sig-subbox {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.si-lab .si-signals-root .si-sig-subbox-title {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  margin-bottom: 1px;
+}
+
+.si-lab .si-signals-root .si-sig-pair {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--pi-text-secondary);
+}
+
+.si-lab .si-signals-root .si-sig-decomp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 9.5px;
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 4px;
+  padding: 4.5px 8px;
+  color: var(--pi-text-secondary);
+}
+
+.si-lab .si-signals-root .si-sig-decomp-label {
+  font-weight: 700;
+  color: var(--pi-text-primary);
+}
+
+.si-lab .si-signals-root .si-sig-share-block {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.si-lab .si-signals-root .si-sig-share-track {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--pi-bg-well);
+}
+
+.si-lab .si-signals-root .si-sig-share-home {
+  background-color: var(--si-team-home);
+}
+
+.si-lab .si-signals-root .si-sig-share-away {
+  background-color: var(--si-team-away);
+}
+
+.si-lab .si-signals-root .si-sig-md2-box {
+  background-color: var(--si-ev-contra-bg);
+  border: 1px solid color-mix(in srgb, var(--si-sup-warning) 35%, transparent);
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.si-lab .si-signals-root .si-sig-dom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+@media (min-width: 520px) {
+  .si-lab .si-signals-root .si-sig-dom-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.si-lab .si-signals-root .si-sig-dom-cell {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.si-lab .si-signals-root .si-sig-evidence-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9.5px;
+}
+
+.si-lab .si-signals-root .si-sig-section-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+}
+
+.si-lab .si-signals-root .si-sig-expr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.si-lab .si-signals-root .si-sig-expr-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1.35;
+}
+
+.si-lab .si-signals-root .si-sig-dir-badge {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.si-lab .si-signals-root .si-sig-contra-box {
+  background-color: var(--si-ev-contra-bg);
+  border: 1px solid color-mix(in srgb, var(--si-sup-warning) 40%, transparent);
+  color: var(--si-sup-warning);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.si-lab .si-signals-root .si-sig-hyp-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.si-lab .si-signals-root .si-sig-limits-box {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  padding: 4.5px 8px;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.si-lab .si-signals-root .si-sig-scope-table td {
+  vertical-align: top;
+}
+
+.si-lab .si-signals-root .si-sig-scope-cell {
+  min-width: 170px;
+  padding: 5px 7px;
+}
+
+.si-lab .si-signals-root .si-sig-scope-cell.is-unavailable {
+  background-color: var(--pi-bg-well);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Interactions (.si-interactions-root)
+ * -------------------------------------------------------------------------- */
+.si-lab .si-interactions-root .si-inter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.si-lab .si-interactions-root .si-inter-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--pi-border-strong);
+}
+
+.si-lab .si-interactions-root .si-inter-block-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: var(--pi-bg-well);
+  border: 1px solid var(--pi-border-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--pi-tab-active);
+  flex-shrink: 0;
+}
+
+.si-lab .si-interactions-root .si-inter-block-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--pi-text-primary);
+  margin: 0;
+}
+
+.si-lab .si-interactions-root .si-inter-card {
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 6px;
+  background-color: var(--pi-bg-well);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10.5px;
+  min-width: 0;
+}
+
+.si-lab .si-interactions-root .si-inter-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.si-lab .si-interactions-root .si-inter-card-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pi-text-primary);
+  margin: 0;
+}
+
+.si-lab .si-interactions-root .si-inter-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 5px;
+  background-color: var(--pi-bg-card);
+}
+
+.si-lab .si-interactions-root .si-inter-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.si-lab .si-interactions-root .si-inter-table thead th {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  background-color: var(--pi-bg-table-head);
+  padding: 3.5px 7px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+  white-space: nowrap;
+}
+
+.si-lab .si-interactions-root .si-inter-table tbody td {
+  padding: 3.5px 7px;
+  border-bottom: 1px solid var(--pi-border-subtle);
+  vertical-align: middle;
+}
+
+.si-lab .si-interactions-root .si-inter-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.si-lab .si-interactions-root .si-inter-subhead td {
+  background-color: var(--pi-bg-well);
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pi-text-muted);
+  padding: 2.5px 7px !important;
+}
+
+.si-lab .si-interactions-root .si-inter-metric-label {
+  color: var(--pi-text-secondary);
+}
+
+.si-lab .si-interactions-root .si-inter-metric-note {
+  display: block;
+  font-size: 8.5px;
+  color: var(--pi-text-dim);
+  line-height: 1.2;
+}
+
+.si-lab .si-interactions-root .si-inter-per-feature {
+  background-color: var(--pi-bg-card);
+  border: 1px solid var(--pi-border-subtle);
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-size: 9.5px;
+  color: var(--pi-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.si-lab .si-interactions-root .si-inter-role-line {
+  font-size: 9.5px;
+  color: var(--pi-text-secondary);
+  line-height: 1.35;
+}

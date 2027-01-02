@@ -244,10 +244,49 @@ assert.equal(deriveFilterAvailability({ status: 'unavailable' }).countToken, '�
 assert.equal(deriveFilterAvailability({ status: 'unavailable' }).ready, false);
 assert.equal(deriveFilterAvailability({ status: 'integrity_error', matchedCount: 0, integrityErrorCount: 2 }).countToken, '!');
 assert.equal(deriveFilterAvailability({ status: 'integrity_error', matchedCount: 0, integrityErrorCount: 2 }).ready, false);
+assert.equal(deriveFilterAvailability({ status: 'ready', matchedCount: 0, invalidCount: 2 }).state, 'integrity_error');
+assert.equal(deriveFilterAvailability({ status: 'ready', matchedCount: 0, invalidCount: 2 }).ready, false);
 const partialAvail = deriveFilterAvailability({ status: 'ready', matchedCount: 2, integrityErrorCount: 1, activeMatchesCount: 2 });
 assert.equal(partialAvail.ready, true);
 assert.equal(partialAvail.hasIntegrityWarning, true);
+const partialInvalidAvail = deriveFilterAvailability({ status: 'ready', matchedCount: 2, invalidCount: 1, activeMatchesCount: 2 });
+assert.equal(partialInvalidAvail.state, 'partial_integrity_error');
+assert.equal(partialInvalidAvail.ready, true);
+assert.equal(partialInvalidAvail.hasIntegrityWarning, true);
 assert.equal(deriveFilterAvailability({ status: 'ready', matchedCount: 2, integrityErrorCount: 0, activeMatchesCount: 2 }).state, 'ready');
+
+// Valid data without attestation must still expose native alerts (no ATTESTATION_MISSING block)
+const mNoAtt = {
+  League: 'Premier League',
+  fotmob_match_id: '1005',
+  Matchup: 'NoAtt Home vs NoAtt Away',
+  isFinalPick: false
+};
+const noAttEntry = makeStructuredEntry({
+  matchId: '1005',
+  kickoffUtc: '2026-12-10T18:00:00Z',
+  validUntil: '2026-12-10T16:00:00Z',
+  homeAlert: {
+    level: 'high',
+    playerLevel: 'major',
+    sectors: ['attack'],
+    justification: "Nouvelle indisponibilité d'un joueur majeur documenté."
+  }
+});
+noAttEntry.attestation = { verified: false, status: 'not_provided', applicable: false, reason: null };
+const snapNoAtt = buildMatchAlertsSnapshot([mNoAtt], new Map([[getTpiMatchKey(mNoAtt), noAttEntry]]), tActive);
+assert.equal(snapNoAtt.activeMatchesCount, 1);
+assert.equal(snapNoAtt.activeAlertsCount, 1);
+assert.equal(snapNoAtt.integrityErrorCount, 0);
+
+// Obsolete attestation from another batch must not block valid current data
+const obsoleteEntry = {
+  ...noAttEntry,
+  attestation: { verified: false, status: 'obsolete', applicable: false, reason: 'ATTESTATION_BATCH_MISMATCH' }
+};
+const snapObsolete = buildMatchAlertsSnapshot([mNoAtt], new Map([[getTpiMatchKey(mNoAtt), obsoleteEntry]]), tActive);
+assert.equal(snapObsolete.activeMatchesCount, 1);
+assert.equal(snapObsolete.integrityErrorCount, 0);
 
 // 4. Filter predicates (squadAlertsOnly), composition, what-if counts, chips and reset
 const ctx = { squadAlertMatchKeys: snap1.squadAlertMatchKeys };

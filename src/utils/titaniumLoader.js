@@ -7,6 +7,10 @@
  */
 
 import { getTeamDisplayName } from './teamDisplayNames.js';
+import {
+  buildMatchSieSignalsAttachment,
+  loadSieSignalsSummary,
+} from './sieSignals.js';
 
 // Fallback league flags mapping
 export const LEAGUE_FLAGS = {
@@ -1144,12 +1148,24 @@ export async function loadTitaniumV2Session(options = {}) {
 
   // 3. Load Matches Fixtures (matches_to_predict) with deterministic batch matching
   let fixturesByLeague = {};
+  let sourceBatchSha256 = null;
   const matchesFileName = selectMatchingFixturesFile(manifest.matches, predFileName);
   if (matchesFileName) {
     try {
       const matchRes = await fetchFn(`/data/titanium_v2/matches/${matchesFileName}`);
       if (matchRes.ok) {
-        fixturesByLeague = await matchRes.json();
+        if (typeof matchRes.arrayBuffer === 'function') {
+          const buf = await matchRes.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          sourceBatchSha256 = await computeBytesSha256Hex(bytes);
+          fixturesByLeague = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+        } else if (typeof matchRes.text === 'function') {
+          const text = await matchRes.text();
+          sourceBatchSha256 = await computeBytesSha256Hex(new TextEncoder().encode(text));
+          fixturesByLeague = JSON.parse(text);
+        } else {
+          fixturesByLeague = await matchRes.json();
+        }
       } else {
         missingSources.push('matches_to_predict');
         warnings.push(`Matches fixture file returned HTTP ${matchRes.status}`);
@@ -1358,8 +1374,37 @@ export async function loadTitaniumV2Session(options = {}) {
     };
   });
 
+  // 5b. Load lightweight SIE Super Signals summary (WEB-020, fail-open to native V9)
+  const sieResult = options.sieSummaryOverride !== undefined
+    ? options.sieSummaryOverride
+    : await loadSieSignalsSummary(
+        {
+          sessionId: predSessionId,
+          runId: predRunId,
+          sourceMatrixSha256,
+        },
+        { fetchFn }
+      );
+  const sieGlobalStatus = sieResult?.status || 'UNAVAILABLE';
+  const sieSummary = sieGlobalStatus === 'AVAILABLE' ? sieResult.summary : null;
+  if (sieGlobalStatus === 'SESSION_MISMATCH' || sieGlobalStatus === 'INVALID') {
+    warnings.push(`Super Signals SIE ignorés (${sieGlobalStatus}) : ${sieResult?.reason || 'source incompatible ou invalide'}.`);
+  }
+  const sieMatchesMap = sieSummary?.matches || null;
+
+  const finalEnrichedMatches = enrichedMatches.map(match => {
+    const sieEntry =
+      sieMatchesMap && match.Match_ID && Object.prototype.hasOwnProperty.call(sieMatchesMap, match.Match_ID)
+        ? sieMatchesMap[match.Match_ID]
+        : null;
+    return {
+      ...match,
+      sie_signals: buildMatchSieSignalsAttachment(match, sieEntry, sieGlobalStatus),
+    };
+  });
+
   // 6. Dynamically derive leagues
-  const uniqueLeagueNames = Array.from(new Set(enrichedMatches.map(m => m.League).filter(Boolean))).sort();
+  const uniqueLeagueNames = Array.from(new Set(finalEnrichedMatches.map(m => m.League).filter(Boolean))).sort();
 
   const dynamicLeagues = [
     { id: 'ALL', name: 'Toutes les Ligues', code: 'ALL', flag: '🌍' },
@@ -1389,7 +1434,7 @@ export async function loadTitaniumV2Session(options = {}) {
       : (assembledAttemptId || finalsAttemptId || null);
 
   return {
-    matches: enrichedMatches,
+    matches: finalEnrichedMatches,
     leagues: dynamicLeagues,
     ticketsData: {
       assembled: ticketsAssembled,
@@ -1401,14 +1446,26 @@ export async function loadTitaniumV2Session(options = {}) {
       runId: predRunId,
       sourceMatrix: predFileName,
       sourceMatrixSha256,
+      sourceBatchSha256,
       attemptId: verifiedAttemptId,
       attemptIdProvenance: verifiedAttemptId ? 'VERIFIED_TICKET_ARTIFACTS' : 'UNAVAILABLE',
       seriesTopology,
-      predictionsCount: enrichedMatches.length,
+      predictionsCount: finalEnrichedMatches.length,
       leaguesCount: uniqueLeagueNames.length,
       warnings,
       ticketProvenance,
-      missingSources
+      missingSources,
+      sieSignals: {
+        status: sieGlobalStatus,
+        reason: sieResult?.reason || null,
+        schemaVersion: sieSummary?.schema_version || null,
+        diagnosticId: sieSummary?.diagnostic_id || null,
+        captureLedgerSha256: sieSummary?.capture_ledger_sha256 || null,
+        ss3gSealedAtUtc: sieSummary?.ss3g_sealed_at_utc || null,
+        invocationMode: sieSummary?.invocation_mode || null,
+        signalEngineVersion: sieSummary?.signal_engine_version || null,
+        matchesCovered: finalEnrichedMatches.filter(m => m.sie_signals?.status === 'AVAILABLE').length,
+      }
     }
   };
 }

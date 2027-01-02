@@ -20,8 +20,7 @@ import {
   createRequestGate
 } from '../src/utils/teamPlayerIntelligenceLoader.js';
 import { INITIAL_FILTERS_STATE, filterMatches } from '../src/utils/filterPredicates.js';
-import { buildMatchAlertsSnapshot } from '../src/hooks/useTeamPlayerIntelligenceSession.js';
-import { verifyTpiAttestationOnDisk } from '../vite.config.js';
+import { buildMatchAlertsSnapshot, deriveFilterAvailability } from '../src/hooks/useTeamPlayerIntelligenceSession.js';
 
 const sha256 = raw => createHash('sha256').update(raw).digest('hex');
 
@@ -523,7 +522,9 @@ for (const [a, b] of [
   });
   assert.equal(res120.status, 'matched');
   assert.equal(res120.schemaVersion, '1.2.0');
-  assert.equal(res120.attestation.verified, true);
+  // Manifest attestation is no longer consumed; without explicit options.attestation status is honestly not_provided
+  assert.equal(res120.attestation.status, 'not_provided');
+  assert.equal(res120.attestation.verified, false);
   assert.equal(res120.analyses[0].structured.availability_assessment.alert.level, 'high');
   assert.ok(res120.analyses[1].text.includes('Away FC'));
 }
@@ -637,7 +638,8 @@ for (const [a, b] of [
   }
 }
 
-// 1.5 Attestation fail-closed checks + strict temporal boundaries (valid_until and kickoff exclusive).
+// 1.5 Attestation independence (missing/obsolete non-blocking), applicable mismatch fail-closed,
+// exact parity with/without attestation, & strict temporal boundaries (valid_until and kickoff exclusive).
 {
   const b = buildSyntheticTestBundle({
     schemaVersion: '1.2.0',
@@ -652,14 +654,75 @@ for (const [a, b] of [
   const exp = Date.parse(analysis.valid_until);
   const ko = Date.parse(fixture.kickoff_utc);
 
-  // Missing or drifted attestation -> integrity_error (never no_alert), alert is null
+  // Missing attestation -> not_provided (verified=false, never fabricated true, NON-blocking)
+  const missingStatus = verifyFileAttestation({
+    path: b.tpiPath,
+    fileSha256: sha256(tpiBytes),
+    bytesLength: tpiBytes.byteLength,
+    data: b.tpiObj,
+    attestation: null
+  });
+  assert.equal(missingStatus.verified, false);
+  assert.equal(missingStatus.status, 'not_provided');
+  assert.equal(missingStatus.applicable, false);
+  assert.equal(missingStatus.reason, null);
+
+  // Direct load without attestation succeeds and exposes native alert
+  const noAttLoad = await loadTeamPlayerIntelligence(b.match, {
+    manifest: { teamPlayerIntelligence: [b.tpiPath] },
+    fetchFn: makeFetchFromBundle(b.batchBytes, b.tpiPath, tpiBytes),
+    crypto: webcrypto
+  });
+  assert.equal(noAttLoad.status, 'matched');
+  assert.equal(noAttLoad.attestation.status, 'not_provided');
+  assert.equal(noAttLoad.attestation.verified, false);
+  assert.equal(evaluateTeamAlertState(analysis, fixture, gen + 1000).state, 'active_alert');
+  assert.equal(getActiveTeamAlert(analysis, fixture, gen + 1000)?.level, 'high');
+
+  // Obsolete attestation from another batch -> obsolete (NON-blocking)
+  const obsoleteAtt = {
+    ...attestation,
+    batch_sha256: 'c'.repeat(64),
+    files: {
+      [b.tpiPath]: { ...attestation.files[b.tpiPath], batch_sha256: 'c'.repeat(64), file_sha256: 'e'.repeat(64) }
+    }
+  };
+  const obsoleteStatus = verifyFileAttestation({
+    path: b.tpiPath,
+    fileSha256: sha256(tpiBytes),
+    bytesLength: tpiBytes.byteLength,
+    data: b.tpiObj,
+    attestation: obsoleteAtt
+  });
+  assert.equal(obsoleteStatus.verified, false);
+  assert.equal(obsoleteStatus.status, 'obsolete');
+  assert.equal(obsoleteStatus.applicable, false);
+  assert.equal(evaluateTeamAlertState(analysis, fixture, gen + 1000, { attestation: obsoleteStatus }).state, 'active_alert');
+
+  // Partial/entry-missing attestation without mismatch -> not_provided (NON-blocking)
+  const entryMissingStatus = verifyFileAttestation({
+    path: b.tpiPath,
+    fileSha256: sha256(tpiBytes),
+    bytesLength: tpiBytes.byteLength,
+    data: b.tpiObj,
+    attestation: { ...attestation, files: {} }
+  });
+  assert.equal(entryMissingStatus.status, 'not_provided');
+  assert.equal(entryMissingStatus.verified, false);
+  assert.equal(evaluateTeamAlertState(analysis, fixture, gen + 1000, { attestation: entryMissingStatus }).state, 'active_alert');
+
+  // Applicable attestation (same batch) with divergent hash or metadata -> integrity_error (fail-closed)
   for (const badAtt of [
-    null,
-    { ...attestation, files: {} },
     {
       ...attestation,
       files: {
         [b.tpiPath]: { ...attestation.files[b.tpiPath], file_sha256: 'e'.repeat(64) }
+      }
+    },
+    {
+      ...attestation,
+      files: {
+        [b.tpiPath]: { ...attestation.files[b.tpiPath], league_id: 999 }
       }
     }
   ]) {
@@ -671,13 +734,15 @@ for (const [a, b] of [
       attestation: badAtt
     });
     assert.equal(status.verified, false);
+    assert.equal(status.status, 'integrity_error');
+    assert.equal(status.applicable, true);
     const evalState = evaluateTeamAlertState(analysis, fixture, gen + 1000, { attestation: status });
     assert.equal(evalState.state, 'integrity_error');
     assert.notEqual(evalState.state, 'no_alert');
     assert.equal(getActiveTeamAlert(analysis, fixture, gen + 1000, { attestation: status }), null);
   }
 
-  // Valid attestation + exact boundary checks
+  // Valid attestation parity vs no attestation across every temporal boundary
   const validStatus = verifyFileAttestation({
     path: b.tpiPath,
     fileSha256: sha256(tpiBytes),
@@ -686,45 +751,46 @@ for (const [a, b] of [
     attestation
   });
   assert.equal(validStatus.verified, true);
-  assert.equal(evaluateTeamAlertState(analysis, fixture, gen - 1, { attestation: validStatus }).state, 'not_yet_valid');
-  assert.equal(getActiveTeamAlert(analysis, fixture, gen - 1, { attestation: validStatus }), null);
-  assert.equal(getActiveTeamAlert(analysis, fixture, gen, { attestation: validStatus })?.level, 'high');
-  assert.equal(getActiveTeamAlert(analysis, fixture, exp - 1, { attestation: validStatus })?.level, 'high');
-  assert.equal(evaluateTeamAlertState(analysis, fixture, exp, { attestation: validStatus }).state, 'expired');
-  assert.equal(getActiveTeamAlert(analysis, fixture, exp, { attestation: validStatus }), null);
+  for (const ts of [gen - 1, gen, gen + 1000, exp - 1, exp, ko - 1, ko, ko + 1000]) {
+    assert.deepEqual(
+      evaluateTeamAlertState(analysis, fixture, ts),
+      evaluateTeamAlertState(analysis, fixture, ts, { attestation: validStatus }),
+      `parity mismatch at ts=${ts}`
+    );
+  }
+  assert.equal(evaluateTeamAlertState(analysis, fixture, gen - 1).state, 'not_yet_valid');
+  assert.equal(getActiveTeamAlert(analysis, fixture, gen - 1), null);
+  assert.equal(getActiveTeamAlert(analysis, fixture, gen)?.level, 'high');
+  assert.equal(getActiveTeamAlert(analysis, fixture, exp - 1)?.level, 'high');
+  assert.equal(evaluateTeamAlertState(analysis, fixture, exp).state, 'expired');
+  assert.equal(getActiveTeamAlert(analysis, fixture, exp), null);
 
   // Kickoff boundary when valid_until === kickoff
   const koAnalysis = structuredClone(analysis);
   koAnalysis.valid_until = fixture.kickoff_utc;
-  assert.equal(getActiveTeamAlert(koAnalysis, fixture, ko - 1, { attestation: validStatus })?.level, 'high');
-  assert.equal(evaluateTeamAlertState(koAnalysis, fixture, ko, { attestation: validStatus }).state, 'expired');
-  assert.equal(getActiveTeamAlert(koAnalysis, fixture, ko, { attestation: validStatus }), null);
+  assert.equal(getActiveTeamAlert(koAnalysis, fixture, ko - 1)?.level, 'high');
+  assert.equal(evaluateTeamAlertState(koAnalysis, fixture, ko).state, 'expired');
+  assert.equal(getActiveTeamAlert(koAnalysis, fixture, ko), null);
 
   // Stale & retrospective
   assert.equal(
-    evaluateTeamAlertState({ ...analysis, status: 'stale' }, fixture, gen + 1000, { attestation: validStatus }).state,
+    evaluateTeamAlertState({ ...analysis, status: 'stale' }, fixture, gen + 1000).state,
     'expired'
   );
   assert.equal(
-    evaluateTeamAlertState({ ...analysis, temporal_scope: 'retrospective' }, fixture, gen + 1000, {
-      attestation: validStatus
-    }).state,
+    evaluateTeamAlertState({ ...analysis, temporal_scope: 'retrospective' }, fixture, gen + 1000).state,
     'retrospective'
   );
 
-  // Unknown coverage with independent documented alert still active; no_alert distinct from not_evaluable
+  // Unknown coverage with independent documented alert still active (no attestation)
   const unknownCovBundle = buildSyntheticTestBundle({
     schemaVersion: '1.2.0',
     homeCoverage: 'unknown'
   });
-  const unkAtt = makeAttestationForTpi(
-    unknownCovBundle.tpiPath,
-    unknownCovBundle.tpiObj,
-    unknownCovBundle.batchHash
-  );
+  const unkBytes = Buffer.from(JSON.stringify(unknownCovBundle.tpiObj), 'utf8');
   const unkRes = await loadTeamPlayerIntelligence(unknownCovBundle.match, {
-    manifest: { teamPlayerIntelligence: [unknownCovBundle.tpiPath], teamPlayerIntelligenceAttestation: unkAtt.attestation },
-    fetchFn: makeFetchFromBundle(unknownCovBundle.batchBytes, unknownCovBundle.tpiPath, unkAtt.tpiBytes),
+    manifest: { teamPlayerIntelligence: [unknownCovBundle.tpiPath] },
+    fetchFn: makeFetchFromBundle(unknownCovBundle.batchBytes, unknownCovBundle.tpiPath, unkBytes),
     crypto: webcrypto
   });
   assert.equal(unkRes.status, 'matched');
@@ -733,32 +799,53 @@ for (const [a, b] of [
     'high'
   );
 
-  // Strict Vite attestation verifier fails explicitly on drifted/missing attestation
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'web009-att-'));
-  try {
-    const tpiDir = path.join(tmpDir, 'team_player_intelligence');
-    const matchesDir = path.join(tmpDir, 'matches');
-    fs.mkdirSync(tpiDir, { recursive: true });
-    fs.mkdirSync(matchesDir, { recursive: true });
-    fs.writeFileSync(path.join(matchesDir, 'synthetic_batch.json'), b.batchBytes);
-    fs.writeFileSync(path.join(tpiDir, path.basename(b.tpiPath)), tpiBytes);
-    const attFile = path.join(tmpDir, 'att.json');
-    fs.writeFileSync(attFile, JSON.stringify(attestation));
-    const miniManifest = { matches: ['synthetic_batch.json'], teamPlayerIntelligence: [b.tpiPath] };
-    assert.ok(verifyTpiAttestationOnDisk(miniManifest, tmpDir, { strict: true, attestationPath: attFile }));
-    fs.writeFileSync(path.join(tpiDir, path.basename(b.tpiPath)), Buffer.concat([tpiBytes, Buffer.from(' ')]));
-    assert.throws(
-      () => verifyTpiAttestationOnDisk(miniManifest, tmpDir, { strict: true, attestationPath: attFile }),
-      /ATTESTATION_FILE_HASH_MISMATCH/
-    );
-    fs.unlinkSync(attFile);
-    assert.throws(
-      () => verifyTpiAttestationOnDisk(miniManifest, tmpDir, { strict: true, attestationPath: attFile }),
-      /ATTESTATION_MISSING/
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+  // Multi-league isolation: one invalid league does NOT neutralize another valid league
+  const goodBundle = buildSyntheticTestBundle({ schemaVersion: '1.2.0', league: CANONICAL_LEAGUES[0] });
+  const badBundle = buildSyntheticTestBundle({ schemaVersion: '1.2.0', league: CANONICAL_LEAGUES[1] });
+  badBundle.tpiObj.batch_sha256 = '0'.repeat(64);
+  const badMatch = { ...badBundle.match, fotmob_match_id: '900002' };
+  const combinedBatchObj = {
+    [CANONICAL_LEAGUES[0].aliases[0]]: goodBundle.batchObj[CANONICAL_LEAGUES[0].aliases[0]],
+    [CANONICAL_LEAGUES[1].aliases[0]]: [{ ...badBundle.batchObj[CANONICAL_LEAGUES[1].aliases[0]][0], fotmob_match_id: '900002' }]
+  };
+  const combinedBatchBytes = Buffer.from(JSON.stringify(combinedBatchObj), 'utf8');
+  const combinedBatchHash = sha256(combinedBatchBytes);
+  goodBundle.tpiObj.batch_sha256 = combinedBatchHash;
+  goodBundle.tpiObj.batch_id = `synthetic_batch_${combinedBatchHash}`;
+  const goodBytes = Buffer.from(JSON.stringify(goodBundle.tpiObj), 'utf8');
+  const badBytes = Buffer.from(JSON.stringify(badBundle.tpiObj), 'utf8');
+  const combinedFetch = async url => {
+    if (url.includes('/matches/')) {
+      return { ok: true, arrayBuffer: async () => combinedBatchBytes.buffer.slice(combinedBatchBytes.byteOffset, combinedBatchBytes.byteOffset + combinedBatchBytes.byteLength) };
+    }
+    if (url === goodBundle.tpiPath) {
+      return { ok: true, arrayBuffer: async () => goodBytes.buffer.slice(goodBytes.byteOffset, goodBytes.byteOffset + goodBytes.byteLength) };
+    }
+    if (url === badBundle.tpiPath) {
+      return { ok: true, arrayBuffer: async () => badBytes.buffer.slice(badBytes.byteOffset, badBytes.byteOffset + badBytes.byteLength) };
+    }
+    return { ok: false, status: 404 };
+  };
+  const mixedBatch = await loadTeamPlayerIntelligenceBatch([goodBundle.match, badMatch], {
+    manifest: { teamPlayerIntelligence: [goodBundle.tpiPath, badBundle.tpiPath] },
+    fetchFn: combinedFetch,
+    crypto: webcrypto
+  });
+  assert.equal(mixedBatch.matches.get(`${goodBundle.match.League}::900001`)?.status, 'matched');
+  assert.equal(mixedBatch.matches.get(`${badMatch.League}::900002`)?.status, 'invalid');
+  const mixedSnap = buildMatchAlertsSnapshot([goodBundle.match, badMatch], mixedBatch.matches, gen + 1000);
+  assert.equal(mixedSnap.matchedCount, 1);
+  assert.equal(mixedSnap.invalidCount, 1);
+  assert.equal(mixedSnap.activeMatchesCount, 1);
+  const mixedAvail = deriveFilterAvailability({
+    status: 'ready',
+    matchedCount: mixedSnap.matchedCount,
+    invalidCount: mixedSnap.invalidCount,
+    integrityErrorCount: mixedSnap.integrityErrorCount,
+    activeMatchesCount: mixedSnap.activeMatchesCount
+  });
+  assert.equal(mixedAvail.state, 'partial_integrity_error');
+  assert.equal(mixedAvail.ready, true);
 }
 
 // 1.6 Synthetic SSR non-regression for existing TeamPlayerIntelligence.jsx + request gate + MatchDashboard separation.
@@ -1058,11 +1145,20 @@ for (const [a, b] of [
   assert.ok(!notYetHtml.includes('data-state="active_alert"'));
 
   const integrityHtml = renderSingleState(() => {}, {
-    att: { verified: false, reason: 'ATTESTATION_FILE_HASH_MISMATCH' }
+    att: { verified: false, status: 'integrity_error', applicable: true, reason: 'ATTESTATION_FILE_HASH_MISMATCH' }
   });
   assert.ok(integrityHtml.includes('data-state="integrity_error"'));
   assert.ok(integrityHtml.includes('ATTESTATION_FILE_HASH_MISMATCH'));
   assert.ok(!integrityHtml.includes('data-state="active_alert"'));
+  assert.ok(!integrityHtml.includes('attestation SHA-256'));
+
+  // Missing attestation renders active alert normally (no ATTESTATION_MISSING block)
+  const noAttHtml = renderSingleState(() => {}, {
+    att: { verified: false, status: 'not_provided', applicable: false, reason: null }
+  });
+  assert.ok(noAttHtml.includes('data-state="active_alert"'));
+  assert.ok(!noAttHtml.includes('data-state="integrity_error"'));
+  assert.ok(!noAttHtml.includes('ATTESTATION_MISSING'));
 
   const pendingHtml = renderSingleState(an => {
     an.status = 'pending';
@@ -1091,15 +1187,15 @@ for (const [a, b] of [
 console.log('SECTION 1 PASS: permanent synthetic contract, multiversion, fail-closed & boundary tests passed');
 
 // ============================================================================
-// SECTION 2: DYNAMIC VALIDATION OF PRESENT DATASETS (NO HARDCODED COUNTS)
+// SECTION 2: DYNAMIC VALIDATION OF PRESENT DATASETS (NO ATTESTATION REQUIRED)
 // ============================================================================
 
-const checkOut = execFileSync(
+const validateOut = execFileSync(
   'python3',
-  ['scripts/validate_team_player_intelligence.py', '--check'],
+  ['scripts/validate_team_player_intelligence.py', '--validate'],
   { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }
 );
-assert.ok(checkOut.includes('OK: verified'));
+assert.ok(validateOut.includes('OK: validated'));
 
 const root = 'public/data/titanium_v2';
 const tpiManifestPaths = fs
@@ -1117,12 +1213,7 @@ const manifest = {
     assembled: '/data/titanium_v2/tickets/TICKETS_ASSEMBLES.json',
     finals: '/data/titanium_v2/tickets/auxiliary/CHOIX_FINAUX.json'
   },
-  teamPlayerIntelligence: tpiManifestPaths,
-  teamPlayerIntelligenceAttestation: verifyTpiAttestationOnDisk(
-    { matches: fs.readdirSync(`${root}/matches`), teamPlayerIntelligence: tpiManifestPaths },
-    path.resolve(root),
-    { strict: true }
-  )
+  teamPlayerIntelligence: tpiManifestPaths
 };
 
 let physicalFetches = 0;
@@ -1160,11 +1251,55 @@ assert.equal(physicalFetches, 1 + tpiManifestPaths.length);
 for (const m of session.matches) {
   const entry = batchResult.matches.get(`${m.League}::${m.fotmob_match_id}`);
   assert.equal(entry?.status, 'matched', `unmatched TPI fixture ${m.League} ${m.Matchup}`);
-  assert.equal(entry?.attestation?.verified, true, `unverified attestation for ${m.League}`);
+  assert.equal(entry?.attestation?.status, 'not_provided', `unexpected attestation status for ${m.League}`);
+  assert.equal(entry?.attestation?.verified, false);
 }
 
+// Parity against Python --report-active-alerts at a common clock on active dataset
+const liveClockIso = '2026-12-29T22:00:00Z';
+const liveClockMs = Date.parse(liveClockIso);
+const livePyReport = JSON.parse(
+  execFileSync(
+    'python3',
+    ['scripts/validate_team_player_intelligence.py', '--report-active-alerts', liveClockIso],
+    { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }
+  )
+);
+const liveJsAlerts = [];
+for (const m of session.matches) {
+  const entry = batchResult.matches.get(`${m.League}::${m.fotmob_match_id}`);
+  const leagueSpec = resolveLeagueSpec(m.League);
+  for (let idx = 0; idx < entry.fixture.teams.length; idx++) {
+    const team = entry.fixture.teams[idx];
+    const analysis = entry.analyses[idx];
+    const active = getActiveTeamAlert(analysis, entry.fixture, liveClockMs, {
+      attestation: entry.attestation
+    });
+    if (active) {
+      liveJsAlerts.push({
+        league_slug: leagueSpec.slug,
+        match_id: String(entry.fixture.match_id),
+        team_id: String(team.team_id),
+        alert_id: active.alert_id,
+        level: active.level
+      });
+    }
+  }
+}
+liveJsAlerts.sort((a, b) =>
+  `${a.league_slug}:${a.match_id}:${a.team_id}`.localeCompare(`${b.league_slug}:${b.match_id}:${b.team_id}`)
+);
+const livePyComparable = livePyReport.active_alerts.map(a => ({
+  league_slug: a.league_slug,
+  match_id: a.match_id,
+  team_id: a.team_id,
+  alert_id: a.alert_id,
+  level: a.level
+}));
+assert.deepEqual(liveJsAlerts, livePyComparable);
+
 console.log(
-  `SECTION 2 PASS: dynamic dataset check passed (${session.matches.length} matches, ${tpiManifestPaths.length} leagues, ${batchResult.fetchCount} fetches)`
+  `SECTION 2 PASS: dynamic dataset check passed (${session.matches.length} matches, ${tpiManifestPaths.length} leagues, ${batchResult.fetchCount} fetches, Python/JS alerts=${liveJsAlerts.length})`
 );
 
 // 2.2 Isolated sync_data.sh workflow harness (temp git repo + bare remote; never touches real workspace)
@@ -1226,31 +1361,15 @@ console.log(
     git(['commit', '-m', 'chore: baseline repo'], repoDir);
     git(['push', '-u', 'origin', 'main'], repoDir);
 
-    // Stub npm running verifyTpiAttestationOnDisk from the real vite.config.js on tmp repo
-    const viteConfigUrl = new URL('../vite.config.js', import.meta.url).href;
+    // Stub npm recording builds without requiring any external attestation
     const npmStub = `#!/usr/bin/env bash
 set -euo pipefail
 echo "NPM:$*" >> ${JSON.stringify(buildLog)}
-if [ "\${1:-}" = "run" ] && [ "\${2:-}" = "build" ]; then
-  node --input-type=module -e '
-    import fs from "node:fs";
-    import path from "node:path";
-    import { verifyTpiAttestationOnDisk } from ${JSON.stringify(viteConfigUrl)};
-    const baseDir = path.resolve("public/data/titanium_v2");
-    const matches = fs.existsSync(path.join(baseDir, "matches")) ? fs.readdirSync(path.join(baseDir, "matches")).filter(f => f.endsWith(".json")) : [];
-    const tpiDir = path.join(baseDir, "team_player_intelligence");
-    const teamPlayerIntelligence = fs.existsSync(tpiDir)
-      ? fs.readdirSync(tpiDir).filter(f => /^team_player_intelligence_[a-z0-9_]+\\.json$/.test(f)).sort().map(f => "/data/titanium_v2/team_player_intelligence/" + f)
-      : [];
-    const attPath = path.resolve("src/generated/tpiValidationAttestation.json");
-    verifyTpiAttestationOnDisk({ matches, teamPlayerIntelligence }, baseDir, { strict: true, attestationPath: attPath });
-  '
-fi
 `;
     const npmPath = path.join(binDir, 'npm');
     fs.writeFileSync(npmPath, npmStub, { mode: 0o755 });
 
-    const runSync = () =>
+    const runSync = (overrideEnv = {}) =>
       spawnSync('bash', ['.agents/skills/titanium-data-sync/scripts/sync_data.sh'], {
         cwd: repoDir,
         encoding: 'utf8',
@@ -1258,15 +1377,16 @@ fi
           ...process.env,
           PATH: `${binDir}:${process.env.PATH}`,
           TITANIUM_PIPELINE_WORKSPACE: producerWorkspace,
-          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONDONTWRITEBYTECODE: '1',
+          ...overrideEnv
         }
       });
 
-    // Stage an out-of-scope file before any sync_data execution (Adjustment 1)
+    // Stage an out-of-scope file before any sync_data execution
     fs.writeFileSync(path.join(repoDir, 'src/out_of_scope_staged.js'), 'export const keep = 2;\n');
     git(['add', 'src/out_of_scope_staged.js'], repoDir);
 
-    // Case 1: Nominal TPI sync writes/checks attestation, builds cleanly, commits ONLY data+attestation, preserves staged out-of-scope
+    // Case 1: Nominal TPI sync runs direct --validate, does NOT generate/stage attestation, commits ONLY data, preserves staged out-of-scope
     fs.mkdirSync(path.join(repoDir, 'public/data/titanium_v2/team_player_intelligence'), { recursive: true });
     fs.copyFileSync(
       path.join(root, 'team_player_intelligence', sampleTpiFile),
@@ -1274,13 +1394,14 @@ fi
     );
     const res1 = runSync();
     assert.equal(res1.status, 0, `sync Case 1 failed: ${res1.stderr}\n${res1.stdout}`);
+    assert.ok(res1.stdout.includes('Validation contractuelle directe TPI'));
     const attFile = path.join(repoDir, 'src/generated/tpiValidationAttestation.json');
-    assert.ok(fs.existsSync(attFile));
+    assert.equal(fs.existsSync(attFile), false);
     assert.equal(fs.readFileSync(buildLog, 'utf8').trim().split('\n').length, 1);
 
     const headFiles1 = git(['show', '--name-only', '--format=', 'HEAD'], repoDir).split('\n').filter(Boolean);
     assert.ok(headFiles1.includes(`public/data/titanium_v2/team_player_intelligence/${sampleTpiFile}`));
-    assert.ok(headFiles1.includes('src/generated/tpiValidationAttestation.json'));
+    assert.ok(!headFiles1.includes('src/generated/tpiValidationAttestation.json'));
     assert.ok(!headFiles1.includes('src/out_of_scope_staged.js'));
 
     const cached1 = git(['diff', '--cached', '--name-only'], repoDir).split('\n').filter(Boolean);
@@ -1289,7 +1410,8 @@ fi
 
     // Case 2: Failing Python validation blocks BEFORE npm run build, commit and push
     const tpiDest = path.join(repoDir, 'public/data/titanium_v2/team_player_intelligence', sampleTpiFile);
-    const corruptObj = JSON.parse(fs.readFileSync(tpiDest, 'utf8'));
+    const validSampleBytes = fs.readFileSync(tpiDest);
+    const corruptObj = JSON.parse(validSampleBytes.toString('utf8'));
     corruptObj.batch_sha256 = '0'.repeat(64);
     fs.writeFileSync(tpiDest, JSON.stringify(corruptObj));
     const headBeforeFail = git(['rev-parse', 'HEAD'], repoDir);
@@ -1301,14 +1423,16 @@ fi
     assert.equal(git(['rev-parse', 'main'], bareDir), headBeforeFail);
     assert.deepEqual(git(['diff', '--cached', '--name-only'], repoDir).split('\n').filter(Boolean), ['src/out_of_scope_staged.js']);
 
-    // Case 3: Absent TPI directory + stale tracked attestation (Adjustment 2) removes stale attestation and preserves TPI-free session & out-of-scope file
-    fs.rmSync(path.join(repoDir, 'public/data/titanium_v2/team_player_intelligence'), { recursive: true, force: true });
+    // Case 3: Absent producer workspace warns explicitly (no fabricated pass) and allows local sync/build
+    fs.writeFileSync(tpiDest, validSampleBytes);
     fs.writeFileSync(
       path.join(repoDir, 'public/data/titanium_v2/predictions/Run_test_2026-12-11.json'),
-      JSON.stringify([{ Match_ID: 'no-tpi-session' }]) + '\n'
+      JSON.stringify([{ Match_ID: 'no-producer-session' }]) + '\n'
     );
-    const res3 = runSync();
+    const res3 = runSync({ TITANIUM_PIPELINE_WORKSPACE: path.join(tmpRoot, 'missing_producer') });
     assert.equal(res3.status, 0, `sync Case 3 failed: ${res3.stderr}\n${res3.stdout}`);
+    assert.ok(res3.stderr.includes('AVERTISSEMENT'));
+    assert.ok(!res3.stdout.includes('OK: validated'));
     assert.equal(fs.existsSync(attFile), false);
     assert.equal(fs.readFileSync(buildLog, 'utf8').trim().split('\n').length, 2);
 
@@ -1319,7 +1443,7 @@ fi
     assert.deepEqual(git(['diff', '--cached', '--name-only'], repoDir).split('\n').filter(Boolean), ['src/out_of_scope_staged.js']);
     assert.equal(fs.readFileSync(path.join(repoDir, 'src/out_of_scope_staged.js'), 'utf8'), 'export const keep = 2;\n');
 
-    console.log('SECTION 2.2 PASS: isolated sync_data.sh harness (nominal, fail-closed, absent-TPI, git isolation)');
+    console.log('SECTION 2.2 PASS: isolated sync_data.sh harness (read-only --validate, fail-closed, missing-producer warn, git isolation)');
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
@@ -1332,7 +1456,7 @@ fi
 const REFERENCE_BATCH_SHA = '68a8ef531ecf76d652686e488f99a10653a4cda1badc46e567f1abb2a6b7d3fb';
 const REFERENCE_NOW_ISO = '2026-12-06T04:00:00Z';
 const REFERENCE_NOW_MS = Date.parse(REFERENCE_NOW_ISO);
-const activeBatchSha = manifest.teamPlayerIntelligenceAttestation?.batch_sha256;
+const activeBatchSha = livePyReport.batch_sha256;
 
 if (activeBatchSha !== REFERENCE_BATCH_SHA) {
   console.log(`SECTION 3 SKIPPED: active batch ${activeBatchSha} differs from reference ${REFERENCE_BATCH_SHA}`);

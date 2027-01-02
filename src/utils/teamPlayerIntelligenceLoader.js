@@ -502,38 +502,52 @@ export function validateEnvelope(data, { batchHash, league, sessionId = null, ru
 }
 
 export function verifyFileAttestation({ path, fileSha256, bytesLength, data, attestation }) {
-  if (!fileSha256 || typeof bytesLength !== 'number') {
-    return {
-      verified: false,
-      status: 'integrity_error',
-      fileSha256: fileSha256 || null,
-      validator: null,
-      reason: 'RAW_BYTES_UNAVAILABLE'
-    };
-  }
   if (!attestation || typeof attestation !== 'object' || attestation.schema_version !== 'tpi_attestation_v1') {
     return {
       verified: false,
-      status: 'integrity_error',
-      fileSha256,
+      status: 'not_provided',
+      applicable: false,
+      fileSha256: fileSha256 || null,
       validator: null,
-      reason: 'ATTESTATION_MISSING'
+      reason: null
+    };
+  }
+  if (attestation.batch_sha256 && data?.batch_sha256 && attestation.batch_sha256 !== data.batch_sha256) {
+    return {
+      verified: false,
+      status: 'obsolete',
+      applicable: false,
+      fileSha256: fileSha256 || null,
+      validator: null,
+      reason: 'ATTESTATION_BATCH_MISMATCH'
     };
   }
   const entry = attestation.files?.[path];
   if (!entry || typeof entry !== 'object') {
     return {
       verified: false,
-      status: 'integrity_error',
-      fileSha256,
+      status: 'not_provided',
+      applicable: false,
+      fileSha256: fileSha256 || null,
       validator: null,
-      reason: 'ATTESTATION_ENTRY_MISSING'
+      reason: null
+    };
+  }
+  if (!fileSha256 || typeof bytesLength !== 'number') {
+    return {
+      verified: false,
+      status: 'integrity_error',
+      applicable: true,
+      fileSha256: fileSha256 || null,
+      validator: null,
+      reason: 'RAW_BYTES_UNAVAILABLE'
     };
   }
   if (entry.file_sha256 !== fileSha256 || entry.bytes_length !== bytesLength) {
     return {
       verified: false,
       status: 'integrity_error',
+      applicable: true,
       fileSha256,
       validator: null,
       reason: 'ATTESTATION_FILE_HASH_MISMATCH'
@@ -551,6 +565,7 @@ export function verifyFileAttestation({ path, fileSha256, bytesLength, data, att
     return {
       verified: false,
       status: 'integrity_error',
+      applicable: true,
       fileSha256,
       validator: null,
       reason: 'ATTESTATION_METADATA_MISMATCH'
@@ -559,6 +574,7 @@ export function verifyFileAttestation({ path, fileSha256, bytesLength, data, att
   return {
     verified: true,
     status: 'verified',
+    applicable: true,
     fileSha256,
     validator: attestation.validator || null,
     reason: null
@@ -569,11 +585,11 @@ export function verifyFileAttestation({ path, fileSha256, bytesLength, data, att
  * Evaluate the consumer-facing state of a team's availability alert without recalculating DATA-005 rules.
  */
 export function evaluateTeamAlertState(analysis, fixture, now, options = {}) {
-  if (!options.attestation?.verified) {
+  if (options.attestation?.status === 'integrity_error') {
     return {
       state: 'integrity_error',
       alert: null,
-      reason: options.attestation?.reason || 'ATTESTATION_UNVERIFIED'
+      reason: options.attestation.reason || 'INTEGRITY_ERROR'
     };
   }
   if (!analysis) {
@@ -724,14 +740,12 @@ export async function loadTeamPlayerIntelligence(match, options = {}) {
     const batchPayload = await readJsonPayload(batchResponse, cryptoImpl);
     if (!batchPayload.fileSha256) return { status: 'invalid', reason: 'BATCH_BYTES_UNAVAILABLE' };
     const tpiPayload = await readJsonPayload(dataResponse, cryptoImpl);
-    const attestationSource =
-      options.attestation !== undefined ? options.attestation : manifest.teamPlayerIntelligenceAttestation;
     const attestationStatus = verifyFileAttestation({
       path: paths[0],
       fileSha256: tpiPayload.fileSha256,
       bytesLength: tpiPayload.bytesLength,
       data: tpiPayload.data,
-      attestation: attestationSource
+      attestation: options.attestation
     });
 
     return matchFixtureAndBuildResult({
@@ -754,8 +768,7 @@ export async function loadTeamPlayerIntelligenceBatch(matches, options = {}) {
   const fetchFn = options.fetchFn || fetch;
   const cryptoImpl = options.crypto || globalThis.crypto;
   const manifest = options.manifest || (await import('virtual:titanium-manifest')).default;
-  const attestationSource =
-    options.attestation !== undefined ? options.attestation : manifest.teamPlayerIntelligenceAttestation;
+  const attestationSource = options.attestation;
 
   const matchResults = new Map();
   const leagueStates = new Map();
