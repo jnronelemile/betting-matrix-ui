@@ -734,6 +734,113 @@ try {
     assert.match(html, /indisponible/i);
     assert.match(html, /matrix_sha256/i);
   });
+
+  await test('Vue Lot C — Doubles chances 1X/X2 : rendu compact, coexistence V1+1X et absence de confusion probabiliste', () => {
+    const lpDcDoc = JSON.parse(
+      fs.readFileSync(path.join(CTSO_DIR, 'leagues/ligaportugal.json'), 'utf8')
+    );
+    const matchId = '20261230_ESTORILPRAIA_FCALVERCA';
+    const v1Eid = `${matchId}|CORNERS|h2h_home`;
+    const dc1xEid = `${matchId}|CORNERS|h2h_1x`;
+    const v1Expr = lpDcDoc.expressions[v1Eid];
+    lpDcDoc.expressions[v1Eid].disposition = 'retained';
+    lpDcDoc.expressions[v1Eid].disposition_provenance = { status: 'SEALED', authoritative_unit: 'l4', changed_in_l4: false };
+    lpDcDoc.expressions[dc1xEid] = {
+      ...v1Expr,
+      event_id: 'h2h_1x',
+      side: 'HOME',
+      direction: 'MORE_OR_TIE',
+      predicate: ['HOME_MINUS_AWAY', 'GE', 0],
+      probability: null,
+      representation: 'PREDICATE_ONLY',
+      derivation: 'UNION_WIN_OR_TIE',
+      derived_from: ['h2h_home', 'h2h_global'],
+      expertise: 'L3_L4',
+      l3_result_id: 'dc_1x_l3',
+      l4_result_id: 'dc_1x_l4',
+      disposition: 'retained',
+      disposition_provenance: { status: 'SEALED', authoritative_unit: 'l4', changed_in_l4: false },
+    };
+    lpDcDoc.receipts.dc_1x_l3 = { unit: 'l3', match_id: matchId, family: 'CORNERS', event_id: 'h2h_1x', disposition: 'retained' };
+    lpDcDoc.receipts.dc_1x_l4 = {
+      unit: 'l4', match_id: matchId, family: 'CORNERS', event_id: 'h2h_1x', disposition: 'retained',
+      change: 'confrontation_indisponible', reason: 'V3_NO_EXACT_DOUBLE_CHANCE_EVENT',
+    };
+    lpDcDoc.findings['dc_1x_l4:0'] = {
+      result_id: 'dc_1x_l4', unit: 'l4', match_id: matchId, family: 'CORNERS', scope: 'H2H',
+      expression_id: dc1xEid, side: 'HOME', disposition: 'retained',
+      text: {
+        scope: 'H2H', phenomenon: 'rapport_de_force',
+        conclusion: 'Double chance 1X Estoril Corners justifiée par le risque d’égalité.',
+        uncertainty: 'Probabilité native indisponible.', contradictions: [], refs: [], metrics: [], action: 'conclure', next: '—', missing: [],
+      },
+    };
+    lpDcDoc.series[dc1xEid] = {
+      status: 'UNAVAILABLE', reason: 'V3_NO_EXACT_DOUBLE_CHANCE_EVENT',
+      change: 'confrontation_indisponible',
+    };
+
+    const dcIdx = indexCtsoLeagueDocument(lpDcDoc, 'leagues/ligaportugal.json');
+    const v1Row = dcIdx.selectionRows.find(r => r.expressionId === v1Eid);
+    const dc1xRow = dcIdx.selectionRows.find(r => r.expressionId === dc1xEid);
+
+    // Rendu isolé de la carte 1X : zéro label binaire affiché comme probabilité
+    const dcOnlyHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: [dc1xRow],
+        totalCounts: { retained: 2, alternative: 0, abstention: 0, all: 2 },
+        stanceScope: 'retained',
+        onChangeStanceScope: () => {},
+        leagueEntries: [{ path: 'leagues/ligaportugal.json', slug: 'ligaportugal', bytes: 1000000 }],
+        loadedLeagues: { 'leagues/ligaportugal.json': dcIdx },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(dcOnlyHtml, /1X — Estoril Praia ou Nul \(Corners\)/);
+    assert.match(dcOnlyHtml, /Prob\. indisponible/);
+    assert.match(dcOnlyHtml, /Double chance/);
+    assert.doesNotMatch(dcOnlyHtml, /Label binaire/);
+    assert.doesNotMatch(dcOnlyHtml, /Victoire stricte ≠ label/);
+    assert.doesNotMatch(dcOnlyHtml, /Archives? sans disposition/i);
+
+    // Coexistence simultanée V1 + 1X dans Retenues
+    const coexistHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: [v1Row, dc1xRow],
+        totalCounts: { retained: 2, alternative: 0, abstention: 0, all: 2 },
+        stanceScope: 'retained',
+        onChangeStanceScope: () => {},
+        leagueEntries: [{ path: 'leagues/ligaportugal.json', slug: 'ligaportugal', bytes: 1000000 }],
+        loadedLeagues: { 'leagues/ligaportugal.json': dcIdx },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(coexistHtml, /V1 — Estoril Praia \(Corners\)/);
+    assert.match(coexistHtml, /1X — Estoril Praia ou Nul \(Corners\)/);
+
+    // Panneau famille : affichage compact + prédicat humain exact
+    const estMatch = dcIdx.matchesById.get(matchId);
+    const famHtml = renderToStaticMarkup(
+      React.createElement(CtsoFamilyIntelligencePanel, {
+        matchEntry: estMatch,
+        activeFamily: 'CORNERS',
+        onSelectFamily: () => {},
+        filters: CTSO_INITIAL_FILTERS,
+        allExpressions: dcIdx.expressions,
+        receipts: dcIdx.receipts,
+        references: dcIdx.references,
+      })
+    );
+    assert.match(famHtml, /1X — Estoril Praia ou Nul \(Corners\)/);
+    assert.match(famHtml, /Prob\. native indisponible/);
+    assert.match(famHtml, /Estoril Praia ≥ FC Alverca/);
+  });
 } finally {
   await vite.close();
 }

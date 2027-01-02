@@ -17,8 +17,10 @@ import {
   filterCtsoSelectionRows,
   formatJusticePositionDiffTag,
   formatNativeCatalogLabel,
+  formatPredicateHuman,
   getMatchFilterReasons,
   indexCtsoLeagueDocument,
+  isCtsoDoubleChance,
   resolveCtsoNativeFavorite,
   resolveExpressionDisposition,
   resolveMatchEloContext,
@@ -632,6 +634,118 @@ test('Filtres V9 : pilules individuelles describeActiveFilterEntries & seuil pro
   const allSelections = indexedLeagues.flatMap(l => l.selectionRows);
   const p62 = filterCtsoSelectionRows(allSelections, { minNativeProb: '0.62' }, null);
   assert.ok(p62.length > 0 && p62.every(r => r.market !== 'H2H' && r.probability >= 0.62));
+});
+
+test('Lot C — Doubles chances 1X/X2 : libellés, filtres directionnels stricts, coexistence V1+1X et zéro confusion probabiliste', () => {
+  const lpDoc = structuredClone(JSON.parse(fs.readFileSync(path.join(CTSO_DIR, 'leagues/ligaportugal.json'), 'utf8')));
+  const matchId = '20261230_ESTORILPRAIA_FCALVERCA';
+  const v1Eid = `${matchId}|CORNERS|h2h_home`;
+  const dc1xEid = `${matchId}|CORNERS|h2h_1x`;
+  const dcX2Eid = `${matchId}|CORNERS|h2h_x2`;
+  const v1Expr = lpDoc.expressions[v1Eid];
+
+  // Injecter h2h_1x (retained, coexistant avec V1 retained) et h2h_x2 (abstention)
+  lpDoc.expressions[v1Eid].disposition = 'retained';
+  lpDoc.expressions[v1Eid].disposition_provenance = { status: 'SEALED', authoritative_unit: 'l4', changed_in_l4: false };
+  lpDoc.expressions[dc1xEid] = {
+    ...v1Expr,
+    event_id: 'h2h_1x',
+    side: 'HOME',
+    direction: 'MORE_OR_TIE',
+    predicate: ['HOME_MINUS_AWAY', 'GE', 0],
+    probability: null,
+    representation: 'PREDICATE_ONLY',
+    derivation: 'UNION_WIN_OR_TIE',
+    derived_from: ['h2h_home', 'h2h_global'],
+    expertise: 'L3_L4',
+    l3_result_id: 'dc_1x_l3',
+    l4_result_id: 'dc_1x_l4',
+    disposition: 'retained',
+    disposition_provenance: { status: 'SEALED', authoritative_unit: 'l4', changed_in_l4: false },
+  };
+  lpDoc.expressions[dcX2Eid] = {
+    ...v1Expr,
+    event_id: 'h2h_x2',
+    side: 'AWAY',
+    direction: 'MORE_OR_TIE',
+    predicate: ['HOME_MINUS_AWAY', 'LE', 0],
+    probability: null,
+    representation: 'PREDICATE_ONLY',
+    derivation: 'UNION_WIN_OR_TIE',
+    derived_from: ['h2h_away', 'h2h_global'],
+    expertise: 'L3_ONLY',
+    l3_result_id: 'dc_x2_l3',
+    l4_result_id: null,
+    disposition: 'abstention',
+    disposition_provenance: { status: 'SEALED', authoritative_unit: 'l3', changed_in_l4: false },
+  };
+  lpDoc.receipts.dc_1x_l3 = { unit: 'l3', match_id: matchId, family: 'CORNERS', event_id: 'h2h_1x', disposition: 'retained' };
+  lpDoc.receipts.dc_1x_l4 = {
+    unit: 'l4', match_id: matchId, family: 'CORNERS', event_id: 'h2h_1x', disposition: 'retained',
+    change: 'confrontation_indisponible', reason: 'V3_NO_EXACT_DOUBLE_CHANCE_EVENT',
+  };
+  lpDoc.receipts.dc_x2_l3 = { unit: 'l3', match_id: matchId, family: 'CORNERS', event_id: 'h2h_x2', disposition: 'abstention' };
+  lpDoc.findings['dc_1x_l4:0'] = {
+    result_id: 'dc_1x_l4', unit: 'l4', match_id: matchId, family: 'CORNERS', scope: 'H2H',
+    expression_id: dc1xEid, side: 'HOME', disposition: 'retained',
+    text: {
+      scope: 'H2H', phenomenon: 'rapport_de_force',
+      conclusion: 'Estoril 1X Corners protège la supériorité territoriale face au risque d’égalité.',
+      uncertainty: 'Sans probabilité native 1X.', contradictions: [], refs: [], metrics: [], action: 'conclure', next: '—', missing: [],
+    },
+  };
+  lpDoc.findings['dc_x2_l3:0'] = {
+    result_id: 'dc_x2_l3', unit: 'l3', match_id: matchId, family: 'CORNERS', scope: 'H2H',
+    expression_id: dcX2Eid, side: 'AWAY', disposition: 'abstention',
+    text: {
+      scope: 'H2H', phenomenon: 'rapport_de_force',
+      conclusion: 'Abstention sur Alverca X2 Corners faute de volume extérieur suffisant.',
+      uncertainty: 'Écart défavorable.', contradictions: [], refs: [], metrics: [], action: 'interrompre', next: '—', missing: [],
+    },
+  };
+  lpDoc.series[dc1xEid] = {
+    status: 'UNAVAILABLE', reason: 'V3_NO_EXACT_DOUBLE_CHANCE_EVENT',
+    change: 'confrontation_indisponible',
+  };
+
+  const idx = indexCtsoLeagueDocument(lpDoc, 'leagues/ligaportugal.json');
+  const v1Row = idx.selectionRows.find(r => r.expressionId === v1Eid);
+  const dc1xRow = idx.selectionRows.find(r => r.expressionId === dc1xEid);
+  const dcX2Row = idx.selectionRows.find(r => r.expressionId === dcX2Eid);
+
+  assert.equal(isCtsoDoubleChance(lpDoc.expressions[v1Eid]), false);
+  assert.equal(isCtsoDoubleChance(lpDoc.expressions[dc1xEid]), true);
+  assert.equal(isCtsoDoubleChance(lpDoc.expressions[dcX2Eid]), true);
+  assert.equal(v1Row.isDoubleChance, false);
+  assert.equal(dc1xRow.isDoubleChance, true);
+  assert.equal(dcX2Row.isDoubleChance, true);
+
+  // Libellés hybrides distincts et prédicats humains exacts
+  assert.equal(v1Row.selectionLabel, 'V1 — Estoril Praia (Corners)');
+  assert.equal(dc1xRow.selectionLabel, '1X — Estoril Praia ou Nul (Corners)');
+  assert.equal(dcX2Row.selectionLabel, 'X2 — FC Alverca ou Nul (Corners)');
+  assert.equal(formatPredicateHuman(['HOME_MINUS_AWAY', 'GE', 0], { HOME: 'Estoril Praia', AWAY: 'FC Alverca' }), 'Estoril Praia ≥ FC Alverca');
+  assert.equal(formatPredicateHuman(['HOME_MINUS_AWAY', 'LE', 0], { HOME: 'Estoril Praia', AWAY: 'FC Alverca' }), 'FC Alverca ≥ Estoril Praia');
+
+  // Aucune confusion probabiliste : probabilité et label binaire strictement null sur 1X/X2
+  assert.equal(dc1xRow.probability, null);
+  assert.equal(dc1xRow.nativeBinaryHomeProb, null);
+  assert.equal(dcX2Row.probability, null);
+  assert.equal(dcX2Row.nativeBinaryHomeProb, null);
+  assert.ok(typeof v1Row.nativeBinaryHomeProb === 'number');
+
+  // Séparation stricte des filtres directionnels V1 vs 1X et V2 vs X2 + exclusion minNativeProb
+  const onlyV1 = filterCtsoSelectionRows([v1Row, dc1xRow, dcX2Row], { direction: 'V1' }, null);
+  assert.deepEqual(onlyV1.map(r => r.expressionId), [v1Eid]);
+  const only1X = filterCtsoSelectionRows([v1Row, dc1xRow, dcX2Row], { direction: '1X' }, null);
+  assert.deepEqual(only1X.map(r => r.expressionId), [dc1xEid]);
+  const onlyX2 = filterCtsoSelectionRows([v1Row, dc1xRow, dcX2Row], { direction: 'X2' }, null);
+  assert.deepEqual(onlyX2.map(r => r.expressionId), [dcX2Eid]);
+  assert.equal(filterCtsoSelectionRows([v1Row, dc1xRow, dcX2Row], { minNativeProb: '0.55' }, null).length, 0);
+
+  // Coexistence V1 + 1X en Retenues et X2 en Abstentions (3 catégories uniquement)
+  const counts = summarizeCtsoSelectionCounts([v1Row, dc1xRow, dcX2Row]);
+  assert.deepEqual(counts, { retained: 2, alternative: 0, abstention: 1, all: 3 });
 });
 
 console.log(`Passed: ${passed}`);

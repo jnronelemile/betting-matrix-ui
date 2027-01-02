@@ -56,8 +56,9 @@ function CtsoSingleTicketCard({
   });
 
   const isH2h = row.market === 'H2H';
+  const isDoubleChance = Boolean(row.isDoubleChance);
   const hasNativeProb = !isH2h && typeof row.probability === 'number';
-  const hasBinaryLabel = isH2h && typeof row.nativeBinaryHomeProb === 'number';
+  const hasBinaryLabel = isH2h && !isDoubleChance && typeof row.nativeBinaryHomeProb === 'number';
   const seriesMeta =
     row.series?.change && row.series.change !== 'confrontation_indisponible'
       ? CTSO_SERIES_CHANGE_META[row.series.change] || { label: row.series.change, tone: 'neutral' }
@@ -131,6 +132,18 @@ function CtsoSingleTicketCard({
           {hasNativeProb ? (
             <div className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono leading-none">
               Prob. {formatNativeProb(row.probability, 1)}
+            </div>
+          ) : isDoubleChance ? (
+            <div
+              className="flex flex-col items-end leading-tight"
+              title="Expression dérivée (victoire ou égalité) : probabilité native indisponible, distincte du label binaire H2H."
+            >
+              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 font-mono">
+                Prob. indisponible
+              </span>
+              <span className="text-[9.5px] text-slate-400 dark:text-slate-500">
+                Double chance
+              </span>
             </div>
           ) : hasBinaryLabel ? (
             <div

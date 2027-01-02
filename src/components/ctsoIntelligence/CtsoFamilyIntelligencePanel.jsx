@@ -28,6 +28,7 @@ import {
   formatPredicateHuman,
   getCtsoTicketMarketMeta,
   getDepthReadableLabel,
+  isCtsoDoubleChance,
   resolveExpressionDisposition,
 } from '../../utils/ctsoIntelligenceSelectors';
 import {
@@ -478,7 +479,11 @@ function ExpressionCard({
   const depthLabel = getDepthReadableLabel(expr, expr.lambdaTags || [], combinedAnns);
   const hybridTitle = formatHumanSelectionLabel(expr, matchEntry?.identity, matchEntry?.displayTeams);
 
+  const isDoubleChance = isCtsoDoubleChance(expr);
   const probLabel = (() => {
+    if (isDoubleChance) {
+      return 'Prob. native indisponible';
+    }
     if (expr.market === 'H2H') {
       return 'Label binaire H2H (victoire stricte / égalité distinctes)';
     }
@@ -524,7 +529,7 @@ function ExpressionCard({
           </div>
           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
             {probLabel}
-            {expr.market !== 'H2H' && expr.predicate && (
+            {(expr.market !== 'H2H' || isDoubleChance) && expr.predicate && (
               <span> · {formatPredicateHuman(expr.predicate, matchEntry?.displayTeams)}</span>
             )}
           </div>

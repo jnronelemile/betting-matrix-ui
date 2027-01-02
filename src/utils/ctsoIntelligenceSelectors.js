@@ -165,6 +165,8 @@ export const CTSO_DIRECTION_OPTIONS = Object.freeze([
   { id: 'ALL', label: 'Toutes orientations' },
   { id: 'V1', label: 'V1 · Domicile' },
   { id: 'V2', label: 'V2 · Extérieur' },
+  { id: '1X', label: '1X · Domicile ou Nul' },
+  { id: 'X2', label: 'X2 · Extérieur ou Nul' },
   { id: 'OVER', label: 'Over · Plus de' },
   { id: 'UNDER', label: 'Under · Moins de' },
 ]);
@@ -463,10 +465,23 @@ export function formatPredicateReadable(predicate) {
   return `${operand} ${opMap[op] || op} ${threshold}`;
 }
 
+export function isCtsoDoubleChance(expression) {
+  if (!expression || expression.market !== 'H2H') return false;
+  return (
+    expression.direction === 'MORE_OR_TIE' ||
+    expression.event_id === 'h2h_1x' ||
+    expression.event_id === 'h2h_x2'
+  );
+}
+
 export function formatExpressionLabel(expression) {
   if (!expression) return '';
   const side = expression.side === 'HOME' ? 'HOME' : expression.side === 'AWAY' ? 'AWAY' : 'GLOBAL';
   if (expression.market === 'H2H') {
+    if (isCtsoDoubleChance(expression)) {
+      const code = expression.side === 'AWAY' ? 'X2' : '1X';
+      return `H2H ${code} (${formatPredicateReadable(expression.predicate) || expression.direction || ''})`.trim();
+    }
     return `H2H ${side} (${formatPredicateReadable(expression.predicate) || expression.direction || ''})`.trim();
   }
   if (expression.market === 'TOTAL') {
@@ -689,6 +704,14 @@ export function formatHumanSelectionLabel(expression, identity, displayTeams = n
         : expression.direction || '';
 
   if (expression.market === 'H2H') {
+    if (isCtsoDoubleChance(expression)) {
+      if (expression.side === 'HOME') {
+        return `1X — ${home} ou Nul (${famLabel})`;
+      }
+      if (expression.side === 'AWAY') {
+        return `X2 — ${away} ou Nul (${famLabel})`;
+      }
+    }
     if (expression.side === 'HOME') {
       return `V1 — ${home} (${famLabel})`;
     }
@@ -853,11 +876,20 @@ function matchesDirection(entry, filterDirection) {
   const market = entry?.market || inferMarketFromScope(expr, entry?.scope);
   const side = entry?.side ?? expr?.side ?? null;
   const dir = expr?.direction ?? entry?.direction ?? null;
+  const doubleChance =
+    Boolean(entry?.isDoubleChance) ||
+    isCtsoDoubleChance(expr || { market, direction: dir, event_id: entry?.event_id });
   if (filterDirection === 'V1') {
-    return market === 'H2H' && side === 'HOME';
+    return market === 'H2H' && side === 'HOME' && !doubleChance;
   }
   if (filterDirection === 'V2') {
-    return market === 'H2H' && side === 'AWAY';
+    return market === 'H2H' && side === 'AWAY' && !doubleChance;
+  }
+  if (filterDirection === '1X') {
+    return doubleChance && side === 'HOME';
+  }
+  if (filterDirection === 'X2') {
+    return doubleChance && side === 'AWAY';
   }
   if (filterDirection === 'OVER') {
     return dir === 'OVER';
@@ -1393,14 +1425,17 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
           market: expr.market,
           direction: expr.direction,
           line: expr.line,
+          isDoubleChance: isCtsoDoubleChance(expr),
+          derivedFrom: Array.isArray(expr.derived_from) ? expr.derived_from : null,
           probability: typeof expr.probability === 'number' ? expr.probability : null,
           nativeBinaryHomeProb:
-            expr.market === 'H2H' && typeof nativeBinary?.p_home === 'number'
+            expr.market === 'H2H' && !isCtsoDoubleChance(expr) && typeof nativeBinary?.p_home === 'number'
               ? expr.side === 'AWAY'
                 ? nativeBinary.p_home_complement
                 : nativeBinary.p_home
               : null,
-          nativeBinaryIsComplement: expr.market === 'H2H' && expr.side === 'AWAY',
+          nativeBinaryIsComplement:
+            expr.market === 'H2H' && !isCtsoDoubleChance(expr) && expr.side === 'AWAY',
           relevantLambda,
           selectionLabel,
           depthLabel,
@@ -2139,6 +2174,15 @@ export function formatPredicateHuman(predicate, displayTeams = null) {
   const opMap = { GE: '≥', GT: '>', LE: '≤', LT: '<', EQ: '=' };
   const opStr = opMap[op] || op;
   const opLower = String(operand || '').toLowerCase();
+  if (opLower === 'home_minus_away' && threshold === 0) {
+    const home = displayTeams?.HOME || 'Dom.';
+    const away = displayTeams?.AWAY || 'Ext.';
+    if (op === 'GT') return `${home} > ${away}`;
+    if (op === 'LT') return `${away} > ${home}`;
+    if (op === 'EQ') return `${home} = ${away}`;
+    if (op === 'GE') return `${home} ≥ ${away}`;
+    if (op === 'LE') return `${away} ≥ ${home}`;
+  }
   if (opLower.includes('home_more')) {
     return `${displayTeams?.HOME || 'V1'} > ${displayTeams?.AWAY || 'V2'}`;
   }
