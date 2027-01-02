@@ -262,4 +262,15 @@ await test('Session store CTSO : persistance inter-montages et invalidation sur 
   clearCtsoSessionStore();
 });
 
+await test('Compatibilité schéma 1.0 : charge aussi les générations C5 Lot B portant expressions_by_disposition', () => {
+  const lotBIndex = structuredClone(REAL_INDEX);
+  for (const cov of Object.values(lotBIndex.coverage_by_league)) {
+    cov.expertise.expressions_by_disposition = { UNSPECIFIED: cov.expertise.l4 };
+  }
+  const validated = validateCtsoIndex(lotBIndex, VALID_CORE_SESSION, SS3G_INDEX);
+  assert.strictEqual(validated, lotBIndex);
+  const summary = summarizeCtsoIndexCoverage(validated);
+  assert.equal(summary.expertisedExpressions, 171);
+});
+
 console.log(`Passed: ${passed}`);

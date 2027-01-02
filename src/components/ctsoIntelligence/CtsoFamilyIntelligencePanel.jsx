@@ -10,7 +10,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  classifyConclusionStance,
   CTSO_FAMILIES,
   CTSO_FAMILY_LABELS,
   CTSO_PHENOMENA_META,
@@ -29,6 +28,7 @@ import {
   formatPredicateHuman,
   getCtsoTicketMarketMeta,
   getDepthReadableLabel,
+  resolveExpressionDisposition,
 } from '../../utils/ctsoIntelligenceSelectors';
 import {
   formatCompressionRegimeLabel,
@@ -70,10 +70,10 @@ function stanceBadgeClass(stance) {
   if (stance === 'retained') {
     return 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
   }
-  if (stance === 'abstention') {
-    return 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600';
+  if (stance === 'alternative') {
+    return 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/30';
   }
-  return 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/30';
+  return 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600';
 }
 
 function formatSigned(val, decimals = 2) {
@@ -450,7 +450,7 @@ function ExpressionCard({
   const primaryFinding = expr.l4Finding || expr.l3Finding;
   const hasBothL3L4 = Boolean(expr.l3Finding && expr.l4Finding);
   const isL4Primary = Boolean(expr.l4Finding);
-  const stance = classifyConclusionStance(primaryFinding?.text?.conclusion);
+  const { stance } = resolveExpressionDisposition(expr, receipts);
   const marketMeta = getCtsoTicketMarketMeta(expr.market);
   const isHighlighted =
     highlightedFindingId &&
@@ -789,18 +789,21 @@ export function CtsoFamilyIntelligencePanel({
     const retained = [];
     const alternative = [];
     const abstention = [];
+    const unspecified = [];
     for (const e of expertised) {
-      const stance = classifyConclusionStance((e.l4Finding || e.l3Finding)?.text?.conclusion);
+      const { stance } = resolveExpressionDisposition(e, receipts);
       if (stance === 'retained') retained.push(e);
+      else if (stance === 'alternative') alternative.push(e);
       else if (stance === 'abstention') abstention.push(e);
-      else alternative.push(e);
+      else unspecified.push(e);
     }
     return [
       { id: 'retained', label: 'Retenues', items: retained },
       { id: 'alternative', label: 'Alternatives', items: alternative },
       { id: 'abstention', label: 'Abstentions', items: abstention },
+      { id: 'unspecified', label: 'Archives sans disposition', items: unspecified },
     ].filter(g => g.items.length > 0);
-  }, [expertised]);
+  }, [expertised, receipts]);
 
   // Group native L0 catalog by market for clean equivalence view
   const groupedNativeL0 = useMemo(() => {

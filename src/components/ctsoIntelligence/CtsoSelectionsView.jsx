@@ -64,23 +64,75 @@ function CtsoSingleTicketCard({
       : null;
 
   const isRetained = row.stance === 'retained';
+  const isAlternative = row.stance === 'alternative';
   const isAbstention = row.stance === 'abstention';
+  const isUnspecified = !isRetained && !isAlternative && !isAbstention;
+  const prov = row.dispositionProvenance || null;
+  const conditionQuotes = Array.isArray(row.conditionQuotes) ? row.conditionQuotes : [];
+  const relatedAlternatives = Array.isArray(row.relatedAlternatives) ? row.relatedAlternatives : [];
+  const hasVisibleAlternativeConditions =
+    isAlternative &&
+    (row.hasContradictions ||
+      Boolean(row.uncertainty) ||
+      conditionQuotes.length > 0 ||
+      relatedAlternatives.length > 0 ||
+      Boolean(prov?.changed_in_l4 && prov?.change_reason));
+
   const cardAccentClass = isRetained
     ? 'border-emerald-500/30 hover:border-emerald-500/50'
-    : isAbstention
-      ? 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600'
-      : 'border-sky-500/25 hover:border-sky-500/45';
+    : isAlternative
+      ? 'border-sky-500/30 hover:border-sky-500/50'
+      : 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600';
+
+  const provenanceSummary = (() => {
+    if (isUnspecified) {
+      return 'Archive sans disposition explicite · jugement conservé sans classement décisionnel';
+    }
+    if (prov?.changed_in_l4) {
+      return 'Disposition scellée · révisée après confrontation Series';
+    }
+    if (prov?.authoritative_unit === 'l4') {
+      return 'Disposition scellée · jugement final';
+    }
+    if (prov?.authoritative_unit === 'l3') {
+      return 'Disposition scellée · jugement initial';
+    }
+    return 'Disposition scellée CTSO';
+  })();
 
   return (
     <article
       className={`bg-white dark:bg-slate-900 rounded-2xl border ${cardAccentClass} shadow-sm hover:shadow-md transition-all p-4 flex flex-col gap-3`}
     >
-      {/* 1. En-tête Single : Badge type + Probabilité native (ou Label binaire H2H distinct) */}
+      {/* 1. En-tête : distinction stricte entre Single retenu, Alternative conditionnelle, Abstention et Archive neutre */}
       <div className="flex items-start justify-between gap-2 min-h-[30px]">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0 whitespace-nowrap">
-            Single CTSO
-          </span>
+          {isRetained ? (
+            <span
+              className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 shrink-0 whitespace-nowrap"
+              title="Disposition analytique retenue (sans autorisation de pari ni instruction de mise)."
+            >
+              Single CTSO
+            </span>
+          ) : isAlternative ? (
+            <span
+              className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 shrink-0 whitespace-nowrap"
+              title="Alternative conditionnelle CTSO : ne constitue pas un Single retenu."
+            >
+              Alternative conditionnelle
+            </span>
+          ) : isAbstention ? (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 shrink-0 whitespace-nowrap">
+              Abstention CTSO
+            </span>
+          ) : (
+            <span
+              className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700 shrink-0 whitespace-nowrap"
+              title="Archive historique sans disposition explicite scellée : aucun classement décisionnel inventé."
+            >
+              Archive · Sans disposition
+            </span>
+          )}
           <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${marketMeta.badgeClass}`}>
             {marketBadgeShort(row.market, row.family)}
           </span>
@@ -94,13 +146,16 @@ function CtsoSingleTicketCard({
           ) : hasBinaryLabel ? (
             <div
               className="flex flex-col items-end leading-tight"
-              title="Label binaire natif : la victoire stricte et l’égalité restent distinctes."
+              title="Label binaire natif : la probabilité de victoire stricte et l’égalité restent distinctes."
             >
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
-                Label binaire
+                {row.nativeBinaryIsComplement ? 'Label binaire (comp.)' : 'Label binaire'}
               </span>
               <span className="text-sm font-black text-slate-700 dark:text-slate-200 font-mono">
                 {formatNativeProb(row.nativeBinaryHomeProb, 1)}
+              </span>
+              <span className="text-[9.5px] text-slate-400 dark:text-slate-500">
+                Victoire stricte ≠ label
               </span>
             </div>
           ) : (
@@ -172,13 +227,60 @@ function CtsoSingleTicketCard({
         </span>
       </div>
 
-      {/* 5. Justification CTSO concise + badge Series complémentaire optionnel */}
+      {/* 5. Justification CTSO concise + conditions directes des alternatives + badges complémentaires */}
       <div className="space-y-2">
         <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
           {row.conclusion}
         </p>
 
-        {(seriesMeta || row.depthLabel || row.hasContradictions || isAbstention) && (
+        {hasVisibleAlternativeConditions && (
+          <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] px-2.5 py-2 space-y-1.5 text-[11px]">
+            <div className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1">
+              <AlertCircle size={12} className="shrink-0" />
+              <span>Conditions &amp; réserves</span>
+            </div>
+            {row.contradictions.map((c, idx) => (
+              <p key={idx} className="text-slate-700 dark:text-slate-300 leading-snug">
+                {c.text}
+              </p>
+            ))}
+            {row.uncertainty && (
+              <p className="text-slate-600 dark:text-slate-400 leading-snug">
+                Limite : {row.uncertainty}
+              </p>
+            )}
+            {conditionQuotes.map((quote, idx) => (
+              <p key={`cq-${idx}`} className="text-slate-600 dark:text-slate-400 leading-snug italic">
+                « {quote} »
+              </p>
+            ))}
+            {relatedAlternatives.length > 0 && (
+              <p className="text-sky-700 dark:text-sky-300 font-medium leading-snug">
+                Expression liée : {relatedAlternatives.map(item => item.label).join(' · ')}
+              </p>
+            )}
+            {prov?.changed_in_l4 && prov?.change_reason && (
+              <p className="text-slate-700 dark:text-slate-300 leading-snug">
+                <strong>Révision disposition :</strong> {prov.change_reason}
+              </p>
+            )}
+          </div>
+        )}
+
+        {!isAlternative && prov?.changed_in_l4 && prov?.change_reason && (
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 leading-snug">
+            <strong className="text-slate-700 dark:text-slate-300">Révision disposition :</strong>{' '}
+            {prov.change_reason}
+          </p>
+        )}
+
+        {isUnspecified && (
+          <p className="text-[10.5px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 leading-snug">
+            {provenanceSummary}
+          </p>
+        )}
+
+        {(seriesMeta || row.depthLabel || (row.hasContradictions && !isAlternative) || isAbstention) && (
           <div className="flex flex-wrap items-center gap-1.5">
             {row.depthLabel && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
@@ -195,10 +297,10 @@ function CtsoSingleTicketCard({
             )}
             {isAbstention && (
               <Badge variant="default" className="normal-case tracking-normal font-semibold px-2 py-0.5">
-                Abstention CTSO
+                Abstention
               </Badge>
             )}
-            {row.hasContradictions && (
+            {row.hasContradictions && !isAlternative && (
               <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-500 dark:text-slate-400">
                 <AlertCircle size={11} className="text-amber-500 shrink-0" />
                 {row.contradictions.length} réserve{row.contradictions.length > 1 ? 's' : ''}
@@ -208,10 +310,10 @@ function CtsoSingleTicketCard({
         )}
       </div>
 
-      {/* 6. Détails repliables (conditions, contradictions, raison Series) */}
+      {/* 6. Détails repliables (conditions, contradictions, raison Series, provenance) */}
       {expanded && (
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2 text-[11.5px]">
-          {row.hasContradictions && (
+          {!isAlternative && row.hasContradictions && (
             <div className="space-y-1">
               {row.contradictions.map((c, idx) => (
                 <div
@@ -224,7 +326,7 @@ function CtsoSingleTicketCard({
               ))}
             </div>
           )}
-          {row.uncertainty && (
+          {!isAlternative && row.uncertainty && (
             <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               Condition / limite : {row.uncertainty}
             </p>
@@ -234,6 +336,9 @@ function CtsoSingleTicketCard({
               <strong className="text-slate-700 dark:text-slate-300">Series :</strong> {row.series.reason}
             </p>
           )}
+          <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
+            Provenance : {provenanceSummary}
+          </p>
         </div>
       )}
 
@@ -287,9 +392,45 @@ export function CtsoSelectionsView({
   onOpenMatch,
   onNavigateToCoreMatch,
 }) {
+  const allLoadedRows = Object.values(loadedLeagues || {}).flatMap(l => l?.selectionRows || []);
+  const loadedUnspecifiedCount = allLoadedRows.filter(r => r.stance === 'unspecified').length;
+  const loadedAbstentionCount = allLoadedRows.filter(r => r.stance === 'abstention').length;
+  const rawUnspecified = totalCounts?.unspecified;
+  const displayUnspecified =
+    typeof rawUnspecified === 'number'
+      ? rawUnspecified
+      : loadedUnspecifiedCount === 0
+        ? 0
+        : loadedAbstentionCount === 0
+          ? (totalCounts?.abstention ?? loadedUnspecifiedCount)
+          : totalCounts?.all === allLoadedRows.length
+            ? loadedUnspecifiedCount
+            : Math.min(loadedUnspecifiedCount, totalCounts?.abstention ?? loadedUnspecifiedCount);
+  const displayAbstention =
+    typeof rawUnspecified === 'number'
+      ? (totalCounts?.abstention ?? 0)
+      : loadedUnspecifiedCount === 0
+        ? (totalCounts?.abstention ?? 0)
+        : loadedAbstentionCount === 0
+          ? 0
+          : Math.max(0, (totalCounts?.abstention ?? 0) - displayUnspecified);
+
+  const tabs = [
+    { id: 'retained', label: 'Retenues', count: totalCounts?.retained ?? 0 },
+    { id: 'alternative', label: 'Alternatives', count: totalCounts?.alternative ?? 0 },
+    { id: 'abstention', label: 'Abstentions', count: displayAbstention },
+  ];
+  if (displayUnspecified > 0 || stanceScope === 'unspecified') {
+    tabs.push({
+      id: 'unspecified',
+      label: 'Archives sans disposition',
+      count: displayUnspecified,
+    });
+  }
+
   return (
     <div className="space-y-3">
-      {/* Barre compacte : Retenues / Alternatives / Abstentions + chargement sélectif par ligue */}
+      {/* Barre compacte : Retenues / Alternatives / Abstentions (+ Archives neutres) + chargement sélectif par ligue */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 space-y-2 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div
@@ -297,11 +438,7 @@ export function CtsoSelectionsView({
             role="tablist"
             aria-label="Catégorie des conclusions CTSO"
           >
-            {[
-              { id: 'retained', label: 'Retenues', count: totalCounts.retained },
-              { id: 'alternative', label: 'Alternatives', count: totalCounts.alternative },
-              { id: 'abstention', label: 'Abstentions', count: totalCounts.abstention },
-            ].map(opt => {
+            {tabs.map(opt => {
               const active = stanceScope === opt.id;
               return (
                 <button
@@ -364,23 +501,34 @@ export function CtsoSelectionsView({
         </div>
 
         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          Classement de lecture fidèle au texte des conclusions scellées CTSO (aucun nouveau jugement ni score ; Series reste informatif et non bloquant).
+          Classement fondé exclusivement sur la disposition scellée CTSO (aucune promotion textuelle). Une disposition retenue est analytique et ne vaut ni autorisation de pari ni instruction de mise. Les archives sans disposition explicite restent neutres. Series reste informatif et non bloquant.
         </p>
       </div>
 
-      {/* Grille de tickets simples (style Singles de TicketsView : 1 / 2 / 3 colonnes) */}
+      {/* Grille de cartes CTSO (1 / 2 / 3 colonnes) */}
       {rows.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/50 px-6 py-10 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
-          <div>Aucun ticket dans cette catégorie pour les filtres actifs.</div>
-          {stanceScope === 'retained' && totalCounts.alternative > 0 && (
-            <button
-              type="button"
-              onClick={() => onChangeStanceScope('alternative')}
-              className="text-sky-700 dark:text-sky-400 font-semibold hover:underline"
-            >
-              Voir les alternatives ({totalCounts.alternative})
-            </button>
-          )}
+          <div>Aucun élément dans cette catégorie pour les filtres actifs.</div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {stanceScope === 'retained' && (totalCounts?.alternative ?? 0) > 0 && (
+              <button
+                type="button"
+                onClick={() => onChangeStanceScope('alternative')}
+                className="text-sky-700 dark:text-sky-400 font-semibold hover:underline"
+              >
+                Voir les alternatives ({totalCounts.alternative})
+              </button>
+            )}
+            {stanceScope !== 'unspecified' && displayUnspecified > 0 && (
+              <button
+                type="button"
+                onClick={() => onChangeStanceScope('unspecified')}
+                className="text-slate-700 dark:text-slate-300 font-semibold hover:underline"
+              >
+                Consulter les archives sans disposition ({displayUnspecified})
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">

@@ -185,10 +185,11 @@ export const CTSO_UNIT_OPTIONS = Object.freeze([
 ]);
 
 export const CTSO_STANCE_FILTER_OPTIONS = Object.freeze([
-  { id: 'ALL', label: 'Toutes décisions' },
+  { id: 'ALL', label: 'Toutes dispositions' },
   { id: 'retained', label: 'Retenues' },
   { id: 'alternative', label: 'Alternatives' },
   { id: 'abstention', label: 'Abstentions' },
+  { id: 'unspecified', label: 'Archive sans disposition' },
 ]);
 
 export const CTSO_ACTION_LABELS = Object.freeze({
@@ -484,57 +485,171 @@ export function formatExpressionLabel(expression) {
   return `${side} ${dir} ${line}`.trim();
 }
 
-const CTSO_BOUNDARY_START = '(?:^|[\\s.,;:!?()’\'\\-])';
-const CTSO_BOUNDARY_END = '(?=$|[\\s.,;:!?()’\'\\-])';
-
-const CONCLUSION_ABSTENTION_RE = new RegExp(
-  `^(?:abstention|écarter|ecarter|maintenir l[’']abstention|ne pas retenir|rejeter)${CTSO_BOUNDARY_END}` +
-    `|${CTSO_BOUNDARY_START}(?:avec abstention|garder une abstention|militent pour une abstention|justifie l[’']abstention)${CTSO_BOUNDARY_END}` +
-    `|${CTSO_BOUNDARY_START}(?:abstention sur|s[’']abstenir sur|sans retenir)\\s`,
-  'i'
-);
-
-// Conclusions qui renvoient explicitement vers une autre ligne ou un autre périmètre
-const CONCLUSION_DEFERS_RE =
-  /^(?:préférer|preferer)\s+(?:over|under|\d)|[^.?!]+[.?!]\s*.*?(?:préférer|preferer|privilégier|privilegier|garder \d|garder l[’']|isole mieux|seuil plus sobre)/i;
-
-// Conclusions explicitement cadrées comme alternatives, pistes secondaires ou simples orientations
-const CONCLUSION_NON_PRIMARY_RE = new RegExp(
-  `${CTSO_BOUNDARY_START}(?:secondaire|second rang|au second plan|en simple orientation|orientation native|orientation contextuelle|orientation manuelle|orientation théorique|uniquement en scénario|uniquement en scenario|uniquement en alternative|derrière le|derriere le|alternative|à examiner|a examiner|route conditionnelle|hypothèse|hypothese|scénario|scenario|seuil tolérant|repli de scénario|au même niveau)${CTSO_BOUNDARY_END}`,
-  'i'
-);
-
-const CONCLUSION_EXPLICIT_RETAIN_RE = new RegExp(
-  `^(?:retenir|privilégier|privilegier|conserver|garder)${CTSO_BOUNDARY_END}` +
-    `|${CTSO_BOUNDARY_START}(?:à retenir|a retenir|à privilégier|a privilegier|meilleure expression|expression principale|alternative principale)${CTSO_BOUNDARY_END}`,
-  'i'
-);
+export const CTSO_DISPOSITIONS = Object.freeze(['retained', 'alternative', 'abstention']);
+export const CTSO_UNSPECIFIED_DISPOSITION = 'unspecified';
 
 export const CTSO_STANCE_LABELS = Object.freeze({
   retained: 'Retenue',
   alternative: 'Alternative',
   abstention: 'Abstention',
+  unspecified: 'Archive sans disposition',
 });
 
 /**
- * Lecture prudente et strictement descriptive du texte scellé CTSO.
- * Aucun champ structuré `decision` n'existe dans le bundle :
- * - Ne crée aucun nouveau jugement, score ou recommandation.
- * - Tout cas ambigu ou renvoyant vers une autre ligne reste dans `alternative`
- *   (jamais promu automatiquement dans `retained`).
+ * Valide strictement une disposition analytique scellée CTSO V2.
+ * Retourne `null` lorsque la valeur est absente ou hors contrat.
  */
-export function classifyConclusionStance(conclusionText) {
-  const text = String(conclusionText || '').trim();
-  if (!text) return 'abstention';
-  if (CONCLUSION_ABSTENTION_RE.test(text)) return 'abstention';
-  if (
-    CONCLUSION_EXPLICIT_RETAIN_RE.test(text) &&
-    !CONCLUSION_NON_PRIMARY_RE.test(text) &&
-    !CONCLUSION_DEFERS_RE.test(text)
-  ) {
-    return 'retained';
+export function normalizeCtsoDisposition(value) {
+  if (value === 'retained' || value === 'alternative' || value === 'abstention') {
+    return value;
   }
-  return 'alternative';
+  return null;
+}
+
+/**
+ * Résout la disposition scellée d'un constat L3/L4 et sa provenance,
+ * sans jamais inférer de classement depuis le texte libre.
+ */
+export function resolveFindingDisposition(finding, receipt = null) {
+  const direct = normalizeCtsoDisposition(finding?.disposition);
+  if (direct) {
+    return {
+      disposition: direct,
+      stance: direct,
+      status: 'SEALED',
+      unit: finding?.disposition_source?.unit || finding?.unit || null,
+      resultId: finding?.disposition_source?.result_id || finding?.result_id || null,
+    };
+  }
+  const fromReceipt = normalizeCtsoDisposition(receipt?.disposition);
+  if (fromReceipt) {
+    return {
+      disposition: fromReceipt,
+      stance: fromReceipt,
+      status: 'SEALED',
+      unit: receipt?.unit || finding?.unit || null,
+      resultId: finding?.result_id || null,
+    };
+  }
+  return {
+    disposition: null,
+    stance: CTSO_UNSPECIFIED_DISPOSITION,
+    status: 'ABSENT_IN_RECEIPT',
+    unit: finding?.unit || null,
+    resultId: finding?.result_id || null,
+  };
+}
+
+/**
+ * Résout la disposition autoritaire d'une expression exacte depuis les champs
+ * scellés du dataset C5 (`disposition`, `disposition_provenance`, reçus L3/L4).
+ * Pour les archives historiques sans disposition explicite, retourne
+ * `disposition: null` et `stance: 'unspecified'` sans inventer de classement.
+ */
+export function resolveExpressionDisposition(expr, receiptsMap = null) {
+  const l3Id = expr?.l3_result_id || expr?.l3Finding?.result_id || null;
+  const l4Id = expr?.l4_result_id || expr?.l4Finding?.result_id || null;
+  const l3Receipt = l3Id && receiptsMap ? receiptsMap[l3Id] || null : null;
+  const l4Receipt = l4Id && receiptsMap ? receiptsMap[l4Id] || null : null;
+  const l3Disp =
+    normalizeCtsoDisposition(expr?.disposition_provenance?.l3_disposition) ||
+    normalizeCtsoDisposition(expr?.l3Finding?.disposition) ||
+    normalizeCtsoDisposition(l3Receipt?.disposition);
+  const l4Disp =
+    normalizeCtsoDisposition(expr?.disposition_provenance?.l4_disposition) ||
+    normalizeCtsoDisposition(expr?.l4Finding?.disposition) ||
+    normalizeCtsoDisposition(l4Receipt?.disposition);
+  const direct = normalizeCtsoDisposition(expr?.disposition);
+  const effective = direct || l4Disp || (!l4Id ? l3Disp : null);
+  const prov = expr?.disposition_provenance || null;
+
+  if (effective) {
+    const authUnit = prov?.authoritative_unit || (l4Disp ? 'l4' : l3Disp ? 'l3' : null);
+    const authId = prov?.authoritative_result_id || (authUnit === 'l4' ? l4Id : authUnit === 'l3' ? l3Id : null);
+    const changed = Boolean(
+      prov?.changed_in_l4 ?? (l3Disp && l4Disp && l3Disp !== l4Disp)
+    );
+    const changeReason =
+      prov?.change_reason || (changed ? l4Receipt?.disposition_change_reason || null : null);
+    return {
+      disposition: effective,
+      stance: effective,
+      isExplicit: true,
+      provenance: {
+        status: 'SEALED',
+        authoritative_unit: authUnit,
+        authoritative_result_id: authId,
+        l3_disposition: l3Disp,
+        l3_result_id: l3Id,
+        l4_disposition: l4Disp,
+        l4_result_id: l4Id,
+        changed_in_l4: changed,
+        change_reason: changeReason,
+      },
+    };
+  }
+
+  return {
+    disposition: null,
+    stance: CTSO_UNSPECIFIED_DISPOSITION,
+    isExplicit: false,
+    provenance: {
+      status: 'ABSENT_IN_RECEIPT',
+      authoritative_unit: null,
+      authoritative_result_id: null,
+      l3_disposition: null,
+      l3_result_id: l3Id,
+      l4_disposition: null,
+      l4_result_id: l4Id,
+      changed_in_l4: false,
+      change_reason: null,
+    },
+  };
+}
+
+/**
+ * Résout strictement la disposition scellée sans aucune promotion lexicale
+ * (« garder », « envisageable », « route conditionnelle », etc.).
+ * Les archives ou textes dépourvus de disposition explicite restent neutres (`unspecified`).
+ */
+export function classifyConclusionStance(input, explicitDisposition = null) {
+  const fromArg = normalizeCtsoDisposition(explicitDisposition);
+  if (fromArg) return fromArg;
+  if (input && typeof input === 'object') {
+    const direct = normalizeCtsoDisposition(input.disposition);
+    if (direct) return direct;
+    const fromL4 = normalizeCtsoDisposition(input.l4Finding?.disposition);
+    if (fromL4) return fromL4;
+    if (!input.l4Finding && !input.l4_result_id) {
+      const fromL3 = normalizeCtsoDisposition(input.l3Finding?.disposition);
+      if (fromL3) return fromL3;
+    }
+  }
+  return CTSO_UNSPECIFIED_DISPOSITION;
+}
+
+/**
+ * Agrège les effectifs par disposition explicite en gardant séparées les
+ * archives historiques sans disposition (`unspecified`).
+ */
+export function summarizeCtsoSelectionCounts(rows) {
+  let retained = 0;
+  let alternative = 0;
+  let abstention = 0;
+  let unspecified = 0;
+  for (const r of rows || []) {
+    if (r?.stance === 'retained') retained += 1;
+    else if (r?.stance === 'alternative') alternative += 1;
+    else if (r?.stance === 'abstention') abstention += 1;
+    else unspecified += 1;
+  }
+  return {
+    retained,
+    alternative,
+    abstention,
+    unspecified,
+    all: retained + alternative + abstention + unspecified,
+  };
 }
 
 function formatLineDot(line) {
@@ -840,6 +955,7 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
   const leagueName = doc?.league || leaguePath;
   const annotationsByFindingId = new Map();
   const annotationsByMatchId = new Map();
+  const incomingAlternativesByExprId = new Map();
 
   for (const [annId, ann] of Object.entries(doc?.annotations || {})) {
     const row = { ...ann, annotationId: annId };
@@ -852,6 +968,26 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
       annotationsByMatchId.set(ann.match_id, []);
     }
     annotationsByMatchId.get(ann.match_id).push(row);
+
+    if (
+      (ann.relation === 'alternative' || ann.relation === 'condition') &&
+      Array.isArray(ann.expression_ids) &&
+      ann.expression_ids.length > 0
+    ) {
+      const sourceFinding = doc?.findings?.[ann.finding_id];
+      const sourceExprId = sourceFinding?.expression_id || null;
+      if (sourceExprId) {
+        for (const targetId of ann.expression_ids) {
+          if (!incomingAlternativesByExprId.has(targetId)) {
+            incomingAlternativesByExprId.set(targetId, []);
+          }
+          incomingAlternativesByExprId.get(targetId).push({
+            expressionId: sourceExprId,
+            relation: ann.relation,
+          });
+        }
+      }
+    }
   }
 
   const findingsByMatch = new Map();
@@ -888,7 +1024,7 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
       doc?.predicates,
       doc?.expressions
     );
-    expressionsByMatchFamily.get(key).push({
+    const enrichedExpr = {
       ...expr,
       expressionId: exprId,
       series,
@@ -896,7 +1032,12 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
       l4Finding: exprFindings.l4 || null,
       lambdaTags,
       equivalentExpressions,
-    });
+    };
+    const resolvedDisp = resolveExpressionDisposition(enrichedExpr, doc?.receipts);
+    enrichedExpr.disposition = resolvedDisp.disposition;
+    enrichedExpr.disposition_provenance = resolvedDisp.provenance;
+    enrichedExpr.stance = resolvedDisp.stance;
+    expressionsByMatchFamily.get(key).push(enrichedExpr);
   }
 
   const signalsByMatch = new Map();
@@ -1023,10 +1164,9 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
         retainedCount: CTSO_FAMILIES.reduce(
           (acc, fc) =>
             acc +
-            (expertisedByFamily[fc] || []).filter(e => {
-              const finalF = e.l4Finding || e.l3Finding;
-              return classifyConclusionStance(finalF?.text?.conclusion) === 'retained';
-            }).length,
+            (expertisedByFamily[fc] || []).filter(
+              e => resolveExpressionDisposition(e, doc?.receipts).stance === 'retained'
+            ).length,
           0
         ),
         signals: signalsByMatch.get(matchId) || [],
@@ -1072,10 +1212,11 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
       const depthBuckets = getDepthBucketsForEntry(expr, lambdaTags, f.annotations);
       const hasContradictions =
         Array.isArray(f.text?.contradictions) && f.text.contradictions.length > 0;
-      const isAbstention = /absten|écarter|ne pas retenir/i.test(f.text?.conclusion || '');
+      const dispInfo = expr ? resolveFindingDisposition(f, doc?.receipts?.[f.result_id]) : null;
+      const rowStance = dispInfo ? dispInfo.stance : null;
+      const isAbstention = rowStance === 'abstention';
 
       const rowMarket = inferMarketFromScope(expr, f.scope);
-      const rowStance = expr ? classifyConclusionStance(f.text?.conclusion) : null;
 
       knowledgeRows.push({
         findingId: f.findingId,
@@ -1094,6 +1235,8 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
         side: f.side,
         market: rowMarket,
         direction: expr?.direction || null,
+        disposition: dispInfo?.disposition || null,
+        dispositionSource: dispInfo,
         stance: rowStance,
         expressionId: f.expression_id,
         expression: expr,
@@ -1154,7 +1297,12 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
       for (const expr of m.expertisedByFamily?.[famCode] || []) {
         const finalFinding = expr.l4Finding || expr.l3Finding;
         const conclusion = finalFinding?.text?.conclusion || '';
-        const stance = classifyConclusionStance(conclusion);
+        const {
+          disposition,
+          stance,
+          isExplicit: isExplicitDisposition,
+          provenance: dispositionProvenance,
+        } = resolveExpressionDisposition(expr, doc?.receipts);
         const combinedAnns = [];
         const seenAnn = new Set();
         for (const a of [
@@ -1172,6 +1320,46 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
         const relationLinks = combinedAnns.filter(
           a => a.relation && Array.isArray(a.expression_ids) && a.expression_ids.length > 0
         );
+        const conditionQuotes = [];
+        const seenCondQuotes = new Set();
+        for (const a of combinedAnns) {
+          if (
+            (a.qualification === 'condition' || a.qualification === 'limite') &&
+            a.quote &&
+            a.quote.trim() !== conclusion.trim() &&
+            !seenCondQuotes.has(a.quote.trim())
+          ) {
+            seenCondQuotes.add(a.quote.trim());
+            conditionQuotes.push(a.quote.trim());
+          }
+        }
+        const relatedAlternatives = [];
+        const seenRelIds = new Set();
+        for (const a of relationLinks) {
+          if (a.relation !== 'alternative' && a.relation !== 'condition') continue;
+          for (const targetId of a.expression_ids || []) {
+            if (targetId === expr.expressionId || seenRelIds.has(targetId)) continue;
+            const targetExpr = doc?.expressions?.[targetId];
+            if (!targetExpr) continue;
+            seenRelIds.add(targetId);
+            relatedAlternatives.push({
+              expressionId: targetId,
+              relation: a.relation,
+              label: formatHumanSelectionLabel(targetExpr, m.identity, m.displayTeams),
+            });
+          }
+        }
+        for (const incoming of incomingAlternativesByExprId.get(expr.expressionId) || []) {
+          if (incoming.expressionId === expr.expressionId || seenRelIds.has(incoming.expressionId)) continue;
+          const sourceExpr = doc?.expressions?.[incoming.expressionId];
+          if (!sourceExpr) continue;
+          seenRelIds.add(incoming.expressionId);
+          relatedAlternatives.push({
+            expressionId: incoming.expressionId,
+            relation: incoming.relation,
+            label: formatHumanSelectionLabel(sourceExpr, m.identity, m.displayTeams),
+          });
+        }
         const depthBuckets = getDepthBucketsForEntry(expr, expr.lambdaTags || [], combinedAnns);
         const depthLabel = getDepthReadableLabel(expr, expr.lambdaTags || [], combinedAnns);
         const relevantLambda = getRelevantLambdaInfo(expr, famObj);
@@ -1217,10 +1405,15 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
                 ? nativeBinary.p_home_complement
                 : nativeBinary.p_home
               : null,
+          nativeBinaryIsComplement: expr.market === 'H2H' && expr.side === 'AWAY',
           relevantLambda,
           selectionLabel,
           depthLabel,
           depthBuckets,
+          disposition,
+          isExplicitDisposition,
+          dispositionProvenance,
+          archiveProfile: doc?.profile || null,
           stance,
           conclusion,
           l1Conclusion,
@@ -1231,6 +1424,8 @@ export function indexCtsoLeagueDocument(doc, leaguePath) {
           contradictions: uniqueContradictions,
           hasContradictions: uniqueContradictions.length > 0,
           uncertainty,
+          conditionQuotes,
+          relatedAlternatives,
           series: expr.series || null,
           phenomena,
           qualifications,
@@ -1384,8 +1579,9 @@ export function filterCtsoKnowledgeRows(rows, filters = CTSO_INITIAL_FILTERS) {
 
 /**
  * Filter selection rows for the primary Singles-inspired view.
- * `stanceScope`: 'retained' (default) | 'alternative' | 'abstention'
- * Never mixes abstentions with retained expressions, and never requires Series confirmation.
+ * `stanceScope`: 'retained' (default) | 'alternative' | 'abstention' | 'unspecified' | null
+ * Never mixes abstentions or unspecified historical archives with retained expressions,
+ * and never requires Series confirmation.
  */
 export function filterCtsoSelectionRows(rows, filters = CTSO_INITIAL_FILTERS, stanceScope = 'retained') {
   const f = { ...CTSO_INITIAL_FILTERS, ...filters };
@@ -1395,6 +1591,7 @@ export function filterCtsoSelectionRows(rows, filters = CTSO_INITIAL_FILTERS, st
     if (stanceScope === 'retained' && r.stance !== 'retained') return false;
     if (stanceScope === 'alternative' && r.stance !== 'alternative') return false;
     if (stanceScope === 'abstention' && r.stance !== 'abstention') return false;
+    if (stanceScope === 'unspecified' && r.stance !== 'unspecified') return false;
     if (f.league !== 'ALL' && r.league !== f.league && r.leaguePath !== f.league) return false;
     if (f.selectionStatus !== 'ALL' && r.selectionStatus !== f.selectionStatus) return false;
     if (q && !r.searchBlob.includes(q)) return false;

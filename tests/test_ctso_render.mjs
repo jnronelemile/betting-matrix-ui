@@ -12,6 +12,7 @@ const CTSO_DIR = path.resolve('public/data/titanium_v2/ctso');
 const INDEX = JSON.parse(fs.readFileSync(path.join(CTSO_DIR, 'index.json'), 'utf8'));
 const PL_DOC = JSON.parse(fs.readFileSync(path.join(CTSO_DIR, 'leagues/premierleague.json'), 'utf8'));
 const CH_DOC = JSON.parse(fs.readFileSync(path.join(CTSO_DIR, 'leagues/championship.json'), 'utf8'));
+const LP_DOC = JSON.parse(fs.readFileSync(path.join(CTSO_DIR, 'leagues/ligaportugal.json'), 'utf8'));
 
 const vite = await createServer({
   plugins: [react()],
@@ -219,25 +220,23 @@ try {
     assert.match(html, /Jugement LLM/);
     assert.match(html, /Conclusion finale · LLM/);
     assert.match(html, /Non annoté/);
-    assert.match(html, /Abstention/);
+    assert.match(html, /Archive sans disposition/);
     assert.match(html, /Dominance contredite/);
     assert.match(html, /Compression/);
     assert.match(html, /Par rencontre/);
   });
 
-  await test('Vue principale Tickets simples CTSO : style Singles, vocabulaire 1xBet, H2H binaire distinct', () => {
-    const retainedPl = plIdx.selectionRows.filter(r => r.stance === 'retained');
-    assert.ok(retainedPl.length > 0);
-    const html = renderToStaticMarkup(
+  await test('Vue CtsoSelectionsView (Lot B) : disposition scellée, alternatives conditionnelles distinctes, H2H binaire et archives neutres', () => {
+    // 1. Archive historique Week-05 sans disposition : aucun Single retenu inventé, onglet neutre dédié
+    const archiveRows = plIdx.selectionRows;
+    assert.equal(archiveRows.filter(r => r.stance === 'retained').length, 0);
+    assert.equal(archiveRows.filter(r => r.stance === 'unspecified').length, archiveRows.length);
+    const archiveHtml = renderToStaticMarkup(
       React.createElement(CtsoSelectionsView, {
-        rows: retainedPl,
-        totalCounts: {
-          retained: retainedPl.length,
-          alternative: plIdx.selectionRows.filter(r => r.stance === 'alternative').length,
-          abstention: plIdx.selectionRows.filter(r => r.stance === 'abstention').length,
-          all: plIdx.selectionRows.length,
-        },
-        stanceScope: 'retained',
+        rows: archiveRows,
+        // Simule le totalCounts de CtsoIntelligenceView (sans clé unspecified)
+        totalCounts: { retained: 0, alternative: 0, abstention: archiveRows.length, all: archiveRows.length },
+        stanceScope: 'unspecified',
         onChangeStanceScope: () => {},
         leagueEntries: [{ path: 'leagues/premierleague.json', slug: 'premierleague', bytes: 3671930 }],
         loadedLeagues: { 'leagues/premierleague.json': plIdx },
@@ -247,21 +246,220 @@ try {
         onOpenMatch: () => {},
       })
     );
-    assert.match(html, /Single CTSO/);
-    assert.match(html, /Voir Match/);
-    assert.match(html, /V1 — Man United \(Corners\)/);
-    assert.match(html, /V1 — Man United \(Shots\)/);
-    assert.match(html, /Label binaire/);
-    assert.match(html, /Sunderland — Under 12\.5 Shots/);
-    assert.match(html, /Total Shots — Over 27\.5/);
-    // Vérifie que les libellés de sélection / titres n'utilisent ni W1/W2 ni vocabulaire narratif
-    const titleLabels = retainedPl.map(r => `${r.selectionLabel} ${r.depthLabel || ''}`);
-    for (const lbl of titleLabels) {
-      assert.doesNotMatch(lbl, /\bW1\b|\bW2\b|\bdevant\b|Plafond Team|Seuil Team|Seuil Total|Compteur propre|Marche de profondeur/i);
-    }
-    assert.doesNotMatch(html, /\bL0\b|\bL1\b|\bL2\b|\bL3\b|\bL4\b|L3\/L4/);
-    assert.doesNotMatch(html, /predicate_id|result_id|NATIVE_PUBLISHED|V9_TEAM_B1|HOME_MINUS_AWAY/);
-    assert.doesNotMatch(html, /\d+,\d+\s*Mo|\+\d+,\d+\s*Mo/);
+    assert.match(archiveHtml, /Archives sans disposition[\s\S]*?\(38\)/);
+    assert.match(archiveHtml, /Abstentions[\s\S]*?\(0\)/);
+    assert.match(archiveHtml, /Archive · Sans disposition/);
+    assert.match(archiveHtml, /Archive sans disposition explicite/);
+    assert.doesNotMatch(archiveHtml, /Single CTSO/);
+    assert.doesNotMatch(archiveHtml, /\bL0\b|\bL1\b|\bL2\b|\bL3\b|\bL4\b|L3\/L4/);
+    assert.doesNotMatch(archiveHtml, /predicate_id|result_id|NATIVE_PUBLISHED|V9_TEAM_B1|HOME_MINUS_AWAY/);
+
+    // 2. Cas scellés Lot B : Retenue (Single CTSO), Alternatives conditionnelles (Sunderland + Estoril), Abstention
+    const plLotB = structuredClone(PL_DOC);
+    const lpLotB = structuredClone(LP_DOC);
+    const setDisp = (doc, eid, disp, { l3Disp = disp, changeReason = null } = {}) => {
+      const expr = doc.expressions[eid];
+      expr.disposition = disp;
+      expr.disposition_provenance = {
+        status: 'SEALED',
+        authoritative_unit: 'l4',
+        authoritative_result_id: expr.l4_result_id,
+        l3_disposition: l3Disp,
+        l3_result_id: expr.l3_result_id,
+        l4_disposition: disp,
+        l4_result_id: expr.l4_result_id,
+        changed_in_l4: l3Disp !== disp,
+        change_reason: changeReason,
+      };
+      doc.receipts[expr.l3_result_id].disposition = l3Disp;
+      doc.receipts[expr.l4_result_id].disposition = disp;
+      if (changeReason) doc.receipts[expr.l4_result_id].disposition_change_reason = changeReason;
+      doc.findings[`${expr.l3_result_id}:0`].disposition = l3Disp;
+      doc.findings[`${expr.l4_result_id}:0`].disposition = disp;
+    };
+
+    const retainedEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|h2h_home';
+    const sunEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SOT|team_away_over_4';
+    const absEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|team_home_over_19';
+    const estEid = '20261230_ESTORILPRAIA_FCALVERCA|CORNERS|h2h_home';
+    setDisp(plLotB, retainedEid, 'retained');
+    setDisp(plLotB, sunEid, 'alternative');
+    setDisp(plLotB, absEid, 'abstention', {
+      l3Disp: 'alternative',
+      changeReason: 'Extension écartée après confrontation historique.',
+    });
+    setDisp(lpLotB, estEid, 'alternative');
+    const estTeamEid = '20261230_ESTORILPRAIA_FCALVERCA|CORNERS|team_home_over_6';
+    const estTeamL4 = lpLotB.expressions[estTeamEid].l4_result_id;
+    lpLotB.annotations.est_alt_link = {
+      finding_id: `${estTeamL4}:0`,
+      pointer: '/conclusion',
+      quote: 'Le duel reste une alternative moins dépendante du volume absolu.',
+      phenomenon: 'rapport_de_force',
+      qualification: null,
+      side: 'HOME',
+      family: 'CORNERS',
+      relation: 'alternative',
+      expression_ids: [estEid],
+      match_id: '20261230_ESTORILPRAIA_FCALVERCA',
+      scope: 'TEAM_HOME',
+    };
+
+    const plLotBIdx = indexCtsoLeagueDocument(plLotB, 'leagues/premierleague.json');
+    const lpLotBIdx = indexCtsoLeagueDocument(lpLotB, 'leagues/ligaportugal.json');
+
+    // Retenue : badge Single CTSO + Label binaire distinct pour H2H
+    const retainedRow = plLotBIdx.selectionRows.find(r => r.expressionId === retainedEid);
+    const retainedHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: [retainedRow],
+        totalCounts: { retained: 1, alternative: 2, abstention: 1, unspecified: 0, all: 4 },
+        stanceScope: 'retained',
+        onChangeStanceScope: () => {},
+        leagueEntries: [{ path: 'leagues/premierleague.json', slug: 'premierleague', bytes: 3671930 }],
+        loadedLeagues: { 'leagues/premierleague.json': plLotBIdx },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(retainedHtml, /Single CTSO/);
+    assert.match(retainedHtml, /Voir Match/);
+    assert.match(retainedHtml, /V1 — Man United \(Shots\)/);
+    assert.match(retainedHtml, /Label binaire/);
+    assert.match(retainedHtml, /Victoire stricte ≠ label/);
+    assert.doesNotMatch(retainedHtml, /Prob\.\s+\d/);
+
+    // Alternatives (Sunderland Over 3.5 SOT + Estoril–Alverca Corners H2H) :
+    // jamais présentées comme Single CTSO, conditions & réserves directement sur la carte
+    const sunRow = plLotBIdx.selectionRows.find(r => r.expressionId === sunEid);
+    const estRow = lpLotBIdx.selectionRows.find(r => r.expressionId === estEid);
+    const altHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: [sunRow, estRow],
+        totalCounts: { retained: 1, alternative: 2, abstention: 1, unspecified: 0, all: 4 },
+        stanceScope: 'alternative',
+        onChangeStanceScope: () => {},
+        leagueEntries: [
+          { path: 'leagues/premierleague.json', slug: 'premierleague', bytes: 3671930 },
+          { path: 'leagues/ligaportugal.json', slug: 'ligaportugal', bytes: 1000000 },
+        ],
+        loadedLeagues: {
+          'leagues/premierleague.json': plLotBIdx,
+          'leagues/ligaportugal.json': lpLotBIdx,
+        },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(altHtml, /Alternative conditionnelle/);
+    assert.doesNotMatch(altHtml, /Single CTSO/);
+    assert.match(altHtml, /Conditions &amp; réserves/);
+    assert.match(altHtml, /4,84 à volume B1 surestime/);
+    assert.match(altHtml, /Alverca garde davantage de tilt/);
+    assert.match(altHtml, /V1 — Estoril Praia \(Corners\)/);
+    assert.match(altHtml, /Expression liée : Estoril Praia — Over 5\.5 Corners/);
+    assert.match(altHtml, /Label binaire/);
+    assert.match(altHtml, /Victoire stricte ≠ label/);
+    assert.match(altHtml, /Prob\.\s+55,0 %/);
+    assert.doesNotMatch(altHtml, /\bL0\b|\bL1\b|\bL2\b|\bL3\b|\bL4\b|L3\/L4/);
+
+    // Abstention avec transition L3→L4 : badge Abstention CTSO (jamais Single CTSO) + motif visible
+    const absRow = plLotBIdx.selectionRows.find(r => r.expressionId === absEid);
+    const absHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: [absRow],
+        totalCounts: { retained: 1, alternative: 2, abstention: 1, unspecified: 0, all: 4 },
+        stanceScope: 'abstention',
+        onChangeStanceScope: () => {},
+        leagueEntries: [{ path: 'leagues/premierleague.json', slug: 'premierleague', bytes: 3671930 }],
+        loadedLeagues: { 'leagues/premierleague.json': plLotBIdx },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(absHtml, /Abstention CTSO/);
+    assert.doesNotMatch(absHtml, /Single CTSO/);
+    assert.match(absHtml, /Révision disposition :/);
+    assert.match(absHtml, /Extension écartée après confrontation historique/);
+
+    // 3. Cohérence des panneaux CtsoForceBalancePanel & CtsoFamilyIntelligencePanel sur générations
+    // historique, nouvelle et mixte (aucune archive reclassée en Alternative, compteur `1 ret.` exact)
+    const muHist = plIdx.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
+    const muHistFb = renderToStaticMarkup(
+      React.createElement(CtsoForceBalancePanel, { matchEntry: muHist })
+    );
+    assert.doesNotMatch(muHistFb, /\d+ ret\./);
+    const muHistFam = renderToStaticMarkup(
+      React.createElement(CtsoFamilyIntelligencePanel, {
+        matchEntry: muHist,
+        activeFamily: 'SHOTS',
+        onSelectFamily: () => {},
+        filters: CTSO_INITIAL_FILTERS,
+        allExpressions: plIdx.expressions,
+        receipts: plIdx.receipts,
+        references: plIdx.references,
+      })
+    );
+    assert.match(muHistFam, /Archives sans disposition \(\d+\)/);
+    assert.doesNotMatch(muHistFam, />Retenues \(\d+\)</);
+
+    const muLotB = plLotBIdx.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
+    const muLotBFb = renderToStaticMarkup(
+      React.createElement(CtsoForceBalancePanel, { matchEntry: muLotB })
+    );
+    assert.match(muLotBFb, /1 ret\./);
+    const muLotBFam = renderToStaticMarkup(
+      React.createElement(CtsoFamilyIntelligencePanel, {
+        matchEntry: muLotB,
+        activeFamily: 'SHOTS',
+        onSelectFamily: () => {},
+        filters: CTSO_INITIAL_FILTERS,
+        allExpressions: plLotBIdx.expressions,
+        receipts: plLotBIdx.receipts,
+        references: plLotBIdx.references,
+      })
+    );
+    // Mixte sur SHOTS : 1 retenue (`h2h_home`), 1 abstention (`team_home_over_19`), et les autres en archives neutres
+    assert.match(muLotBFam, /Retenues \(1\)/);
+    assert.match(muLotBFam, /Abstentions \(1\)/);
+    assert.match(muLotBFam, /Archives sans disposition \(\d+\)/);
+
+    // 4. CtsoSelectionsView sur bundle mixte avec totalCounts complet de CtsoIntelligenceView
+    const mixedRows = [...plLotBIdx.selectionRows, ...lpLotBIdx.selectionRows];
+    const mixedCounts = {
+      retained: mixedRows.filter(r => r.stance === 'retained').length,
+      alternative: mixedRows.filter(r => r.stance === 'alternative').length,
+      abstention: mixedRows.filter(r => r.stance === 'abstention').length,
+      unspecified: mixedRows.filter(r => r.stance === 'unspecified').length,
+      all: mixedRows.length,
+    };
+    const mixedHtml = renderToStaticMarkup(
+      React.createElement(CtsoSelectionsView, {
+        rows: mixedRows.filter(r => r.stance === 'abstention'),
+        totalCounts: mixedCounts,
+        stanceScope: 'abstention',
+        onChangeStanceScope: () => {},
+        leagueEntries: [],
+        loadedLeagues: {
+          'leagues/premierleague.json': plLotBIdx,
+          'leagues/ligaportugal.json': lpLotBIdx,
+        },
+        loadingPaths: {},
+        coreByMatchId: new Map(),
+        onToggleLeague: () => {},
+        onOpenMatch: () => {},
+      })
+    );
+    assert.match(mixedHtml, new RegExp(`Retenues[\\s\\S]*?\\(${mixedCounts.retained}\\)`));
+    assert.match(mixedHtml, new RegExp(`Alternatives[\\s\\S]*?\\(${mixedCounts.alternative}\\)`));
+    assert.match(mixedHtml, new RegExp(`Abstentions[\\s\\S]*?\\(${mixedCounts.abstention}\\)`));
+    assert.match(mixedHtml, new RegExp(`Archives sans disposition[\\s\\S]*?\\(${mixedCounts.unspecified}\\)`));
   });
 
   await test('Watford vs Wolves : Elo FI natif, référence active, tactique, ancres Core et classement PI Total', () => {
@@ -392,9 +590,52 @@ try {
     assert.match(html, /Fav\./);
     assert.match(html, /Undervalued[\s\S]*?-7 pl\./);
     assert.match(html, /text-emerald-700/);
-    assert.match(html, /Retenues :/);
+    // Archive historique sans disposition : aucune retenue inventée dans le rail
+    assert.match(html, /Pistes :/);
+    assert.doesNotMatch(html, /Retenues :/);
     assert.doesNotMatch(html, /\+ Comp\. B/);
     assert.doesNotMatch(html, /\d+,\d+\s*Mo|\d+\s*Mo\b/i);
+
+    // Avec disposition scellée `retained` : le rail affiche `Retenues : 1`
+    const plWithRetained = structuredClone(PL_DOC);
+    const shotH2h = plWithRetained.expressions['20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|h2h_home'];
+    shotH2h.disposition = 'retained';
+    plWithRetained.receipts[shotH2h.l4_result_id].disposition = 'retained';
+    const plRetIdx = indexCtsoLeagueDocument(plWithRetained, 'leagues/premierleague.json');
+    const htmlWithRetained = renderToStaticMarkup(
+      React.createElement(CtsoFilterRail, {
+        railRef: { current: null },
+        leagueEntries: [
+          {
+            path: 'leagues/premierleague.json',
+            slug: 'premierleague',
+            bytes: 3671930,
+            coverage: { native: { matches: 10 } },
+          },
+        ],
+        loadedLeagues: { 'leagues/premierleague.json': plRetIdx },
+        loadingPaths: {},
+        selectedLeaguePath: 'leagues/premierleague.json',
+        onSelectLeague: () => {},
+        activeLeagueLabel: 'Premier League',
+        matches: plRetIdx.matchesList,
+        coreByMatchId: coreById,
+        matchReasonsById: new Map(),
+        selectedMatchId: '20261230_MANCHESTERUNITED_SUNDERLANDAFC',
+        onSelectMatch: () => {},
+        activeLeagueLoading: false,
+        activeLeagueError: null,
+        railMatchSearch: '',
+        onChangeRailMatchSearch: () => {},
+        railDensity: 'analytical',
+        onToggleRailDensity: () => {},
+        railLeaguesRatio: 0.34,
+        onChangeRailLeaguesRatio: () => {},
+        onResetRailLeaguesRatio: () => {},
+        onCloseRail: () => {},
+      })
+    );
+    assert.match(htmlWithRetained, /Retenues :[\s\S]*?1/);
   });
 
   await test('CtsoFiltersBar (WEB-025) : barre sticky plein espace, panneau avancé flottant compact ancré, familles sans bouton Match', () => {

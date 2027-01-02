@@ -5,6 +5,7 @@ import {
   annotationsMatchFilters,
   classifyConclusionStance,
   CTSO_INITIAL_FILTERS,
+  CTSO_UNSPECIFIED_DISPOSITION,
   describeActiveFilterEntries,
   describeActiveFilters,
   extractCoreJusticePerformance,
@@ -19,7 +20,9 @@ import {
   getMatchFilterReasons,
   indexCtsoLeagueDocument,
   resolveCtsoNativeFavorite,
+  resolveExpressionDisposition,
   resolveMatchEloContext,
+  summarizeCtsoSelectionCounts,
 } from '../src/utils/ctsoIntelligenceSelectors.js';
 
 const CTSO_DIR = path.resolve('public/data/titanium_v2/ctso');
@@ -70,12 +73,12 @@ test('Valeurs natives préservées à l’identique (zéro recalcul)', () => {
   assert.equal(mu.familiesByCode.THROWS.scopes.H2H.native_status, 'NOT_PRODUCED');
 });
 
-test('Filtres par défaut préservent les 4 non-annotés, les 3 RESERVE et les abstentions', () => {
+test('Filtres par défaut préservent les 4 non-annotés, les 3 RESERVE et les archives neutres', () => {
   assert.equal(filterCtsoMatches(allMatches, CTSO_INITIAL_FILTERS).length, 34);
   const rows = filterCtsoKnowledgeRows(allKnowledge, CTSO_INITIAL_FILTERS);
   assert.equal(rows.length, 449);
   assert.equal(rows.filter(r => !r.isAnnotated).length, 4);
-  assert.ok(rows.some(r => r.isAbstention));
+  assert.ok(rows.some(r => r.stance === CTSO_UNSPECIFIED_DISPOSITION));
 });
 
 test('Filtres combinables (famille, scope, phénomène, qualification, relation, profondeur, Series)', () => {
@@ -137,59 +140,33 @@ test('Doctrine Series : aucun tri ou déclassement automatique par statut histor
   assert.ok(over19.series.proof.windows.some(w => w.status === 'NO_QUALIFYING_TREND'));
 });
 
-test('Audit classifyConclusionStance : 43 retenues, 62 alternatives, 66 abstentions et libellés hybrides 1xBet', () => {
+test('Lot B — Archives historiques neutres, zéro promotion lexicale et libellés hybrides 1xBet', () => {
   const allSelections = indexedLeagues.flatMap(l => l.selectionRows);
   assert.equal(allSelections.length, 171);
 
-  const retained = filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'retained');
-  const alternatives = filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'alternative');
-  const abstentions = filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'abstention');
+  // Sur l'archive Week-05 antérieure au lot B (sans disposition scellée), aucun classement
+  // décisionnel n'est inventé : 0 retenue, 0 alternative, 0 abstention, 171 archives neutres.
+  const counts = summarizeCtsoSelectionCounts(allSelections);
+  assert.deepEqual(counts, {
+    retained: 0,
+    alternative: 0,
+    abstention: 0,
+    unspecified: 171,
+    all: 171,
+  });
+  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'retained').length, 0);
+  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'alternative').length, 0);
+  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'abstention').length, 0);
+  assert.equal(filterCtsoSelectionRows(allSelections, CTSO_INITIAL_FILTERS, 'unspecified').length, 171);
 
-  assert.equal(retained.length, 43);
-  assert.equal(alternatives.length, 62);
-  assert.equal(abstentions.length, 66);
-  assert.equal(retained.length + alternatives.length + abstentions.length, 171);
-
-  // Cas critiques vérifiés lors de l'audit des 171 conclusions Week-05 :
-  // 1. "Préférer Over 5,5." sur Over 6.5 ne doit PAS retenir Over 6.5
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_ASTONVILLA_LIVERPOOL|CORNERS|team_away_over_7')?.stance,
-    'alternative'
-  );
-  // 2. "au second plan" ne doit PAS être retenue en vue principale
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_FULHAM_ARSENAL|SHOTS|total_under')?.stance,
-    'alternative'
-  );
-  // 3. "Garder une abstention comme décision principale." => abstention
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_NEWCASTLEUNITED_NOTTINGHAMFOREST|SHOTS|team_away_over_15')?.stance,
-    'abstention'
-  );
-  // 4. "Abstention sur le Team AWAY en piste principale" => abstention
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_DUNDEEUNITEDFC_CELTICFC|SHOTS|team_away_over_19')?.stance,
-    'abstention'
-  );
-  // 5. "s’abstenir sur l’Over Team comme choix principal." => abstention
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_DUNDEEUNITEDFC_CELTICFC|SOT|team_away_over_7')?.stance,
-    'abstention'
-  );
-  // 6. Abstention Millwall CORNERS H2H => abstention
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261229_MILLWALLFC_PORTSMOUTHFC|CORNERS|h2h_home')?.stance,
-    'abstention'
-  );
-  // 7. "en simple orientation" => alternative
-  assert.equal(
-    allSelections.find(r => r.expressionId === '20261230_NEWCASTLEUNITED_NOTTINGHAMFOREST|CORNERS|h2h_home')?.stance,
-    'alternative'
-  );
-
-  // Une sélection retenue reste visible même sans confirmation Series favorable
-  assert.ok(retained.some(r => r.series?.change === 'nuancé'));
-  assert.ok(retained.some(r => r.series?.change === 'confrontation_indisponible'));
+  // Vérification de la provenance neutre sur chaque expression archivée
+  for (const r of allSelections) {
+    assert.equal(r.disposition, null);
+    assert.equal(r.stance, CTSO_UNSPECIFIED_DISPOSITION);
+    assert.equal(r.isExplicitDisposition, false);
+    assert.equal(r.dispositionProvenance.status, 'ABSENT_IN_RECEIPT');
+    assert.equal(r.dispositionProvenance.authoritative_unit, null);
+  }
 
   // Vérification du vocabulaire hybride 1xBet + noms courts canoniques TITANIUM Web
   const boroH2h = allSelections.find(r => r.expressionId === '20261229_MIDDLESBROUGH_BOLTONWANDERERS|CORNERS|h2h_home');
@@ -198,6 +175,7 @@ test('Audit classifyConclusionStance : 43 retenues, 62 alternatives, 66 abstenti
   assert.equal(wolvesH2h.selectionLabel, 'V2 — Wolves (Shots)');
   assert.equal(wolvesH2h.displayTeams.HOME, 'Watford');
   assert.equal(wolvesH2h.displayTeams.AWAY, 'Wolves');
+  assert.equal(wolvesH2h.nativeBinaryIsComplement, true);
   // Les identités brutes ne sont jamais modifiées
   assert.equal(wolvesH2h.teams.HOME, 'Watford FC');
   assert.equal(wolvesH2h.teams.AWAY, 'Wolverhampton Wanderers');
@@ -207,20 +185,9 @@ test('Audit classifyConclusionStance : 43 retenues, 62 alternatives, 66 abstenti
   assert.equal(kilmarnockThrows.selectionLabel, 'Kilmarnock — Over 20.5 Throw-ins');
   const birmCornersTotal = allSelections.find(r => r.expressionId === '20261229_BIRMINGHAMCITY_CARDIFFCITY|CORNERS|total_over');
   assert.equal(birmCornersTotal.selectionLabel, 'Total Corners — Over 10.5');
-  const sheffCorners = allSelections.find(r => r.expressionId === '20261229_DERBYCOUNTY_SHEFFIELDUNITED|CORNERS|team_away_over_5');
-  if (sheffCorners) {
-    assert.match(sheffCorners.selectionLabel, /^Sheff Utd — /);
-  }
   const muShots = allSelections.find(r => r.expressionId === '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|h2h_home');
   assert.equal(muShots.selectionLabel, 'V1 — Man United (Shots)');
   assert.equal(muShots.teams.HOME, 'Manchester United');
-
-  // Réserve explicite documentée : faux négatif connu sur Celtic H2H Shots (aucune heuristique ajoutée)
-  const celticShotsH2h = allSelections.find(r => r.expressionId === '20261230_DUNDEEUNITEDFC_CELTICFC|SHOTS|h2h_away');
-  assert.equal(celticShotsH2h.displayTeams.HOME, 'Dundee Utd');
-  assert.equal(celticShotsH2h.displayTeams.AWAY, 'Celtic');
-  assert.equal(celticShotsH2h.selectionLabel, 'V2 — Celtic (Shots)');
-  assert.equal(celticShotsH2h.stance, 'alternative');
 
   for (const r of allSelections) {
     assert.doesNotMatch(r.selectionLabel, /\bW1\b|\bW2\b|\bdevant\b|plafond team|compteur propre|marche de profondeur|seuil team|seuil total/i);
@@ -229,12 +196,171 @@ test('Audit classifyConclusionStance : 43 retenues, 62 alternatives, 66 abstenti
     }
   }
 
-  // Vérification directe de classifyConclusionStance
-  assert.equal(classifyConclusionStance('Retenir Birmingham Over 14,5 comme production propre.'), 'retained');
-  assert.equal(classifyConclusionStance('Préférer Over 5,5.'), 'alternative');
-  assert.equal(classifyConclusionStance('Abstention sur Millwall devant aux corners.'), 'abstention');
-  assert.equal(classifyConclusionStance('Écarter Over 6,5.'), 'abstention');
-  assert.equal(classifyConclusionStance('Garder Over 5,5 en alternative de second rang.'), 'alternative');
+  // Zéro promotion lexicale : « garder », « envisageable », « route conditionnelle », « retenir »
+  // ne produisent JAMAIS retained/alternative/abstention sans disposition scellée.
+  assert.equal(classifyConclusionStance('Garder Manchester United devant aux corners en simple orientation.'), 'unspecified');
+  assert.equal(classifyConclusionStance('Over 3,5 envisageable si le volume se maintient.'), 'unspecified');
+  assert.equal(classifyConclusionStance('Sunderland Over 3,5 tirs cadrés est une route conditionnelle.'), 'unspecified');
+  assert.equal(classifyConclusionStance('Retenir Birmingham Over 14,5 comme production propre.'), 'unspecified');
+  assert.equal(classifyConclusionStance('Abstention sur Millwall devant aux corners.'), 'unspecified');
+  // La disposition scellée fait autorité quelle que soit la formulation textuelle
+  assert.equal(classifyConclusionStance('Garder en simple orientation.', 'alternative'), 'alternative');
+  assert.equal(classifyConclusionStance('Celtic domine les tirs.', 'retained'), 'retained');
+  assert.equal(classifyConclusionStance({ disposition: 'abstention' }), 'abstention');
+});
+
+test('Lot B — Disposition scellée autoritaire sur les 5 cas du lot A et transitions L3→L4', () => {
+  const plDoc = structuredClone(indexedLeagues.find(l => l.league === 'PremierLeague').doc);
+  const lpDoc = structuredClone(indexedLeagues.find(l => l.league === 'LigaPortugal').doc);
+
+  // 1. Sunderland Over 3.5 SOT : alternative avec Series renforcé (séparation disposition/change)
+  const sunEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SOT|team_away_over_4';
+  const sunExpr = plDoc.expressions[sunEid];
+  sunExpr.disposition = 'alternative';
+  sunExpr.disposition_provenance = {
+    status: 'SEALED', authoritative_unit: 'l4', authoritative_result_id: sunExpr.l4_result_id,
+    l3_disposition: 'alternative', l3_result_id: sunExpr.l3_result_id,
+    l4_disposition: 'alternative', l4_result_id: sunExpr.l4_result_id,
+    changed_in_l4: false, change_reason: null,
+  };
+  plDoc.receipts[sunExpr.l3_result_id].disposition = 'alternative';
+  plDoc.receipts[sunExpr.l4_result_id].disposition = 'alternative';
+  plDoc.findings[`${sunExpr.l3_result_id}:0`].disposition = 'alternative';
+  plDoc.findings[`${sunExpr.l4_result_id}:0`].disposition = 'alternative';
+
+  // 2. Man Utd H2H Corners : texte commençant par « Garder », mais disposition scellée = alternative
+  const muCorEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|CORNERS|h2h_home';
+  const muCorExpr = plDoc.expressions[muCorEid];
+  muCorExpr.disposition = 'alternative';
+  muCorExpr.disposition_provenance = {
+    status: 'SEALED', authoritative_unit: 'l4', authoritative_result_id: muCorExpr.l4_result_id,
+    l3_disposition: 'retained', l3_result_id: muCorExpr.l3_result_id,
+    l4_disposition: 'alternative', l4_result_id: muCorExpr.l4_result_id,
+    changed_in_l4: true,
+    change_reason: 'Rétrogradation motivée : faible séparation hors volume domestique.',
+  };
+  plDoc.receipts[muCorExpr.l3_result_id].disposition = 'retained';
+  plDoc.receipts[muCorExpr.l4_result_id].disposition = 'alternative';
+  plDoc.receipts[muCorExpr.l4_result_id].disposition_change_reason = muCorExpr.disposition_provenance.change_reason;
+  plDoc.findings[`${muCorExpr.l3_result_id}:0`].disposition = 'retained';
+  plDoc.findings[`${muCorExpr.l4_result_id}:0`].disposition = 'alternative';
+
+  // 3. Man Utd H2H Shots : retained explicite
+  const muShotsEid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|h2h_home';
+  const muShotsExpr = plDoc.expressions[muShotsEid];
+  muShotsExpr.disposition = 'retained';
+  muShotsExpr.disposition_provenance = {
+    status: 'SEALED', authoritative_unit: 'l4', authoritative_result_id: muShotsExpr.l4_result_id,
+    l3_disposition: 'retained', l3_result_id: muShotsExpr.l3_result_id,
+    l4_disposition: 'retained', l4_result_id: muShotsExpr.l4_result_id,
+    changed_in_l4: false, change_reason: null,
+  };
+  plDoc.findings[`${muShotsExpr.l4_result_id}:0`].disposition = 'retained';
+
+  // 4. Man Utd Over 18.5 Shots : abstention explicite
+  const muOver19Eid = '20261230_MANCHESTERUNITED_SUNDERLANDAFC|SHOTS|team_home_over_19';
+  const muOver19Expr = plDoc.expressions[muOver19Eid];
+  muOver19Expr.disposition = 'abstention';
+  muOver19Expr.disposition_provenance = {
+    status: 'SEALED', authoritative_unit: 'l4', authoritative_result_id: muOver19Expr.l4_result_id,
+    l3_disposition: 'alternative', l3_result_id: muOver19Expr.l3_result_id,
+    l4_disposition: 'abstention', l4_result_id: muOver19Expr.l4_result_id,
+    changed_in_l4: true,
+    change_reason: 'Extension de profondeur écartée après confrontation.',
+  };
+  plDoc.findings[`${muOver19Expr.l4_result_id}:0`].disposition = 'abstention';
+
+  // 5. Estoril–Alverca Corners H2H : alternative avec relation liée à team_home_over_6
+  const estH2hEid = '20261230_ESTORILPRAIA_FCALVERCA|CORNERS|h2h_home';
+  const estH2hExpr = lpDoc.expressions[estH2hEid];
+  estH2hExpr.disposition = 'alternative';
+  estH2hExpr.disposition_provenance = {
+    status: 'SEALED', authoritative_unit: 'l4', authoritative_result_id: estH2hExpr.l4_result_id,
+    l3_disposition: 'alternative', l3_result_id: estH2hExpr.l3_result_id,
+    l4_disposition: 'alternative', l4_result_id: estH2hExpr.l4_result_id,
+    changed_in_l4: false, change_reason: null,
+  };
+  lpDoc.findings[`${estH2hExpr.l4_result_id}:0`].disposition = 'alternative';
+
+  const plIndexed = indexCtsoLeagueDocument(plDoc, 'leagues/premierleague.json');
+  const lpIndexed = indexCtsoLeagueDocument(lpDoc, 'leagues/ligaportugal.json');
+
+  const sunRow = plIndexed.selectionRows.find(r => r.expressionId === sunEid);
+  assert.equal(sunRow.stance, 'alternative');
+  assert.equal(sunRow.disposition, 'alternative');
+  assert.equal(sunRow.series.change, 'renforcé');
+  assert.equal(sunRow.isExplicitDisposition, true);
+
+  const muCorRow = plIndexed.selectionRows.find(r => r.expressionId === muCorEid);
+  assert.equal(muCorRow.stance, 'alternative');
+  assert.equal(muCorRow.dispositionProvenance.changed_in_l4, true);
+  assert.equal(muCorRow.dispositionProvenance.l3_disposition, 'retained');
+  assert.equal(muCorRow.dispositionProvenance.l4_disposition, 'alternative');
+
+  const muShotsRow = plIndexed.selectionRows.find(r => r.expressionId === muShotsEid);
+  assert.equal(muShotsRow.stance, 'retained');
+  assert.equal(muShotsRow.probability, null);
+  assert.equal(typeof muShotsRow.nativeBinaryHomeProb, 'number');
+
+  const muOver19Row = plIndexed.selectionRows.find(r => r.expressionId === muOver19Eid);
+  assert.equal(muOver19Row.stance, 'abstention');
+
+  const estRow = lpIndexed.selectionRows.find(r => r.expressionId === estH2hEid);
+  assert.equal(estRow.stance, 'alternative');
+  assert.equal(estRow.selectionLabel, 'V1 — Estoril Praia (Corners)');
+  assert.equal(estRow.probability, null);
+  assert.equal(estRow.nativeBinaryHomeProb, 0.6353);
+
+  // Vérifie le filtrage strict par disposition
+  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'retained').length, 1);
+  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'alternative').length, 2);
+  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'abstention').length, 1);
+  assert.equal(filterCtsoSelectionRows(plIndexed.selectionRows, CTSO_INITIAL_FILTERS, 'unspecified').length, 34);
+
+  // Vérifie la séparation L3 vs L4 dans knowledgeRows lors d'une transition
+  const l3Know = plIndexed.knowledgeRows.find(r => r.findingId === `${muCorExpr.l3_result_id}:0`);
+  const l4Know = plIndexed.knowledgeRows.find(r => r.findingId === `${muCorExpr.l4_result_id}:0`);
+  assert.equal(l3Know.disposition, 'retained');
+  assert.equal(l4Know.disposition, 'alternative');
+
+  // Vérifie resolveExpressionDisposition directement
+  const resolved = resolveExpressionDisposition(muCorExpr, plDoc.receipts);
+  assert.equal(resolved.disposition, 'alternative');
+  assert.equal(resolved.provenance.changed_in_l4, true);
+
+  // Vérifie la cohérence des compteurs sur générations mixtes (nouvelles + archives) avec et sans filtres actifs
+  const mixedRows = [...plIndexed.selectionRows, ...lpIndexed.selectionRows];
+  const mixedAllCounts = summarizeCtsoSelectionCounts(mixedRows);
+  assert.deepEqual(mixedAllCounts, {
+    retained: 1,
+    alternative: 3,
+    abstention: 1,
+    unspecified: 52,
+    all: 57,
+  });
+  const mixedShots = filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, null);
+  const mixedShotsCounts = summarizeCtsoSelectionCounts(mixedShots);
+  assert.equal(mixedShotsCounts.retained, 1);
+  assert.equal(mixedShotsCounts.abstention, 1);
+  assert.equal(
+    mixedShotsCounts.retained + mixedShotsCounts.alternative + mixedShotsCounts.abstention + mixedShotsCounts.unspecified,
+    mixedShotsCounts.all
+  );
+  assert.equal(
+    filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, 'abstention').length,
+    mixedShotsCounts.abstention
+  );
+  assert.equal(
+    filterCtsoSelectionRows(mixedRows, { family: 'SHOTS' }, 'unspecified').length,
+    mixedShotsCounts.unspecified
+  );
+  // Cohérence matchEntry.retainedCount et expertisedByFamily[*].stance
+  const muMatch = plIndexed.matchesById.get('20261230_MANCHESTERUNITED_SUNDERLANDAFC');
+  assert.equal(muMatch.retainedCount, 1);
+  const muShotsExp = muMatch.expertisedByFamily.SHOTS.find(e => e.event_id === 'h2h_home');
+  assert.equal(muShotsExp.stance, 'retained');
+  const muSotExp = muMatch.expertisedByFamily.SOT.find(e => e.event_id === 'team_away_over_4');
+  assert.equal(muSotExp.stance, 'alternative');
 });
 
 test('Élimination des faux positifs croisés (jointure stricte sur constat/expression et annotation)', () => {
@@ -302,7 +428,7 @@ test('Élimination des faux positifs croisés (jointure stricte sur constat/expr
 test('Nouveaux filtres (ligue, marché, orientation V1/V2/Over/Under, proba native hors H2H, niveau, décision)', () => {
   const allSelections = indexedLeagues.flatMap(l => l.selectionRows);
 
-  const byLeague = filterCtsoSelectionRows(allSelections, { league: 'PremierLeague' }, 'retained');
+  const byLeague = filterCtsoSelectionRows(allSelections, { league: 'PremierLeague' }, 'unspecified');
   assert.ok(byLeague.length > 0 && byLeague.every(r => r.league === 'PremierLeague'));
 
   const v1 = filterCtsoSelectionRows(allSelections, { direction: 'V1' }, null);
@@ -322,11 +448,11 @@ test('Nouveaux filtres (ligue, marché, orientation V1/V2/Over/Under, proba nati
   // family=MATCH ne retourne aucune sélection (corrigé)
   assert.equal(filterCtsoSelectionRows(allSelections, { family: 'MATCH' }, 'retained').length, 0);
 
-  // Connaissances : niveau L2 & décision abstention
+  // Connaissances : niveau L2 & archives L4 sans disposition explicite
   const l2Only = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l2' });
   assert.equal(l2Only.length, 76);
-  const absL4 = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l4', stance: 'abstention' });
-  assert.equal(absL4.length, 66);
+  const unspecL4 = filterCtsoKnowledgeRows(allKnowledge, { unit: 'l4', stance: 'unspecified' });
+  assert.equal(unspecL4.length, 171);
 });
 
 test('Extracteurs de connaissances : Watford–Wolves (FI natif, Core, PI) & couverture 5 ligues (34/34)', () => {

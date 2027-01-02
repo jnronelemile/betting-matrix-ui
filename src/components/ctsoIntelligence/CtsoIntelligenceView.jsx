@@ -48,6 +48,7 @@ import {
   hasAnyActiveFilter,
   indexCtsoLeagueDocument,
   sanitizeFiltersForLens,
+  summarizeCtsoSelectionCounts,
 } from '../../utils/ctsoIntelligenceSelectors';
 import { loadFootballIntelligenceForMatch } from '../../utils/footballIntelligenceLoader';
 import {
@@ -541,15 +542,7 @@ export function CtsoIntelligenceView({
 
   const selectionCounts = useMemo(() => {
     const baseFiltered = filterCtsoSelectionRows(allSelectionRows, activeSelectionFilters, null);
-    let retained = 0;
-    let alternative = 0;
-    let abstention = 0;
-    for (const r of baseFiltered) {
-      if (r.stance === 'retained') retained += 1;
-      else if (r.stance === 'alternative') alternative += 1;
-      else abstention += 1;
-    }
-    return { retained, alternative, abstention, all: baseFiltered.length };
+    return summarizeCtsoSelectionCounts(baseFiltered);
   }, [allSelectionRows, activeSelectionFilters]);
 
   const visibleSelectionRows = useMemo(
@@ -613,7 +606,7 @@ export function CtsoIntelligenceView({
   const loadedLeaguesCount = loadedLeagueValues.length;
   const headerCounterText =
     lens === 'selections'
-      ? `${visibleSelectionRows.length} affichée${visibleSelectionRows.length > 1 ? 's' : ''} · ${selectionCounts.retained} retenue${selectionCounts.retained > 1 ? 's' : ''} sur ${loadedMatchesCount} matchs chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`
+      ? `${visibleSelectionRows.length} affichée${visibleSelectionRows.length > 1 ? 's' : ''} · ${selectionCounts.retained} retenue${selectionCounts.retained > 1 ? 's' : ''}${selectionCounts.unspecified > 0 ? ` · ${selectionCounts.unspecified} archive${selectionCounts.unspecified > 1 ? 's' : ''} sans disposition` : ''} sur ${loadedMatchesCount} matchs chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`
       : lens === 'matches'
         ? `${filteredMatches.length}/${activeLeague?.matchesList.length || 0} rencontres (${activeLeague ? getLeagueDisplayName(activeLeague.league) : '—'}) · ${loadedLeaguesCount}/${leagueEntries.length} ligues chargées`
         : `${knowledgeRows.length}/${allLoadedKnowledgeRows.length} constats chargés (${loadedLeaguesCount}/${leagueEntries.length} ligues)`;

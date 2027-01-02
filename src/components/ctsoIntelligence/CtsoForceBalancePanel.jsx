@@ -9,7 +9,6 @@ import {
   Sigma,
 } from 'lucide-react';
 import {
-  classifyConclusionStance,
   CTSO_COMPARISON_SPECS,
   CTSO_FAMILY_LABELS,
   CTSO_FAMILIES,
@@ -23,6 +22,7 @@ import {
   formatNativeDelta,
   formatNativeNumber,
   formatNativeProb,
+  resolveExpressionDisposition,
   resolveMatchEloContext,
 } from '../../utils/ctsoIntelligenceSelectors';
 import {
@@ -1007,8 +1007,8 @@ export function CtsoForceBalancePanel({
             const pComp = nd?.observation?.p_home_complement;
             const h2hLeft = sharePct(pHome, pComp);
             const expList = matchEntry.expertisedByFamily?.[famCode] || [];
-            const retainedCount = expList.filter(e =>
-              classifyConclusionStance((e.l4Finding || e.l3Finding)?.text?.conclusion) === 'retained'
+            const retainedCount = expList.filter(
+              e => resolveExpressionDisposition(e).stance === 'retained'
             ).length;
             const isActive = activeFamily === famCode;
             const anchorText = formatAnchorShort(famCode, anchors?.[famCode]);
