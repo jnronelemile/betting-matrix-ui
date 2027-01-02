@@ -49,6 +49,7 @@ import {
   FiDocumentedRivalryCard
 } from './dashboard/FootballIntelligenceSummaries';
 import { getMatchScheduleDetails } from '../utils/matchSchedule';
+import { resolveCtsoLeaguePath } from '../utils/ctsoIntelligenceLoader';
 import { useFavorites } from '../context/FavoritesContext.jsx';
 import { GroupManagerModal } from './favorites/GroupManagerModal.jsx';
 import { SquadAlertBadge } from './SquadAlertBadge';
@@ -80,7 +81,9 @@ export function MatchDashboard({
   tpiRefresh = undefined,
   requestedTab = null,
   onConsumeRequestedTab = null,
-  onOpenInSie = null
+  onOpenInSie = null,
+  onOpenInCtso = null,
+  ctsoIndex = null,
 }) {
   const { isMatchFavorite, toggleMatchFavorite, getMatchFavorite, getGroup } = useFavorites();
   const isFav = isMatchFavorite(match);
@@ -1094,6 +1097,20 @@ export function MatchDashboard({
 
             {/* Zone Droite Desktop : Badges Analytiques */}
             <div className="flex items-center justify-end gap-1.5 flex-wrap shrink-0">
+              {onOpenInCtso && ctsoIndex && resolveCtsoLeaguePath(ctsoIndex, match?.League) && (
+                <button
+                  type="button"
+                  data-no-swipe="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenInCtso(match);
+                  }}
+                  title="Ouvrir cette rencontre dans CTSO Intelligence"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors cursor-pointer shrink-0"
+                >
+                  CTSO
+                </button>
+              )}
               <button
                 type="button"
                 data-no-swipe="true"
@@ -1226,6 +1243,20 @@ export function MatchDashboard({
 
               {/* Badges Mobile */}
               <div className="flex items-center gap-1 shrink-0">
+                {onOpenInCtso && ctsoIndex && resolveCtsoLeaguePath(ctsoIndex, match?.League) && (
+                  <button
+                    type="button"
+                    data-no-swipe="true"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenInCtso(match);
+                    }}
+                    title="Ouvrir dans CTSO Intelligence"
+                    className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0"
+                  >
+                    CTSO
+                  </button>
+                )}
                 <button
                   type="button"
                   data-no-swipe="true"

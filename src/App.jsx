@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { Search, Terminal, Activity, Layers, Menu, X, Command, PanelLeftClose, PanelLeftOpen, ShieldCheck, Zap, Target, Lock, LineChart, Flame, TrendingUp, Sun, Moon, Trophy, PieChart, AlertTriangle, Ticket, Filter, ChevronDown, ChevronRight, Star, Clock, BrainCircuit } from 'lucide-react';
 import { MatchList } from './components/MatchList';
 import { MatchDashboard } from './components/MatchDashboard';
@@ -9,6 +9,10 @@ import { discoverPiDatasets } from './utils/piLightLoader';
 import { PredictionIntelligenceView } from './components/predictionIntelligence/PredictionIntelligenceView';
 import { StatisticalIntelligenceView } from './components/statisticalIntelligence/StatisticalIntelligenceView';
 import { probeStatisticalIntelligenceIndex } from './utils/statisticalIntelligenceLoader';
+import { probeCtsoIndex } from './utils/ctsoIntelligenceLoader';
+const CtsoIntelligenceView = lazy(() =>
+  import('./components/ctsoIntelligence/CtsoIntelligenceView').then(m => ({ default: m.CtsoIntelligenceView }))
+);
 import { AdvancedFilterDrawer } from './components/filters/AdvancedFilterDrawer';
 import { SuperSignalsQuickPopover, SuperSignalsMobileQuickRow } from './components/filters/SuperSignalsQuickPopover';
 import { BatchDateBar } from './components/filters/BatchDateBar';
@@ -61,6 +65,7 @@ export default function App() {
 
   const [piDatasets, setPiDatasets] = useState({ advanced: null, light: null });
   const [ss3gDataset, setSs3gDataset] = useState(null);
+  const [ctsoDataset, setCtsoDataset] = useState(null);
   useEffect(() => {
     let active = true;
     discoverPiDatasets(undefined, (key, value) => {
@@ -73,6 +78,13 @@ export default function App() {
       .catch(err => {
         if (active) setSs3gDataset({ error: err.message });
       });
+    probeCtsoIndex()
+      .then(index => {
+        if (active) setCtsoDataset(index ? { index } : null);
+      })
+      .catch(err => {
+        if (active) setCtsoDataset({ error: err.message });
+      });
     return () => { active = false; };
   }, []);
 
@@ -82,6 +94,7 @@ export default function App() {
   );
   const hasPiLight = Boolean(piDatasets.light?.index);
   const hasStatisticalIntelligence = Boolean(ss3gDataset?.index);
+  const hasCtsoIntelligence = Boolean(ctsoDataset?.index);
   const isHubActive = currentMainView === 'hub' || (currentMainView === 'matrix' && selectedLeague.id === 'TICKETS');
   const isMatrixView = currentMainView === 'matrix' && selectedLeague.id !== 'TICKETS';
 
@@ -92,13 +105,18 @@ export default function App() {
   const [isMobileSsQuickOpen, setIsMobileSsQuickOpen] = useState(false);
   const [requestedTab, setRequestedTab] = useState(null);
   const [siInitialNavigation, setSiInitialNavigation] = useState(null);
+  const [ctsoInitialNavigation, setCtsoInitialNavigation] = useState(null);
   const siNavCounterRef = useRef(0);
+  const ctsoNavCounterRef = useRef(0);
   const tabRequestCounterRef = useRef(0);
   const handleConsumeRequestedTab = useCallback((consumedRequest) => {
     setRequestedTab(prev => (prev === consumedRequest ? null : prev));
   }, []);
   const handleConsumeSiNavigation = useCallback((consumedNav) => {
     setSiInitialNavigation(prev => (prev === consumedNav ? null : prev));
+  }, []);
+  const handleConsumeCtsoNavigation = useCallback((consumedNav) => {
+    setCtsoInitialNavigation(prev => (prev === consumedNav ? null : prev));
   }, []);
   const handleOpenMatchInSie = useCallback((match) => {
     if (!match?.Match_ID || !ss3gDataset?.index) return;
@@ -111,6 +129,16 @@ export default function App() {
     });
     setCurrentMainView('statistical_intelligence');
   }, [ss3gDataset?.index]);
+  const handleOpenMatchInCtso = useCallback((match) => {
+    if (!match?.Match_ID || !ctsoDataset?.index) return;
+    setCtsoInitialNavigation({
+      matchId: match.Match_ID,
+      league: match.League || null,
+      nonce: ++ctsoNavCounterRef.current,
+    });
+    setCurrentMainView('ctso_intelligence');
+    setSelectedMatch(null);
+  }, [ctsoDataset?.index]);
 
   const tpiSession = useTeamPlayerIntelligenceSession(sessionData, sessionMetadata);
   const filterContext = useMemo(
@@ -827,6 +855,34 @@ export default function App() {
               </button>
             )}
             {ss3gDataset?.error && <div role="alert" className="text-xs text-rose-500 px-2">Statistical Intelligence : {ss3gDataset.error}</div>}
+
+            {/* 7. CTSO Intelligence (WEB-025) */}
+            {hasCtsoIntelligence && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentMainView('ctso_intelligence');
+                  setSelectedMatch(null);
+                  if (window.innerWidth < 1024) {
+                    setSidebarOpen(false);
+                  }
+                }}
+                aria-current={currentMainView === 'ctso_intelligence' ? 'page' : undefined}
+                className={`w-full h-9 lg:h-[34px] flex items-center px-2.5 rounded-lg text-xs transition-colors text-left border ${
+                  currentMainView === 'ctso_intelligence'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 font-semibold'
+                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                }`}
+                aria-label="Accéder à CTSO Intelligence"
+                title="CTSO Structured Intelligence (WEB-025 · EVAL-002/C5)"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <Layers size={14} className="text-emerald-500 shrink-0" />
+                  <span className="truncate">CTSO Intel</span>
+                </div>
+              </button>
+            )}
+            {ctsoDataset?.error && <div role="alert" className="text-xs text-rose-500 px-2">CTSO Intelligence : {ctsoDataset.error}</div>}
           </nav>
 
           <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 px-2">Matrices Actives</div>
@@ -1405,6 +1461,27 @@ export default function App() {
                       </button>
                     )}
 
+                    {hasCtsoIntelligence && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrentMainView('ctso_intelligence');
+                          setSelectedMatch(null);
+                          if (window.innerWidth < 1024) setSidebarOpen(false);
+                        }}
+                        aria-current={currentMainView === 'ctso_intelligence' ? 'page' : undefined}
+                        className={`hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11px] font-semibold border transition-colors shrink-0 ${
+                          currentMainView === 'ctso_intelligence'
+                            ? 'bg-emerald-600 border-emerald-500 text-white'
+                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                        }`}
+                        title="CTSO Structured Intelligence (WEB-025 · EVAL-002/C5)"
+                      >
+                        <Layers size={14} className={currentMainView === 'ctso_intelligence' ? 'text-white shrink-0' : 'text-emerald-500 shrink-0'} />
+                        <span>CTSO Intel</span>
+                      </button>
+                    )}
+
                     {/* FAV */}
                     <button
                       type="button"
@@ -1725,6 +1802,8 @@ export default function App() {
                     requestedTab={requestedTab}
                     onConsumeRequestedTab={handleConsumeRequestedTab}
                     onOpenInSie={hasStatisticalIntelligence ? handleOpenMatchInSie : null}
+                    onOpenInCtso={hasCtsoIntelligence ? handleOpenMatchInCtso : null}
+                    ctsoIndex={ctsoDataset?.index || null}
                   />
                 </div>
               )}
@@ -1745,6 +1824,33 @@ export default function App() {
                 />
               </div>
             </>
+          ) : currentMainView === 'ctso_intelligence' ? (
+            <div className="flex-1 overflow-y-auto p-2 lg:p-3 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
+              {ctsoDataset?.error ? (
+                <div role="alert" className="text-sm text-rose-500">{ctsoDataset.error}</div>
+              ) : ctsoDataset?.index ? (
+                <Suspense fallback={<div className="p-6 text-xs text-slate-500 font-mono">Chargement CTSO Intelligence…</div>}>
+                  <CtsoIntelligenceView
+                    index={ctsoDataset.index}
+                    coreSession={{
+                      loading,
+                      sessionId: sessionMetadata?.sessionId || null,
+                      runId: sessionMetadata?.runId || null,
+                      sourceMatrixSha256: sessionMetadata?.sourceMatrixSha256 || null,
+                      sourceBatchSha256: sessionMetadata?.sourceBatchSha256 || null,
+                    }}
+                    ss3gIndex={ss3gDataset?.index || null}
+                    coreMatches={sessionData?.matches || []}
+                    initialNavigation={ctsoInitialNavigation}
+                    onConsumeInitialNavigation={handleConsumeCtsoNavigation}
+                    onNavigateToCoreMatch={(match) => handleNavigateToMatch(match)}
+                    onOpenInSie={hasStatisticalIntelligence ? handleOpenMatchInSie : null}
+                  />
+                </Suspense>
+              ) : (
+                <div role="status" className="text-sm text-slate-500">Dataset CTSO Intelligence indisponible.</div>
+              )}
+            </div>
           ) : currentMainView === 'statistical_intelligence' ? (
             <div className="flex-1 overflow-y-auto p-2 lg:p-3 custom-scrollbar bg-slate-100/90 dark:bg-slate-950 transition-colors duration-300">
               {ss3gDataset?.error ? (
@@ -1893,6 +1999,8 @@ export default function App() {
                       requestedTab={requestedTab}
                       onConsumeRequestedTab={handleConsumeRequestedTab}
                       onOpenInSie={hasStatisticalIntelligence ? handleOpenMatchInSie : null}
+                      onOpenInCtso={hasCtsoIntelligence ? handleOpenMatchInCtso : null}
+                      ctsoIndex={ctsoDataset?.index || null}
                     />
                   </div>
                 ) : (

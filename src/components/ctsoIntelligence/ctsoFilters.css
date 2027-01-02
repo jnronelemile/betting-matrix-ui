@@ -1,0 +1,98 @@
+/* ==========================================================================
+ * WEB-025 — Local ergonomic styles for CTSO Filters Bar & Compact Popover
+ * Reuses TITANIUM (.pi-terminal) tokens with zero global side effects.
+ * ========================================================================== */
+
+.ctso-filters-shell.pi-terminal {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* Sticky wrapper: stays in natural flow at top; elevates only when stuck on scroll */
+.ctso-filters-shell.ctso-filters-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.ctso-filters-sticky .ctso-dock-bar {
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, backdrop-filter 160ms ease;
+}
+
+.ctso-filters-sticky[data-stuck="true"] .ctso-dock-bar {
+  background-color: color-mix(in srgb, var(--pi-bg-panel) 88%, transparent);
+  border-color: var(--pi-border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .ctso-filters-sticky[data-stuck="true"] .ctso-dock-bar {
+  background-color: color-mix(in srgb, var(--pi-bg-panel) 84%, transparent);
+  border-color: var(--pi-border-inspector);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Compact anchored floating panel (desktop) & compact sheet (mobile) */
+.ctso-adv-popover {
+  background-color: color-mix(in srgb, var(--pi-bg-card) 93%, transparent);
+  border: 1px solid var(--pi-border-inspector);
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 3px 10px rgba(15, 23, 42, 0.08);
+  animation: ctsoPopoverIn 140ms ease-out;
+}
+
+.dark .ctso-adv-popover {
+  background-color: color-mix(in srgb, var(--pi-bg-panel) 90%, transparent);
+  border-color: var(--pi-border-inspector);
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ctso-adv-popover-header,
+.ctso-adv-popover-footer {
+  background-color: color-mix(in srgb, var(--pi-bg-shell) 86%, transparent);
+}
+
+.ctso-adv-popover .ctso-adv-input {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background-color: var(--pi-bg-control);
+  border: 1px solid var(--pi-border-strong);
+  color: var(--pi-text-primary);
+  font-size: 11.5px;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.ctso-adv-popover .ctso-adv-input:hover:not(:disabled) {
+  background-color: var(--pi-bg-control-hover);
+}
+
+.ctso-adv-popover .ctso-adv-input:focus {
+  outline: none;
+  border-color: var(--pi-focus-ring);
+}
+
+@keyframes ctsoPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctso-filters-sticky,
+  .ctso-filters-sticky .ctso-dock-bar,
+  .ctso-adv-popover {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1148,12 +1148,24 @@ export async function loadTitaniumV2Session(options = {}) {
 
   // 3. Load Matches Fixtures (matches_to_predict) with deterministic batch matching
   let fixturesByLeague = {};
+  let sourceBatchSha256 = null;
   const matchesFileName = selectMatchingFixturesFile(manifest.matches, predFileName);
   if (matchesFileName) {
     try {
       const matchRes = await fetchFn(`/data/titanium_v2/matches/${matchesFileName}`);
       if (matchRes.ok) {
-        fixturesByLeague = await matchRes.json();
+        if (typeof matchRes.arrayBuffer === 'function') {
+          const buf = await matchRes.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          sourceBatchSha256 = await computeBytesSha256Hex(bytes);
+          fixturesByLeague = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+        } else if (typeof matchRes.text === 'function') {
+          const text = await matchRes.text();
+          sourceBatchSha256 = await computeBytesSha256Hex(new TextEncoder().encode(text));
+          fixturesByLeague = JSON.parse(text);
+        } else {
+          fixturesByLeague = await matchRes.json();
+        }
       } else {
         missingSources.push('matches_to_predict');
         warnings.push(`Matches fixture file returned HTTP ${matchRes.status}`);
@@ -1434,6 +1446,7 @@ export async function loadTitaniumV2Session(options = {}) {
       runId: predRunId,
       sourceMatrix: predFileName,
       sourceMatrixSha256,
+      sourceBatchSha256,
       attemptId: verifiedAttemptId,
       attemptIdProvenance: verifiedAttemptId ? 'VERIFIED_TICKET_ARTIFACTS' : 'UNAVAILABLE',
       seriesTopology,

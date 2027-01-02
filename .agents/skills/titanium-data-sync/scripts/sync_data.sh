@@ -63,6 +63,42 @@ if [ "${#TPI_FILES[@]}" -gt 0 ]; then
   fi
 fi
 
+# 3c. Contrôle contractuel léger CTSO en lecture seule (aucune attestation écrite)
+CTSO_INDEX="$DATA_DIR/ctso/index.json"
+if [ -f "$CTSO_INDEX" ]; then
+  if command -v python3 >/dev/null 2>&1; then
+    echo "Vérification contractuelle CTSO en lecture seule (public/data/titanium_v2/ctso/)..."
+    PYTHONDONTWRITEBYTECODE=1 python3 - "$DATA_DIR/ctso" <<'PY'
+import hashlib, json, re, sys
+from pathlib import Path
+
+base = Path(sys.argv[1])
+idx_path = base / "index.json"
+index = json.loads(idx_path.read_text(encoding="utf-8"))
+if index.get("schema_version") != "ctso_structured_intelligence_index/1.0":
+    raise SystemExit(f"CTSO schema_version invalide : {index.get('schema_version')}")
+docs = index.get("documents")
+if not isinstance(docs, dict) or not docs:
+    raise SystemExit("CTSO documents[] absent ou vide")
+for rel, meta in sorted(docs.items()):
+    if not re.fullmatch(r"leagues/[a-z0-9_]+\.json", rel):
+        raise SystemExit(f"CTSO chemin non autorisé : {rel}")
+    target = base / rel
+    if not target.is_file():
+        raise SystemExit(f"CTSO ligue manquante : {rel}")
+    raw = target.read_bytes()
+    if len(raw) != meta.get("bytes"):
+        raise SystemExit(f"CTSO taille incorrecte : {rel} ({len(raw)} != {meta.get('bytes')})")
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != meta.get("sha256"):
+        raise SystemExit(f"CTSO SHA-256 incorrect : {rel}")
+print(f"CTSO OK : {len(docs)} ligues vérifiées (génération {index.get('generation_id', '')[:12]}…)")
+PY
+  else
+    echo "AVERTISSEMENT : vérification CTSO ignorée (python3 indisponible)." >&2
+  fi
+fi
+
 # 4. Validation obligatoire (build Vite)
 echo "Exécution de la validation obligatoire (npm run build)..."
 npm run build
